@@ -3,8 +3,10 @@
 Tracker of offensive AI agents exposed on the Internet: web consoles and APIs of
 autonomous penetration testing frameworks that answer on public IPs.
 
-**Data by [ONYPHE](https://www.onyphe.io/).** Every record comes from ONYPHE
+**Data by [ONYPHE](https://www.onyphe.io/).** The records come from ONYPHE
 `category:ctiscan` (IPs) and `category:ctiurl` (domain names) data. Special thanks to the ONYPHE team, partner of this tracker.
+Other search engines can be plugged in next to it (see [External sources](#external-sources)); what they bring is marked as such
+and never presented as ONYPHE data.
 
 ## Features
 
@@ -15,9 +17,14 @@ autonomous penetration testing frameworks that answer on public IPs.
 - Network type of every IP (hosting, cloud provider, CDN front) with a warning for analysts who only see the IP in their logs
 - Clusters of hosts sharing a deployment detail (for example a modified build)
 - Relationship graph: agents, IPs, domains, ASNs, certificates and co-hosted C2 linked by typed, dated and sourced relations, explorable from any agent, host or cluster page
-- Statistics page, precomputed
-- Public exports: IP list, CSV, JSON
-- 100 % passive: the tracker reads ONYPHE data and never connects to a listed host
+- Agents that expose nothing are described too: a catalogue of tools reviewed from their source code, with how to recognise them in your own logs
+- For each agent: its forks, continuations and derivatives, and the dates its fingerprints were widened
+- Statistics page and world map of the hosting countries, day by day, precomputed
+- Public API (`/api/v1`, described in OpenAPI) with filters, bulk lookup of your own IPs and networks, and what changed since a day
+- Feeds: IP and domain lists, CSV, NDJSON, STIX 2.1, MISP, Atom, Suricata
+- Detection rules for the agents (Suricata, Sigma, YARA) in `rules/`
+- Optional announcement of the new IPs on Mastodon
+- 100 % passive: the tracker reads search engine data and never connects to a listed host
 
 ## How a host is classified
 
@@ -35,6 +42,9 @@ echo "AGENTLOOK_HOME=$(pwd)" > .env
 ```
 
 Requirements: a `valkey-server` (or `redis-server`) binary, and the ONYPHE CLI configured with an API key (next section).
+
+`poetry install` also installs the `dev` group (shapely, playwright), which only three scripts of `tools/` need.
+Leave it out on a server with `poetry install --without dev`.
 
 ## ONYPHE CLI
 
@@ -100,6 +110,7 @@ If the client is not on the `PATH` of the cron user, set its full path in
 ```bash
 poetry run start        # valkey cache, then the website under gunicorn
 poetry run collect      # one collection: fetch, classify, store, rebuild statistics
+poetry run collect --external   # same, and also query the external sources (once a day is enough)
 poetry run stop
 ```
 
@@ -132,6 +143,7 @@ slug used in URLs and in the API.
 - A loose query needs a guard on the indicator: `title_in`, `title_re` or `port`.
 - `ctiurl: false` keeps an indicator out of ctiurl, where it would match pages that only mention the tool.
 - `onyphe_product` is the `component.product` value when ONYPHE already classes the tool as "Offensive Agent".
+- `vendor_domains: [example.org]` keeps the vendor's own sites out of the list.
 
 Check each query first (`onyphe -count -search 'category:ctiscan <query> -since:30d'`), then run
 `poetry run collect` and restart the website: the YAML files are read once at start.
@@ -157,7 +169,15 @@ A missing key shows nothing.
       headers: ["X-MyAgent: 1"]
     references:
       - {title: "Write-up", url: "https://example.org/analysis"}
+    repo_note: "What happened to the original repository, when it disappeared or moved."
+    related:                      # other repositories of the same tool, see "Forks and continuations"
+      - {name: author/fork, url: "https://github.com/author/fork", kind: continuation, note: "maintained line"}
+    coverage:                     # what the fingerprints started to match, and when
+      - {date: "2026-11-27", note: "Added the stylesheets of the published builds."}
 ```
+
+A `coverage` note is shown on the agent page and, for seven days, on its card of the Agents page: when a fingerprint is
+added, hosts that were already online enter the list as new, and the note says so.
 
 `traces` accepts any key (`user_agents`, `markers`, `paths`, `headers`, `dns`, `ports`, `behaviour`, `other`, `host`, `outbound` have a label), each
 with a list of values. No collection is needed after such a change, only a restart of the website.
@@ -187,8 +207,8 @@ In `agentlook/signatures/clusters.yaml`:
       - {cert_cn: "example.com"}
 ```
 
-Two rules exist: `title_contains` (case insensitive) and `cert_cn` (exact). One matching rule is
-enough. Rules are tested on every service of the IPs already tracked, so an IP that no indicator
+Four rules exist: `title_contains` (case insensitive), `cert_cn` (exact), `favicon_md5` (exact) and `family`
+(the host matched this fingerprint family of the cluster's agent). One matching rule is enough. Rules are tested on every service of the IPs already tracked, so an IP that no indicator
 detects never joins a cluster. Recompute without querying ONYPHE with
 `poetry run collect --raw data/raw/<day> --no-fetch`, then restart the website.
 
@@ -202,8 +222,11 @@ matches; the `tool` key only says which agent the cluster page names.
 ## Cron setup
 
 ```
-30 4 * * *  cd /opt/offensive.agency && poetry run collect >> logs/collect.log 2>&1
+30 4 * * *  cd /opt/offensive.agency && poetry run collect --external >> logs/collect.log 2>&1
 ```
+
+`--external` does nothing when no external source is configured. New IPs are announced on Mastodon when `mastodon_url`
+and `mastodon_token` are set in `config/generic.json`; `--no-post` skips the announcement for one run.
 
 Run it daily. ctiscan keeps about one month, so the history of this tracker
 exists only in its own Valkey store.
@@ -232,15 +255,20 @@ Back up `cache/appendonlydir/` and `cache/dump.rdb`: they hold the only copy of 
 
 ## Web API
 
-| Path | Content |
-|---|---|
-| `/api/ips.txt` | one IP per line |
-| `/api/domains.txt` | one domain per line |
-| `/api/hosts.csv`, `/api/hosts.json` | host records |
-| `/api/host/<ip>` | one host with its services |
-| `/api/stats.json` | precomputed statistics |
+The API is under `/api/v1`. The page `/api` documents every endpoint with its parameters and an example, and
+`/api/v1/openapi.json` gives the same as OpenAPI 3.1. Answers are JSON, with `data`, `meta` and `links`.
 
-Parameters: `tool`, `scope=all`, `country`, `level`, `kind` (hosting, cloud, cdn), `domain=1`, `c2=1`, `multi=1`.
+| Group | Endpoints |
+|---|---|
+| Hosts | `/hosts`, `/hosts/<ip>`, `/facets`, `/lookup` (send your IPs, networks and domains, get back the ones the tracker knows) |
+| Domains | `/domains`, `/domains/<name>` |
+| Agents and clusters | `/agents`, `/agents/<slug>`, `/clusters`, `/clusters/<slug>`, `/c2` |
+| Statistics | `/stats`, `/timeline`, `/days/<day>`, `/map`, `/changes` (what appeared and what left since a day) |
+| Feeds | `/feeds/ips.txt`, `/feeds/domains.txt`, `/feeds/hosts.csv`, `/feeds/hosts.ndjson`, `/feeds/stix.json`, `/feeds/misp.json`, `/feeds/new.atom`, `/feeds/suricata.rules` |
+| Graph | `/graph` and the endpoints of the next section |
+| Meta | `/`, `/status`, `/openapi.json` |
+
+The earlier paths still answer: `/api/ips.txt`, `/api/domains.txt`, `/api/hosts.csv`, `/api/hosts.json`, `/api/host/<ip>`, `/api/stats.json`.
 
 ## Relationship graph
 
@@ -297,10 +325,6 @@ python3 tools/graph_pivotick_e2e.py http://127.0.0.1:5000          # browser tes
 python3 tools/graph_e2e.py http://127.0.0.1:5000                   # same for /graph/classic
 ```
 
-# License
-
-AGPL-3.0-or-later.
-
 ## Forks and continuations
 
 Each agent page lists the other repositories of the tool, under "Forks and continuations":
@@ -337,3 +361,32 @@ engine saw it, and a host seen by an external source alone is never announced as
 
 `rules/` holds Suricata, Sigma and YARA rules for the tracked and reviewed agents, with what
 they are worth and how they were tested: see `rules/README.md`.
+
+## Tests
+
+No server and no query to a search engine is needed:
+
+```bash
+export AGENTLOOK_HOME=$(pwd)
+poetry run python tools/offline_test.py data/raw/<day>    # ingestion, classification and every page of the site
+poetry run python tools/api_test.py data/raw/<day>        # every endpoint of the API
+poetry run python tools/graph_test.py data/raw/<day>      # the graph, on a real raw directory
+poetry run python tools/graph_v2_test.py                  # the graph, on a data set built by the test
+```
+
+The two browser tests of the graph need a running instance and Playwright, see [Relationship graph](#relationship-graph).
+
+## Credits
+
+- **[ONYPHE](https://www.onyphe.io/)** provides the data and is the partner of this tracker.
+- **[Athar](https://github.com/Athar-HQ/Athar)**, a rule set by Florian Roth, Gameel Ali (@MalGamy12) and Marco Pedrinazzi (@pedrinazziM):
+  part of the fingerprints of ARTEX, CyberStrikeAI, PentAGI and Cairn, and the tracking of PentestCode and DeepAudit, come
+  from it. They are used under the [Detection Rule License 1.1](https://github.com/Athar-HQ/Athar/blob/main/LICENSE.Detection.Rules.md)
+  and marked in `agentlook/signatures/sigs.yaml` where they stand, with the author of each rule. Each one was counted in
+  ONYPHE before it was added.
+- **[Pivotick](https://github.com/Pivotick/Pivotick)** (MIT) draws the graph.
+
+# License
+
+Code: AGPL-3.0-or-later, see `LICENSE`. Data and detection rules: CC BY 4.0. Fingerprints taken from Athar keep the
+Detection Rule License 1.1.

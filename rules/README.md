@@ -29,5 +29,5 @@ where a sentence reads wrong.
 
 ## Licence
 
-Same as the data of the site: CC BY 4.0. Fingerprints taken from the Athar rule set keep their
-own licence and credits, see the main README.
+Same as the data of the site: CC BY 4.0. These rules are our own. The fingerprints taken from the Athar
+rule set are in `agentlook/signatures/sigs.yaml`, not here; their credit is in the main README.

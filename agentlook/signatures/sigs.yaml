@@ -17,6 +17,10 @@
 # port      : keep a document only if it was seen on this port.
 # ctiurl    : false = do not run this indicator on ctiurl (there it matches blogs and
 #             directories that only mention the tool).
+# Fingerprints taken from the Athar rule set (Florian Roth, Gameel Ali, Marco Pedrinazzi) are marked
+# where they stand, with the author of the rule. Licence: Detection Rule License 1.1,
+# https://github.com/Athar-HQ/Athar/blob/main/LICENSE.Detection.Rules.md
+#
 # vendor_domains : names under these domains are the vendor own sites, never listed.
 # onyphe_product : value of component.product inside the ONYPHE "Offensive Agent"
 #             device class. It feeds the strong family `onyphe`.
@@ -150,6 +154,7 @@ tools:
       # Maintained line (RuoJi6): a console with HTTP Basic authentication answers 401 with the header
       # "X-Artex-Auth: basic" and never serves its page, so it has neither title nor favicon (see clusters.yaml)
       - {family: header, name: hdr_artex_auth, query: 'app.data.text:"X-Artex-Auth" http.code:401'}
+      # From the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by Gameel Ali (@MalGamy12). Same credit for redirect_stub and css_01 to css_11 below.
       - {family: title, name: title_pt, query: 'html.title.text:"Console de teste de penetração autônomo"'}
       - {family: title, name: title_ru, query: 'html.title.text:"Консоль автономного пентеста"'}
       # Page that only redirects to the task list (title "artex")
@@ -170,6 +175,7 @@ tools:
       # HTTP Basic authentication named after the tool. With the charset it is the answer of a build;
       # without it, a reverse proxy the operator named "ARTEX" (86 addresses in a sample of 100 documents,
       # on hosting providers, port 8787 among them). Not found in the code we read: probable on its own.
+      # Both from the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by Florian Roth.
       - {family: header, name: hdr_basic_realm_charset, query: 'app.data.text:"Basic realm=\"ARTEX\", charset=\"UTF-8\"" http.code:401'}
       - {family: header, name: hdr_basic_realm, query: 'app.data.text:"Basic realm=\"ARTEX\"" http.code:401'}
       # Self-signed certificate named after the tool (subject and issuer organisation). Seen on
@@ -237,6 +243,7 @@ tools:
       - {family: favicon, name: fav, query: 'favicon.data.md5:7d794e98f48497b767fceb032ef28e3e'}
       - {family: favicon, name: favold, query: 'favicon.data.md5:8675aef8c3ffdbe15bb2638291887954'}
       - {family: cert, name: cert, query: 'cert.subject.cn:CyberStrikeAI'}
+      # From the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by Gameel Ali (@MalGamy12).
       - {family: page, name: wordmark, query: 'app.data.text:"brand-wordmark__ai"'}
 
   pentagi:
@@ -277,6 +284,7 @@ tools:
       - {family: cert, name: cert_cn, query: 'cert.issuer.cn:"PentAGI CA"'}
       - {family: cert, name: cert_an, query: 'cert.subject.an:"pentagi.local"'}
       - {family: favicon, name: fav96, query: 'favicon.data.md5:c7bf380529c43568d4bcad5e52c90c32'}
+      # fav_ico and fav_svg: from the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by Gameel Ali (@MalGamy12).
       - {family: favicon, name: fav_ico, query: 'favicon.data.md5:d2fbb03231198e21b2e866363272a3d4'}
       - {family: favicon, name: fav_svg, query: 'favicon.data.md5:bcfaddafe9133ff84ed893bb71d385a9'}
 
@@ -313,6 +321,7 @@ tools:
       - {family: deploy, name: title_uvicorn, query: 'html.title.raw:"Cairn" app.data.text:uvicorn', port: 8000}
       - {family: deploy, name: fav_uvicorn, query: 'favicon.data.md5:46f7bbdd5796a334ba2f6999f0c6798a app.data.text:uvicorn', port: 8000}
       - {family: deploy, name: body_uvicorn, query: 'app.data.text:"reasonBeaconPulse" app.data.text:uvicorn', port: 8000}
+      # Certificate and the two Chinese titles below: from the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rules by Gameel Ali (@MalGamy12).
       - {family: cert, name: cert_cn, query: 'cert.subject.cn:"Cairn auto-generated TLS certificate"'}
       - {family: cert, name: cert_o, query: 'cert.subject.o:"Cairn Platform"'}
       - {family: title, name: title_zh_explore, query: 'html.title.text:"衍迹 · 自主探索工作台"'}
@@ -1007,6 +1016,7 @@ tools:
       - {family: cert, name: cert_ca_issuer, query: 'cert.issuer.cn:"artex CA"'}
       - {family: cert, name: cert_ca_subject, query: 'cert.subject.cn:"artex CA"'}
 
+  # Tracked after the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by Marco Pedrinazzi (@pedrinazziM).
   pentestcode:
     name: PentestCode
     summary: "Hard fork of OpenCode with thirteen agents and a shared engagement state, aimed at internal networks and Active Directory."
@@ -1030,6 +1040,7 @@ tools:
     indicators:
       - {family: title, name: title, query: 'html.title.raw:"PentestCode"', title_in: ["PentestCode"]}
 
+  # Tracked after the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rules by Gameel Ali (@MalGamy12).
   deepaudit:
     name: DeepAudit
     summary: "Multi-agent source code auditing platform that writes exploit scripts for its findings and runs them in a sandbox."
