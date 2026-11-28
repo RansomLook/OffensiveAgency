@@ -1,0 +1,21 @@
+title: NeuroSploit - Outbound beacon seen at the proxy
+id: 193cc436-650b-545a-a4e4-35024068ef9d
+status: experimental
+description: An internal server sends POST requests to /api/beacon, the callback path of the NeuroSploit implants.
+references:
+- https://www.offensive.agency/agent/neurosploit
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.command-and-control
+- attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-method: POST
+    c-uri|contains: /api/beacon
+  condition: selection
+falsepositives:
+- Internal applications exposing a /api/beacon path (web telemetry)
+level: medium

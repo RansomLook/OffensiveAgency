@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ h.ip }} · offensive.agency{% endblock %}
+{% block content %}
+<div class="detail-head">
+  <h1 class="ip">{{ h.ip }}
+    {% if h.kind and h.kind != 'hosting' %}<span class="pill pill-{{ h.kind }}">{{ kinds[h.kind].label }}</span>{% endif %}
+    {% if h.tools | length >= 2 %}<span class="pill pill-multi">{{ h.tools | length }} agents</span>{% endif %}
+    {% for c in h.c2 %}<span class="pill pill-c2">{{ c }}</span>{% endfor %}</h1>
+  <div class="actions"><button class="btn btn-sm" type="button" data-copy="{{ h.ip }}">Copy IP</button>
+  <a class="btn btn-sm" href="{{ url_for('graph_page', center='ip:' ~ h.ip, depth=2) }}">Explore relations</a>
+  <a class="btn btn-sm" href="{{ url_for('api_host', ip=h.ip) }}">JSON</a></div>
+</div>
+{% if h.kind and kinds[h.kind].warning %}
+<div class="banner banner-warn"><strong>{{ kinds[h.kind].label }}.</strong> {{ kinds[h.kind].warning }}</div>
+{% endif %}
+<div class="grid-2">
+  <div class="card">
+    <h2>Agents</h2>
+    <table class="table">
+      <thead><tr><th>Agent</th><th>Level</th><th>Ports</th><th>Matched families</th></tr></thead>
+      <tbody>
+      {% for slug, level in h.tools.items() %}
+      <tr><td><a class="pill pill-tool" href="{{ url_for('agent', slug=slug) }}"><i class="dot" style="background:{{ color(slug) }}"></i>{{ tools[slug].name }}</a></td><td><span class="pill {{ 'pill-ok' if level == 'confirmed' else 'pill-probable' }}">{{ level }}</span></td>
+          <td class="mono-val">{{ h.ports.get(slug, []) | join(', ') }}</td><td>{{ h.families.get(slug, []) | join(', ') }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if h.titles %}<p class="muted">Page titles seen: {{ h.titles | join(' · ') }}</p>{% endif %}
+  </div>
+  <div class="card">
+    <h2>Network</h2>
+    <dl class="kv">
+      <dt>Network type</dt><dd>{{ kinds[h.kind].label if h.kind else '—' }}</dd>
+      <dt>Hoster</dt><dd>{{ h.org or '—' }}</dd>
+      <dt>ASN</dt><dd class="mono-val">{{ h.asn or '—' }}</dd>
+      <dt>Country</dt><dd>{{ h.country or '—' }}</dd>
+      <dt>Reverse DNS</dt><dd class="mono-val">{{ h.rdns | join(', ') or '—' }}</dd>
+      <dt>Agent first seen</dt><dd class="mono-val">{{ h.first_seen }}</dd>
+      <dt>Agent last seen</dt><dd><span class="seen seen-{{ fresh(h.last_seen, ref_day) }}">{{ h.last_seen }}</span></dd>
+      <dt>Seen by</dt><dd>{% for s in h.sources %}{{ 'external source' if s == 'external' else 'ONYPHE ' ~ s }}{{ ', ' if not loop.last }}{% endfor %}</dd>
+      {% if h.c2 %}<dt>C2</dt><dd>{% for c in h.c2 %}<span class="pill pill-c2">{{ c }}</span>{% endfor %}</dd>{% endif %}
+      {% if h.clusters %}<dt>Cluster</dt><dd>{% for c in h.clusters %}<a class="pill pill-cluster" href="{{ url_for('cluster', slug=c) }}">{{ clusters[c].name }}</a>{% endfor %}</dd>{% endif %}
+    </dl>
+  </div>
+</div>
+{% if h.domains %}
+<h2 class="section">Domains serving an agent on this IP</h2>
+<div class="table-scroll card">
+<table class="table sortable">
+  <thead><tr><th>Domain</th><th>Agent</th><th>Level</th></tr></thead>
+  <tbody>
+  {% for d in h.domains %}{% for slug, level in d.tools.items() %}
+  <tr><td class="mono-val">{{ d.name }}</td><td><a href="{{ url_for('agent', slug=slug) }}">{{ tools[slug].name }}</a></td><td>{{ level }}</td></tr>
+  {% endfor %}{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+<h2 class="section">Co-hosting: every service seen on this IP</h2>
+<div class="table-scroll card">
+<table class="table sortable">
+  <thead><tr><th>Port</th><th>TLS</th><th>Agent</th><th>ONYPHE class</th><th>Products</th><th>Page title</th><th>Certificate CN</th><th>Service last seen</th></tr></thead>
+  <tbody>
+  {% for sv in services %}
+  <tr>
+    <td class="mono-val">{{ sv.port if sv.port is not none else '—' }}</td>
+    <td>{% if sv.tls %}<span class="pill">TLS</span>{% endif %}</td>
+    <td>{% for t in sv.tools %}<span class="pill pill-tool"><i class="dot" style="background:{{ color(t) }}"></i>{{ tools[t].name }}</span>{% endfor %}</td>
+    <td>{% for c in sv.classes %}<span class="pill {{ 'pill-c2' if c == 'C2' }}">{{ c }}</span>{% endfor %}</td>
+    <td>{{ sv.products | join(', ') }}</td>
+    <td class="ellipsis">{{ sv.titles | join(' · ') }}</td>
+    <td class="mono-val">{{ sv.cert_cn | join(', ') }}</td>
+    <td class="mono-val nowrap muted">{{ sv.last_seen }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="8" class="muted">No other service recorded.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

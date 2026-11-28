@@ -1,0 +1,20 @@
+title: Jiutouniao - User-Agents jt-authz and jt-field-exposure in web logs
+id: 1d0bf083-91fc-5081-bb60-d1b9bd9bd356
+status: experimental
+description: Requests of the side tools of Jiutouniao that compare the responses of an API by role. The rule does not cover jt-field-exposure/, to be added as a second selection depending on the SIEM.
+references:
+- https://www.offensive.agency/agent/jiutouniao
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: jt-authz-
+  condition: selection
+falsepositives:
+- Planned security audit using Jiutouniao (rule out with the audit calendar)
+level: high

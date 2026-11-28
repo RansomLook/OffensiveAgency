@@ -1,0 +1,21 @@
+title: Echidna - Tool run on a host
+id: 1263b463-e472-5188-8300-3bcc43373a72
+status: experimental
+description: Echidna or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/echidna
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - Echidna-Pentest
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

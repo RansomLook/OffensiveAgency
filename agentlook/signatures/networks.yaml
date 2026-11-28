@@ -1,0 +1,44 @@
+# IP intelligence: what kind of network an IP belongs to, and what an analyst
+# who only sees that IP in logs must know.
+#
+# An IP is classed in this order:
+#   cdn     : ONYPHE tag `cdn`, or hoster name matching one of `cdn_orgs`
+#             ("Akamai Connected Cloud" is Linode, a cloud provider: do not list bare "Akamai")
+#   cloud   : ONYPHE tag `cloud`
+#   hosting : everything else
+
+cdn_orgs:
+  - Cloudflare
+  - Akamai Technologies
+  - Akamai International
+  - Fastly
+  - CloudFront
+  - Incapsula
+  - Imperva
+  - Sucuri
+  - BunnyCDN
+  - Bunny.net
+  - G-Core
+  - Gcore
+  - CDN77
+  - StackPath
+  - Edgio
+  - Limelight
+  - KeyCDN
+  - Azure Front Door
+
+kinds:
+  cdn:
+    label: CDN front
+    warning: >
+      Shared front IP. Thousands of unrelated sites answer on it and the agent is
+      reached by its domain name, not by this IP. Seeing this IP alone in logs proves
+      nothing: do not block it and do not attribute on it. Search the domain instead.
+  cloud:
+    label: Cloud provider
+    warning: >
+      Cloud provider IP. It can be released and given to another customer within
+      minutes. Check that your log dates fall between first seen and last seen.
+  hosting:
+    label: Hosting
+    warning: ""

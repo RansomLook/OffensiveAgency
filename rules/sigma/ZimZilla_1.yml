@@ -1,0 +1,20 @@
+title: ZimZilla - User-Agent zimzilla-scope-validator in web logs
+id: 08699a1b-1c40-589b-9898-90e22fc14f40
+status: experimental
+description: GET / request by which ZimZilla checks that a declared target answers, before an engagement. Marks the preparation, not the attack itself.
+references:
+- https://www.offensive.agency/agent/zimzilla
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: zimzilla-scope-validator
+  condition: selection
+falsepositives:
+- Planned security audit using ZimZilla (rule out with the audit calendar)
+level: high

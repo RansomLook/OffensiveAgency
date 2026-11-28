@@ -1,0 +1,33 @@
+# Detection rules
+
+Rules to spot the agents of this tracker in your own logs and on your own network. They come
+with the agent descriptions: each rule points to the page of its agent on offensive.agency.
+
+| Directory | Content |
+|---|---|
+| `suricata/offensive-agency.rules` | 226 Suricata rules (sid 9911101 to 9920302, private range) |
+| `sigma/` | 198 Sigma rules, one file per rule |
+| `yara/` | 99 YARA rules in 95 files, for the files and images of the tools |
+
+Author: RansomLook Team.
+
+## What they are worth
+
+- They were written from the published source of each tool, not from observed attacks. Whoever
+  runs a tool can change a User-Agent in one line, and several tools imitate a browser on purpose.
+  A rule that stays silent proves nothing.
+- The Suricata rules were replayed on synthetic traffic with Suricata 8: every rule that can be
+  synthesised fires on its own flow and none fires on ordinary traffic. None was tried on real traffic.
+- Rules on a TLS certificate only see TLS 1.2, where the certificate travels in clear.
+- The Sigma and YARA rules were checked for syntax only.
+- A rule recognises a tool, not an attacker: most of these tools are also used in authorised tests.
+
+## Language
+
+Messages, titles and descriptions are in English. They were translated from French: tell us
+where a sentence reads wrong.
+
+## Licence
+
+Same as the data of the site: CC BY 4.0. Fingerprints taken from the Athar rule set keep their
+own licence and credits, see the main README.

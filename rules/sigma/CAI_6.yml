@@ -1,0 +1,22 @@
+title: CAI - Continuous Ops autonomous loop started on a host
+id: ce60049b-4a3d-5452-82ed-42f561bcdd9b
+status: experimental
+description: Process of the Continuous Ops loop of CAI, usually started by a systemd unit cai-cops-run_<12 hex>.service.
+references:
+- https://www.offensive.agency/agent/cai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.persistence
+- attack.execution
+- attack.t1543.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains: cai.continuous_ops.loop_runner
+  condition: selection
+falsepositives:
+- None known
+level: critical

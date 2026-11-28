@@ -1,0 +1,24 @@
+title: NeuroSploit - Declared scan in web logs
+id: 73a3cbd6-8c3d-53d9-9b77-e2df9269d5a2
+status: experimental
+description: Requests carrying the default User-Agent of NeuroSploit or that of its webshell manager.
+references:
+- https://www.offensive.agency/agent/neurosploit
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - NeuroSploit/
+    - NeuroSploit-WebShell/
+  condition: selection
+falsepositives:
+- Planned security audit using NeuroSploit
+level: high

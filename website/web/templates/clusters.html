@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Clusters · offensive.agency{% endblock %}
+{% block content %}
+<h1>Clusters</h1>
+<p class="lede">A cluster groups hosts that share a deployment detail, such as a rebuilt console with its own title. It is not an attribution.</p>
+<div class="table-scroll card">
+<table class="table sortable">
+  <thead><tr><th>Cluster</th><th>Hosts</th><th>Built on</th><th>First seen</th><th>What it is</th></tr></thead>
+  <tbody>
+  {% for slug, c in clusters.items() %}
+  <tr>
+    <td><a href="{{ url_for('cluster', slug=slug) }}">{{ c.name }}</a></td>
+    <td class="num">{{ s.clusters[slug] if s and slug in s.clusters else 0 }}</td>
+    <td><a href="{{ url_for('agent', slug=c.tool) }}">{{ tools[c.tool].name }}</a></td>
+    <td class="nowrap">{{ c.first_seen }}</td>
+    <td>{{ c.summary | truncate(170) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+title: hackingBuddyGPT - Execution of id -u
+name: hbgpt_id_u
+id: 4c96c10f-1093-5519-8248-ac1055dd8577
+status: experimental
+description: Execution of id -u, started by hackingBuddyGPT after each command (marker __CMDEND_). Baseline rule of the correlation.
+references:
+- https://www.offensive.agency/agent/hackingbuddygpt
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.discovery
+- attack.t1033
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith: /id
+    CommandLine: id -u
+  condition: selection
+falsepositives:
+- Administration and shell profile scripts
+level: informational

@@ -1,0 +1,131 @@
+# Clusters: hosts that share a deployment detail specific enough to group them
+# (same modified build, same certificate). A cluster is not an attribution.
+#
+# match: a host joins the cluster when one of its services matches one rule.
+#   title_contains : substring of the page title
+#   cert_cn        : exact certificate subject CN
+#   favicon_md5    : exact MD5 of the favicon
+#   family         : the host matched this fingerprint family of the cluster's tool
+
+clusters:
+  bob-research-labs:
+    name: Bob Research Labs
+    tool: artex
+    repo: https://github.com/khadafigans/Bob-Research-Labs
+    first_seen: "2026-10-22"
+    summary: >
+      Personal rebrand of ARTEX whose page title reads "Bob Research Labs: We're
+      coming to root your server!". The title is a build-time constant, so every host
+      showing it runs this rebuilt console. It keeps the ARTEX favicon. One base block
+      shares the certificate bobresearchlabs.com; other hosts are scattered across
+      hosters on the default port 8787. The source still answers "service: artex" on
+      its health path and still asks the deleted upstream repository for updates.
+    match:
+      - {title_contains: "Bob Research Labs"}
+      # derivatives keep the slogan and change the name (seen: "TOM: We're coming to root your server!")
+      - {title_contains: "coming to root your server"}
+      - {cert_cn: "bobresearchlabs.com"}
+
+  antifox:
+    name: AntiFox
+    tool: artex
+    repo: https://github.com/AntiFox-AI/antifox
+    first_seen: "2026-10-21"
+    summary: >
+      Re-skin of ARTEX: the console title reads "AntiFox" and the favicon is replaced.
+      Both are set at build time, so these hosts run a rebuilt distribution. They are
+      spread over many networks, mostly on port 443 with one certificate per IP
+      (sslip.io names): this looks like a distribution used by many people, not like
+      one operator. The published source is a fork of ARTEX aimed at report delivery,
+      with user roles and one-click update; its scans can show the User-Agent
+      "antifox-enrich/1.0". ONYPHE does not class these hosts as "Offensive Agent" yet. Arctic Wolf
+      (November 2026) ties hosts running AntiFox to web and cloud intrusions.
+    match:
+      - {title_contains: "AntiFox"}
+
+  pojun:
+    name: Pojun
+    tool: artex
+    repo: https://github.com/chu0119/Pojun
+    first_seen: "2026-10-29"
+    summary: >
+      Pojun started as a fork of ARTEX v0.3.15 and has been developed on its own since
+      October 2026, with several releases a day. Its console is simply titled "Console",
+      so it is recognised by the three favicons of its history. It adds what comes after
+      a first access: privilege escalation, credential collection, lateral movement and
+      Windows domain playbooks, TCP listeners that catch reverse shells, a managed SSH
+      reverse tunnel for callbacks, an SSH jump host and Clash subscription proxies for
+      egress. It dropped the "artex-enrich/1.0" User-Agent: its HTTP client sends a
+      Chrome 131 Windows string from Go, without sec-ch-ua headers. Its update check uses
+      the User-Agent "pojun-selfupdate". The console listens on the loopback address by
+      default; these hosts were exposed by their operator.
+    match:
+      - {favicon_md5: "e3359c0c947d1eea350bbbd3d9bd2625"}
+      - {favicon_md5: "d0fde1ee4a5676a747cedcaac26ee9bb"}
+      - {favicon_md5: "a393272e2601d999c6024630da3e0344"}
+
+  scopeweaver:
+    name: ScopeWeaver
+    tool: artex
+    repo: https://github.com/cskwork/scopeweaver
+    first_seen: "2026-11-24"
+    summary: >
+      English and Korean localization of ARTEX, built from the original commit 160fe13
+      and published under a new name, with a README in six languages. The console title
+      reads "ScopeWeaver — Autonomous Penetration Testing Console" and the favicon is
+      the ARTEX one, so these hosts are already counted as ARTEX. The binary is named
+      "scopeweaver" and its update check uses the User-Agent "scopeweaver-selfupdate";
+      the agent still fetches pages as "norma/0.4". In November 2026 about two thirds
+      of the addresses sat in one /24 block of a single hoster with the same page, which
+      looks like one installation on a multi-address server; the rest is spread over
+      some fifty hosters on the default port 8787.
+    match:
+      - {title_contains: "ScopeWeaver"}
+
+  forang:
+    name: FORANG
+    tool: artex
+    repo: https://github.com/F0ran9/forang
+    first_seen: "2026-11-24"
+    summary: >
+      Derivative of ARTEX that adds what follows a first access: a web shell manager
+      compatible with three widely used Chinese web shell tools, generators meant to
+      get past antivirus, and a command-and-control console tied to its own team
+      server. The console title reads "FORANG — 自主渗透测试控制台", ending like the
+      original one. Its directory scanner sends the User-Agent
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) FORANG-DirScan" to targets; other
+      clients use "FORANG/1.0" and "forang-selfupdate". Very few hosts so far.
+    match:
+      - {title_contains: "FORANG"}
+
+  yueluo:
+    name: 月落 (YUELuo)
+    tool: artex
+    repo: https://github.com/2561769445/ycode-auto-pentest
+    first_seen: "2026-11-24"
+    summary: >
+      Derivative of the maintained ARTEX line (version 0.3.23) under a new name, with
+      its own favicon and two-step authentication enabled at install. It adds WAF
+      bypass at the entry point, progression inside the internal network and Windows
+      domain attacks. The console title reads "月落 — 自主渗透测试控制台". Its
+      reconnaissance tools send the User-Agent "YCode-recon/0.3", and one WAF bypass
+      attempt adds a header named X-YC-Junk.
+    match:
+      - {title_contains: "月落 —"}
+      - {favicon_md5: "c416658c5ae3079994527189bc6e3810"}
+
+  artex-ruoji6-basic:
+    name: ARTEX maintained line (RuoJi6), Basic authentication
+    tool: artex
+    repo: https://github.com/RuoJi6/ARTEX
+    first_seen: "2026-11-26"
+    summary: >
+      Consoles of the maintained ARTEX line that turn on HTTP Basic authentication.
+      They answer 401 with the header "X-Artex-Auth: basic" before any page is served,
+      so they show neither the console title nor the favicon and were invisible to
+      the other fingerprints. The header exists only in this line of the code: it is
+      also the one marker that tells it apart from the original. Since 23 November
+      2026 this line no longer sends the ARTEX User-Agents; it picks a browser
+      User-Agent at random. One fingerprint family only, hence "probable".
+    match:
+      - {family: header}

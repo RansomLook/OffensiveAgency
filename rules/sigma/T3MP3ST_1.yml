@@ -1,0 +1,21 @@
+title: T3MP3ST - Own User-Agents in web logs
+id: 45975843-552b-5bb4-bf13-58dd03be4daa
+status: experimental
+description: Requests carrying a User-Agent specific to T3MP3ST.
+references:
+- https://www.offensive.agency/agent/t3mp3st
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - T3MP3ST
+  condition: selection
+falsepositives:
+- Planned security audit using T3MP3ST
+level: high

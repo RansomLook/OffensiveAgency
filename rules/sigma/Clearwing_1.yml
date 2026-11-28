@@ -1,0 +1,22 @@
+title: Clearwing - Own User-Agents in web logs
+id: 90f857ee-a149-5e53-a67d-132e19b1cbbb
+status: experimental
+description: Requests carrying a User-Agent specific to Clearwing.
+references:
+- https://www.offensive.agency/agent/clearwing
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - Clearwing/1.0
+    - clearwing-asm/
+  condition: selection
+falsepositives:
+- Planned security audit using Clearwing
+level: high

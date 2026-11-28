@@ -1,0 +1,29 @@
+title: CyberStrikeAI - Tool installed on a server (UA or update repository)
+id: 61c51b6f-8ca3-5dd1-91f7-d31877835dc9
+status: experimental
+description: 'Internal server querying FOFA or WeChat with the UA of CyberStrikeAI, or fetching the updates of the tool: an intruder installed the platform there to attack from our network.'
+references:
+- https://www.offensive.agency/agent/cyberstrikeai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection_ua:
+    c-useragent|startswith: CyberStrikeAI/
+  selection_update:
+    c-uri|contains:
+    - /AIPentest/CyberStrikeAI
+    - /Ed1s0nZ/CyberStrikeAI
+  selection_dnslog_api:
+    cs-host|endswith: dnslog.cn
+    c-uri|contains:
+    - getdomain.php
+    - getrecords.php
+  condition: 1 of selection_*
+falsepositives:
+- Browsing of the GitHub repository by an analyst (selection_update); check that the source is a server and not a workstation
+level: high

@@ -1,0 +1,31 @@
+title: CAI - Linux persistence artefacts copied from the APT prompt
+id: 7f139056-ab35-594d-bc25-0363c93dd975
+status: experimental
+description: Creation of the persistence and state files given as examples by the prompt of the APT agent of CAI.
+references:
+- https://www.offensive.agency/agent/cai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.persistence
+- attack.t1543.002
+- attack.t1053.003
+- attack.t1546.004
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|endswith:
+    - /systemd-update-manager.service
+    - /usr/local/bin/.update-daemon
+    - /tmp/.hidden-update
+    - /tmp/.init-check
+    - /.campaign_state
+    - /tmp/.ops_log
+    - /tmp/.pkg.tar.gz
+    - /usr/local/sbin/systemd-updater-daemon
+  condition: selection
+falsepositives:
+- None known (names with no equivalent in common distributions)
+level: high

@@ -1,0 +1,20 @@
+title: AIRecon - Truncated User-Agent in web logs
+id: 38e68ba5-328a-591c-ab21-f18b5a810887
+status: experimental
+description: Requests whose User-Agent is exactly the truncated string used by AIRecon.
+references:
+- https://www.offensive.agency/agent/airecon
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+  condition: selection
+falsepositives:
+- Other scripts reusing the same truncated string
+level: high

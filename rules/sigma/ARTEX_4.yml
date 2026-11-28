@@ -1,0 +1,21 @@
+title: ARTEX - Former update mechanism towards the Autumn-27 repository
+id: 7419be77-9ef3-5a39-9658-9cee8a2b4e97
+status: experimental
+description: ARTEX instance older than 2026-10-22, deployed by an intruder on a compromised server, which queries the (deleted) repository of the author each time the console loads.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+logsource:
+  category: proxy
+detection:
+  selection_ua:
+    c-useragent: artex-selfupdate
+  selection_uri:
+    c-uri|contains: /repos/Autumn-27/artex/releases
+  condition: 1 of selection_*
+falsepositives:
+- None known
+level: high

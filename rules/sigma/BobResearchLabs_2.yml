@@ -1,0 +1,19 @@
+title: Bob Research Labs - Outbound access to the operator's domain
+id: 2d90fe5b-8bae-58dd-829d-8f40bf6e2c5d
+status: experimental
+description: Connection from our network to the domain that carries the Bob Research Labs consoles.
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-11-22
+tags:
+- attack.command-and-control
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-host|endswith: bobresearchlabs.com
+  condition: selection
+falsepositives:
+- Analyst browsing the site during an investigation
+level: high

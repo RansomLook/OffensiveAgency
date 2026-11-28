@@ -1,0 +1,20 @@
+title: WebKiller - User-Agent WebKiller/3.0 in web logs
+id: a637a875-3dd7-5694-b27f-d60796c38cce
+status: experimental
+description: 'Requests carrying the identifier that WebKiller no longer sends to a target by default: it only goes out when the User-Agent setting is empty or inherited from an older version. Its absence proves nothing.'
+references:
+- https://www.offensive.agency/agent/webkiller
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: WebKiller/3.0
+  condition: selection
+falsepositives:
+- Planned security audit using WebKiller (rule out with the audit calendar)
+level: high

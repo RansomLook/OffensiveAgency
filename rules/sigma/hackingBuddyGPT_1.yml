@@ -1,0 +1,22 @@
+title: hackingBuddyGPT - Command markers __CMDSTART_ / __CMDEND_
+id: d4cff58e-fc76-5264-b25d-f5dc4d3399fc
+status: experimental
+description: Markers injected by the interactive SSH connector of hackingBuddyGPT before and after each command. Visible in TTY logs (pam_tty_audit), session recorders and collected shell histories.
+references:
+- https://www.offensive.agency/agent/hackingbuddygpt
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1059.004
+- attack.privilege-escalation
+logsource:
+  product: linux
+detection:
+  keywords:
+  - __CMDSTART_
+  - __CMDEND_
+  condition: keywords
+falsepositives:
+- None known
+level: critical

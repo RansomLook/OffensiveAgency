@@ -1,0 +1,22 @@
+title: DeepAudit - Sandbox or containers started on a host
+id: bf334142-0cfc-588d-923a-d91d5a13edf5
+status: experimental
+description: Sandbox image of DeepAudit or its Docker composition started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/deepaudit
+author: RansomLook Team
+date: 2026-11-27
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - deepaudit/sandbox
+    - lintsinghua/DeepAudit
+  condition: selection
+falsepositives:
+- Development or security team auditing its own code with the tool (to be declared)
+level: low

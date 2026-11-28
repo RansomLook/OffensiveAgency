@@ -1,0 +1,31 @@
+title: PentAGI - Outbound connection from a server to the callback range 28000-29999
+id: 0d9f02a8-5c0a-51eb-bc39-da04b5ab6b66
+status: experimental
+description: Outbound connection from a server to an external IP on a port in 28000-29999, the range PentAGI (offensive AI agent) imposes on reverse shells and listeners. To be correlated with an exploitation alert on the same host.
+references:
+- https://www.offensive.agency/agent/pentagi
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+- attack.t1571
+- attack.execution
+- attack.t1059
+logsource:
+  category: network_connection
+detection:
+  selection:
+    Initiated: 'true'
+    DestinationPort|gte: 28000
+    DestinationPort|lte: 29999
+  filter_private:
+    DestinationIp|cidr:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+    - 127.0.0.0/8
+  condition: selection and not filter_private
+falsepositives:
+- Legitimate applications using high ports (allow by destination)
+- Ephemeral ports misclassified on some network stacks
+level: medium

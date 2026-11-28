@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}About · offensive.agency{% endblock %}
+{% block content %}
+<h1>About</h1>
+<div class="card onyphe">
+  <h2>Data by ONYPHE</h2>
+  <p>Nearly every record on this site comes from <a href="https://www.onyphe.io/" rel="noopener">ONYPHE</a> Internet scanning data
+  (<code>category:ctiscan</code> for IPs, <code>category:ctiurl</code> for domain names). ONYPHE is the partner of this tracker, and this site would not exist without their data and their support. Thank you.</p>
+</div>
+<div class="card">
+  <h2>What this site tracks</h2>
+  <p>Web consoles and APIs of offensive AI agents (autonomous penetration testing frameworks driven by language models)
+  that answer on the public Internet. The data is public and free.</p>
+  <p>A listed IP runs an exposed instance. That says nothing about who runs it or why: researchers, students,
+  penetration testers and attackers all appear here.</p>
+</div>
+<div class="card">
+  <h2>Method</h2>
+  <ul>
+    <li><strong>Passive only.</strong> The tracker reads ONYPHE data. It never connects to a listed host.</li>
+    <li><strong>Confirmed or probable.</strong> Each agent has several fingerprints grouped in families (page, favicon, certificate…).
+      Two independent families on one IP make it confirmed, one makes it probable. The ONYPHE “Offensive Agent” device class confirms on its own.</li>
+    <li><strong>Decoys are removed.</strong> IPs tagged as honeypots by ONYPHE, or answering on 150 ports or more, are dropped{% if meta.decoys_dropped %} ({{ meta.decoys_dropped }} in the last collection){% endif %}.</li>
+    <li><strong>Active</strong> means seen in the last {{ active_days }} days. An IP is scanned about once a week, so a shorter window would hide live hosts.</li>
+    <li><strong>Domains.</strong> ctiurl is keyed by host name. It gives the domains that serve an agent, and reaches instances hidden behind a CDN that an IP scan cannot see.</li>
+    <li><strong>Network type.</strong> Each IP is marked as hosting, cloud provider or CDN front. A CDN front is shared by thousands of unrelated sites:
+      seeing that IP alone in your logs proves nothing, search the domain instead. A cloud IP can change owner within minutes: compare your log dates with first and last seen.</li>
+    <li><strong>External source.</strong> A few hosts come from a second source that is not ONYPHE. They are marked “external source” on their page
+      and can be filtered in the API (<code>source=external</code>); a few domain names come from it too. The same families and the same confirmed or probable rule apply, and ONYPHE data still serves to remove the decoys among them.</li>
+    <li><strong>Co-hosting.</strong> For every tracked IP, the site lists the other services ONYPHE saw on it, including C2 frameworks.</li>
+    <li><strong>Clusters</strong> group hosts that share a deployment detail, such as a modified build. A cluster is not an attribution.</li>
+  </ul>
+</div>
+<div class="card">
+  <h2>Limits</h2>
+  <ul>
+    <li>Only the landing page of scanned ports is visible. An agent on an unscanned port, or one that only answers on an API path, is missed.</li>
+    <li>Counts are IPs, not machines. One server can answer on dozens of IPs.</li>
+    <li>History starts with the first collection of this tracker{% if s %} ({{ s.days[0] }}){% endif %}.</li>
+  </ul>
+</div>
+<div class="card" id="graph">
+  <h2>Relationship graph</h2>
+  <p>The <a href="{{ url_for('graph_page') }}">graph</a> links agents, addresses, names, networks, certificates and co-hosted command and control
+  servers by what the scans observed. Every relation has a type, a first and a last day, its sources and its evidence, and is kept after it stops being observed.</p>
+  <ul>
+    <li><strong>A relation is an observation.</strong> Two agents on one address, a shared certificate or a common network do not show a common operator.</li>
+    <li><strong>Qualification.</strong> Confirmed and probable follow the rule of the host pages. Correlation marks a shared technical feature (certificate, cluster rule).</li>
+    <li><strong>Unknown stays unknown.</strong> A missing date or property is shown as unknown, never deduced.</li>
+    <li>Certificates are identified by fingerprint, and recorded since {{ meta.relations_since or 'the graph was added' }}.</li>
+    <li><strong>A path is not a link between its ends.</strong> The path search returns chains of observed relations. By default it does not pass through an agent, a network or a port, which thousands of unrelated hosts share.</li>
+    <li><strong>Not observed is not removed.</strong> Comparing two dates tells what a scan recorded in the days before each. An address is scanned about once a week.</li>
+    <li><strong>No score.</strong> A relation shows the facts behind its strength (independent sources, fingerprint families, days observed, recency). They are not merged into a number: the sources are not calibrated.</li>
+    <li>Saved views stay in your browser. The site has no accounts and stores nothing about its visitors.</li>
+  </ul>
+</div>
+<div class="card" id="exports">
+  <h2>Exports and API</h2>
+  <p>Everything on this site is available through a free API, without a key: bulk lookup of your own IPs and domains, filters,
+  daily changes, and feeds in plain text, CSV, STIX 2.1, MISP and Suricata formats.</p>
+  <p><a class="btn btn-primary" href="{{ url_for('api_docs') }}">API documentation</a></p>
+  {% if meta.last_ingest %}<p class="muted">Last collection: {{ meta.last_ingest }}.</p>{% endif %}
+</div>
+<div class="card" id="licence">
+  <h2>Licence</h2>
+  <p>The data of this site (pages, API and feeds) is published under the
+  <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">Creative Commons Attribution 4.0 International</a> licence (CC BY 4.0).
+  You may copy, share and reuse it, including commercially, as long as you credit the source: “offensive.agency, data by ONYPHE”.</p>
+  {% if social_url %}<p>New IPs are announced on Mastodon: <a rel="me noopener" href="{{ social_url }}">{{ social_url.split('//')[-1] }}</a>.</p>{% endif %}
+</div>
+{% endblock %}

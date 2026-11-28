@@ -1,0 +1,42 @@
+[project]
+name = "agentlook"
+version = "0.1.0"
+description = "offensive.agency: tracker of offensive AI agents exposed on the Internet (data by ONYPHE)"
+authors = [
+    { name = "Fafner KeyZee (Olivier FERRAND)", email = "fkz@p4nd4.land" },
+]
+license = "AGPL-3.0-or-later"
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "valkey (>=6.1,<7.0)",
+    "flask (>=3.0,<4.0)",
+    "pyyaml (>=6.0,<7.0)",
+    "gunicorn (>=22.0,<23.0)",
+]
+
+[project.scripts]
+start = "bin.start:main"
+stop = "bin.stop:main"
+shutdown = "bin.shutdown:main"
+run-backend = "bin.run_backend:main"
+start_website = "bin.start_website:main"
+webdev = "bin.webdev:main"
+collect = "bin.collect:main"
+
+[tool.poetry]
+packages = [
+    { include = "agentlook" },
+    { include = "bin" },
+    { include = "website" },
+]
+
+# Only for the scripts under tools/: the world map builder and the browser tests of the graph.
+# The site and the collection do not need them.
+[tool.poetry.group.dev.dependencies]
+shapely = "^2.0"
+playwright = "^1.40"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

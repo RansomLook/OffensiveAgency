@@ -1,0 +1,23 @@
+title: Cyber-AutoAgent - Tool run on a host
+id: 5c1909f0-4ba7-59ac-b961-83f7f9fb4528
+status: experimental
+description: Cyber-AutoAgent or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/cyber-autoagent
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - cyber-autoagent
+    - Cyber-AutoAgent
+    - cyberautoagent
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

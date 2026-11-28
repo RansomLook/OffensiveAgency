@@ -1,0 +1,25 @@
+title: PentAGI - Containers and images of the platform on a server
+id: 640b3f67-d089-5de8-bb32-8c3943ee7822
+status: experimental
+description: 'Images or containers of PentAGI (one Kali sandbox per attack) started on a Linux host: an intruder installed the platform to attack from our network.'
+references:
+- https://www.offensive.agency/agent/pentagi
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - vxcontrol/pentagi
+    - vxcontrol/kali-linux
+    - vxcontrol/scraper
+    - pentagi-terminal-
+  condition: selection
+falsepositives:
+- None known on production servers
+level: high

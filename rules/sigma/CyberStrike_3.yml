@@ -1,0 +1,25 @@
+title: CyberStrike - Instrumented browser HackBrowser started on a host
+id: a4474587-0938-5c0f-9a74-a0aa3a6563d2
+status: experimental
+description: Chrome or Chromium started with a loaded extension, the silent debugging API and the private network access protections disabled, as HackBrowser of CyberStrike does.
+references:
+- https://www.offensive.agency/agent/cyberstrike
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.defense-evasion
+- attack.t1176
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains|all:
+    - --load-extension
+    - --silent-debugger-extension-api
+    - BlockInsecurePrivateNetworkRequests
+  selection_profile:
+    CommandLine|contains: hb2-profile-
+  condition: 1 of selection*
+falsepositives:
+- Automated browser testing tools configured the same way (rare with these three elements together)
+level: high

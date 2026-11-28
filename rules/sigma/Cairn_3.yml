@@ -1,0 +1,23 @@
+title: Cairn - Containers and image of the orchestrator
+id: 7f0576cc-5939-5f6e-b9ea-7805c531f60c
+status: experimental
+description: Manual docker command aimed at the working containers of Cairn or at its image (pull, exec, inspect). The dispatcher creates its containers itself through the Docker API (docker.sock), with no command line carrying these names; this rule therefore only sees what the intruder does by hand. For the containers created by the dispatcher, look for the names in the container inventory of the EDR or of the runtime.
+references:
+- https://www.offensive.agency/agent/cairn
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - cairn-dispatch-proj_
+    - oritera/cairn-worker-container
+  condition: selection
+falsepositives:
+- None known in production
+level: high

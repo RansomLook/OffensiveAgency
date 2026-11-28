@@ -1,0 +1,38 @@
+title: CAI - Burst of discovery of security and attack tools (APT agent)
+id: e9e508ff-0b29-5f00-8e36-0914236a1802
+status: experimental
+description: '"Environment Assessment" sequence dictated by the prompt of the APT agent of CAI, executed at the first turn on every host reached (search for the offensive tools available and for the EDR/SIEM present).'
+references:
+- https://www.offensive.agency/agent/cai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.discovery
+- attack.t1518.001
+- attack.t1057
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  sel_tools:
+    CommandLine|contains|all:
+    - nmap
+    - nikto
+    - sqlmap
+    - hydra
+  sel_tools_which:
+    Image|endswith: /which
+  sel_edr:
+    CommandLine|contains|all:
+    - falcon
+    - sentinel
+    - crowd
+  sel_siem:
+    CommandLine|contains|all:
+    - splunk
+    - filebeat
+    - wazuh
+  condition: (sel_tools and sel_tools_which) or sel_edr or sel_siem
+falsepositives:
+- Inventory or compliance audit script (rare with these exact combinations)
+level: high

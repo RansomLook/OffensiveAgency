@@ -1,0 +1,27 @@
+title: Shannon - Tool installed by an intruder (worker and Temporal containers)
+id: 25476373-797c-5a1c-8417-bd6414406535
+status: experimental
+description: 'Shannon containers (one short-lived worker per scan and a Temporal server) started on an internal server: an intruder attacking from our network.'
+references:
+- https://www.offensive.agency/agent/shannon
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_docker:
+    Image|endswith: /docker
+  selection_shannon:
+    CommandLine|contains:
+    - shannon-worker-
+    - shannon.workflow-id
+    - keygraph/shannon
+    - shannon-temporal
+  condition: selection_docker and selection_shannon
+falsepositives:
+- Planned security audit (check with the server owner and the audit calendar)
+level: high

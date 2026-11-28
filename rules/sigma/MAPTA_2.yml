@@ -1,0 +1,24 @@
+title: MAPTA - Path discovery then targeted curl requests from the same IP
+name: mapta_dirbusting
+id: d759cda1-beb3-5020-8359-0661b64b2c70
+status: experimental
+description: Path discovery tool (gobuster, ffuf, dirb, feroxbuster) whose default User-Agent is visible. First link of the sequence seen with MAPTA.
+references:
+- https://www.offensive.agency/agent/mapta
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.reconnaissance
+- attack.t1595.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - gobuster/
+    - Fuzz Faster U Fool
+    - feroxbuster/
+  condition: selection
+falsepositives:
+- Planned security audit
+level: low

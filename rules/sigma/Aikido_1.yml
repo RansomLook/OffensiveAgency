@@ -1,0 +1,22 @@
+title: Aikido - User-Agents of the agent-based penetration test and of the domain scanner
+id: 16d0cf58-773b-535a-ac6d-f2b246e11538
+status: experimental
+description: Requests carrying the User-Agents that the vendor Aikido declares for its agent-based penetration test and for its domain scanner. To be compared with the source address (lists published by the vendor) and with the audit calendar.
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-11-27
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - aikido-pentest-agent
+    - aikido-scan-agent/
+  condition: selection
+falsepositives:
+- Test ordered by one of our entities or by a supplier on its own perimeter (expected case, to be linked to a request)
+level: medium

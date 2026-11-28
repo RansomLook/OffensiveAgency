@@ -1,0 +1,22 @@
+title: CyberStrikeAI - Beacon of the built-in C2 (default paths)
+id: ee9a80f0-1e1d-57e6-864c-9b191f58abc7
+status: experimental
+description: Internal host querying the default registration path of the HTTP listener of the CyberStrikeAI C2 with the default beacon UA (implant installed by an intruder). Complete with a SIEM correlation on the alternation of /check_in, /tasks, /result towards one destination.
+references:
+- https://www.offensive.agency/agent/cyberstrikeai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+- attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection_checkin:
+    c-uri|endswith: /check_in
+  selection_ua:
+    c-useragent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+  condition: selection_checkin and selection_ua
+falsepositives:
+- Business applications exposing a /check_in path (time tracking, booking); allow by destination domain
+level: medium

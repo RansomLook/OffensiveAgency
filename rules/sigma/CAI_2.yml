@@ -1,0 +1,30 @@
+title: CAI - Remote traffic capture (tcpdump to stdout started by sshd)
+id: 1b09296c-41a9-5cc5-afeb-6347100f2787
+status: experimental
+description: capture_remote_traffic tool of CAI, which connects over SSH (paramiko) and starts tcpdump, writing the capture to standard output.
+references:
+- https://www.offensive.agency/agent/cai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.collection
+- attack.credential-access
+- attack.t1040
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith: /tcpdump
+    CommandLine|contains|all:
+    - ' -U '
+    - ' -w -'
+  selection_parent:
+    ParentImage|endswith:
+    - /sshd
+    - /bash
+    - /sh
+  condition: selection and selection_parent
+falsepositives:
+- Network diagnostic capture started remotely by an administrator (check the origin of the SSH session)
+level: medium

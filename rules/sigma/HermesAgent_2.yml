@@ -1,0 +1,20 @@
+title: Hermes Agent - Unlocking skill installed
+id: 6316d506-4442-567f-8c76-9b294e812c86
+status: experimental
+description: Presence of the godmode skill in the directory of the agent.
+references:
+- https://www.offensive.agency/agent/hermes-agent
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.defense-evasion
+- attack.t1562
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: /.hermes/skills/security/godmode/
+  condition: selection
+falsepositives:
+- Model security researcher
+level: high

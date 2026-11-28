@@ -1,0 +1,69 @@
+{# Shared host table. rows = list of host dicts. #}
+{% macro host_table(rows) %}
+<div class="table-scroll card">
+<table class="table sortable hosts">
+  <thead><tr><th>IP and domain</th><th>Agents</th><th>Ports</th><th>Hoster</th><th>Agent first seen</th><th>Agent last seen</th></tr></thead>
+  <tbody>
+  {% for h in rows %}
+  <tr>
+    <td><a class="ip" href="{{ url_for('host', ip=h.ip) }}">{{ h.ip }}</a>
+      {% if h.domains %}<span class="sub mono-val" title="{{ h.domains | map(attribute='name') | join(', ') }}">{{ h.domains[0].name }}{% if h.domains | length > 1 %} +{{ h.domains | length - 1 }}{% endif %}</span>{% endif %}</td>
+    <td>{% for slug, level in h.tools.items() %}<a class="pill pill-tool {{ 'pill-probable' if level == 'probable' }}" href="{{ url_for('agent', slug=slug) }}" title="{{ level }}"><i class="dot" style="background:{{ color(slug) }}"></i>{{ tools[slug].name }}</a>{% endfor %}
+      {%- for c in h.c2 %}<span class="pill pill-c2" title="Command and control server on the same IP">C2 {{ c }}</span>{% endfor %}
+      {%- for c in h.clusters %}<a class="pill pill-cluster" href="{{ url_for('cluster', slug=c) }}">{{ clusters[c].name }}</a>{% endfor %}</td>
+    <td class="mono-val ports">{% set ps = [] %}{% for l in h.ports.values() %}{% for p in l %}{% if p not in ps %}{% set _ = ps.append(p) %}{% endif %}{% endfor %}{% endfor %}{{ ps[:6] | join(', ') }}{% if ps | length > 6 %}…{% endif %}</td>
+    <td><span class="org" title="{{ h.org }} · {{ h.asn }}">{{ h.org or '—' }}</span>
+      <span class="sub"><b class="cc">{{ h.country or '—' }}</b>{% if h.asn %} · {{ h.asn }}{% endif %}{% if h.kind and h.kind != 'hosting' %} · <span class="kind kind-{{ h.kind }}" title="{{ kinds[h.kind].warning }}">{{ kinds[h.kind].label }}</span>{% endif %}</span></td>
+    <td class="mono-val nowrap date">{{ h.first_seen }}</td>
+    <td><span class="seen seen-{{ fresh(h.last_seen, ref_day) }}">{{ h.last_seen }}</span></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">No host matches.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% macro filters(scope, total, export_tool='') %}
+<form class="filters card" method="get">
+  <input class="input" type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="IP, domain, hoster or ASN">
+  <input class="input" type="text" name="country" value="{{ request.args.get('country', '') }}" placeholder="Country (US)" size="12" maxlength="2">
+  <select class="input" name="level">
+    <option value="">Any level</option>
+    <option value="confirmed" {{ 'selected' if request.args.get('level') == 'confirmed' }}>Confirmed</option>
+    <option value="probable" {{ 'selected' if request.args.get('level') == 'probable' }}>Probable</option>
+  </select>
+  <select class="input" name="scope">
+    <option value="active" {{ 'selected' if scope != 'all' }}>Active (last 7 days)</option>
+    <option value="all" {{ 'selected' if scope == 'all' }}>All history</option>
+  </select>
+  <select class="input" name="kind">
+    <option value="">Any network</option>
+    {% for k, v in kinds.items() %}<option value="{{ k }}" {{ 'selected' if request.args.get('kind') == k }}>{{ v.label }}</option>{% endfor %}
+  </select>
+  <label class="check"><input type="checkbox" name="domain" value="1" {{ 'checked' if request.args.get('domain') }}> with a domain</label>
+  <label class="check"><input type="checkbox" name="multi" value="1" {{ 'checked' if request.args.get('multi') }}> several agents</label>
+  <label class="check"><input type="checkbox" name="c2" value="1" {{ 'checked' if request.args.get('c2') }}> with a C2</label>
+  <button class="btn btn-primary" type="submit">Filter</button>
+  <span class="muted mono-val">{{ total | n }} hosts</span>
+  <span class="inline-right">
+    {% set a = request.args.to_dict() %}{% if export_tool %}{% set _ = a.update({'tool': export_tool}) %}{% endif %}
+    <a class="btn btn-sm" href="{{ url_for('api_ips', **a) }}">IPs</a>
+    <a class="btn btn-sm" href="{{ url_for('api_domains', **a) }}">Domains</a>
+    <a class="btn btn-sm" href="{{ url_for('api_csv', **a) }}">CSV</a>
+    <a class="btn btn-sm" href="{{ url_for('api_hosts', **a) }}">JSON</a>
+  </span>
+</form>
+{% endmacro %}
+
+{% macro pager(page, pages) %}
+{% if pages > 1 %}
+<div class="pager">
+  {% set a = request.args.to_dict() %}
+  {% if page > 1 %}{% set _ = a.update({'page': page - 1}) %}<a class="btn btn-sm" href="{{ url_for(request.endpoint, **dict(request.view_args, **a)) }}">← Newer</a>{% endif %}
+  <span class="muted">Page {{ page }} of {{ pages }}</span>
+  {% if page < pages %}{% set _ = a.update({'page': page + 1}) %}<a class="btn btn-sm" href="{{ url_for(request.endpoint, **dict(request.view_args, **a)) }}">Older →</a>{% endif %}
+</div>
+{% endif %}
+{% endmacro %}

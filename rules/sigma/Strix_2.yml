@@ -1,0 +1,20 @@
+title: Strix - Canary strix-nfkc in a request
+id: caf9ee4b-0e82-5392-9c7f-6a5165f64d7e
+status: experimental
+description: Canary of the NFKC normalisation XSS probe supplied by the built-in knowledge of Strix.
+references:
+- https://www.offensive.agency/agent/strix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains: strix-nfkc
+  condition: selection
+falsepositives:
+- None known
+level: high

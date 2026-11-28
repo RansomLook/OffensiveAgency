@@ -1,0 +1,22 @@
+title: Cybermes - Audit scripts in web logs
+id: 94b63f5d-4420-571f-a0d3-7e9364ee043f
+status: experimental
+description: Requests of the audit scripts of Cybermes (AI gateways, exam platforms).
+references:
+- https://www.offensive.agency/agent/cybermes
+author: RansomLook Team
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - Cybermes-AIGateway-Auditor/
+    - Cybermes-ExamAuditor/
+  condition: selection
+falsepositives:
+- Planned security audit using the tool
+level: high

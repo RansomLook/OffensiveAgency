@@ -1,0 +1,25 @@
+title: Coding agent started with its protections disabled on a server
+id: a41e4151-75cd-5971-9bd9-109c6bcc05d0
+status: experimental
+description: Claude Code or Codex CLI started in non-interactive mode with no approval of actions and no sandbox, as Cairn does for its workers. On a production server, offensive or pivoting use is likely.
+references:
+- https://www.offensive.agency/agent/cairn
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_claude:
+    CommandLine|contains|all:
+    - --dangerously-skip-permissions
+    - ' -p'
+  selection_codex:
+    CommandLine|contains: --dangerously-bypass-approvals-and-sandbox
+  condition: 1 of selection_*
+falsepositives:
+- Development workstations and servers, CI pipelines using these agents (exclude by host list)
+level: medium

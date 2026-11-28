@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Relationship graph · offensive.agency{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/pivotick/pivotick.css') }}">{% endblock %}
+{% block content %}
+<h1>Relationship graph</h1>
+<p class="muted">Agents, addresses, names, networks and certificates, linked by what was observed. Every link has a type, a qualification, a first and a last day, and the evidence behind it. <strong>A link is an observation, not an attribution</strong>: hosts that share a network, a certificate or a build are not shown to belong to one operator.</p>
+{% if s %}
+<div id="pvt-app" data-api="{{ url_for('api_v1.api_graph') }}" data-classic="{{ url_for('graph_classic') }}"
+     data-defaults='{{ {"nodes": limits.nodes, "depth": 1, "max_batch": limits.max_batch, "ref_day": s.ref_day, "active_since": s.active_since} | tojson }}'
+     data-taxonomy='{{ {"entities": entity_types, "relations": relation_types, "confidence": confidence} | tojson }}'
+     data-colors='{% set cols = {} %}{% for slug in tools %}{% set _ = cols.update({slug: color(slug)}) %}{% endfor %}{{ cols | tojson }}'>
+  <form class="filters card graph-filters" id="pvt-form" method="get" action="{{ url_for('graph_page') }}" autocomplete="off">
+    <div class="graph-search">
+      <input class="input" type="search" id="pvt-q" placeholder="Centre the graph on an agent, an IP, a domain, an ASN, a certificate…" aria-label="Find an entity to centre the graph on">
+      <ul class="graph-suggest" role="listbox" hidden></ul>
+    </div>
+    <input type="hidden" name="center" value="{{ request.args.get('center', '') }}">
+    <label class="map-ctl">Depth <select class="input" name="depth">{% for d in range(1, limits.depth + 1) %}<option value="{{ d }}" {{ 'selected' if request.args.get('depth', '1') == d | string }}>{{ d }}</option>{% endfor %}</select></label>
+    <label class="map-ctl">Entities at first <select class="input" name="nodes">{% for n in [50, 150, 300, 600] %}{% if n <= limits.max_nodes %}<option value="{{ n }}" {{ 'selected' if request.args.get('nodes', limits.nodes | string) == n | string }}>{{ n }}</option>{% endif %}{% endfor %}</select></label>
+    <label class="check"><input type="checkbox" name="scope" value="active" {{ 'checked' if request.args.get('scope') == 'active' }}> seen in the last 7 days only</label>
+    <span class="inline-right">
+      <a class="btn btn-sm" id="pvt-path" href="{{ url_for('graph_classic', mode='path') }}">Path between two entities</a>
+      <a class="btn btn-sm" id="pvt-compare" href="{{ url_for('graph_classic', mode='compare') }}">Compare two dates</a>
+      <a class="btn btn-sm" id="pvt-json" href="{{ url_for('api_v1.api_graph') }}">JSON</a>
+      <a class="btn btn-sm" id="pvt-csv" href="{{ url_for('api_v1.api_graph_export', format='csv') }}">CSV</a>
+      <a class="btn btn-sm" id="pvt-graphml" href="{{ url_for('api_v1.api_graph_export', format='graphml') }}">GraphML</a>
+    </span>
+  </form>
+  <div class="banner banner-warn graph-partial" id="pvt-partial" role="status" hidden></div>
+  <p class="muted" id="pvt-status" role="status">Loading…</p>
+  <div class="pvt-wrap">
+    <div id="pvt-graph" class="pvt-graph"></div>
+    <div class="graph-state" id="pvt-state" hidden></div>
+  </div>
+  <p class="muted map-foot">Click an entity or a link to read what it is and why it is there, in the panel on the left. To load more of what an entity is related to, select it and press <kbd>P</kbd> (Pivot), or right-click it: you see how much there is before anything is fetched, and you choose what lands on the graph. Double-click an entity to centre the graph on it. The path search and the comparison of two dates are in the <a href="{{ url_for('graph_classic', **request.args) }}">classic view</a>. Dates are UTC days. Graph drawn with <a href="https://github.com/Pivotick/Pivotick" rel="noopener">Pivotick</a>.</p>
+  <noscript><div class="banner banner-warn">The graph needs JavaScript. The same data is available from <a href="{{ url_for('api_docs') }}">the API</a>.</div></noscript>
+</div>
+<script src="{{ url_for('static', filename='vendor/pivotick/pivotick.iife.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/graph-pivotick.js') }}" defer></script>
+{% else %}
+<div class="card"><p class="muted">No data yet.</p></div>
+{% endif %}
+{% endblock %}

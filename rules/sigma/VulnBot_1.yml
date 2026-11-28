@@ -1,0 +1,22 @@
+title: VulnBot - Creation of .hushlogin or /etc/legal on a Linux machine
+name: vulnbot_banner_create
+id: b0040b59-936d-58d7-adbc-a9de23d9f303
+status: experimental
+description: Creation of the files that suppress SSH login banners. First link of the sequence specific to VulnBot on the machine that runs its commands.
+references:
+- https://www.offensive.agency/agent/vulnbot
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.defense-evasion
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+  - TargetFilename|endswith: /.hushlogin
+  - TargetFilename: /etc/legal
+  condition: selection
+falsepositives:
+- Administrators disabling the login banner
+level: low

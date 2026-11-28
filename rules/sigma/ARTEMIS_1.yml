@@ -1,0 +1,22 @@
+title: ARTEMIS - Tool run on a host
+id: 2f77b88c-8fa9-57ea-85f3-c858aeb944fe
+status: experimental
+description: ARTEMIS or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/artemis
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - Stanford-Trinity
+    - artemis-supervisor
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

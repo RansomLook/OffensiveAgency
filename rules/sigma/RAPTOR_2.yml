@@ -1,0 +1,21 @@
+title: RAPTOR - User-Agent of the shared HTTP client in web logs
+id: 455d8081-9bdc-5269-8db0-bd4cbde20c2b
+status: experimental
+description: Requests carrying the default User-Agent of the HTTP client of RAPTOR, which names the repository.
+references:
+- https://www.offensive.agency/agent/raptor
+author: RansomLook Team
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - gadievron/raptor
+  condition: selection
+falsepositives:
+- Defensive security research using RAPTOR
+level: medium

@@ -1,0 +1,20 @@
+title: Bob Research Labs - Requests from the operator's infrastructure
+id: 113bdad2-700e-5243-af30-76a300e978fd
+status: experimental
+description: Requests to our web servers from the network block that hosts 131 Bob Research Labs consoles (renamed ARTEX).
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-11-22
+tags:
+- attack.reconnaissance
+- attack.t1595
+logsource:
+  category: webserver
+detection:
+  selection:
+    c-ip|cidr: 152.89.170.0/24
+  condition: selection
+falsepositives:
+- Another customer of the same hosting provider
+level: medium

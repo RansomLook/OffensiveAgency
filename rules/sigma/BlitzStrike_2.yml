@@ -1,0 +1,21 @@
+title: Blitz Strike - Every variant of the User-Agent in web logs
+id: 5ee3ed1e-ae6a-5a35-8542-66bd6a954391
+status: experimental
+description: Requests whose User-Agent contains blitzstrike, whatever the case (lower-case variants included).
+references:
+- https://www.offensive.agency/agent/blitzstrike
+author: RansomLook Team
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - blitzstrike
+  condition: selection
+falsepositives:
+- Planned security audit using the tool
+level: high

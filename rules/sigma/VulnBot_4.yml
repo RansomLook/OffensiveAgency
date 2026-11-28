@@ -1,0 +1,26 @@
+title: VulnBot - Default Kali web scanner User-Agent
+name: vulnbot_web_scanner
+id: 1b0ae79b-d715-5a2d-9737-d2559998f3be
+status: experimental
+description: Web scanner started with its default settings (Nikto, sqlmap, WPScan, WhatWeb).
+references:
+- https://www.offensive.agency/agent/vulnbot
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  product: zeek
+  service: http
+detection:
+  selection:
+    user_agent|contains:
+    - Nikto
+    - sqlmap/
+    - WPScan v
+    - WhatWeb/
+  condition: selection
+falsepositives:
+- Planned security audit
+level: low

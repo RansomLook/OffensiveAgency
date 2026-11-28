@@ -1,0 +1,20 @@
+title: Nebula - Knowledge ingestion User-Agent
+id: 293e0a95-1615-5873-b22e-6f0c4f50c12e
+status: experimental
+description: Page of our site read by the knowledge ingestion function of Nebula 3 (offensive workstation with AI agents). Often a first reconnaissance contact.
+references:
+- https://www.offensive.agency/agent/nebula
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.reconnaissance
+- attack.t1594
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: Nebula/3 knowledge-source
+  condition: selection
+falsepositives:
+- Planned security audit using Nebula (rule out with the audit calendar)
+level: medium

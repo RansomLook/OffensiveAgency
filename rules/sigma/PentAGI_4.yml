@@ -1,0 +1,22 @@
+title: PentAGI - Public IP discovery then connection to the callback range
+id: 1b33cf88-7b42-5b2b-be8a-82f7d64587ce
+status: experimental
+description: Resolution of api.ipify.org or ipinfo.io from a server, first half of a sequence typical of PentAGI (public IP discovery then reverse shell to 28000-29999). Pre-filtering rule, to be correlated in the SIEM with the PentAGI rule on the callback range, on the same host within 10 minutes.
+references:
+- https://www.offensive.agency/agent/pentagi
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.discovery
+- attack.t1016
+logsource:
+  category: dns
+detection:
+  selection:
+    query:
+    - api.ipify.org
+    - ipinfo.io
+  condition: selection
+falsepositives:
+- Many legitimate uses (scripts, monitoring agents); only has value in correlation
+level: low

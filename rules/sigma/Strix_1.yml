@@ -1,0 +1,23 @@
+title: Strix - Probe git/2.43.0 on info/refs before the scan
+id: 6f737aa5-2d3f-5d80-9c15-190e9ee1f7d2
+status: experimental
+description: Lone request on info/refs?service=git-upload-pack with the frozen User-Agent git/2.43.0, sent by Strix to learn whether the target URL is a git repository, before the scan starts.
+references:
+- https://www.offensive.agency/agent/strix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: GET
+    cs-uri-stem|endswith: /info/refs
+    cs-uri-query|contains: service=git-upload-pack
+    cs-user-agent: git/2.43.0
+  condition: selection
+falsepositives:
+- Legitimate git 2.43.0 clients on our forges (exclude the git servers)
+level: medium

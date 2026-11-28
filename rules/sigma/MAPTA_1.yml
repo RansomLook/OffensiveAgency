@@ -1,0 +1,23 @@
+title: MAPTA - Identifier enumeration by a curl client with a session
+name: mapta_curl_session_request
+id: 30331dcf-24a0-59e5-b513-7234096c6f86
+status: experimental
+description: Authenticated request (cookie) sent by curl to a web application. Baseline rule for the correlation of identifier enumeration (IDOR-type access control test) seen in the traces of MAPTA.
+references:
+- https://www.offensive.agency/agent/mapta
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.discovery
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: curl/
+    cs-cookie|contains: '='
+    cs-uri-stem|re: /[0-9]{3,}(/|$)
+  condition: selection
+falsepositives:
+- Integration scripts and application monitoring using curl with a session
+level: low

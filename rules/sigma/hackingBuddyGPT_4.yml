@@ -1,0 +1,24 @@
+title: hackingBuddyGPT - PsExec service (PAExec) installed remotely
+id: 33535c54-5280-544b-bb66-0cd2f04161c5
+status: experimental
+description: Installation of a PAExec service by pypsexec, used by the PrivEscWindows case of hackingBuddyGPT, which never removes the service. The name would hold the host name of the operator (to be verified).
+references:
+- https://www.offensive.agency/agent/hackingbuddygpt
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1569.002
+- attack.lateral-movement
+- attack.t1021.002
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+    ServiceName|startswith: PAExec
+  condition: selection
+falsepositives:
+- Administrators and automation (Ansible) using PAExec or pypsexec
+level: medium

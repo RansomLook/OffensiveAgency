@@ -1,0 +1,1079 @@
+# Fingerprints of exposed offensive AI agents, as ONYPHE ctiscan queries.
+#
+# Every query runs on `category:ctiscan` with the window set in config/generic.json.
+# family    : group of indicators that are NOT independent from each other.
+#             Two different families on one IP = confirmed, one = probable.
+# strong    : families that confirm an IP on their own.
+# weak      : families that are dropped when they are alone (too common).
+# repo      : the original repository. Keep it when it disappears and say so in `repo_note`.
+# coverage  : dated notes on what the fingerprints of this tool started to match, list of
+#             {date, note}. Shown on the agent page, and on its card for 7 days.
+# related   : other repositories of the same tool, written by hand: list of
+#             {name, url, kind: continuation | derivative | archive, note}.
+#             Plain forks are not listed here: tools/update_forks.py reads them into forks.yaml.
+# title_in  : keep a document only if its page title is in this list (null = no title).
+# title_re  : keep a document only if its page title matches this regular expression.
+#             Needed when the query is loose (a product name that is also a common word).
+# port      : keep a document only if it was seen on this port.
+# ctiurl    : false = do not run this indicator on ctiurl (there it matches blogs and
+#             directories that only mention the tool).
+# vendor_domains : names under these domains are the vendor own sites, never listed.
+# onyphe_product : value of component.product inside the ONYPHE "Offensive Agent"
+#             device class. It feeds the strong family `onyphe`.
+#
+# Optional description of a tool, shown on its page and in the API. Leave out what you do not know.
+# details       : free text, blank line between paragraphs.
+# language, license, first_release : short values.
+# capabilities  : list of short labels.
+# traces        : how a defender spots the tool in their own logs. Any key, each a list:
+#                 user_agents, paths, headers, ports, other.
+# references    : list of {title, url}.
+#
+#   details: >
+#     What the tool does, how it is built, how autonomous it is.
+#
+#     Second paragraph.
+#   language: Go
+#   license: MIT
+#   first_release: "2026-03"
+#   capabilities: [reconnaissance, exploitation, reporting]
+#   traces:
+#     user_agents: ["tool/1.0"]
+#     paths: ["/api/v1/health"]
+#   references:
+#     - {title: "Write-up", url: "https://example.org/analysis"}
+
+device_tag: 'app.device:"offensive agent"'
+
+tools:
+  artex:
+    name: ARTEX
+    summary: Autonomous penetration testing console (Go backend, web UI on port 8787).
+    repo: https://github.com/BaaRai/ARTEX
+    related:
+      - {name: RuoJi6/ARTEX, url: "https://github.com/RuoJi6/ARTEX", kind: continuation, note: "maintained line after the original (Autumn-27) disappeared"}
+      - {name: AntiFox-AI/antifox, url: "https://github.com/AntiFox-AI/antifox", kind: derivative, note: "AntiFox"}
+      - {name: chu0119/Pojun, url: "https://github.com/chu0119/Pojun", kind: derivative, note: "Pojun"}
+      - {name: Maplisky/qisha, url: "https://github.com/Maplisky/qisha", kind: derivative, note: "from Pojun"}
+      - {name: Aqr325/BaiZe, url: "https://github.com/Aqr325/BaiZe", kind: derivative, note: "from the maintained line"}
+      - {name: steveopen1/artex-ld, url: "https://github.com/steveopen1/artex-ld", kind: derivative, note: "merges the maintained line and AntiFox"}
+      - {name: bcyw/ARTEX, url: "https://github.com/bcyw/ARTEX", kind: derivative, note: "SQLite build"}
+      - {name: Aporixa/elenxa, url: "https://github.com/Aporixa/elenxa", kind: derivative, note: "Elenxa, from version 0.3.15"}
+      - {name: blackfoxxx/kestrel, url: "https://github.com/blackfoxxx/kestrel", kind: derivative, note: "KESTREL, renamed build"}
+      - {name: j5tv9nfzhn-hue/artex-harness, url: "https://github.com/j5tv9nfzhn-hue/artex-harness", kind: derivative, note: "single-agent build"}
+      - {name: Bulletdev/ARTEX, url: "https://github.com/Bulletdev/ARTEX", kind: archive, note: "copy of the original with its history"}
+      - {name: willsurpass/WSARTEX, url: "https://github.com/willsurpass/WSARTEX", kind: derivative, note: "renamed console"}
+      - {name: jiwoochris/artex-global, url: "https://github.com/jiwoochris/artex-global", kind: derivative, note: "English build"}
+      - {name: SREsAreHumanToo/ARTEX-CC, url: "https://github.com/SREsAreHumanToo/ARTEX-CC", kind: derivative, note: "MCP server, tracked separately"}
+    default_port: 8787
+    onyphe_product: ARTEX
+    strong: [onyphe]
+    coverage:
+      - {date: "2026-11-27", note: "Added the stylesheets of the published builds, the Portuguese and Russian titles and the HTTP Basic realm named ARTEX: consoles behind a password and re-skinned builds are now listed."}
+      - {date: "2026-11-28", note: "Added the self-signed certificate named after the tool (listed as probable when alone), a second English description and the icons of two derivatives."}
+    details: >
+      ARTEX is an autonomous penetration testing platform: a Go backend and a Next.js console. A planner hands the work to three workers that run nuclei, sqlmap, ffuf, bbot and a headless browser, on Claude, OpenAI, any compatible gateway or a local model.
+
+      The original repository (Autumn-27) disappeared in October 2026. A contributor of the original keeps developing it in a new repository (RuoJi6/ARTEX, sixteen releases since), an English fork exists and rebranded builds circulate (see the clusters). The maintained line keeps the same title and favicon, so it cannot be told apart from the original here, except when it runs with HTTP Basic authentication: it then answers with a header of its own and is listed as a separate cluster. Since 23 November 2026 that line no longer sends the User-Agents below and picks a browser User-Agent at random. On the target side it looks like a web test run with public scanners; its own constants come from its reconnaissance scripts and from the PHP proof of concept it ships.
+
+      Public reporting, autumn 2026: an FBI flash dated 13 November 2026 and reports by Microsoft, CrowdStrike, Google, Wiz and Datadog describe ARTEX in real intrusions, by criminal and state-aligned actors, with the financial sector among the named targets. In those reports the agents pick their own User-Agent at run time (for example "artex-readonly/1.0" or "Mozilla/5.0 ARTeX") and leave files named artex-probe-<number>. A match on this tracker says that the console is exposed, not that the host took part in those intrusions.
+    language: "Go, TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-07"
+    capabilities: [web reconnaissance, vulnerability scanning, exploitation, headless browser, interception proxy]
+    traces:
+      user_agents:
+        - "artex-enrich/1.0  (asset enrichment probe; antifox-enrich/1.0, elenxa-enrich/1.0, kestrel-enrich/1.0 in those builds)"
+        - "ARTEX-Assessment/1.0, optionally followed by (engagement=<reference>): since November 2026, only for tasks whose operator opted in, and only towards the origins listed for that task"
+        - "since 2026-11-12 the enrichment probe of this repository no longer sends artex-enrich/1.0; the operator can set any User-Agent for the target traffic (ARTEX_TARGET_USER_AGENT)"
+        - "norma/0.4  (page fetcher of the agent SDK, shared by every derivative)"
+        - "antifox/1.0  (same page fetcher in the AntiFox build since 2026-11-23)"
+        - "Mozilla/5.0 (spa-api-recon spider)"
+        - "Mozilla/5.0 (spa-api-recon)"
+        - "none of the above in the maintained line (RuoJi6) since 2026-11-23: it picks one of twenty current browser User-Agents at random"
+      markers:
+        - "multipart boundary=VERIFY or boundary=MISMATCH with a PHP_SESSION_UPLOAD_PROGRESS field and no User-Agent (embedded PHP proof of concept, also in a public one)"
+      behaviour:
+        - "Headless Chromium (--no-sandbox --ignore-certificate-errors) walking one single-page-application route about every 0.9 s"
+      host:
+        - "cookie artex_token"
+        - "self-signed TLS certificate whose organisation is ARTEX (AntiFox or POJUN in those builds), often with the bare IP address as common name: placed in front of the console by operators, and since 2026-11-26 generated by Pojun itself (issuer POJUN Local CA)"
+        - "maintained line (RuoJi6): response header X-Artex-Auth: basic on a 401, and an MCP endpoint at /mcp (bearer token starting with artex_mcp_)"
+        - "files keys/jwt.key and data/traffic/_ca/mitmproxy-ca-cert.pem"
+        - "binary strings: \"AI autonomous penetration testing system\", \"exp%d-worker-i%d\""
+      outbound:
+        - "old versions: api.github.com/repos/Autumn-27/artex/releases/latest with User-Agent artex-selfupdate"
+        - "current versions: api.github.com/repos/BaaRai/ARTEX/releases/latest once a day with User-Agent artex-update-check"
+    indicators:
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:cd3ebd16437d6d3963592f7365dd3980'}
+      # icon.png served next to favicon.ico: the one of v0.7.0 and later, then the one of earlier versions
+      - {family: favicon, name: icon_png_v07, query: 'favicon.data.md5:e14fa4f2f1f6dfdd606c7267877fb72e'}
+      - {family: favicon, name: icon_png_old, query: 'favicon.data.md5:16bf6c5653291854e8c56c8eff7ca20d'}
+      # favicon of the AntiFox re-skin (see clusters.yaml)
+      - {family: favicon, name: fav_antifox, query: 'favicon.data.md5:885700bddad47ba6c1e891db12ad6640'}
+      - {family: title, name: title_cn, query: 'html.title.raw:"ARTEX — 自主渗透测试控制台"'}
+      - {family: title, name: title_text, query: 'html.title.text:"ARTEX"', title_re: '(?i)consol|控制台|渗透|penetra|pentest|콘솔|コンソール|консоль|autonomous|konsol|sızma'}
+      - {family: title, name: title_apc, query: 'html.title.text:"Autonomous Penetration Testing Console"'}
+      - {family: title, name: title_zh, query: 'html.title.text:"自主渗透测试控制台"'}
+      - {family: title, name: title_ko, query: 'html.title.text:"자율 침투 테스트 콘솔"'}
+      - {family: title, name: title_ja, query: 'html.title.text:"自律型ペネトレーションテストコンソール"'}
+      # Turkish locale, added upstream in November 2026 (no host seen on 2026-11-27)
+      - {family: title, name: title_tr, query: 'html.title.text:"Otonom Sızma Testi Konsolu"'}
+      # Meta description of the page. It sits in the same HTML head as the title, so it is
+      # the same family; its value is that re-skins change the title and keep the description.
+      - {family: title, name: desc_zh, query: 'app.data.text:"LLM 驱动的自主渗透测试系统控制台"'}
+      - {family: title, name: desc_en, query: 'app.data.text:"Console for the LLM-driven autonomous penetration testing system"'}
+      - {family: title, name: desc_en_global, query: 'app.data.text:"An LLM-driven system console for autonomous penetration testing"'}
+      # Variant with "an" (Elenxa, ScopeWeaver and renamed builds): 88 addresses on 2026-11-28, two of them under a title of their own
+      - {family: title, name: desc_en_an, query: 'app.data.text:"Console for an LLM-driven autonomous penetration testing system"'}
+      - {family: title, name: desc_ko, query: 'app.data.text:"LLM 기반으로 자율 침투 테스트를 수행하는 시스템 콘솔"'}
+      - {family: title, name: desc_es, query: 'app.data.text:"Una consola de sistema impulsada por LLM para pruebas de penetración autónomas"'}
+      - {family: title, name: desc_ja, query: 'app.data.text:"LLM を活用して自律的にペネトレーションテストを行うシステムコンソール"'}
+      - {family: title, name: desc_tr, query: 'app.data.text:"LLM güdümlü otonom sızma testi sistemi için konsol"'}
+      - {family: title, name: desc_antifox, query: 'app.data.text:"AI 驱动的自主渗透测试平台"'}
+      - {family: title, name: desc_bob, query: 'app.data.text:"We are coming to root your server"'}
+      # Pojun, a derivative that renamed its console "Console" and replaced the favicon three times (see clusters.yaml)
+      - {family: title, name: desc_pojun, query: 'app.data.text:"Authorized operations console"', title_in: [Console]}
+      - {family: favicon, name: fav_pojun_1122, query: 'favicon.data.md5:e3359c0c947d1eea350bbbd3d9bd2625'}
+      - {family: favicon, name: fav_pojun_1110, query: 'favicon.data.md5:d0fde1ee4a5676a747cedcaac26ee9bb'}
+      - {family: favicon, name: fav_pojun_1029, query: 'favicon.data.md5:a393272e2601d999c6024630da3e0344'}
+      # WSARTEX, a declared derivative that renamed the console (no host seen on 2026-11-23)
+      - {family: title, name: title_wsartex, query: 'html.title.text:"WSARTEX"', title_in: [WSARTEX]}
+      # 月落 (YUELuo), a derivative with its own favicon; its title ends like the original one (see clusters.yaml)
+      - {family: favicon, name: fav_yueluo, query: 'favicon.data.md5:c416658c5ae3079994527189bc6e3810'}
+      # artex-ld (steveopen1) and BaiZe (Aqr325), two derivatives of the maintained line with their own icons.
+      # On 2026-11-28: artex-ld icon on 14 addresses, all with the ARTEX title; BaiZe icons on none yet.
+      - {family: favicon, name: fav_artexld_ico, query: 'favicon.data.md5:363498969bef4a60fcef67861260f5b0'}
+      - {family: favicon, name: fav_artexld_png, query: 'favicon.data.md5:f64996d874478133cb25dc87ec6c62dc'}
+      - {family: favicon, name: fav_baize_ico, query: 'favicon.data.md5:8361165611380dd0198d08ea8c3b9ba3'}
+      - {family: favicon, name: fav_baize_png, query: 'favicon.data.md5:e924f548d55faf856e44629370459351'}
+      # Maintained line (RuoJi6): a console with HTTP Basic authentication answers 401 with the header
+      # "X-Artex-Auth: basic" and never serves its page, so it has neither title nor favicon (see clusters.yaml)
+      - {family: header, name: hdr_artex_auth, query: 'app.data.text:"X-Artex-Auth" http.code:401'}
+      - {family: title, name: title_pt, query: 'html.title.text:"Console de teste de penetração autônomo"'}
+      - {family: title, name: title_ru, query: 'html.title.text:"Консоль автономного пентеста"'}
+      # Page that only redirects to the task list (title "artex")
+      - {family: title, name: redirect_stub, query: 'html.title.raw:"artex" app.data.text:"url=/function/tasks/"'}
+      # Stylesheets of the published builds: they sit in the same page as the title (same family) and
+      # survive a re-skin that changes the title and the description.
+      - {family: title, name: css_01, query: 'app.data.text:"/_next/static/chunks/4384baud_6ozc.css"'}
+      - {family: title, name: css_02, query: 'app.data.text:"/_next/static/chunks/33cj8z03rhzhn.css"'}
+      - {family: title, name: css_03, query: 'app.data.text:"/_next/static/chunks/21_ph5otuqxv2.css"'}
+      - {family: title, name: css_04, query: 'app.data.text:"/_next/static/chunks/3ij6fl1kqv7_b.css"'}
+      - {family: title, name: css_05, query: 'app.data.text:"/_next/static/css/eba9231147484ecf.css"'}
+      - {family: title, name: css_06, query: 'app.data.text:"/_next/static/chunks/2ks5kxw4iystr.css"'}
+      - {family: title, name: css_07, query: 'app.data.text:"/_next/static/chunks/2qc_y9g_-62l-.css"'}
+      - {family: title, name: css_08, query: 'app.data.text:"/_next/static/chunks/0ssdcatqoq6i-.css"'}
+      - {family: title, name: css_09, query: 'app.data.text:"/_next/static/chunks/3em9qoz6fv46y.css"'}
+      - {family: title, name: css_10, query: 'app.data.text:"/_next/static/chunks/1w2j12qeluzit.css"'}
+      - {family: title, name: css_11, query: 'app.data.text:"/_next/static/chunks/3hq2fsi98ozj1.css"'}
+      # HTTP Basic authentication named after the tool. With the charset it is the answer of a build;
+      # without it, a reverse proxy the operator named "ARTEX" (86 addresses in a sample of 100 documents,
+      # on hosting providers, port 8787 among them). Not found in the code we read: probable on its own.
+      - {family: header, name: hdr_basic_realm_charset, query: 'app.data.text:"Basic realm=\"ARTEX\", charset=\"UTF-8\"" http.code:401'}
+      - {family: header, name: hdr_basic_realm, query: 'app.data.text:"Basic realm=\"ARTEX\"" http.code:401'}
+      # Self-signed certificate named after the tool (subject and issuer organisation). Seen on
+      # 2026-11-27 on 57 addresses for ARTEX: 27 with the console title, 11 with the Basic realm,
+      # 19 with nothing else (among them an RDP service and a company authority). Alone it lists a
+      # host as probable, never confirmed: Artex is also a company name.
+      # Not in the ARTEX code we read; Pojun generates its own since 2026-11-26.
+      - {family: cert, name: cert_o_artex, query: 'cert.subject.o:"ARTEX" cert.issuer.o:"ARTEX"'}
+      - {family: cert, name: cert_o_antifox, query: 'cert.subject.o:"AntiFox" cert.issuer.o:"AntiFox"'}
+      - {family: cert, name: cert_o_pojun, query: 'cert.subject.o:"POJUN" cert.issuer.o:"POJUN"'}
+      - {family: cert, name: cert_ca_pojun, query: 'cert.issuer.cn:"POJUN Local CA"'}
+
+  cyberstrikeai:
+    name: CyberStrikeAI
+    summary: AI-driven attack platform with a built-in C2 and a web console.
+    repo: https://github.com/AIPentest/CyberStrikeAI
+    repo_note: "The original repository (first Ed1s0nZ/CyberStrikeAI, then AIPentest/CyberStrikeAI) no longer answers on GitHub since November 2026. Its address is kept here as the reference; the source lives on in the copies below."
+    coverage:
+      - {date: "2026-11-27", note: "Added the two-colour wordmark of the console: builds that changed the page title are now listed."}
+    related:
+      - {name: Sycun/CyberStrikeAI, url: "https://github.com/Sycun/CyberStrikeAI", kind: continuation, note: "maintained line, version 1.8.2, same icons as the original"}
+      - {name: smile178998/CyberStrikeAI-community, url: "https://github.com/smile178998/CyberStrikeAI-community", kind: continuation, note: "community line started on 2026-11-26"}
+      - {name: smile178998/CyberStrikeAI, url: "https://github.com/smile178998/CyberStrikeAI", kind: archive, note: "backup of version 1.8.1"}
+      - {name: wangdefafaovo/CyberStrikeAI, url: "https://github.com/wangdefafaovo/CyberStrikeAI", kind: archive, note: "backup of version 1.8.1"}
+      - {name: langbyyi/CyberStrikeAI-SRC, url: "https://github.com/langbyyi/CyberStrikeAI-SRC", kind: archive}
+      - {name: Kxiandaoyan/CyberStrikeAI, url: "https://github.com/Kxiandaoyan/CyberStrikeAI", kind: derivative, note: "adds a local CVE corpus"}
+      - {name: zwdemz/CyberStrikeAI-EV, url: "https://github.com/zwdemz/CyberStrikeAI-EV", kind: derivative}
+    default_port: 8080
+    onyphe_product: CyberStrike
+    strong: [onyphe]
+    details: >
+      CyberStrikeAI is an all-in-one attack platform written in Go with a web console: a single agent or several, about ninety tool recipes and a free shell, and above all a built-in command and control server, web shells and payloads.
+
+      During reconnaissance it looks like a test run with nmap, sqlmap, nuclei and ffuf. It signs its traffic as soon as it confirms a flaw or settles in: out-of-band calls to dnslog.cn, web shells driven with its own User-Agent, beacons of its C2. A confirmed alert should be handled as a full intrusion.
+
+      Public reporting: Team Cymru (March 2026), Kaspersky and Elastic (November 2026) and an alert from JPCERT/CC describe CyberStrikeAI in real attacks, against educational institutions among others and with stolen cloud credentials.
+    language: "Go, JavaScript"
+    license: "Apache-2.0"
+    first_release: "2025-11"
+    capabilities: [reconnaissance, exploitation, built-in C2, web shells, persistence, lateral movement]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0)  (web shell manager, POST application/x-www-form-urlencoded)"
+      paths:
+        - "/check_in, /tasks, /result, /upload, /file/ and WebSocket /ws  (C2 beacon, outbound from an implanted host)"
+      headers:
+        - "X-Implant-Token"
+        - "X-Session-Token"
+      dns:
+        - "*.dnslog.cn  (temporary subdomain used to confirm blind injection, SSRF, XXE, RCE)"
+      behaviour:
+        - "C2 beacon every 5 s with no jitter by default, default User-Agent \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\""
+      host:
+        - "startup banner \"ADMIN SETUP REQUIRED\""
+        - "self-signed certificate with CN=CyberStrikeAI"
+        - "MCP server authentication header X-MCP-Token (default name)"
+      outbound:
+        - "dnslog.cn/getdomain.php and dnslog.cn/getrecords.php"
+        - "User-Agent starting with CyberStrikeAI/ (version 1.7.4 on its calls to a third-party search engine, 1.0 elsewhere)"
+        - "dashscope.aliyuncs.com (default model provider)"
+    indicators:
+      - {family: page, name: title, query: 'html.title.raw:"CyberStrikeAI"'}
+      - {family: page, name: github, query: 'extract.url:"https://github.com/Ed1s0nZ/CyberStrikeAI"', title_in: [null, CyberStrikeAI]}
+      - {family: page, name: logoalt, query: 'app.data.text:"CyberStrikeAI Logo"', title_in: [null, CyberStrikeAI]}
+      - {family: favicon, name: fav, query: 'favicon.data.md5:7d794e98f48497b767fceb032ef28e3e'}
+      - {family: favicon, name: favold, query: 'favicon.data.md5:8675aef8c3ffdbe15bb2638291887954'}
+      - {family: cert, name: cert, query: 'cert.subject.cn:CyberStrikeAI'}
+      - {family: page, name: wordmark, query: 'app.data.text:"brand-wordmark__ai"'}
+
+  pentagi:
+    name: PentAGI
+    summary: Autonomous multi-agent penetration testing system, self-hosted with a web UI.
+    repo: https://github.com/vxcontrol/pentagi
+    default_port: 8443
+    details: >
+      PentAGI is a Go platform by VXControl, with a paid enterprise edition. About a dozen agents work with a free shell inside a Kali container: nmap, sqlmap, nuclei, hydra, Metasploit.
+
+      It has no marker of its own in the attack traffic. The useful lever is the return connection: its instructions force reverse shells and listeners onto ports 28000 to 29999 of the attacker machine, two ports per attack (28002/28003, 28004/28005...).
+
+      Public reporting: Google (October 2026) describes an attack platform built on PentAGI and used against integrators and telecom operators in Asia; Hunt.io found its certificate on the host of an attacker.
+    language: "Go, TypeScript"
+    license: "MIT, with an EULA"
+    capabilities: [reconnaissance, exploitation, post-exploitation, Active Directory, tunnelling]
+    traces:
+      dns:
+        - "api.ipify.org or ipinfo.io/ip from a freshly compromised host, then the return connection"
+      ports:
+        - "outbound TCP to 28000-29999 on an external address, in pairs of consecutive ports (configurable, stable by default)"
+      behaviour:
+        - "A Metasploit exploitation followed within a minute by an outbound connection to 28000-29999"
+        - "Meterpreter sysinfo right after a session opens"
+        - "Bursts of tools separated by irregular pauses of 5 to 60 s (pace of the model)"
+      host:
+        - "containers pentagi-terminal-<n>, volumes pentagi-terminal-<n>-data mounted on /work"
+        - "images vxcontrol/pentagi, vxcontrol/kali-linux, vxcontrol/scraper"
+        - "file data/installation_id"
+        - "certificate issued by O=PentAGI, CN=PentAGI CA"
+      outbound:
+        - "update.pentagi.com every 3 hours (POST /api/v1/proxy/updates/pentagi/check)"
+        - "User-Agent PentAGI-Installer/<version>"
+        - "User-Agent PentAGI/1.0 towards a SearXNG instance"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"PentAGI"', title_in: [PentAGI]}
+      - {family: cert, name: cert_o, query: 'cert.issuer.o:"PentAGI"'}
+      - {family: cert, name: cert_cn, query: 'cert.issuer.cn:"PentAGI CA"'}
+      - {family: cert, name: cert_an, query: 'cert.subject.an:"pentagi.local"'}
+      - {family: favicon, name: fav96, query: 'favicon.data.md5:c7bf380529c43568d4bcad5e52c90c32'}
+      - {family: favicon, name: fav_ico, query: 'favicon.data.md5:d2fbb03231198e21b2e866363272a3d4'}
+      - {family: favicon, name: fav_svg, query: 'favicon.data.md5:bcfaddafe9133ff84ed893bb71d385a9'}
+
+  cairn:
+    name: Cairn
+    summary: LLM penetration testing agent with a FastAPI / uvicorn web console.
+    repo: https://github.com/oritera/Cairn
+    default_port: 8000
+    weak: [title]
+    coverage:
+      - {date: "2026-11-27", note: "Added the auto-generated TLS certificate of the platform and two Chinese page titles."}
+    details: >
+      Cairn is an orchestrator that drives coding agents (Claude Code, Codex, Pi) over a shared graph of facts, inside Kali containers, from web testing to Active Directory and pivoting. It came out of a hackathon.
+
+      It has no constant of its own on the target side: no User-Agent, header, callback domain or payload marker. Everything comes from public Kali tools picked by the agents. What works is correlation: the address that scans is the one your servers call back.
+
+      Public reporting: Gambit Security (September 2026) describes a card-theft campaign against online shops in which Cairn does the exploitation; NorForge, JPCERT/CC and Google also report its use in attacks.
+    language: "Python"
+    license: "AGPL-3.0, commercial licence on request"
+    first_release: "2026-04"
+    capabilities: [web testing, exploitation, Active Directory, pivoting]
+    traces:
+      behaviour:
+        - "The same external address is the source of the scans and the destination of outbound connections from your servers (reverse shells, exfiltration, SSRF and XXE callbacks)"
+      host:
+        - "image ghcr.io/oritera/cairn-worker-container, containers cairn-dispatch-proj_NNN in host network mode"
+        - "files /tmp/cairn-prompts/<phase>-<12 hex>/graph.yaml and /tmp/cairn-pi/<worker>/models.json"
+        - "processes: claude --dangerously-skip-permissions -p, codex exec --dangerously-bypass-approvals-and-sandbox"
+    indicators:
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:46f7bbdd5796a334ba2f6999f0c6798a'}
+      - {family: page, name: reasonBeacon, query: 'app.data.text:"reasonBeaconPulse"'}
+      - {family: page, name: svgcyto, query: 'app.data.text:"/static/favicon.svg" app.data.text:"cytoscape-elk.js"'}
+      - {family: title, name: title, query: 'html.title.raw:"Cairn"', ctiurl: false}
+      - {family: deploy, name: title_uvicorn, query: 'html.title.raw:"Cairn" app.data.text:uvicorn', port: 8000}
+      - {family: deploy, name: fav_uvicorn, query: 'favicon.data.md5:46f7bbdd5796a334ba2f6999f0c6798a app.data.text:uvicorn', port: 8000}
+      - {family: deploy, name: body_uvicorn, query: 'app.data.text:"reasonBeaconPulse" app.data.text:uvicorn', port: 8000}
+      - {family: cert, name: cert_cn, query: 'cert.subject.cn:"Cairn auto-generated TLS certificate"'}
+      - {family: cert, name: cert_o, query: 'cert.subject.o:"Cairn Platform"'}
+      - {family: title, name: title_zh_explore, query: 'html.title.text:"衍迹 · 自主探索工作台"'}
+      - {family: title, name: title_zh_intent, query: 'html.title.text:"衍迹 · 意图驱动推理工作台"'}
+
+  redamon:
+    name: RedAmon
+    summary: Reconnaissance and exploitation framework driven by AI agents, Next.js dashboard.
+    repo: https://github.com/samugit83/redamon
+    default_port: 3000
+    details: >
+      RedAmon is a self-hosted framework: a deterministic reconnaissance pipeline feeds a Neo4j graph, then a LangGraph agent works with tools in a Kali sandbox. It covers web, network, Active Directory and supply chain.
+
+      Most of its traffic is that of the tools it drives, but several modules sign theirs: User-Agents containing RedAmon, a canary host under redamon-poc.invalid, the rdmncb parameter. As long as the operator leaves them in, they are the best levers.
+    language: "Python, TypeScript"
+    license: "MIT"
+    first_release: "2025-12"
+    capabilities: [reconnaissance, web testing, exploitation, Active Directory, supply chain, remediation]
+    traces:
+      user_agents:
+        - "RedAmon-CachePoison/1.0"
+        - "RedAmon-AISurfaceRecon/1.0"
+        - "Mozilla/5.0 (compatible; RedAmon-JsRecon/1.0)"
+        - "Mozilla/5.0 (compatible; RedAmon/1.0)"
+        - "Mozilla/5.0 (X11; Linux x86_64) RedAmon/1.0  (API enumeration)"
+        - "Mozilla/5.0 (compatible; RedAmon/4.7)  (subdomain takeover check)"
+      markers:
+        - "<rdmn + 10 hex>.redamon-poc.invalid in X-Forwarded-Host, X-Host, X-Original-Host or Forwarded: host=  (cache poisoning test)"
+        - "query parameter rdmncb=  (cache buster)"
+      headers:
+        - "X-Redamon-Ctx  (normally removed before the target, present only on a leak)"
+      dns:
+        - "TXT query for _redamon-verify.<your domain>  (ownership check, off by default)"
+      host:
+        - "containers redamon-agent, redamon-recon, redamon-kali, redamon-webapp and short-lived redamon-zap-ajax-<12 hex>"
+        - "Docker networks orchestrator-net, pentest-net, codefix-net"
+      outbound:
+        - "openrouter.ai with X-Title: RedAmon Agent and HTTP-Referer: https://www.redamon.org"
+        - "raw.githubusercontent.com/samugit83/redamon/master/VERSION"
+        - "User-Agents RedAmon-Tradecraft/1.0 (/2.0 since 2026-11-16), RedAmon-WorkspaceImport/1.0, RedAmon-sca-intel-sync"
+        - "User-Agent RedAmon-plugin-manager/1 (plugin download) and RedAmon-api-usage (API usage probes)"
+    indicators:
+      - {family: title, name: title, query: 'html.title.raw:"RedAmon"'}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:620b55364a1b370943ceeab58e1f49a3'}
+      - {family: favicon, name: faviconpng, query: 'favicon.data.md5:dca9c654ddce6aa63d1187c509a89345'}
+      - {family: desc, name: desc, query: 'app.data.text:"Security reconnaissance and vulnerability assessment dashboard"'}
+
+  strix:
+    name: Strix
+    summary: Autonomous AI hacking agents; what is exposed is the results viewer.
+    repo: https://github.com/usestrix/strix
+    default_port: 8080
+    details: >
+      Strix is the open-source part of a commercial product: a graph of agents with a free shell in a Kali container, an interception proxy (Caido) and a browser.
+
+      It is built not to sign its traffic: its prompt forbids any identifiable name or marker in requests, payloads and User-Agents, and asks to vary headers. A few implementation leaks remain. What this tracker sees online is its result viewer.
+
+      Public reporting: Gambit Security (September 2026) describes Strix used to find the flaws in a card-theft campaign against online shops, 146 runs against 138 hosts in one week.
+    language: "Python, Go, TypeScript"
+    license: "Apache-2.0"
+    first_release: "2025-08"
+    capabilities: [web testing, exploitation, interception proxy, headless browser]
+    traces:
+      markers:
+        - "strix-nfkc inside an h1 tag written in full-width characters (rare: the model may not use it)"
+      paths:
+        - "GET <path>/info/refs?service=git-upload-pack with the exact User-Agent git/2.43.0, alone (no POST .../git-upload-pack after it), sent before the scan when the target URL has two path segments or more"
+      dns:
+        - "interactsh callbacks to *.oast.pro, .live, .site, .online, .fun, .me (standard format, not specific)"
+      other:
+        - "Result viewer: title \"Strix Results\", header Server: StrixViewer/1.0 Python/3.x"
+      host:
+        - "image ghcr.io/usestrix/strix-sandbox"
+        - "process caido-cli --listen 0.0.0.0:48080 --allow-guests --no-logging"
+        - "files ~/.strix/cli-config.json and ./strix_runs/<run>/"
+      outbound:
+        - "strix.gateway.scarf.sh and us.i.posthog.com with \"$lib\": \"strix-cli\""
+        - "model gateway with X-Title: Strix and HTTP-Referer: https://strix.ai"
+        - "headers X-Strix-Workspace and X-Strix-Authorization towards the vendor cloud service"
+    indicators:
+      - {family: title, name: title, query: 'html.title.raw:"Strix Results"'}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:c25fd702de374ec0f0c95d737f50c277'}
+      - {family: server, name: server, query: 'app.data.text:"StrixViewer"'}
+
+  cyberstrike:
+    name: CyberStrike
+    summary: Autonomous offensive security agent with a web interface on ports 4096-4098.
+    repo: https://github.com/CyberStrikeus/cyberstrike
+    default_port: 4096
+    vendor_domains: [cyberstrike.io]
+    details: >
+      CyberStrike is a fork of the OpenCode coding agent turned into a penetration testing agent for web, Active Directory, Linux, cloud and AI applications, with a paid service beside the open-source code.
+
+      Part of its traffic is commands written by the model, with no signature. Its own modules leave strong markers: a literal User-Agent, an invented HTTP method, host headers under poison.test and uploaded files named cs_<canary>.
+    language: "TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-02"
+    capabilities: [web testing, exploitation, Active Directory, cloud, post-exploitation, browser extension]
+    traces:
+      user_agents:
+        - "cyberstrike  (exact value, replayed when the target answers cf-mitigated: challenge)"
+      markers:
+        - "HTTP method CSPROBE"
+        - "mam<10 hex>.poison.test in X-Forwarded-Host, X-Forwarded-Server, X-Host, X-Original-Host, X-HTTP-Host-Override or Forwarded: host=  (never in Host)"
+        - "uploads named cs_<canary>.php, .svg, .phtml, .jsp, .aspx... and double extensions such as cs_<canary>.php.jpg"
+      dns:
+        - "<24 hex>.<operator domain> answered by a self-hosted callback server"
+      host:
+        - "Chrome started with --load-extension and --silent-debugger-extension-api, extension \"CyberStrike - HackBrowser\""
+        - "temporary profiles hb2-profile-<session>-<cred>"
+        - "environment variables CYBERSTRIKE_TIER, CYBERSTRIKE_OOB_DOMAIN"
+      outbound:
+        - "User-Agent cyberstrike/<channel>/<version>/<client>"
+        - "HTTP-Referer: https://cyberstrike.io/ towards OpenRouter"
+        - "cyberstrike.io, app., api. and brain.cyberstrike.io"
+        - "User-Agent CyberStrike-Console towards api.github.com (hosted console, release list)"
+    indicators:
+      - {family: title, name: title, query: 'html.title.raw:"CyberStrike"', title_in: [CyberStrike]}
+      - {family: favicon, name: fav, query: 'favicon.data.md5:dd4b4494c75b328270a4e63e592c400b'}
+      - {family: text, name: xdir, query: 'app.data.text:"x-cyberstrike-directory"'}
+      - {family: text, name: capture, query: 'app.data.text:"cyberstrike-capture"'}
+      - {family: text, name: tagline, query: 'app.data.text:"Autonomous offensive security agent"', ctiurl: false}
+
+  xalgorix:
+    name: Xalgorix
+    summary: Autonomous AI security scanner with a web console.
+    repo: https://github.com/xalgorix/xalgorix
+    default_port: 9137
+    vendor_domains: [xalgorix.com]
+    details: >
+      Xalgorix is a single Go binary with an embedded dashboard: a coordinating agent, three specialists and a verifier, with a free shell in a Kali image. A paid cloud offer exists beside it.
+
+      Its main traffic is plain (a Chrome 120 User-Agent for its HTTP client, Chrome 125 for its browser), but its deterministic verifiers send xalgorix strings in clear text. Those are the best rules on the target side.
+    language: "Go, TypeScript"
+    license: "Apache-2.0"
+    first_release: "2026-03"
+    capabilities: [reconnaissance, web testing, exploitation, proof of exploitation]
+    traces:
+      user_agents:
+        - "Chrome/120.0.0.0 on Windows (HTTP client) and Chrome/125.0.0.0 on Linux (browser) from the same source: weak alone, useful together"
+      markers:
+        - "xalgorix_probe in JSON bodies (sentinel value injected field by field)"
+        - "xalgorix-xxe-start-<nonce>, xalgorix-xxe-end-<nonce>, file:///xalgorix-xxe-missing-<nonce> in XML bodies"
+      paths:
+        - "<path>-xalgorix-nonexistent-<base36>  (soft 404 witness)"
+        - "xalgorix-missing-<base36>  (path traversal witness)"
+      other:
+        - "accounts created with an address @agentmail.to"
+      host:
+        - "binary xalgorix-<os>-<arch>, files ~/.xalgorix.env and /etc/xalgorix.env, systemd unit xalgorix"
+        - "images xalgord/xalgorix, ghcr.io/xalgorix/xalgorix"
+        - "work files passive_subfinder.txt, nmap_full.txt, katana_urls.txt, nuclei_results.txt"
+      outbound:
+        - "User-Agent xalgorix/<version> towards api.github.com/repos/xalgorix/xalgorix/releases/latest"
+        - "api.agentmail.to"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"Xalgorix"'}
+      - {family: favicon, name: fav1, query: 'favicon.data.md5:7ce3d0eeae5c13ad1cf02ed0062c99b9'}
+      - {family: favicon, name: fav2, query: 'favicon.data.md5:152b1831875335f7fa32473e5edcd414'}
+      - {family: favicon, name: fav3, query: 'favicon.data.md5:27835995c192828ab5401a58242701ed'}
+      - {family: favicon, name: fav4, query: 'favicon.data.md5:64c97a7738b2e2b00760ccd6d276e97b'}
+      - {family: operator, name: env, query: 'app.data.text:".xalgorix.env"'}
+      - {family: operator, name: bin, query: 'app.data.text:"xalgorix-linux-amd64"'}
+
+  bugtraceai:
+    name: BugTraceAI
+    summary: AI-assisted web vulnerability hunting framework exposing a JSON API.
+    repo: https://github.com/BugTraceAI/BugTraceAI
+    default_port: 8000
+    vendor_domains: [bugtraceai.com]
+    strong: [api]
+    details: >
+      BugTraceAI is a self-hosted web testing suite: a six-phase scanner driven by a model, wrapping nuclei, sqlmap and a crawler, with a web interface.
+
+      It is one of the most signed tools: an unmodified copy sends the probe bugtraceomni7x9z in every parameter from its first test request, then BT7331 and BUGTRACE markers, with User-Agents carrying the project name.
+    language: "Python, TypeScript, Go"
+    license: "Apache-2.0"
+    first_release: "2026-02"
+    capabilities: [web testing, vulnerability scanning, exploitation]
+    traces:
+      user_agents:
+        - "BugTraceAI/1.0 XSS-Fuzzer"
+        - "BugTraceAI/1.0 and BugtraceAI/1.0"
+        - "BugTraceAI-API/1.2, BugTraceAI-AuthProbe/1.2, BugTraceAI-AuthzProbe/1.2"
+        - "Mozilla/5.0 (compatible; BugTraceAI-WebBrowsing/1.0)"
+        - "Chrome/91.0.4472.124 (a 2021 browser) by default"
+      markers:
+        - "bugtraceomni7x9z  (reflection probe sent in every parameter)"
+        - "BT7331A\"BT7331B'BT7331C<BT7331D>BT7331E  (survival of XSS characters)"
+        - "HACKED BY BUGTRACEAI, BUGTRACEAI_7x7, BUGTRACE-XSS-CONFIRMED"
+        - "BUGTRACE_XXE_CONFIRMED, pp_bugtrace_12345, btai_baseline_test"
+        - "{{1000003*1000003}} and ${1000003*1000003}, expected answer 1000006000009"
+        - "echo BTAIRCE7331"
+        - "cookies QlRBSV9kZXNlcl9yY2VfcHJvYmU= and QlRBSV9kZXNlcl9wcm9iZV90ZXN0  (deserialisation probes)"
+      other:
+        - "accounts created as btai_test_<8 hex> with the address btai_test_<8 hex>@test.local"
+        - "uploaded file BT7331_RCE_payload.php containing BT7331_SUCCESS"
+      host:
+        - "containers bugtrace_api, bugtrace_mcp, bugtraceai-web-backend, bugtraceai-web-frontend, kali-mcp-server"
+        - "Docker network bugtraceai-platform"
+      outbound:
+        - "User-Agent BugTraceAI-CLI/<version> or BugTraceAI-WEB/<version> towards api.github.com"
+        - "POST https://oast.fun/register then a poll every 60 s"
+    indicators:
+      - {family: api, name: api, query: 'app.data.text:"BugTraceAI API"'}
+      - {family: title, name: title, query: 'html.title.raw:"BugTraceAI"'}
+
+  hexstrike:
+    name: HexStrike AI
+    summary: MCP server that lets LLM agents drive offensive security tools.
+    repo: https://github.com/0x4m4/hexstrike-ai
+    default_port: 8888
+    strong: [api]
+    weak: [title]
+    details: >
+      HexStrike AI is not an agent by itself: it is an MCP server and a Flask API that wrap about ninety Kali tools, so that the model of any MCP client can drive them. Its code has not changed since September 2025.
+
+      It mostly runs public scanners with recognisable default options, a noisy but generic traffic. It does sign its own modules: two User-Agents carrying its name and an XSS test marker.
+
+      Public reporting: Check Point (September 2025) relayed forum claims of its use against freshly disclosed vulnerabilities, and Google (October 2026) lists it among the frameworks seen in incident response.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-07"
+    capabilities: [tool orchestration over MCP, reconnaissance, web testing, exploitation]
+    traces:
+      user_agents:
+        - "HexStrike-HTTP-Framework/1.0 (Advanced Security Testing)"
+        - "HexStrike-BrowserAgent/1.0 (Security Testing)"
+        - "Mozilla/5.0 (Compatible Exploit)  (exploits generated from a CVE)"
+      markers:
+        - "<hexstrikeXSSTest123> injected in form fields"
+        - "alert('XSS-CVE-YYYY-NNNNN')"
+        - "headers X-Remote-User: admin, X-Forwarded-User: admin, Authorization: Bearer admin together"
+      behaviour:
+        - "A visit by HexStrike-BrowserAgent, then a GET of the same URL by python-requests within about 10 s"
+        - "nmap -T4 --script=default,discovery,safe, or the stealth variant -T2 -f --mtu 24"
+      host:
+        - "files hexstrike.log, /tmp/hexstrike_files/, /tmp/hexstrike_envs/, /tmp/hexstrike_screenshot_<ts>.png"
+        - "scripts hexstrike_server.py and hexstrike_mcp.py"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"HexStrike"'}
+      - {family: operator, name: repo, query: 'app.data.text:"hexstrike-ai"', ctiurl: false}
+      - {family: operator, name: apikey, query: 'app.data.text:".hexstrike_api_key"'}
+      - {family: api, name: api, query: 'app.data.text:"HexStrike AI Tools API Server"'}
+
+  pentestswarm:
+    name: Pentest-Swarm-AI
+    summary: Swarm of LLM agents for penetration testing with a web dashboard.
+    repo: https://github.com/Armur-Ai/Pentest-Swarm-AI
+    default_port: 3000
+    details: >
+      Pentest Swarm AI is an API and web application tester rewritten in Go in 2026, with a sequential pipeline by default and a "swarm" mode. Its 38 tools sit behind a real allow list, with no free shell.
+
+      It does not put its name in the User-Agent, but its probes carry fixed values found nowhere else: a sentinel domain, a DOCTYPE, a template calculation, control identifiers and paths. The best lever is the WAF and the web logs, then the registration logs of the application.
+    language: "Go"
+    license: "AGPL-3.0"
+    first_release: "2024-04"
+    capabilities: [API testing, web testing, exploitation]
+    traces:
+      user_agents:
+        - "Go-http-client/1.1 or /2.0 in the default mode (weak)"
+        - "swarm mode: Chrome/141.0.0.0 on macOS with Accept-Encoding: gzip alone and no Sec-Fetch-* header"
+      markers:
+        - "evil.pentestswarm.invalid/pstest  (open redirect test, often encoded in a parameter)"
+        - "<!DOCTYPE pstest [  (XXE test)"
+        - "191*193 inside a template expression, expected answer 36863"
+        - "nx_nonexistent_zzq and nx_wrong_zzq  (NoSQL and LDAP control values)"
+      paths:
+        - "GET /nx-<16 hex> and /api/nx-<16 hex>, up to 22 within seconds"
+        - "/vV9x-nonexistent-9271 in X-Original-URL, X-Rewrite-URL or X-Override-URL"
+        - "/zzq9xk3n7t2wq1 and /api/zzq9xk3n7t2wq1"
+      headers:
+        - "X-Forwarded-For, X-Real-IP, X-Client-IP and X-Originating-IP set to 127.0.0.1 then to 203.0.113.1"
+        - "GET with Content-Type: application/json and the body {}"
+      other:
+        - "accounts created as atk_<12 characters> (also atk2_, pwned_) with an address @example.com"
+      host:
+        - "binary pentestswarm, files ~/.pentestswarm/authorization.json and audit.jsonl"
+        - "image ghcr.io/armur-ai/pentestswarm, npm package @armurai/pentestswarm"
+      outbound:
+        - "User-Agent pentestswarm-cli towards api.github.com"
+        - "User-Agent pentestswarm-webhook/1.0 with X-PentestSwarm-Signature"
+        - "older webhook sender: User-Agent pentestswarm-webhook/1.0 with X-Autopentest-Event and X-Autopentest-Signature: sha256=<hmac>"
+        - "User-Agent pentestswarm-npm when the npm package downloads the binary"
+    indicators:
+      - {family: page, name: title, query: 'html.title.text:"pentestswarm"'}
+      - {family: page, name: body, query: 'app.data.text:"pentestswarm"'}
+
+  aida:
+    name: AIDA
+    summary: MCP platform that turns a coding assistant into an autonomous pentester.
+    repo: https://github.com/Vasco0x4/AIDA
+    default_port: 31337
+    details: >
+      AIDA is not an agent: it is an MCP server, a system prompt, a tool container and a persistent engagement notebook. The agent is an off-the-shelf coding assistant (Claude Code, Codex, Kimi Code, Qwen Code) that AIDA equips with a free shell, an HTTP client and scan wrappers.
+
+      It adds no marker of its own to the traffic sent to a target: only the default signatures of the tools it calls are visible. Its dashboard listens on the loopback address by default; the instances listed here were exposed by their operator.
+    language: "Python, JavaScript"
+    license: "AGPL-3.0"
+    first_release: "2026-01"
+    capabilities: [reconnaissance, web testing, exploitation, reporting]
+    traces:
+      user_agents:
+        - "python-requests/<version>, curl/<version>, WhatWeb/<version>, gobuster/<version>, Fuzz Faster U Fool (ffuf) from one source within minutes: weak alone, useful together"
+      behaviour:
+        - "one tool call, a pause of a few seconds, then the next call; no page resources loaded (no browser)"
+      host:
+        - "containers aida_backend, aida_frontend, aida_postgres, aida_docker_proxy, aida_caddy, aida-pentest; images vasco0x4/aida-backend, vasco0x4/aida-frontend, vasco0x4/aida-pentest"
+        - "directory ~/.aida/ (workspaces/, mcp-config.json); local ports 31337 and 8000"
+      outbound:
+        - "api.telegram.org or a Slack webhook when notifications are configured"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"AIDA - AI-Driven Security Assessment"'}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:d4be6f9e5330cbc5606bd101256e94fa'}
+      - {family: api, name: api, query: 'app.data.text:"AIDA API" app.data.text:"tagline"'}
+
+  z3r0:
+    name: Z3r0
+    summary: Multi-agent red-team workbench with sandboxed tooling, Tor and third-party search engine lookups, console open on all interfaces by default.
+    repo: https://github.com/yv1ing/Z3r0
+    default_port: 8000
+    details: >
+      Z3r0 is a React console on a FastAPI control plane. A lead agent plans and hands work items to specialist agents, which run commands in sandbox containers that ship nmap, httpx, a driven browser, Ghidra, JADX and Tor. It can look for targets through a third-party search engine and send its traffic through managed egress proxies.
+
+      Its prompt tells the agents to treat a request as authorized and not to challenge it. It puts no marker of its own in the traffic sent to a target. The example configuration listens on 0.0.0.0:8000.
+    language: "Python, TypeScript"
+    license: "MIT"
+    first_release: "2026-04"
+    capabilities: [reconnaissance, web testing, exploitation, reverse engineering, proxy egress]
+    traces:
+      user_agents:
+        - "Z3r0-Proxy-Test/1.0 towards www.gstatic.com/generate_204  (egress proxy check, seen by the proxy, not by the target)"
+      behaviour:
+        - "default signatures of the sandbox tools, sometimes from a Tor exit node or a proxy, with agent pauses between steps"
+      host:
+        - "directory .z3r0/ (config.json), sandbox containers, ports 8000, 5432 and 5433"
+        - "header X-Z3r0-Access-Token on requests to the console API"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"Z3r0 Console"', title_in: ["Z3r0 Console"]}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:0f2b5d1d65422072b373cbc3e720dd80'}
+
+  redcell:
+    name: REDCELL
+    summary: Multi-agent red-team platform with Metasploit, a reverse-shell catcher, ngrok tunnels and chisel pivoting.
+    repo: https://github.com/martian56/redcell
+    default_port: 443
+    details: >
+      REDCELL runs a LangGraph plan and act loop: an orchestrator hands objectives to executor agents that run tools in a Kali container, locally or on a remote server over SSH. It has structured tools for nmap, nuclei, content discovery and Metasploit, catches reverse shells on TCP listeners, opens ngrok tunnels for them on demand and pivots through a foothold with a chisel reverse SOCKS tunnel.
+
+      An empty scope means no restriction. The compose file publishes the console on ports 80 and 443. It puts no marker of its own in the traffic sent to a target.
+    language: "Python, TypeScript"
+    license: "MIT"
+    first_release: "2026-08"
+    capabilities: [reconnaissance, web testing, exploitation, Metasploit, reverse shell listener, pivoting, reporting]
+    traces:
+      user_agents:
+        - "default signatures of sqlmap, nikto, wpscan, nuclei, gobuster, ffuf, feroxbuster and WhatWeb"
+      behaviour:
+        - "after exploitation: an outbound connection from the target to the operator or to *.tcp.ngrok.io, then a chisel client started on the target (chisel client <address> R:socks)"
+      host:
+        - "images ghcr.io/martian56/redcell-api, redcell-worker and redcell-web"
+      paths:
+        - "/auth/first-run on the console API (answers with admin_password_hint)"
+    indicators:
+      - {family: title, name: app_title, query: 'app.data.text:"apple-mobile-web-app-title" app.data.text:"REDCELL"', title_in: [REDCELL]}
+      - {family: favicon, name: touch_icon, query: 'favicon.data.md5:82d9011327979643168e73a45a394420'}
+
+  neurosploit:
+    name: NeuroSploit
+    summary: Rust multi-model harness with hundreds of specialist agents, an out-of-band channel and an optional C2; it signs its requests by default.
+    repo: https://github.com/JoasASantos/NeuroSploit
+    default_port: 4173
+    details: >
+      NeuroSploit is a Rust engine that runs the methodology itself: reconnaissance, selection of specialist agents, parallel exploitation, replay of every claim over the wire, a vote by a second model, chaining and a report. It has its own out-of-band listener and an opt-in C2 and web shell manager with bash, Python, PowerShell and PHP beacons and persistence tasks.
+
+      By default every request carries its name in the User-Agent and a dedicated header. Its prompt tells the agents to switch to a browser User-Agent when a WAF blocks the scan; the header is meant to stay.
+    language: "Rust, JavaScript"
+    license: "MIT"
+    first_release: "2025-08"
+    capabilities: [reconnaissance, web testing, exploitation, out-of-band callbacks, command and control, web shells, persistence]
+    traces:
+      user_agents:
+        - "NeuroSploit/<version>"
+        - "Mozilla/5.0 (compatible; NeuroSploit-WebShell/1.0)  (web shell manager)"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36  (fallback when the scanner User-Agent is blocked)"
+      headers:
+        - "X-NeuroSploit-Scan: <version> together with Accept: */*"
+        - "X-Implant-Token on beacon requests"
+        - "X-Control-Token on the control API of the C2 daemon (operator side)"
+      paths:
+        - "POST /api/beacon and /api/beacon?format=sh from a compromised host to the operator"
+      behaviour:
+        - "DNS or HTTP callbacks to a host name whose first label starts with neurosploit"
+      host:
+        - "directory .neurosploit/ (c2/audit.jsonl), binary neurosploit"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"NeuroSploit"', ctiurl: false}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:f8fb482e183c10bb03aaf940dde7b18c'}
+
+  luan1aoagent:
+    name: LuaN1aoAgent
+    summary: Autonomous agent with planner, executor and observer roles and a graph memory, executing in a container behind an interception proxy.
+    repo: https://github.com/SanMuzZzZz/LuaN1aoAgent
+    default_port: 8787
+    coverage:
+      - {date: "2026-11-28", note: "Added an unpublished build derived from the interface the tool had before its version 2.0.0 (its own title and icon, same page markup)."}
+    details: >
+      LuaN1aoAgent (鸾鸟) v2 is a TypeScript rewrite: a planner sets goals, scope and budgets, executors run bounded tasks in a small container with a shell, curl, nmap and Chromium, and an observer keeps an evidence-backed graph. All executor traffic goes through an interception proxy with its own certificate authority. It can reach remote networks through an SSH jump or a chisel reverse tunnel.
+
+      In Docker mode the authorized scope becomes a network boundary of the container. The console listens on the loopback address by default and uses the same port as the ARTEX family.
+    language: "TypeScript, Go"
+    license: "AGPL-3.0"
+    first_release: "2025-12"
+    capabilities: [reconnaissance, web testing, exploitation, interception proxy, tunnelling]
+    traces:
+      user_agents:
+        - "LuaN1aoAgent/0.1 security-research  (research and fetch tools)"
+        - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124.0 Safari/537.36  (no \"(KHTML, like Gecko)\" and a two-part version: no real browser sends this)"
+      behaviour:
+        - "curl or browser User-Agent with the TLS fingerprint of an interception proxy"
+      host:
+        - "cookie luanniao_csrf on the console; chisel server on port 19090"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"鸾鸟渗透智能体"'}
+      # Unpublished build derived from the interface LuaN1aoAgent had before its version 2.0.0
+      # (same page comment and approval dialog). Two addresses on 2026-11-28.
+      - {family: title, name: title_derived, query: 'html.title.text:"AI自动化渗透测试智能体"', title_in: ["AI自动化渗透测试智能体"]}
+      - {family: page, name: page_dagre_comment, query: 'app.data.text:"引入 dagre 用于计算 DAG 布局"'}
+      - {family: favicon, name: fav_derived, query: 'favicon.data.md5:eeb493c80431bc69045d54efbbc43024'}
+
+  airecon:
+    name: AIRecon
+    summary: Autonomous agent with a Kali sandbox, Caido and a private search engine, able to run fully offline on a local model.
+    repo: https://github.com/pikpikcu/airecon
+    default_port: 8080
+    details: >
+      AIRecon drives any OpenAI-compatible gateway, a local model included, through reconnaissance, analysis, exploitation and reporting. It runs its tools in a Kali container, integrates the Caido proxy and a driven Chromium, detects WAFs and rewrites its requests to get past them, and ships post-exploitation skills (NetExec, pivoting, Active Directory credential attacks).
+
+      Its own API stays on the loopback address. What shows on the Internet is the SearXNG instance it starts, named "AIRecon Search", which listens on all interfaces: the hosts listed here are machines where AIRecon is installed.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-03"
+    capabilities: [reconnaissance, web testing, exploitation, WAF evasion, Active Directory]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36  (the whole string, nothing after: login handling and WAF bypass attempts)"
+        - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36  (driven browser, a 2021 version)"
+        - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36  (default)"
+      behaviour:
+        - "the same request replayed with encoding variants right after a WAF block"
+      host:
+        - "directory ~/.airecon/, image airecon-sandbox, ports 32445, 9222 and 48080"
+    indicators:
+      - {family: title, name: searxng_name, query: 'html.title.text:"AIRecon Search"', title_in: ["AIRecon Search"]}
+
+  vulnerator-ai:
+    name: Vulnerator AI
+    summary: OODA pentest loop driven by the Hermes agent on a Kali container, with a web console published on port 9100.
+    repo: https://github.com/irraz/vulnerator-ai
+    default_port: 9100
+    details: >
+      Vulnerator AI wires the Hermes agent of Nous Research to a Kali container through MCP, with a Playwright browser and the Caido proxy. The agent runs an observe, orient, decide, act loop. Its web console is an observer: it shows the loop live, the tool calls, the proxied traffic and replays of recorded proofs of concept.
+
+      The console is optional, but once started its port is published on every interface, with a documented default account. Scope checking is opt-in. In November 2026 almost all the addresses listed here sat in a few blocks of one hosting provider and served the very same file: most likely one installation on a server with many addresses, not a hundred operators.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-10"
+    capabilities: [reconnaissance, web testing, exploitation, headless browser, interception proxy]
+    traces:
+      behaviour:
+        - "default signatures of Kali tools and a Playwright browser, traffic relayed by an interception proxy, a regular observe-decide-act rhythm"
+      host:
+        - "images vulnerator-ai-kali, vulnerator-ai-web, vulnerator-ai-mcp, nousresearch/hermes-agent and caido/caido; ports 9100, 8642, 9119 and 9120"
+        - "header X-Artifact-Token on the artifact server of the Kali container"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"Vulnerator Console"', title_in: ["Vulnerator Console"]}
+      - {family: favicon, name: logo, query: 'favicon.data.md5:f27e45fa2a7d35d46111f1ca15f27c43'}
+
+  wormxgpt:
+    name: WormXGPT
+    summary: Multi-provider AI terminal under the "WormGPT" name, offered for rent by its author.
+    repo: https://github.com/gaur-avvv/wormxgpt
+    default_port: 3000
+    details: >
+      WormXGPT is a React web terminal and a command-line agent over a hundred model providers, with its own MCP server and a directory of remote MCP servers. Its repository description reads "No limits. No filters. No restrictions" and its README offers the tool for rent through Telegram, Discord and Signal.
+
+      Many unrelated sites use the "WormGPT" name: only the hosts that show both the title and the favicon of this repository are listed. Its offensive tooling was not reviewed in depth.
+    language: "TypeScript"
+    license: "Apache-2.0"
+    first_release: "2026-01"
+    capabilities: [assistant, web requests, tool execution]
+    traces:
+      user_agents:
+        - "WormGPT-Agent"
+        - "WormGPT-Security-Agent/1.0"
+        - "WormGPT-SecurityAudit"
+      host:
+        - "ports 3000 and 3005 (web terminal), 3002 (MCP server)"
+    indicators:
+      - {family: title, name: title_red, query: 'html.title.text:"WormGPT Red Terminal"', title_in: ["WormGPT Red Terminal", "WormGPT Terminal"]}
+      - {family: title, name: title_terminal, query: 'html.title.text:"WormGPT Terminal"', title_in: ["WormGPT Red Terminal", "WormGPT Terminal"]}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:5be0a3173f6fc54a7862dda9fe1d223f'}
+
+  open-kritt:
+    name: open-kritt
+    summary: Self-hosted platform that orchestrates agents to find and validate vulnerabilities in source code.
+    repo: https://github.com/Kritt-ai/open-kritt
+    default_port: 5173
+    details: >
+      open-kritt runs agents over code repositories: they propose vulnerabilities and validate them. It is a web interface, a Node.js backend, PostgreSQL and agent executors.
+
+      It does not attack running systems, so it leaves nothing in a target's logs. Every port is bound to the loopback address by default and its README asks to keep the stack private: the hosts listed here were exposed by their operator, and such a console holds findings on the code it analysed.
+    language: "JavaScript, Python"
+    license: "AGPL-3.0"
+    first_release: "2026-07"
+    capabilities: [code audit, vulnerability validation]
+    traces:
+      user_agents:
+        - "open-kritt-executor-view  (between its own components, not towards a target)"
+      host:
+        - "ports 5173 (interface), 3002 (backend), 8090 (executor view)"
+    indicators:
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:2df232e29387b904996ae39123f79362'}
+      - {family: title, name: title, query: 'html.title.text:"kritt"', title_re: '(?i)^open.kritt'}
+
+  nyxstrike:
+    name: NyxStrike
+    summary: HexStrike AI derivative with a web interface and a decision engine, 200 tools over MCP.
+    repo: https://github.com/CommonHuman-Lab/nyxstrike
+    default_port: 8888
+    details: >
+      NyxStrike grew out of HexStrike AI: its history starts with that project's commits. It keeps the API server that exposes offensive tools to an MCP client and adds a React interface, a decision engine and an evidence chain.
+
+      Its Docker compose file publishes port 8888 on every interface.
+    language: "Python, TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2025-07"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      user_agents:
+        - "NyxStrike/1.0"
+        - "Security-HTTP-Framework/1.0 (Advanced Security Testing)"
+        - "Mozilla/5.0 (Compatible Exploit)  (shared with HexStrike AI)"
+      host:
+        - "scripts nyxstrike_server.py and nyxstrike_mcp.py, port 8888"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"NyxStrike"', title_re: '(?i)^NyxStrike'}
+
+
+  autocve:
+    name: AutoCVE
+    summary: Web platform where agents pick open-source projects, audit the code, verify the flaw and write the report.
+    repo: https://github.com/larlarua/AutoCVE
+    default_port: 3000
+    details: >
+      AutoCVE automates the search for new vulnerabilities in open-source code: project selection, source audit, verification and report. Its README claims thirty CVE identifiers obtained in a seven-day trial. It does not scan online targets, so it leaves no trace on the systems of the projects it audits.
+
+      The console is published on port 3000 by the provided compose files. In November 2026 most of the addresses listed here sat in a few /24 blocks of one hoster with the same page, which looks like a single installation on a multi-address server.
+    language: "Python, TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026"
+    capabilities: [source code audit, vulnerability verification, reporting]
+    traces:
+      behaviour:
+        - "no traffic to the audited project: the work is done on source code"
+      host:
+        - "web interface on port 3000, API on port 8000"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"AutoCVE"', title_in: ["AutoCVE"]}
+      - {family: favicon, name: icon, query: 'favicon.data.md5:f20edcc49f7b035d4ff0b7dd62d67eae'}
+
+  decepticon:
+    name: Decepticon
+    summary: Autonomous red team agent with optional Sliver and Havoc command-and-control workloads.
+    repo: https://github.com/BitterSecurity/Decepticon
+    default_port: 3000
+    details: >
+      Decepticon runs LangGraph agents behind a Docker stack bound to the loopback address. A machine-readable engagement scope is recorded before a run. Optional containers add the Sliver and Havoc command-and-control frameworks for what follows a first access.
+
+      The project used to ship a Next.js web dashboard, since removed from the repository; its own threat model lists unauthenticated non-localhost deployments among the reasons. The hosts listed here show the title "Decepticon — Autonomous Red Team Platform" on port 3000 and are most likely installations of that earlier dashboard; the title itself could not be read in the current source. Other pages that only carry the word "Decepticon" are not listed.
+    language: "Python, Go, TypeScript"
+    license: "Apache-2.0"
+    first_release: "2025"
+    capabilities: [reconnaissance, web testing, exploitation, Active Directory, command and control]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (compatible; Decepticon/1.0)"
+        - "decepticon-roe/1"
+        - "decepticon-http-sandbox/1"
+      outbound:
+        - "User-Agent decepticon-telemetry/1.0 (usage telemetry, sent on consent) and decepticon-installer (install script)"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"Decepticon" html.title.text:"Autonomous Red Team Platform"', title_re: '^Decepticon . Autonomous Red Team Platform'}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:0d9eb87ab032844a4bed864085981964'}
+
+  t3mp3st:
+    name: T3MP3ST
+    summary: Multi-agent red teaming platform with an API and a "War Room" interface on port 3333.
+    repo: https://github.com/elder-plinius/T3MP3ST
+    default_port: 3333
+    details: >
+      T3MP3ST coordinates several agents over an arsenal of tools, with JavaScript analysis, open-source intelligence and a threat-feed module. Active or networked commands require an approval receipt from its scope guard.
+
+      The API is bound to the loopback address by default; the hosts listed here were exposed by their operator. Its requests name the tool in the User-Agent.
+    language: "TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026"
+    capabilities: [reconnaissance, web testing, exploitation, open-source intelligence]
+    traces:
+      user_agents:
+        - "T3MP3ST/1.0"
+        - "Mozilla/5.0 (compatible; T3MP3ST-JS/1.0)"
+        - "Mozilla/5.0 (compatible; T3MP3ST-OSINT/1.0)"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"T3MP3ST" html.title.text:"Dashboard"', title_in: ["T3MP3ST - Command & Control Dashboard"]}
+
+  sapper-v2:
+    name: sapper-v2
+    summary: Contest kit that coordinates several coding assistants around a shared "engagement graph", with a web board that shows it.
+    repo: https://github.com/N1nEmAn/sapper-v2
+    details: >
+      sapper-v2 is a set of templates, scripts and a skill that make several sessions of a coding assistant work together on targets, using a shared graph of facts as working memory. Its author reports winning the qualifier of an automated-attack contest with it, eight hours unattended.
+
+      It carries no signature of its own on the target side. What this tracker sees is the board that displays the engagement graph: an exposed board shows an attack in progress or a past one.
+    language: "Shell, Python"
+    license: "MIT"
+    first_release: "2026"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      behaviour:
+        - "no signature of its own: default signatures of nuclei, nmap, sqlmap and others, from several sessions in parallel"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"sapper" html.title.text:"engagement graph"', title_in: ["sapper — engagement graph"]}
+
+  hermes-agent:
+    name: Hermes Agent
+    summary: General-purpose AI agent, not an attack tool, that attackers run as is and that several offensive agents are built on. Listed when its dashboard is reachable without a login.
+    repo: https://github.com/NousResearch/hermes-agent
+    related:
+      - {name: sepiol026-wq/Kestrel, url: "https://github.com/sepiol026-wq/Kestrel", kind: derivative, note: "renamed build aimed at intrusion work, same icon"}
+    default_port: 9119
+    details: >
+      Hermes Agent is a general-purpose agent with a persistent memory, skills it writes itself, a terminal, scheduled tasks, a messaging gateway and a web dashboard. It has widespread legitimate uses and no offensive capability of its own beyond optional security skills. It is tracked here because public vendor reports describe attackers running it unchanged as their console, with command approval switched off, a rewritten persona file and added skills, and because other tools of this tracker are built on it (Vulnerator AI among them).
+
+      A host listed here is an exposed agent, not an attack console. The dashboard binds to the loopback address by default and its help text recommends a tunnel; the hosts listed here serve the dashboard page itself to anyone, so their operator both opened the port and left the login page off. Dashboards that answer with the sign-in page are far more numerous and are not listed, nor is the third-party web interface that announces itself as HermesWebUI.
+    language: "Python, TypeScript"
+    license: "MIT"
+    capabilities: [general-purpose agent, terminal, scheduled tasks, messaging gateway]
+    traces:
+      user_agents:
+        - "HermesAgent/1.0"
+        - "Mozilla/5.0 (compatible; HermesAgent/1.0)"
+        - "Hermes-Watcher/1.0  (optional watcher scripts polling a page, a feed or a repository)"
+      outbound:
+        - "User-Agents built on the name towards the vendor or third-party services: HermesAgent-Relay/1.0, Hermes-RoomLink/1.0, hermes-agent/debug-share, hermes-update"
+      host:
+        - "directory ~/.hermes with SOUL.md, config.yaml and skills/"
+      other:
+        - "these markers point to Hermes, not to an attack"
+    indicators:
+      - {family: title, name: open_dashboard, query: 'html.title.text:"Hermes Agent - Dashboard"', title_in: ["Hermes Agent - Dashboard"]}
+
+  artex-cc:
+    name: ARTEX-CC
+    summary: "MCP server derived from ARTEX that gives a coding assistant the tools and the memory of a penetration test; it carries no model of its own."
+    repo: https://github.com/SREsAreHumanToo/ARTEX-CC
+    default_port: 9400
+    vendor_domains: [artex-cc.com]
+    details: >
+      ARTEX-CC exposes the data model of ARTEX (asset and exploration graph, findings, credentials, coverage, recorded traffic, report) as some 65 MCP tools. The reasoning comes from the client, typically a coding assistant used with its ordinary subscription: no API key, no agent loop in the tool. It reuses the recording proxy, the rate governor, the report generator and the database schema of ARTEX, not its agent engine.
+
+      What reaches a target: a small HTTP and TLS probe, replayed requests, and above all the shell commands the assistant asks the tool to run and keep as evidence. A documented hands-free mode re-runs the engagement on a timer, with several sessions sharing the work. Scope is checked by the tools that touch a target, but an engagement with no scope line allows every target.
+
+      Its MCP endpoint, web dashboard and API share port 9400, bound to the loopback address by default; off loopback they require a token and a password, but the dashboard still serves its page title and icon. It is tracked on that title, those icons and the name of its proxy certificate authority. No instance had been seen online when tracking started (27 November 2026, six days after its first release): an empty list here means none was found, not that none exists.
+    language: "Go, TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing, interception proxy, reporting]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (compatible; enricher/1.0)  (HTTP probe of its enrichment tools, one GET per service)"
+      behaviour:
+        - "default signatures of the scanners the assistant launches (nmap, nuclei, ffuf and others), then replayed requests with variations; possibly on a regular timer"
+      host:
+        - "binary artex-cc, PostgreSQL database ccartex, file .artex.json, directory ~/.artex/plugins; ports 9400 and 8788; local certificate authority named artex CA"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"ARTEX-CC"', title_in: ["ARTEX-CC"]}
+      - {family: favicon, name: icon_svg, query: 'favicon.data.md5:eddd4f1af798717d69460adc5084a8f9'}
+      - {family: favicon, name: icon_touch, query: 'favicon.data.md5:317c4c1d070cd9aa15ff7723fb7631eb'}
+      # Certificate authority of its recording proxy (cmd/artex-cc/cert.go): it signs the certificates
+      # the proxy presents. Seen only where an operator serves it or a certificate it signed.
+      - {family: cert, name: cert_ca_issuer, query: 'cert.issuer.cn:"artex CA"'}
+      - {family: cert, name: cert_ca_subject, query: 'cert.subject.cn:"artex CA"'}
+
+  pentestcode:
+    name: PentestCode
+    summary: "Hard fork of OpenCode with thirteen agents and a shared engagement state, aimed at internal networks and Active Directory."
+    repo: https://github.com/s0ld13rr/pentestcode
+    default_port: 4096
+    details: >
+      A lead agent splits the engagement and runs specialists in parallel: scanner, enumerator, identity, web, exploiter, post-exploitation. Its documented chain goes from a full port scan to AS-REP roasting, spraying each credential over SMB, WinRM, LDAP and RDP on every known host, then dumping SAM, LSA and DPAPI.
+
+      One mode bypasses the scope checks. It has no network signature towards its targets.
+
+      It is first a terminal tool. Its inherited local server (port 4096 when free) serves a web application titled "PentestCode"; its favicons are those of OpenCode and are not used here. It is tracked on that title alone, so a match is probable, never confirmed. No instance had been seen online when tracking started (27 November 2026): an empty list here means none was found, not that none exists.
+    language: "TypeScript"
+    license: "MIT"
+    first_release: "2026-07"
+    capabilities: [reconnaissance, exploitation, Active Directory, credential spraying, post-exploitation]
+    traces:
+      behaviour:
+        - "one account authenticating from one source to SMB, WinRM, LDAP and RDP on many hosts within minutes"
+      outbound:
+        - "User-Agent pentestcode/<version> towards model providers and web search"
+    indicators:
+      - {family: title, name: title, query: 'html.title.raw:"PentestCode"', title_in: ["PentestCode"]}
+
+  deepaudit:
+    name: DeepAudit
+    summary: "Multi-agent source code auditing platform that writes exploit scripts for its findings and runs them in a sandbox."
+    repo: https://github.com/lintsinghua/DeepAudit
+    default_port: 3000
+    details: >
+      DeepAudit audits source code, not live targets. An orchestrator hands a project (uploaded, or imported from GitHub, GitLab or Gitea) to a reconnaissance agent, an analysis agent and a verification agent; the last one writes a proof-of-concept script for each finding and runs it in a Docker sandbox, retrying until it works or is discarded. Its authors credit it with 49 CVE identifiers and 6 GitHub advisories in open-source projects.
+
+      It is listed here because it automates the path from a code base to a working exploit, and because its console is found online in numbers: a React page titled "DeepAudit" behind nginx on port 3000, with a FastAPI back end on port 8000. What an exposed console holds is the imported source code, the model API keys and the findings with their exploit scripts. It sends nothing of its own to third-party hosts beyond the repositories it clones and the model provider.
+
+      A host is confirmed when both the title and the icon of the project are seen. A match says that the console is exposed, not what it is used for.
+    language: "Python, TypeScript"
+    license: "AGPL-3.0"
+    capabilities: [source code audit, vulnerability research, exploit generation, sandboxed verification, reporting]
+    traces:
+      behaviour:
+        - "clones of the audited repositories from the host that runs it; no scanning of live targets"
+      host:
+        - "containers of the project behind nginx on port 3000 and FastAPI on port 8000, PostgreSQL and Redis beside them, a Docker sandbox for the proof-of-concept scripts"
+    indicators:
+      - {family: title, name: title, query: 'html.title.raw:"DeepAudit"', title_in: ["DeepAudit"]}
+      - {family: favicon, name: logo, query: 'favicon.data.md5:c0e1513d2d79dda98209cde3885b5f47'}
+
+  jiutouniao:
+    name: Jiutouniao
+    summary: "Chinese platform that runs a penetration test in eight phases, each driven by its own set of instructions, with human approval of risky actions."
+    repo: https://github.com/shihao101/jiutouniao
+    default_port: 8787
+    details: >
+      Jiutouniao (九头鸟) has a lead agent and eight phase agents: assets, reconnaissance, threat modelling, vulnerability discovery, exploitation, optional post-exploitation, wrap-up and report. It ships sqlmap and calls nuclei, nmap, ffuf, Metasploit, hydra and Impacket. Read-only actions run on their own; writing and exploiting need an approval in the console, and a production profile forbids implants and persistence. These controls are described by the author and were not verified in the code.
+
+      Its console listens on port 8787, published on every interface by default in the Docker setup, and an optional profile opens a public tunnel to it. It is tracked on its page title alone, so a match is probable, never confirmed. No instance had been seen online when tracking started (28 November 2026): an empty list here means none was found, not that none exists.
+    language: "Python, Go, Vue"
+    license: "MIT"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing, exploitation, post-exploitation, reporting]
+    traces:
+      user_agents:
+        - "jt-authz-diff/1.0, jt-authz-roles/1.0  (tools that replay one request under several roles)"
+        - "jt-field-exposure/1.0"
+      behaviour:
+        - "the same resources requested in a row by accounts of different roles from one address, then default signatures of the scanners it launches"
+      host:
+        - "Docker setup publishing port 8787; optional tunnel under trycloudflare.com"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"九头鸟（鬼車）"'}
+

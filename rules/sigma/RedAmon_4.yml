@@ -1,0 +1,21 @@
+title: RedAmon - LLM calls or version check from an internal host
+id: 8cf90d3b-61d6-5fc8-bffb-3c408eadc6cd
+status: experimental
+description: 'Internal host contacting the project site or checking the version of RedAmon on GitHub: an installed instance.'
+references:
+- https://www.offensive.agency/agent/redamon
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+logsource:
+  category: proxy
+detection:
+  selection_ver:
+    c-uri|contains: /samugit83/redamon/
+  selection_site:
+    cs-host|endswith: redamon.org
+  condition: 1 of selection_*
+falsepositives:
+- Browsing of the site or of the repository by a threat intelligence analyst (check the source host and the repetition)
+level: medium

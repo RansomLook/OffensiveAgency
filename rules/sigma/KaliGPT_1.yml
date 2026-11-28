@@ -1,0 +1,21 @@
+title: KaliGPT - Own User-Agents in web logs
+id: c4f18ce4-78d1-5f5f-bd07-28e19751d588
+status: experimental
+description: Requests carrying a User-Agent specific to KaliGPT.
+references:
+- https://www.offensive.agency/agent/kaligpt
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - HackerX WebRequestFramework/
+  condition: selection
+falsepositives:
+- Planned security audit using KaliGPT
+level: high

@@ -1,0 +1,26 @@
+title: RedAmon - Platform installed by an intruder (containers redamon-*)
+id: e5d39429-8d72-5e9f-b520-beb97c592db6
+status: experimental
+description: Containers of the RedAmon platform (agent, Kali sandbox, recon orchestrator) started on a Linux host, for example a compromised server used as a pivot.
+references:
+- https://www.offensive.agency/agent/redamon
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - redamon-kali
+    - redamon-agent
+    - redamon-recon-orchestrator
+    - redamon-docker-broker
+    - redamon.sh
+  condition: selection
+falsepositives:
+- None known on production servers
+level: high

@@ -1,0 +1,21 @@
+title: OpenHack - Tool run on a host
+id: fa33aceb-eb2e-5d03-ae47-4fc84b51ee72
+status: experimental
+description: OpenHack or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/openhack
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - openhack
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

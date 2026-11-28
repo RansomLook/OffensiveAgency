@@ -1,0 +1,22 @@
+title: VulnBot - Scan of every port at maximum rate
+name: vulnbot_fast_portscan
+id: 1ee39898-be81-5f04-97fd-434d763e5519
+status: experimental
+description: More than 1000 distinct ports touched in 30 seconds by one source. First block of a VulnBot campaign (example nmap -p- -T5 imposed by the prompt).
+references:
+- https://www.offensive.agency/agent/vulnbot
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.reconnaissance
+- attack.t1046
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection:
+    conn_state: S0
+  condition: selection
+falsepositives:
+- Internal vulnerability scanners, Internet research (Shodan, ONYPHE, Censys)
+level: informational

@@ -1,0 +1,21 @@
+title: AntiFox - Tool deployed by an intruder (automatic update)
+id: 83bc846f-d475-518e-9220-f53e769cfaac
+status: experimental
+description: AntiFox instance installed on a server of our network, querying the vendor repository to update itself.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-22
+tags:
+- attack.command-and-control
+logsource:
+  category: proxy
+detection:
+  selection_ua:
+    c-useragent: antifox-selfupdate
+  selection_uri:
+    c-uri|contains: /repos/AntiFox-AI/antifox/releases
+  condition: 1 of selection_*
+falsepositives:
+- None known
+level: high

@@ -1,0 +1,24 @@
+title: AIDA - Tooled reconnaissance in sequence on a web server
+id: 73382164-6004-5642-85ce-32f734240d95
+status: experimental
+description: One source uses WhatWeb, python-requests and a directory search tool on the same site. Not specific to AIDA. The rule records each request; the useful alert is the correlation, in the SIEM, of three or more of these User-Agents from one source address within 15 minutes.
+references:
+- https://www.offensive.agency/agent/aida
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - WhatWeb/
+    - python-requests/
+    - gobuster/
+    - Fuzz Faster U Fool
+  condition: selection
+falsepositives:
+- Authorised vulnerability scanners, monitoring, internal python-requests scripts
+level: low

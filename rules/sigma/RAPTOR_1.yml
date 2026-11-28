@@ -1,0 +1,20 @@
+title: RAPTOR - Web module in the logs
+id: 861a3291-d9c4-56f1-b61d-727ac0974516
+status: experimental
+description: Requests carrying the User-Agent of the web module of RAPTOR.
+references:
+- https://www.offensive.agency/agent/raptor
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: RAPTOR Security Scanner
+  condition: selection
+falsepositives:
+- Planned security audit using RAPTOR
+level: high

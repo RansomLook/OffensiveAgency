@@ -1,0 +1,20 @@
+title: CAI - Tool installed by an intruder (Continuous Ops or flows to the vendor)
+id: a29cd4cc-48d9-586c-9f76-88c6285e049e
+status: experimental
+description: CAI framework running on a compromised internal host, as an autonomous systemd loop or with its default telemetry and LLM gateway.
+references:
+- https://www.offensive.agency/agent/cai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.command-and-control
+logsource:
+  category: proxy
+detection:
+  selection_host:
+    cs-host|endswith: aliasrobotics.com
+  condition: selection_host
+falsepositives:
+- Browsing of the vendor site from a threat intelligence workstation (check the port and the URI)
+level: high

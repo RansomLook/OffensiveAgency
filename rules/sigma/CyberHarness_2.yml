@@ -1,0 +1,21 @@
+title: cyber-harness - Own User-Agents in web logs
+id: e32a8e41-9fde-5bef-8be8-417747cefe42
+status: experimental
+description: Requests carrying one of the two User-Agents specific to cyber-harness (Basic authentication probe, page reader).
+references:
+- https://www.offensive.agency/agent/cyber-harness
+author: RansomLook Team
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+  - cs-user-agent: cyber
+  - cs-user-agent|contains: chainreactors/cyber-harness
+  condition: selection
+falsepositives:
+- Planned security audit using the tool
+level: high

@@ -1,0 +1,22 @@
+title: RedAmon - Cache poisoning test (canary redamon-poc.invalid or parameter rdmncb)
+id: 2fc0f182-cb61-5bbf-9c24-326c84cef549
+status: experimental
+description: cache_scan module of RedAmon, which injects an unresolvable canary host and a cache-buster parameter specific to the tool.
+references:
+- https://www.offensive.agency/agent/redamon
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_uri:
+    cs-uri-query|contains: rdmncb=
+  selection_host:
+    cs-host|endswith: .redamon-poc.invalid
+  condition: 1 of selection_*
+falsepositives:
+- None known
+level: high

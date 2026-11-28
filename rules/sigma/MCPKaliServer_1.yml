@@ -1,0 +1,22 @@
+title: MCP Kali Server - Tool run on a host
+id: 129140d9-b9b4-546f-847a-3c54656fdc41
+status: experimental
+description: MCP Kali Server or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/mcp-kali-server
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - mcp-kali-server
+    - MCP-Kali-Server
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: medium

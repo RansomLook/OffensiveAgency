@@ -1,0 +1,21 @@
+title: numasec - Own User-Agents in web logs
+id: 644d57eb-665b-5b53-95cb-ef4793447b47
+status: experimental
+description: Requests carrying a User-Agent specific to numasec.
+references:
+- https://www.offensive.agency/agent/numasec
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - numasec-appsec-probe/
+  condition: selection
+falsepositives:
+- Planned security audit using numasec
+level: high

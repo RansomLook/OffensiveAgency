@@ -1,0 +1,21 @@
+title: Apex - Own User-Agents in web logs
+id: 680111d0-fd5e-54bb-a901-fa51b5771ccc
+status: experimental
+description: Requests carrying a User-Agent specific to Apex.
+references:
+- https://www.offensive.agency/agent/apex
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - pensar-apex
+  condition: selection
+falsepositives:
+- Planned security audit using Apex
+level: high

@@ -1,0 +1,21 @@
+title: sapper-v2 - Tool run on a host
+id: 75e519ef-41b5-596c-b8ef-1e4a5c9f6740
+status: experimental
+description: sapper-v2 or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/sapper-v2
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - sapper-v2
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

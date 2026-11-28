@@ -1,0 +1,339 @@
+# offensive.agency
+
+Tracker of offensive AI agents exposed on the Internet: web consoles and APIs of
+autonomous penetration testing frameworks that answer on public IPs.
+
+**Data by [ONYPHE](https://www.onyphe.io/).** Every record comes from ONYPHE
+`category:ctiscan` (IPs) and `category:ctiurl` (domain names) data. Special thanks to the ONYPHE team, partner of this tracker.
+
+## Features
+
+- Latest active hosts, with agent, port, hoster, country, first and last seen
+- One page per agent: population, daily curve, countries, hosters, ports, and the exact ONYPHE queries used
+- One page per IP with co-hosting: every other service seen on the same IP, C2 frameworks included
+- Domains serving an agent, including instances hidden behind a CDN (from ctiurl)
+- Network type of every IP (hosting, cloud provider, CDN front) with a warning for analysts who only see the IP in their logs
+- Clusters of hosts sharing a deployment detail (for example a modified build)
+- Relationship graph: agents, IPs, domains, ASNs, certificates and co-hosted C2 linked by typed, dated and sourced relations, explorable from any agent, host or cluster page
+- Statistics page, precomputed
+- Public exports: IP list, CSV, JSON
+- 100 % passive: the tracker reads ONYPHE data and never connects to a listed host
+
+## How a host is classified
+
+Fingerprints live in `agentlook/signatures/sigs.yaml`. Each one belongs to a family
+(page, favicon, certificate...). Two independent families on one IP make it
+**confirmed**, one makes it **probable**. The ONYPHE "Offensive Agent" device class
+confirms on its own. IPs tagged as honeypots, or answering on 150 ports or more, are dropped.
+
+# Install guide
+
+```bash
+poetry install
+cp config/generic.json.sample config/generic.json
+echo "AGENTLOOK_HOME=$(pwd)" > .env
+```
+
+Requirements: a `valkey-server` (or `redis-server`) binary, and the ONYPHE CLI configured with an API key (next section).
+
+## ONYPHE CLI
+
+The collector does not call the ONYPHE API itself: it runs the official `onyphe`
+command-line client ([github.com/onyphe/cli](https://github.com/onyphe/cli), written in Perl)
+and reads its exports. The website does not need it; only the host that runs
+`poetry run collect` does.
+
+1. Install the Perl modules the client needs (Debian / Ubuntu):
+
+```bash
+sudo apt-get install git perl cpanminus libmodule-build-perl libmojolicious-perl libtie-ixhash-perl \
+    liblwp-protocol-https-perl libjson-xs-perl libfile-slurp-perl libregexp-ipv6-perl \
+    libtext-csv-xs-perl libnet-ip-perl
+sudo cpanm -n Config::INI::Tiny Text::ParseWords Net::IPv4Addr Regexp::IPv4 Compress::Raw::Zlib
+```
+
+On another system, install all of them from CPAN:
+`Module::Build Mojolicious Config::INI::Tiny Tie::IxHash LWP::Protocol::https JSON::XS
+Text::ParseWords File::Slurp Net::IPv4Addr Regexp::IPv4 Regexp::IPv6 Text::CSV_XS Net::IP
+Compress::Raw::Zlib`.
+
+2. Build and install the client:
+
+```bash
+git clone --depth 1 https://github.com/onyphe/cli.git onyphe-cli
+cd onyphe-cli
+perl Build.PL && ./Build && ./Build test
+sudo ./Build install            # installs /usr/local/bin/onyphe
+onyphe -version
+```
+
+3. Give it your API key, in `~/.onyphe.ini` of the user that runs the collector:
+
+```ini
+api_endpoint = https://www.onyphe.io/api/v2
+api_key = <your ONYPHE API key>
+```
+
+```bash
+chmod 600 ~/.onyphe.ini
+```
+
+The key stays in that file. It is never written in `config/generic.json` nor in this repository.
+
+4. Check that the key can read the two categories the tracker uses:
+
+```bash
+onyphe -count -search 'category:ctiscan app.device:"offensive agent" -since:30d'
+onyphe -count -search 'category:ctiurl app.device:"offensive agent" -since:30d'
+```
+
+Each command must print a number. If the API answers `time range ... not allowed, maximum authorized is: 30d`,
+your licence caps the window: keep `"onyphe_window": "-since:30d"` (or less) in `config/generic.json`. The collector prefers the Export API (`onyphe -export`). When the licence does not include it
+(`API access denied`), it switches by itself to the Search API: one page of 10 000 results per
+query, and one query per day for the few fingerprints that exceed that ceiling.
+
+If the client is not on the `PATH` of the cron user, set its full path in
+`onyphe_bin` (`config/generic.json`).
+
+# Usage
+
+```bash
+poetry run start        # valkey cache, then the website under gunicorn
+poetry run collect      # one collection: fetch, classify, store, rebuild statistics
+poetry run stop
+```
+
+Replay or seed from an existing raw directory, without querying ONYPHE:
+
+```bash
+poetry run collect --raw data/raw/2026-11-21 --no-fetch
+```
+
+## Adding an agent
+
+Everything is in `agentlook/signatures/sigs.yaml`. Add one block under `tools:`; the key is the
+slug used in URLs and in the API.
+
+```yaml
+  myagent:
+    name: MyAgent
+    summary: One sentence shown at the top of the agent page.
+    repo: https://github.com/author/myagent
+    default_port: 8080
+    indicators:
+      - {family: title,   name: title, query: 'html.title.text:"MyAgent"'}
+      - {family: favicon, name: fav,   query: 'favicon.data.md5:<md5>'}
+      - {family: cert,    name: cert,  query: 'cert.subject.cn:"myagent.local"'}
+```
+
+- `family` groups indicators that are not independent (two page titles are one family).
+  Two families on one IP make it confirmed, one makes it probable.
+- `strong: [family]` confirms on its own; `weak: [family]` is dropped when alone.
+- A loose query needs a guard on the indicator: `title_in`, `title_re` or `port`.
+- `ctiurl: false` keeps an indicator out of ctiurl, where it would match pages that only mention the tool.
+- `onyphe_product` is the `component.product` value when ONYPHE already classes the tool as "Offensive Agent".
+
+Check each query first (`onyphe -count -search 'category:ctiscan <query> -since:30d'`), then run
+`poetry run collect` and restart the website: the YAML files are read once at start.
+A dedicated colour is optional, in `TOOL_COLORS` of `website/web/charts.py`; without it the agent is grey.
+
+### Describing an agent
+
+Optional keys of the same block, shown on the agent page and under `profile` in `/api/v1/agents/<slug>`.
+A missing key shows nothing.
+
+```yaml
+    details: >
+      What the tool does, how it is built, how autonomous it is.
+
+      A blank line starts a new paragraph.
+    language: Go
+    license: MIT
+    first_release: "2026-03"
+    capabilities: [reconnaissance, exploitation, reporting]
+    traces:                       # how a defender spots it in their own logs
+      user_agents: ["myagent/1.0"]
+      paths: ["/api/v1/health"]
+      headers: ["X-MyAgent: 1"]
+    references:
+      - {title: "Write-up", url: "https://example.org/analysis"}
+```
+
+`traces` accepts any key (`user_agents`, `markers`, `paths`, `headers`, `dns`, `ports`, `behaviour`, `other`, `host`, `outbound` have a label), each
+with a list of values. No collection is needed after such a change, only a restart of the website.
+
+### Agents that are not seen online
+
+`agentlook/signatures/catalog.yaml` lists agents that were reviewed but expose nothing a passive scan
+can recognise. A block there takes `name`, `summary`, `repo`, the description keys above and
+`exposure` (one sentence: why the agent is not tracked). It has no `indicators`. These agents get a
+page and appear under "Reviewed, not seen online" and in `/api/v1/agents` with `tracked: false`.
+To start tracking one, move its block under `tools:` in `sigs.yaml` and give it indicators.
+
+## Adding a cluster
+
+In `agentlook/signatures/clusters.yaml`:
+
+```yaml
+  my-cluster:
+    name: My Cluster
+    tool: artex                   # agent shown on the cluster page
+    repo: https://github.com/...  # optional
+    first_seen: "2026-11-23"
+    summary: >
+      What links these hosts and why that detail is reliable.
+    match:
+      - {title_contains: "Text of the page title"}
+      - {cert_cn: "example.com"}
+```
+
+Two rules exist: `title_contains` (case insensitive) and `cert_cn` (exact). One matching rule is
+enough. Rules are tested on every service of the IPs already tracked, so an IP that no indicator
+detects never joins a cluster. Recompute without querying ONYPHE with
+`poetry run collect --raw data/raw/<day> --no-fetch`, then restart the website.
+
+### A rebranded build inside a cluster
+
+A re-skin often changes the title and the favicon, so the original indicators miss it. Add its own
+indicators to the block of the original agent in `sigs.yaml` (see `fav_antifox` and `desc_antifox`
+under `artex`), then its `match` rule in the cluster. Hosts of any agent join a cluster when a rule
+matches; the `tool` key only says which agent the cluster page names.
+
+## Cron setup
+
+```
+30 4 * * *  cd /opt/offensive.agency && poetry run collect >> logs/collect.log 2>&1
+```
+
+Run it daily. ctiscan keeps about one month, so the history of this tracker
+exists only in its own Valkey store.
+
+## Storage
+
+Valkey over a unix socket (`cache/`), append-only file enabled.
+
+| DB | Name | Content |
+|---|---|---|
+| 0 | CONFIG | meta of the last collection |
+| 1 | TASKS | `running`, `shutdown` |
+| 2 | HOSTS | one hash per IP, indexes per agent, relations of the graph (`rel:<TYPE>`) |
+| 3 | SERVICES | co-hosting, services per IP |
+| 4 | CLUSTERS | cluster members |
+| 5 | STATS | per-day sets, precomputed summary |
+
+Back up `cache/appendonlydir/` and `cache/dump.rdb`: they hold the only copy of the history.
+
+## Site files for robots and reporters
+
+- `/robots.txt` points to `/sitemap.xml`, which lists the sections, one page per agent and one per cluster (host pages are left out).
+- `/.well-known/security.txt` (RFC 9116) is served only when `security_contact` is set in `config/generic.json`
+  to a `mailto:` or `https:` address; its expiry date is always 180 days ahead. Empty = 404.
+- Host lists are kept in memory by each worker until the collection stamp changes (the stamp is read every 60 seconds).
+
+## Web API
+
+| Path | Content |
+|---|---|
+| `/api/ips.txt` | one IP per line |
+| `/api/domains.txt` | one domain per line |
+| `/api/hosts.csv`, `/api/hosts.json` | host records |
+| `/api/host/<ip>` | one host with its services |
+| `/api/stats.json` | precomputed statistics |
+
+Parameters: `tool`, `scope=all`, `country`, `level`, `kind` (hosting, cloud, cdn), `domain=1`, `c2=1`, `multi=1`.
+
+## Relationship graph
+
+Page `/graph`, API under `/api/v1/graph` (documented on `/api`). The model is in `agentlook/graph.py`:
+
+- **Entities** have a stable identifier `type:value`: `agent:artex`, `ip:203.0.113.7`, `domain:example.org`, `asn:AS64500`,
+  `hoster:<name>`, `cert:<md5 fingerprint>`, `port:8787`, `service:<C2 framework>`, `cluster:<slug>`.
+- **Relations** are typed (`OBSERVED_ON_IP`, `SERVED_ON_IP`, `IN_ASN`, `OPERATED_BY`, `PRESENTS_CERT`, `EXPOSES_PORT`, `COHOSTS_C2`,
+  `IN_CLUSTER`, `VARIANT_OF`). Each one keeps its first and last day, its sources, a qualification (confirmed, probable,
+  correlation, unknown) and its evidence. Every type documents what it means and what it does not prove.
+- **History**: every collection merges its relations into `rel:<TYPE>`. A relation is never deleted; when it stops being
+  observed its last day stops moving. The days an agent was seen on an IP come from the per-day sets.
+- **Groupings** (`/api/v1/graph/clusters`): curated clusters, same certificate fingerprint, same set of agents on an address,
+  names and addresses linked together, same ASN. Each states its rule; none is an attribution.
+
+The graph is filled by `poetry run collect`. On a store that predates it, build it once from the stored records:
+
+```bash
+poetry run collect --seed-graph
+```
+
+Certificate fingerprints are kept from the first collection that runs with this version: certificate relations do not exist
+for earlier days. The website reads the whole graph once per collection and keeps it in memory in each worker.
+
+`/graph` is drawn with [Pivotick](https://github.com/Pivotick/Pivotick) (MIT), vendored as published in
+`website/web/static/vendor/pivotick/` with its version, checksums and upgrade notes. `static/js/graph-pivotick.js` is the
+glue: styles per entity type and per qualification, the side panels (properties, what a link does not prove, evidence
+fetched on demand) and the pivot "Observed relations", which asks for exact counts first, refuses above 200 results,
+and stages what it fetches for the analyst to choose. The library runs under the site's Content-Security-Policy as it is.
+
+`/graph/classic` keeps the earlier home-made view (`static/js/graph.js`) for what the library does not provide: the
+path search and the comparison of two dates. It has three modes, kept in the URL: **Graph** (a bounded cut, grown on demand by batches of related entities),
+**Path** (chains of observed relations between two entities) and **Compare** (the same cut at two dates). Clicking a link
+opens the full record of the relation: explanation, method, limits, the facts behind its strength and one observation per day.
+Views are saved in the browser and exchanged as files: the site has no accounts, so nothing is stored on the server.
+
+| Endpoint | Content |
+|---|---|
+| `/api/v1/graph` | bounded cut around `center`; `meta.complete`, `meta.counts`, and `available` / `shown` / `hidden` on every node |
+| `/api/v1/graph/relationships/<id>` | one relation: explanation, method, caveat, factors, observations |
+| `/api/v1/graph/entities/<id>/neighbors` | one batch of related entities (`batch`, `cursor`), with the exact total and what remains |
+| `/api/v1/graph/paths` | paths between `start` and `end`, bounded by `max_hops`, `max_paths` and a time budget |
+| `/api/v1/graph/diff` | relations and entities at `at_a` and `at_b`: `both`, `appeared`, `not_observed` |
+| `/api/v1/graph/export` | JSON, CSV or GraphML, each stating its schema version, parameters and complete or partial status |
+
+Design decisions, limits and the acceptance checklist are in [GRAPH.md](GRAPH.md).
+
+Tests (no server, no ONYPHE query):
+
+```bash
+AGENTLOOK_HOME=$(pwd) python3 tools/graph_test.py data/raw/<day>   # a real raw directory
+AGENTLOOK_HOME=$(pwd) python3 tools/graph_v2_test.py               # a controlled data set built by the test
+python3 tools/graph_pivotick_e2e.py http://127.0.0.1:5000          # browser test of /graph on a running instance (needs Playwright)
+python3 tools/graph_e2e.py http://127.0.0.1:5000                   # same for /graph/classic
+```
+
+# License
+
+AGPL-3.0-or-later.
+
+## Forks and continuations
+
+Each agent page lists the other repositories of the tool, under "Forks and continuations":
+
+- `repo` in `sigs.yaml` stays the original repository, even after it disappears; `repo_note` says what happened to it.
+- `related` in `sigs.yaml` is written by hand: continuations, derivatives and archives, with a kind and a short note.
+- `agentlook/signatures/forks.yaml` is generated: `poetry run python tools/update_forks.py` reads, for each tracked agent, the hundred most starred forks from the public GitHub API (one request per agent, 60 an hour without `GITHUB_TOKEN`). The page shows the forks pushed on a later day than they were made, or with five stars or more, and counts the others.
+
+A fork is a copy of the source: the page says so, and it never links a fork to a host.
+
+## External sources
+
+ONYPHE is the reference source. Other search engines can be added next to it, as many as you
+have accounts for: one module per engine in `agentlook/externals/`, with its queries in a YAML
+file of the same name. None is shipped with the project, because an account, its quota and
+the query syntax of an engine belong to whoever runs the instance.
+
+To add one:
+
+1. copy `agentlook/externals/sample.py.sample` to `agentlook/externals/<name>.py` and fill in
+   `search()` (and `quota_left()` if the engine has a quota);
+2. copy `sample.yaml.sample` to `<name>.yaml` and write one query per agent and per family, in
+   the syntax of that engine;
+3. give the account in `config/generic.json`:
+   `"externals": {"<name>": {"key": "...", "endpoint": "https://...", "min_quota": 10000}}`;
+4. run `poetry run collect --external`.
+
+Your copies are ignored by git. Every external source is queried one day at a time, only for the
+days no earlier run fetched, and a source that fails does not stop the others. On the site and
+in the API they all appear as "external source": a clue counts once per family, whichever
+engine saw it, and a host seen by an external source alone is never announced as coming from ONYPHE.
+
+## Detection rules
+
+`rules/` holds Suricata, Sigma and YARA rules for the tracked and reviewed agents, with what
+they are worth and how they were tested: see `rules/README.md`.

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Agents · offensive.agency{% endblock %}
+{% block content %}
+<h1>Tracked agents</h1>
+<p class="lede">{{ tools | length }} offensive AI agents are fingerprinted, listed by IPs seen in the last 7 days. The curve of each card is the number of IPs seen per day over the tracked period.</p>
+<div class="agents">
+  {% for slug in seen %}
+  {% set t = tools[slug] %}{% set st = s.tools[slug] %}
+  <a class="agent-card" href="{{ url_for('agent', slug=slug) }}" style="--c:{{ color(slug) }}">
+    <h3><i class="dot" style="background:{{ color(slug) }}"></i>{{ t.name }}</h3>
+    <p>{{ t.summary }}</p>
+    <div class="agent-big"><b>{{ st.active | default(0) | n }}</b><span>active IPs</span></div>
+    {{ spark(s.series[slug] if slug in s.series else [], color(slug)) }}
+    <div class="agent-meta">
+      <span><b>{{ st.confirmed | default(0) | n }}</b> confirmed</span>
+      <span><b>{{ st.new | default(0) | n }}</b> new</span>
+      <span><b>{{ st.total | default(0) | n }}</b> all time</span>
+      {% if t.default_port %}<span>port <b>{{ t.default_port }}</b></span>{% endif %}
+    </div>
+    {% if slug in widened %}<p class="agent-cov" title="{{ widened[slug].note }}">Fingerprint widened on {{ widened[slug].date }}: part of the new IPs were already online.</p>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% if quiet %}
+<h2 class="section" id="quiet">Tracked, none seen this week</h2>
+<p class="lede">{{ quiet | length }} agents have a fingerprint but no IP in the last 7 days. An empty list means none was found, not that none exists.</p>
+<div class="agents agents-compact">
+  {% for slug in quiet %}
+  {% set t = tools[slug] %}{% set st = s.tools[slug] if s and slug in s.tools else {} %}
+  <a class="agent-card agent-quiet" href="{{ url_for('agent', slug=slug) }}">
+    <h3><i class="dot"></i>{{ t.name }}</h3>
+    <p class="muted">{% if st.total %}{{ st.total | n }} IP{{ 's' if st.total != 1 }} in all history{% else %}never seen{% endif %}{% if t.default_port %} · port {{ t.default_port }}{% endif %}</p>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% if catalog %}
+<h2 class="section" id="reviewed">Reviewed, not seen online</h2>
+<p class="lede">{{ catalog | length }} more agents were reviewed from their source code. They expose nothing by default, or nothing a passive scan can tell apart, so the tracker lists no host for them. Their pages say how to recognise them in your own logs.</p>
+<div class="agents">
+  {% for slug, t in catalog.items() %}
+  <a class="agent-card agent-quiet" href="{{ url_for('agent', slug=slug) }}">
+    <h3><i class="dot"></i>{{ t.name }}</h3>
+    <p>{{ t.summary }}</p>
+    {% if t.exposure %}<p class="muted">{{ t.exposure }}</p>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+title: BugTraceAI - Tool installed by an intruder (version check, OAST)
+id: e6ac444b-d7cb-58a1-a19c-eaaad344fd21
+status: experimental
+description: 'An internal server contacts the GitHub repository of BugTraceAI with the User-Agent of the tool, or registers a session on the interactsh server oast.fun: a BugTraceAI instance installed by an intruder to pivot.'
+references:
+- https://www.offensive.agency/agent/bugtraceai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: proxy
+detection:
+  selection_ua:
+    c-useragent|startswith:
+    - BugTraceAI-CLI/
+    - BugTraceAI-WEB/
+  selection_repo:
+    c-uri|contains: /repos/BugTraceAI/
+  selection_oast:
+    c-uri|contains: oast.fun/register
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit (rule out with the calendar)
+level: high

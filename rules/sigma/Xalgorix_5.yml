@@ -1,0 +1,22 @@
+title: Xalgorix - Console listening on port 9137
+id: 649685be-90ed-5515-96bb-b651d9487a20
+status: experimental
+description: The Xalgorix binary accepts connections on port 9137 (console, API, WebSocket) on an internal server.
+references:
+- https://www.offensive.agency/agent/xalgorix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+logsource:
+  category: network_connection
+  product: linux
+detection:
+  selection:
+    Image|endswith: /xalgorix
+    Initiated: 'false'
+    DestinationPort: 9137
+  condition: selection
+falsepositives:
+- None known
+level: high

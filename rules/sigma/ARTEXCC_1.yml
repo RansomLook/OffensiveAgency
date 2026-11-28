@@ -1,0 +1,20 @@
+title: ARTEX-CC - Enrichment probe User-Agent in web logs
+id: 8ef8b2c4-e0bb-552b-8616-82a62e98167a
+status: experimental
+description: Requests carrying the hard-coded User-Agent of the HTTP enrichment probe of ARTEX-CC.
+references:
+- https://www.offensive.agency/agent/artex-cc
+author: RansomLook Team
+date: 2026-11-27
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: enricher/1.0
+  condition: selection
+falsepositives:
+- Another tool reusing the same string
+level: medium

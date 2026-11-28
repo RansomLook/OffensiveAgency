@@ -1,0 +1,31 @@
+title: Nebula - Processes and containers of the offensive workbench on a server
+id: 4f122fe9-2e09-5401-bc59-0ff889c98fd5
+status: experimental
+description: Nebula 3 (Core, managed browser, mitmdump proxy, egress firewall) started on a Linux host, for example a compromised server used as a pivot.
+references:
+- https://www.offensive.agency/agent/nebula
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_core:
+    CommandLine|contains:
+    - nebula-core serve
+    - nebula-core headless
+    - nebula-core ui
+    - nebula-browserd
+    - nebula-kali-headless
+    - /usr/local/bin/nebula-egress
+  selection_remote:
+    CommandLine|contains:
+    - --allow-unauthenticated-remote
+    - --allow-insecure-lan
+  condition: 1 of selection_*
+falsepositives:
+- None known on production servers
+level: high

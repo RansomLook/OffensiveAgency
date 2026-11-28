@@ -1,0 +1,27 @@
+title: HexStrike AI - Working files
+id: 86112535-58f9-5f42-86f8-53015c7d6d91
+status: experimental
+description: Files and directories created by the HexStrike AI server (log, files, Python environments, Metasploit resource, captures).
+references:
+- https://www.offensive.agency/agent/hexstrike
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_tmp:
+    TargetFilename|startswith:
+    - /tmp/hexstrike_files/
+    - /tmp/hexstrike_envs/
+    - /tmp/hexstrike_screenshot_
+  selection_msf:
+    TargetFilename: /tmp/mcp_msf_resource.rc
+  selection_log:
+    TargetFilename|endswith: /hexstrike.log
+  condition: 1 of selection_*
+falsepositives:
+- /tmp/mcp_msf_resource.rc is also used by MCP-Kali-Server (probably related), another offensive tool
+level: high

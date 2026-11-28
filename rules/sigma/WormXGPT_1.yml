@@ -1,0 +1,21 @@
+title: WormXGPT - Own User-Agents in web logs
+id: ec3325d8-1289-519c-bee9-bea357bbb355
+status: experimental
+description: Requests carrying a User-Agent specific to WormXGPT.
+references:
+- https://www.offensive.agency/agent/wormxgpt
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - WormGPT-
+  condition: selection
+falsepositives:
+- Planned security audit using WormXGPT
+level: high

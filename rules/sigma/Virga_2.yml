@@ -1,0 +1,20 @@
+title: Virga - Default truncated User-Agent of the implant going out
+id: 43f4d3e0-7784-5a00-8b57-70531fdd3309
+status: experimental
+description: Outbound requests whose User-Agent stops exactly after AppleWebKit/537.36, the default value of the Virga implant, shared with other tools.
+references:
+- https://www.offensive.agency/agent/virga
+author: RansomLook Team
+date: 2026-11-26
+tags:
+- attack.command-and-control
+- attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+  condition: selection
+falsepositives:
+- Misconfigured HTTP client
+level: medium

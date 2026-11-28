@@ -1,0 +1,23 @@
+title: Blitz Strike - Own User-Agents in web logs
+id: 43481dbd-9887-545d-a70a-d1fd861979c8
+status: experimental
+description: Requests carrying a User-Agent specific to Blitz Strike.
+references:
+- https://www.offensive.agency/agent/blitzstrike
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - BlitzStrike/
+    - '(blitzstrike '
+    - (recon-agent)
+  condition: selection
+falsepositives:
+- Planned security audit using Blitz Strike
+level: high

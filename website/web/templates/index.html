@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_hosts.html" import host_table, filters, pager with context %}
+{% block content %}
+{% if s %}
+<section class="hero">
+  <div>
+    <div class="eyebrow">Passive tracker · updated daily</div>
+    <div class="hero-title"><img class="hero-logo" src="{{ url_for('static', filename='img/logo.png') }}" width="150" height="150" alt="offensive.agency logo: a violet triceratops">
+      <h1>Offensive AI agents, <em>exposed on the Internet</em>.</h1></div>
+    <p>Autonomous penetration testing consoles that answer on a public address: which agent, where, since when, and what else runs on the same IP.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#hosts">Browse {{ s.active | n }} active hosts</a>
+      <a class="btn" href="{{ url_for('agents') }}">The {{ tools | length }} agents</a>
+      <a class="btn" href="{{ url_for('api_docs') }}">Free API</a>
+    </div>
+  </div>
+  <div class="card">
+    {% if s.active7 %}
+    <div class="card-head"><h2>Active hosts, 7-day window</h2><span>{{ s.days7 | length }} days</span></div>
+    {% if s.active7 != s.active7_onyphe %}
+    {{ lines(s.days7, {'all': s.active7, 'onyphe': s.active7_onyphe}, {'all': 'All sources', 'onyphe': 'Seen by ONYPHE'}, fill=true, height=230, accent='all') }}
+    {% else %}
+    {{ lines(s.days7, {'all': s.active7}, {'all': 'Active hosts'}, fill=true, height=230) }}
+    {% endif %}
+    <p class="muted">Distinct IPs seen during the seven days ending on each day. An IP is scanned about once a week, so a single day only shows the part visited that day. The day in progress is left out.</p>
+    {% else %}
+    <div class="card-head"><h2>Agent instances seen per day</h2><span>{{ s.days | length }} days</span></div>
+    {{ lines(s.days, {'all': sum_series(s.series)}, {'all': 'Instances seen'}, fill=true, height=230) }}
+    {% endif %}
+  </div>
+</section>
+<div class="tiles">
+  <div class="tile tile-hot"><span class="tile-num">{{ s.active | n }}</span><span class="tile-lbl">active IPs, last 7 days</span></div>
+  <div class="tile"><span class="tile-num">{{ s.new | n }}</span><span class="tile-lbl">first seen in the last 7 days</span></div>
+  <div class="tile"><span class="tile-num">{{ s.domains | n }}</span><span class="tile-lbl">domains serving an agent</span></div>
+  <div class="tile"><span class="tile-num">{{ s.multi | n }}</span><span class="tile-lbl">IPs running several agents</span></div>
+  <div class="tile tile-warn"><span class="tile-num">{{ s.with_c2 | n }}</span><span class="tile-lbl">IPs also running a C2</span></div>
+</div>
+<div class="card">
+  <div class="card-head"><h2>Active IPs by agent</h2><span>an IP running two agents counts twice</span></div>
+  {% set share = [] %}{% for slug, t in s.tools.items() %}{% set _ = share.append((slug, t.name, t.active, url_for('agent', slug=slug))) %}{% endfor %}
+  {{ mix(share | sort(attribute=2, reverse=true)) }}
+</div>
+{% if s.kinds.get('cdn', 0) %}
+<div class="note"><span><strong>{{ s.kinds.get('cdn', 0) }} listed IPs are shared CDN fronts</strong> and {{ s.domains_cdn }} domains sit behind a CDN. Such an IP alone in your logs proves nothing: match on the domain.</span></div>
+{% endif %}
+{% else %}
+<h1>Offensive AI agents exposed on the Internet</h1>
+{% endif %}
+<h2 class="section" id="hosts">Hosts, most recently seen first</h2>
+{{ filters(scope, total) }}
+{{ host_table(rows) }}
+{{ pager(page, pages) }}
+{% endblock %}

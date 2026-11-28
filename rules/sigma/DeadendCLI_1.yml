@@ -1,0 +1,22 @@
+title: Deadend CLI - Tool run on a host
+id: 19c9ec37-0c47-5acb-95f4-05f42c23092f
+status: experimental
+description: Deadend CLI or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/deadend-cli
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - deadend-cli
+    - deadend_cli
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

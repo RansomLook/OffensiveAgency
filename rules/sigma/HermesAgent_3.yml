@@ -1,0 +1,21 @@
+title: Hermes Agent - Watch script in web logs
+id: 08cab0a9-79f7-537a-98b1-2e7f28605ea8
+status: experimental
+description: Requests of the optional watch scripts of Hermes Agent on one of our pages.
+references:
+- https://www.offensive.agency/agent/hermes-agent
+author: RansomLook Team
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - Hermes-Watcher/
+  condition: selection
+falsepositives:
+- Legitimate monitoring of a public page by a third party
+level: low

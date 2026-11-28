@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}API · offensive.agency{% endblock %}
+{% block content %}
+<div class="detail-head">
+  <h1>API <span class="pill">v{{ api_version }}</span></h1>
+  <div class="actions"><a class="btn btn-sm" href="/api/v1/openapi.json">OpenAPI 3.1</a><a class="btn btn-sm" href="/api/v1/">Entry point</a></div>
+</div>
+<p class="lede">Everything this tracker knows, as JSON and as ready-to-use feeds. Free, read-only, no key, no registration. Data by <a href="https://www.onyphe.io/" rel="noopener">ONYPHE</a>.</p>
+
+<div class="grid-3">
+  <div class="card"><h2>Check your own logs</h2><p>Send up to {{ limits.indicators | n }} IPs, networks and domains in one call. You get back the ones that run an agent.</p>
+    <code class="query">curl -s {{ base }}/api/v1/lookup --data-binary @my_ips.txt</code></div>
+  <div class="card"><h2>Feed your tools</h2><p>Plain text, CSV, NDJSON, STIX 2.1, MISP and Suricata. Shared CDN fronts are left out of blocking feeds.</p>
+    <code class="query">curl -s {{ base }}/api/v1/feeds/ips.txt?level=confirmed</code></div>
+  <div class="card"><h2>Stay in sync</h2><p>Ask what appeared and what went away since a given day instead of downloading everything again.</p>
+    <code class="query">curl -s {{ base }}/api/v1/changes?since={{ s.active_since if s else '2026-11-20' }}</code></div>
+</div>
+
+<div class="card">
+  <h2>Conventions</h2>
+  <ul>
+    <li><strong>Envelope.</strong> JSON answers are <code>{"meta": {…}, "data": …}</code>. <code>meta.ref_day</code> is the last day of data, <code>meta.active_since</code> the first day of the active window.</li>
+    <li><strong>Active or all.</strong> By default an endpoint returns hosts seen in the last 7 days. Add <code>scope=all</code> for the whole history. The bulk lookup always searches the whole history.</li>
+    <li><strong>Pagination.</strong> <code>limit</code> (up to {{ limits.page | n }}) and <code>offset</code>. <code>meta.total</code> is the number of matching records, <code>meta.next</code> the URL of the next page.</li>
+    <li><strong>Lists.</strong> Parameters that take several values are comma separated: <code>country=US,DE</code>.</li>
+    <li><strong>Strict.</strong> An unknown parameter or value is refused with a 400, never ignored: a typo cannot silently return the whole list.</li>
+    <li><strong>Errors.</strong> <code>{"error": {"status": 400, "code": "bad_parameter", "message": "…"}}</code>.</li>
+    <li><strong>Caching.</strong> The data changes once a day. Every answer carries an <code>ETag</code>: send it back in <code>If-None-Match</code> and get a 304 when nothing changed.</li>
+    <li><strong>Browsers.</strong> Cross-origin requests are allowed (<code>Access-Control-Allow-Origin: *</code>).</li>
+    <li><strong>Fair use.</strong> No quota today. One full download a day is enough; use <code>/changes</code> in between.</li>
+    <li><strong>What a match means.</strong> A listed IP runs an exposed agent console. It says nothing about who runs it or why. Check <code>network.kind</code>: a <code>cdn</code> IP is shared with thousands of unrelated sites, match on the domain instead.</li>
+  </ul>
+</div>
+
+{% for tag, eps in groups.items() %}
+<h2 class="section" id="{{ tag | lower | replace(' ', '-') }}">{{ tag }}</h2>
+{% for e in eps %}
+<div class="card endpoint" id="{{ e.name }}">
+  <div class="ep-head">{% for m in e.methods %}<span class="method method-{{ m | lower }}">{{ m }}</span>{% endfor %}<code class="ep-path">/api/v1{{ e.path }}</code></div>
+  <p>{{ e.summary }}</p>
+  {% if e.description %}<p class="muted">{{ e.description }}</p>{% endif %}
+  {% if e.params %}
+  <details><summary>{{ e.params | length }} parameter{{ 's' if e.params | length > 1 }}</summary>
+  <table class="table params">
+    <tbody>{% for p in e.params %}<tr><td><code>{{ p }}</code></td><td class="muted nowrap">{{ params[p][0] }}</td><td>{{ params[p][1] }}</td><td class="mono-val muted">{{ params[p][2] }}</td></tr>{% endfor %}</tbody>
+  </table></details>
+  {% endif %}
+  <code class="query">curl -s "{{ base }}{{ e.example }}"</code>
+</div>
+{% endfor %}
+{% endfor %}
+
+<div class="card">
+  <h2>Earlier exports</h2>
+  <p class="muted">The first export URLs still work and will stay: <code>/api/ips.txt</code>, <code>/api/domains.txt</code>, <code>/api/hosts.csv</code>, <code>/api/hosts.json</code>, <code>/api/host/&lt;ip&gt;</code>, <code>/api/stats.json</code>. New integrations should use <code>/api/v1</code>.</p>
+</div>
+{% endblock %}

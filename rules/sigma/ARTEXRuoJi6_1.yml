@@ -1,0 +1,20 @@
+title: ARTEX (RuoJi6) - Update seen by the proxy
+id: bba7a270-9ffe-5a1e-98c0-91ff315bfc33
+status: experimental
+description: Internal host querying the releases of the RuoJi6/ARTEX repository.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-uri|contains: /repos/RuoJi6/ARTEX/releases
+  condition: selection
+falsepositives:
+- Security team studying the tool
+level: high

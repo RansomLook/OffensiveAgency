@@ -1,0 +1,23 @@
+title: AIDA - Platform files created on a host
+id: 6adc7967-93e4-5a51-9a82-a361369f6cc5
+status: experimental
+description: Creation of the AIDA configuration directory or of an engagement tree (loot, exploits) under ~/.aida.
+references:
+- https://www.offensive.agency/agent/aida
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.collection
+- attack.t1074.001
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains:
+    - /.aida/workspaces/
+    - /.aida/mcp-config.json
+    - /.aida/host-agent.token
+  condition: selection
+falsepositives:
+- Planned security audit using AIDA
+level: high

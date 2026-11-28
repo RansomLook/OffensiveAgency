@@ -1,0 +1,22 @@
+title: CyberStrike - Own markers in web logs (UA cyberstrike, method CSPROBE)
+id: 79d11d53-8b4b-530f-8d2d-1bdece811a08
+status: experimental
+description: Requests sent by the test modules of CyberStrike (webfetch replay with UA cyberstrike, verb test CSPROBE).
+references:
+- https://www.offensive.agency/agent/cyberstrike
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent: cyberstrike
+  selection_method:
+    cs-method: CSPROBE
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using CyberStrike (rule out with the audit calendar)
+level: high

@@ -1,0 +1,26 @@
+title: Strix - interactsh OAST callback resolved by an internal server
+id: 5592f501-79f2-521e-9fee-d77d049a5305
+status: experimental
+description: 'Resolution by an internal server of a subdomain of the public interactsh servers used by Strix (and by other tools): an out-of-band probe was executed.'
+references:
+- https://www.offensive.agency/agent/strix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.exfiltration
+- attack.t1048
+logsource:
+  category: dns
+detection:
+  selection:
+    query|endswith:
+    - .oast.pro
+    - .oast.live
+    - .oast.site
+    - .oast.online
+    - .oast.fun
+    - .oast.me
+  condition: selection
+falsepositives:
+- Planned audits and internal scanning tools using interactsh
+level: medium

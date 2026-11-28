@@ -1,0 +1,22 @@
+title: Shannon - Stealth browser with a frozen fingerprint (Chrome 124 X11)
+id: 62ad696d-22b9-5339-9405-e6c4fb0b0c7e
+status: experimental
+description: Exact User-Agent imposed by the "stealth" configuration of the Shannon browser (Chrome 124 on Linux X11, from April 2024), anachronistic in 2026. Signal to correlate with a curl or Python-urllib User-Agent on the same IP.
+references:
+- https://www.offensive.agency/agent/shannon
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.defense-evasion
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+  condition: selection
+falsepositives:
+- Linux users still on Chrome 124
+- Other automation tools copying this User-Agent
+level: low

@@ -1,0 +1,20 @@
+title: ARTEX - User-Agent of the spa-api-recon reconnaissance scripts
+id: 50bcea05-67ae-5a01-8dfb-967073855601
+status: experimental
+description: Detects the requests sent by the scripts of the api-recon skill of ARTEX (AI pentest agent).
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: spa-api-recon
+  condition: selection
+falsepositives:
+- Planned security audit using ARTEX (rule out with the audit calendar)
+level: high

@@ -1,0 +1,25 @@
+title: Agentic Bug Hunter - User-Agents of the scripts in web logs
+id: d3b40063-51d4-5182-ad98-13bb271afbc4
+status: experimental
+description: Requests carrying a User-Agent specific to the scripts of Agentic Bug Hunter.
+references:
+- https://www.offensive.agency/agent/agentic-bug-hunter
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.credential-access
+- attack.t1110.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - agentic-bug-hunter/
+    - Bug-Bounty-Research
+    - waf-response-analyzer/
+  condition: selection
+falsepositives:
+- Bug bounty hunters acting within a programme we opened
+level: high

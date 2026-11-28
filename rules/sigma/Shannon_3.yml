@@ -1,0 +1,23 @@
+title: Shannon - Download of the tool from a server
+id: 5a179054-0ef6-5c22-a358-8e7fa7161b4d
+status: experimental
+description: 'A server downloads the Docker image or the npm package of Shannon: possibly an intruder installing the tool to pivot.'
+references:
+- https://www.offensive.agency/agent/shannon
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-uri|contains:
+    - /keygraph/shannon/
+    - /@keygraph/shannon
+    - /@keygraph%2fshannon
+  condition: selection
+falsepositives:
+- Planned security audit (rule out with the calendar)
+level: medium

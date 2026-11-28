@@ -1,0 +1,29 @@
+title: Xalgorix - Tool installed by an intruder (characteristic outbound traffic)
+id: 324e49f2-60a5-510c-ad23-29eb2c220a39
+status: experimental
+description: An internal server checks the updates of Xalgorix with its User-Agent, or contacts the third-party services prescribed by its prompt (AgentMail disposable mailboxes, subdomain enumeration).
+references:
+- https://www.offensive.agency/agent/xalgorix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: proxy
+detection:
+  selection_ua:
+    c-useragent|startswith:
+    - xalgorix/
+    - xalgorix-origin-calibration/
+  selection_repo:
+    c-uri|contains: /repos/xalgorix/xalgorix/releases
+  selection_services:
+    cs-host:
+    - api.agentmail.to
+    - dns.bufferover.run
+    - subdomain-takeover.cybersploit.com
+  condition: 1 of selection_*
+falsepositives:
+- selection_services may match other tools or legitimate uses; qualify according to the role of the server
+level: high

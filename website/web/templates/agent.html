@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "_hosts.html" import host_table, filters, pager with context %}
+{% block title %}{{ tool.name }} · offensive.agency{% endblock %}
+{% block content %}
+{% set st = s.tools[slug] if s and tracked else {} %}
+<div class="detail-head">
+  <h1><i class="dot" style="background:{{ color(slug) }};width:14px;height:14px;border-radius:5px"></i>{{ tool.name }}{% if not tracked %} <span class="pill">not seen online</span>{% endif %}</h1>
+  <div class="actions">{% if tracked %}<a class="btn btn-sm" href="{{ url_for('graph_page', center='agent:' ~ slug) }}">Explore relations</a>{% endif %}
+  {% if tool.repo %}<a class="btn btn-sm" href="{{ tool.repo }}" rel="noopener nofollow">Source repository</a>{% endif %}</div>
+</div>
+<p class="lede">{{ tool.summary }}</p>
+{% if not tracked %}
+<div class="note"><span><strong>This agent is not tracked.</strong> {{ profile.exposure or 'It exposes nothing a passive scan can recognise.' }} The tracker therefore lists no host for it; this page describes it from its published source.</span></div>
+{% endif %}
+{% set variants = [] %}{% for k, c in clusters.items() if c.tool == slug %}{% set _ = variants.append((k, c.name)) %}{% endfor %}
+{% if profile or variants %}
+<div class="{{ 'grid-2' if profile.traces else '' }}">
+  <div class="card profile">
+    <h2>About {{ tool.name }}</h2>
+    {% for p in profile.details or [] %}<p>{{ p }}</p>{% endfor %}
+    <dl class="kv">
+      {% if profile.language %}<dt>Language</dt><dd>{{ profile.language }}</dd>{% endif %}
+      {% if profile.license %}<dt>License</dt><dd>{{ profile.license }}</dd>{% endif %}
+      {% if profile.first_release %}<dt>First release</dt><dd>{{ profile.first_release }}</dd>{% endif %}
+      {% if profile.capabilities %}<dt>Capabilities</dt><dd>{% for c in profile.capabilities %}<span class="pill">{{ c }}</span>{% endfor %}</dd>{% endif %}
+      {% if variants %}<dt>Clusters</dt><dd>{% for k, name in variants %}<a class="pill pill-cluster" href="{{ url_for('cluster', slug=k) }}">{{ name }}</a>{% endfor %}</dd>{% endif %}
+      {% if profile.references %}<dt>References</dt><dd>{% for r in profile.references %}<a href="{{ r.url }}" rel="noopener nofollow">{{ r.title }}</a>{{ ' · ' if not loop.last }}{% endfor %}</dd>{% endif %}
+    </dl>
+    {% if profile.coverage %}
+    <h3>Changes of coverage</h3>
+    <p class="muted">When a fingerprint is added, hosts that were already online enter the list as new. These dates explain such jumps.</p>
+    <ul class="cov-list">{% for c in profile.coverage | reverse %}<li><strong>{{ c.date }}</strong> — {{ c.note }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% set rp = profile.repositories %}
+    {% if rp %}
+    <h3>Forks and continuations</h3>
+    {% if rp.note %}<p class="muted">{{ rp.note }}</p>{% endif %}
+    {% for r in rp.related or [] %}<p><span class="pill">{{ r.kind }}</span><a href="{{ r.url }}" rel="noopener nofollow">{{ r.name }}</a>{% if r.note %} <span class="muted">{{ r.note }}</span>{% endif %}</p>{% endfor %}
+    {% if rp.forks %}
+    <details>
+      <summary>{{ rp.forks.updated | length }} forks updated since they were made, out of the {{ rp.forks.read }} most starred (GitHub, {{ rp.forks.checked }})</summary>
+      <p class="muted">A fork is a copy of the source code. It does not say that its owner runs the tool, and a fork kept in step with the original counts as updated.</p>
+      {% for r in rp.forks.updated %}<a class="pill" href="{{ r.url }}" rel="noopener nofollow">{{ r.repo }}{% if r.stars %} · {{ r.stars }}★{% endif %}</a>{% endfor %}
+    </details>
+    {% endif %}
+    {% endif %}
+  </div>
+  {% if profile.traces %}
+  <div class="card profile">
+    <h2>How to spot it in your own logs</h2>
+    <p class="muted">Read from the published source, not observed in an attack. Whoever runs the tool can change them, so a missing trace proves nothing.</p>
+    {% for k, values in profile.traces.items() %}
+    <h3>{{ trace_labels.get(k, k | replace('_', ' ') | capitalize) }}</h3>
+    {% for v in values %}<code class="query trace">{{ v }}</code>{% endfor %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% if s and tracked %}
+<div class="tiles">
+  <div class="tile tile-hot"><span class="tile-num">{{ st.active | n }}</span><span class="tile-lbl">active IPs (last 7 days)</span></div>
+  <div class="tile"><span class="tile-num">{{ st.confirmed | n }}</span><span class="tile-lbl">confirmed</span></div>
+  <div class="tile"><span class="tile-num">{{ st.new | n }}</span><span class="tile-lbl">first seen in the last 7 days</span></div>
+  <div class="tile"><span class="tile-num">{{ st.total | n }}</span><span class="tile-lbl">IPs in all history</span></div>
+  <div class="tile"><span class="tile-num">{{ tool.default_port }}</span><span class="tile-lbl">default port</span></div>
+</div>
+<div class="card">
+  <h2>IPs seen per day</h2>
+  {{ lines(s.days, {slug: s.series[slug]}, {slug: tool.name}, fill=true) }}
+</div>
+<div class="grid-3">
+  <div class="card"><h2>Countries</h2>{{ bars(st.countries) }}</div>
+  <div class="card"><h2>Hosters</h2>{{ bars(st.orgs) }}</div>
+  <div class="card"><h2>Ports</h2>{{ bars(st.ports) }}</div>
+</div>
+{% endif %}
+{% if tracked %}
+<div class="card">
+  <h2>How it is detected</h2>
+  <p class="muted">ONYPHE <code>category:ctiscan</code> queries. Indicators of the same family are not independent.
+  Two families on one IP make it confirmed, one makes it probable{% if tool.strong %}; the families
+  {{ tool.strong | join(', ') }} confirm on their own{% endif %}{% if tool.weak %}; the family {{ tool.weak | join(', ') }} alone is dropped{% endif %}.</p>
+  {% if tool.onyphe_product %}
+  <code class="query">{{ device_tag }} component.product:{{ tool.onyphe_product }}</code>
+  {% endif %}
+  {% for i in tool.indicators %}
+  <code class="query" title="family: {{ i.family }}">{{ i.query }}</code>
+  {% endfor %}
+</div>
+<h2 class="section">Hosts</h2>
+{{ filters(scope, total, slug) }}
+{{ host_table(rows) }}
+{{ pager(page, pages) }}
+{% endif %}
+{% endblock %}

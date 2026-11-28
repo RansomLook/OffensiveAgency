@@ -1,0 +1,20 @@
+title: ARTEX - Identification User-Agent ARTEX-Assessment
+id: b343d6f7-e215-5654-93de-bfa0ea56ffa1
+status: experimental
+description: Requests carrying the User-Agent that the BaaRai/ARTEX repository sets since November 2026 when the operator enabled it for a task. Its presence points to an up-to-date ARTEX; its absence proves nothing.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-27
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: ARTEX-Assessment/
+  condition: selection
+falsepositives:
+- Planned security audit using ARTEX (rule out with the audit calendar; the engagement reference is given in brackets)
+level: high

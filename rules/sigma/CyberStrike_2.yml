@@ -1,0 +1,22 @@
+title: CyberStrike - Access to an uploaded canary file (cs_*.php or cs_*.svg)
+id: a06038b6-5da7-575c-b024-216a3b951630
+status: experimental
+description: Call to a file dropped by the upload module of CyberStrike; a 200 response on a .php means possible server-side execution.
+references:
+- https://www.offensive.agency/agent/cyberstrike
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.initial-access
+- attack.t1190
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-stem|re: /cs_[A-Za-z0-9]+\.(php[0-9]?|phtml|phar|aspx?|jspx?|cgi|pl|sh|svg|html)$
+  condition: selection
+falsepositives:
+- Legitimate file whose name starts with cs_ (rare; check the creation date of the file)
+level: high

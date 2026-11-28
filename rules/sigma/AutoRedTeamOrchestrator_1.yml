@@ -1,0 +1,20 @@
+title: AutoRedTeam-Orchestrator - User-Agent AutoRedTeam in web logs
+id: 2c011485-d9ae-5ee4-a3b1-0751c77632d1
+status: experimental
+description: Requests carrying the default User-Agent of the HTTP client of AutoRedTeam-Orchestrator. The reconnaissance and exploitation modules of the tool use a browser User-Agent and are not covered.
+references:
+- https://www.offensive.agency/agent/autoredteam-orchestrator
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: AutoRedTeam/
+  condition: selection
+falsepositives:
+- Planned security audit using AutoRedTeam-Orchestrator (rule out with the audit calendar)
+level: high

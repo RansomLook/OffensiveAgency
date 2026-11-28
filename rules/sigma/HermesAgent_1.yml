@@ -1,0 +1,22 @@
+title: Hermes Agent - No-confirmation mode on a server
+id: abc56317-5e53-56e1-83c3-5a0600ebfde9
+status: experimental
+description: Hermes agent started without command approval on a server.
+references:
+- https://www.offensive.agency/agent/hermes-agent
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains|all:
+    - hermes
+    - --yolo
+  condition: selection
+falsepositives:
+- Developer workstation using the agent
+level: medium

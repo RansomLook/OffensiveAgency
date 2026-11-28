@@ -1,0 +1,22 @@
+title: AutoCVE - Tool run on a host
+id: 1ec0d094-2d72-5e1f-b9d1-7631c6c02e31
+status: experimental
+description: AutoCVE or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/autocve
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - AutoCVE
+    - autocve
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

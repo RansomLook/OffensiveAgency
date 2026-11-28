@@ -1,0 +1,30 @@
+{
+    "onyphe_bin": "onyphe",
+    "onyphe_window": "-since:30d",
+    "externals": {},
+    "mastodon_url": "",
+    "mastodon_token": "",
+    "mastodon_visibility": "public",
+    "mastodon_max_posts": 10,
+    "social_url": "https://social.circl.lu/@agentic_offensive",
+    "security_contact": "",
+    "website_listen_ip": "127.0.0.1",
+    "website_listen_port": 8000,
+    "loglevel": "INFO",
+    "siteurl": "https://offensive.agency",
+    "_notes": {
+        "onyphe_bin": "Path of the ONYPHE CLI. Its API key lives in the CLI own configuration (~/.onyphe.ini), never here.",
+        "onyphe_window": "Time window appended to every query. Use days: some licences refuse -since:1M and cap the range at 30d.",
+        "externals": "Other search engines, next to ONYPHE: one block per module of agentlook/externals, for example {\"myengine\": {\"key\": \"...\", \"endpoint\": \"https://...\", \"min_quota\": 10000}}. A source with no key is disabled. Set keys in generic.json only, never in this sample.",
+        "mastodon_url": "https URL of the Mastodon server, for example https://social.circl.lu.",
+        "mastodon_token": "Access token of the account (scope write:statuses). Empty = no announcement. Set it in generic.json only.",
+        "mastodon_visibility": "Visibility of the first post of a thread: public | unlisted | private. The following posts are unlisted.",
+        "mastodon_max_posts": "Posts sent by one collection at most. IPs beyond that are not announced.",
+        "social_url": "Profile shown in the footer, with rel=me so that Mastodon can verify the link. Empty = no link.",
+        "security_contact": "Contact published in /.well-known/security.txt: a mailto: or https: address. Empty = no security.txt (404).",
+        "website_listen_ip": "IP gunicorn binds to. Keep 127.0.0.1 behind a reverse proxy.",
+        "website_listen_port": "Port gunicorn binds to.",
+        "siteurl": "Public URL of the instance.",
+        "loglevel": "DEBUG | INFO | WARNING | ERROR (also AGENTLOOK_LOG_LEVEL env var)."
+    }
+}

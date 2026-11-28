@@ -1,0 +1,24 @@
+title: PentAGI - Tool installed on an internal host (telemetry and installer)
+id: 5ccb141a-57af-50b9-8da9-804e7a1a9695
+status: experimental
+description: 'Internal host contacting update.pentagi.com (telemetry every 3 hours, installer) or using the User-Agents of PentAGI: an intruder or an unauthorised install runs the platform from our network.'
+references:
+- https://www.offensive.agency/agent/pentagi
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection_host:
+    cs-host: update.pentagi.com
+  selection_ua:
+    c-useragent|startswith:
+    - PentAGI-Installer/
+    - PentAGI/
+  condition: 1 of selection_*
+falsepositives:
+- Browsing of the vendor site by an analyst (check the kind of host)
+level: high

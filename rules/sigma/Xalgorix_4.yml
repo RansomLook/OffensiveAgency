@@ -1,0 +1,28 @@
+title: Xalgorix - Binary or image started on a server
+id: 84f57b57-334c-5f59-94e0-213ec35fc2da
+status: experimental
+description: 'Execution of the xalgorix binary or of a container of its official images on an internal server: an intruder attacking from our network.'
+references:
+- https://www.offensive.agency/agent/xalgorix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_bin:
+    Image|endswith:
+    - /xalgorix
+    - /xalgorix-linux-amd64
+    - /xalgorix-linux-arm64
+  selection_docker:
+    CommandLine|contains:
+    - xalgord/xalgorix
+    - ghcr.io/xalgorix/xalgorix
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit (check with the server owner)
+level: high

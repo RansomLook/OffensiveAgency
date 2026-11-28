@@ -1,0 +1,20 @@
+title: Elenxa - User-Agent elenxa-enrich in web logs
+id: 7e37f106-a003-5640-864a-69de2b633f26
+status: experimental
+description: 'Enrichment probe of Elenxa, an ARTEX derivative: one request per discovered service. Does not mark the commands started by the agents.'
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: elenxa-enrich/
+  condition: selection
+falsepositives:
+- Planned security audit using Elenxa (rule out with the audit calendar)
+level: high

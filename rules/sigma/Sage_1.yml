@@ -1,0 +1,21 @@
+title: Sage (Mythic) - Tool run on a host
+id: a61313e5-4b6c-5a45-804f-22aa1b741e09
+status: experimental
+description: Sage (Mythic) or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/sage-mythic
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - MythicAgents/sage
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

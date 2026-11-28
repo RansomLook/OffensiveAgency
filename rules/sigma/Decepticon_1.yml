@@ -1,0 +1,23 @@
+title: Decepticon - Own User-Agents in web logs
+id: 2e61a3ad-a8b4-5429-8501-bc89aaf7e5ba
+status: experimental
+description: Requests carrying a User-Agent specific to Decepticon.
+references:
+- https://www.offensive.agency/agent/decepticon
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - Decepticon/1.0
+    - decepticon-roe/
+    - decepticon-http-sandbox/
+  condition: selection
+falsepositives:
+- Planned security audit using Decepticon
+level: high

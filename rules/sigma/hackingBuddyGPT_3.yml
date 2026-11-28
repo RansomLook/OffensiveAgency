@@ -1,0 +1,24 @@
+title: hackingBuddyGPT - Download and run of lse.sh with the arguments of the tool
+id: 8823822b-a4f5-5ada-a7bc-2cf5a3d55a2b
+status: experimental
+description: Fixed command line of the ExPrivEscLinuxLSE use case, which downloads linux-smart-enumeration from GitHub and runs it with precise arguments.
+references:
+- https://www.offensive.agency/agent/hackingbuddygpt
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.discovery
+- attack.t1082
+- attack.privilege-escalation
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_run:
+    CommandLine|contains: lse.sh -c -i -l 0
+  selection_dl:
+    CommandLine|contains: linux-smart-enumeration/releases/latest/download/lse.sh
+  condition: 1 of selection_*
+falsepositives:
+- Security audit or administrator using lse.sh (identical arguments unlikely)
+level: high

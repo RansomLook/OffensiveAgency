@@ -1,0 +1,20 @@
+title: Nebula - Tool installed on an internal host (public IP probe Nebula-Terminal)
+id: 36905ba7-ff39-5f55-a544-8b2160d3fc10
+status: experimental
+description: Kali container of Nebula querying api.ipify.org every 5 minutes to display its egress IP. On a server, an intruder installed the offensive workbench there.
+references:
+- https://www.offensive.agency/agent/nebula
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.discovery
+- attack.t1016
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent: Nebula-Terminal/1
+  condition: selection
+falsepositives:
+- None known
+level: high

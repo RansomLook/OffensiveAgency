@@ -1,0 +1,22 @@
+title: Pojun - Update or proxy installation seen at the outbound proxy
+id: 704338a1-d1c2-500e-8fb7-615fd3d6eac9
+status: experimental
+description: 'An internal server sends requests with the update User-Agents of Pojun: the attack platform runs on our side.'
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent|startswith:
+    - pojun-selfupdate
+    - pojun-mihomo-installer
+  condition: selection
+falsepositives:
+- Planned security audit using Pojun
+level: high

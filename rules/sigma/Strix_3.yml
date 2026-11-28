@@ -1,0 +1,26 @@
+title: Strix - Sandbox started on a server (intruder pivoting)
+id: 9cb03bd3-4ae8-541f-876f-89b16c95201b
+status: experimental
+description: The strix-sandbox image or the Caido proxy in guest mode, as Strix starts it, launched on an internal server.
+references:
+- https://www.offensive.agency/agent/strix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_image:
+    CommandLine|contains: usestrix/strix-sandbox
+  selection_caido:
+    CommandLine|contains|all:
+    - caido-cli
+    - --allow-guests
+    - --no-logging
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit (check with the server owner and the audit calendar)
+level: high

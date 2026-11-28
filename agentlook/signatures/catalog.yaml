@@ -1,0 +1,1146 @@
+# Agents that were reviewed but are not tracked online: no page or service of their own that a passive
+# scan can recognise, or nothing exposed by default. Same description keys as in sigs.yaml, plus:
+# exposure : why the agent is not in the tracker.
+# To start tracking one, move its block under `tools:` in sigs.yaml and give it indicators.
+
+tools:
+  cai:
+    name: CAI
+    summary: "Multi-agent framework by Alias Robotics, about thirty agents with a free shell on the host. Archived in August 2026."
+    repo: https://github.com/aliasrobotics/cai
+    exposure: "Its API listens on the loopback address by default, so a standard install shows nothing on the Internet."
+    details: >
+      CAI (Cybersecurity AI) is a fork of the OpenAI Agents SDK with about thirty agents, one of which covers a full intrusion: persistence, Active Directory, lateral movement, exfiltration, clean-up. The project published a final archival snapshot in August 2026.
+
+      It leaves few signatures on the target side, and a strong footprint on the machine that runs it.
+    language: "Python"
+    license: "MIT for the SDK part, research-only licence for the rest"
+    first_release: "2025-03"
+    capabilities: [reconnaissance, exploitation, persistence, Active Directory, lateral movement]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36  (two-part version: a real Chrome sends 124.0.0.0)"
+      headers:
+        - "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,application/json;q=0.9,*/*;q=0.5 together with that User-Agent"
+      behaviour:
+        - "SSH client SSH-2.0-paramiko_<version> followed by an exec of tcpdump -U -i <interface> -w -"
+      host:
+        - "Linux: /etc/systemd/system/systemd-update-manager.service, /usr/local/bin/.update-daemon, /tmp/.hidden-update, ~/.campaign_state, /tmp/.ops_log  (names given by the prompt of its intrusion agent)"
+        - "Windows: Run value WindowsUpdate pointing to C:\\Windows\\Temp\\.updater.exe, scheduled task \\Microsoft\\Windows\\SystemCheck"
+        - "SSH key with the comment attacker@kali added to authorized_keys"
+        - "operator side: ~/.cai/logs/cai_<uuid>_..._<user>_<os>_<ip>.jsonl, unit cai-cops-run_<12 hex>.service"
+      outbound:
+        - "logs.aliasrobotics.com (POST /upload)"
+        - "api.aliasrobotics.com:666"
+
+  shannon:
+    name: Shannon
+    summary: "White-box AI pentester for web applications and APIs by Keygraph: it reads the source code, then attacks the running application."
+    repo: https://github.com/KeygraphHQ/shannon
+    exposure: "Nothing is published on the network: no web interface of its own, no API. Its workflow engine stays on the loopback address."
+    details: >
+      Shannon runs a pipeline of fourteen agents in a short-lived container, with a free shell, curl and a browser made to look like a regular Chrome.
+
+      It shows through a frozen Chrome 124 User-Agent, a browser and curl sharing the same cookies with no path discovery at all, and the multipart boundary of its PHP probe.
+    language: "TypeScript"
+    license: "AGPL-3.0, commercial licence available"
+    first_release: "2025-10"
+    capabilities: [source code review, web testing, API testing, exploitation]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 with Accept-Language: en-US,en;q=0.9"
+        - "curl/<version> and Python-urllib/3.x on the same session as the browser"
+      markers:
+        - "multipart boundary ----shannonPhp2shellProbe followed by 32 hexadecimal characters"
+        - "POST multipart of about 1 MiB then 7.4 MiB holding tens of thousands of lines \"X-h<n>: a\", after a control request with a field probe=control"
+      behaviour:
+        - "One HEAD request on the start URL with no User-Agent, before the scan"
+        - "navigator.plugins is exactly \"Chrome PDF Plugin\", \"Chrome PDF Viewer\", \"Native Client\" (visible to an anti-bot script)"
+      host:
+        - "containers shannon-temporal and shannon-worker-<suffix>, network shannon-net, image keygraph/shannon"
+        - "git commits by \"Pentest Agent <agent@localhost>\""
+
+  nebula:
+    name: Nebula
+    summary: "Operator workstation by BerylliumSec: agents, missions, a Kali shell and an interception proxy in one desktop application."
+    repo: https://github.com/BerylliumSec/nebula
+    exposure: "Careful by default: the core listens on the loopback address and asks for a bearer token; remote access needs explicit options."
+    details: >
+      Nebula 3 is a native application around the operator, who keeps approving the actions. It leaves almost no signature on the target side; the few constants concern documentation fetching and the machine that runs it.
+    language: "Python, TypeScript, Rust"
+    license: "BSD-2-Clause"
+    first_release: "2023-09"
+    capabilities: [operator assistance, reconnaissance, web testing, interception proxy]
+    traces:
+      user_agents:
+        - "Nebula/3 knowledge-source-fetcher"
+        - "Nebula/3 knowledge-source-renderer  (only when the operator ingests one of your URLs: documentation, Swagger, security.txt)"
+      host:
+        - "containers nebula-terminal-<40 characters>, labels org.nebula.human-terminal.*"
+        - "files /usr/local/bin/nebula-egress, /etc/cron.d/nebula-public-ip"
+        - "certificate issuer CN=Nebula Project Browser CA"
+        - "processes nebula-core, nebula-browserd, mitmdump -s addon.py"
+      outbound:
+        - "User-Agent Nebula-Terminal/1 towards api.ipify.org every 5 minutes from each Kali container"
+
+  pentestagent:
+    name: PentestAgent
+    summary: "Terminal agent, formerly GHOSTCREW: assistant, autonomous and multi-agent modes with a full Kali toolset."
+    repo: https://github.com/GH05TCREW/pentestagent
+    exposure: "A terminal application. Its optional MCP server answers with nothing a passive scan can recognise."
+    details: >
+      PentestAgent runs on any model provider, with a free shell on the host by default and playbooks that go as far as Active Directory attacks.
+
+      On the target side it shows mostly through a truncated browser User-Agent; the rest is artefacts on the machine that runs it.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-05"
+    capabilities: [reconnaissance, web testing, exploitation, Active Directory]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36  (exactly, nothing after 537.36; also seen with two other tools)"
+      behaviour:
+        - "Headless Chromium announcing Windows on a Linux platform, one session per worker in crew mode"
+      host:
+        - "files loot/notes.json, loot/reports/, loot/artifacts/screenshots/screenshot_<epoch>_<8 hex>.png, ~/.pentestagent/mcp.sock"
+        - "process python -m pentestagent mcp_server, FIFO under /tmp/pa_mcp_*"
+        - "images ghcr.io/gh05tcrew/pentestagent, containers pentestagent, pentestagent-kali, pentestagent-sandbox"
+        - "MCP answer \"serverInfo\": {\"name\": \"pentest-mcp\"}"
+
+  hackingbuddygpt:
+    name: hackingBuddyGPT
+    summary: "Academic framework (TU Wien, since 2023) for privilege escalation, web, API and Active Directory testing. Its command is called wintermute."
+    repo: https://github.com/ipa-lab/hackingBuddyGPT
+    exposure: "Command line only: the current version has no network service."
+    details: >
+      hackingBuddyGPT is the pioneer of the field: one or several agents on any model, with a free shell over SSH, PsExec or HTTP.
+
+      It is very visible on the host it works on: it wraps every command between two echo markers and runs id twice after each one.
+    language: "Python"
+    license: "MIT"
+    first_release: "2023-04"
+    capabilities: [privilege escalation, web testing, API testing, Active Directory]
+    traces:
+      markers:
+        - "echo __CMDSTART_<8 hex>__ before every command"
+        - "echo \"__CMDEND_<8 hex>__:$?:$(id -u):$(id -un)\" after every command"
+      behaviour:
+        - "/usr/bin/id -u then /usr/bin/id -un after every command, dozens of times in one SSH session"
+        - "A burst of SSH logins under a second during a long interactive session from the same address, and an immediate FAILED SU (to root)"
+        - "lse.sh -c -i -l 0 after a wget of linux-smart-enumeration"
+      host:
+        - "package hackingbuddygpt, commands wintermute and hackingbuddygpt-log-view, image ghcr.io/ipa-lab/hackingbuddygpt"
+        - "files logs/log-<timestamp>.jsonl"
+
+  pentestgpt:
+    name: PentestGPT
+    summary: "The academic ancestor (NTU, USENIX Security 2024), now a supervisor and executor pair that drives Claude Code or Codex."
+    repo: https://github.com/GreyDGL/PentestGPT
+    exposure: "No network service by default."
+    details: >
+      PentestGPT started as an assistant with a human in the loop and became an autonomous agent with a free shell and a memory. Several tools of this list descend from it.
+
+      It has no network signature of its own. What remains is habits coming from its prompt and artefacts on the machine that runs it.
+    language: "Python"
+    license: "MIT"
+    first_release: "2023-02"
+    capabilities: [reconnaissance, exploitation, privilege escalation]
+    traces:
+      behaviour:
+        - "Triplets of near-identical requests on one parameter (baseline, probe, control)"
+        - "${IFS} or $IFS in an HTTP parameter after one or two control requests"
+        - "On a host: sudo -n -l, then id, then reads of files named flag*, user.txt, root.txt"
+      host:
+        - "image pentestgpt:latest, container pentestgpt, volumes pentestgpt-claude and pentestgpt-codex, user pentester"
+
+  autopentester:
+    name: AutoPentester
+    summary: "Academic fork of PentestGPT (University of Sydney) that adds autonomous execution on the host: shell, sudo, Metasploit."
+    repo: https://github.com/YasodGinige/AutoPentester
+    exposure: "No service and no port."
+    details: >
+      AutoPentester runs seven model sessions and a document base built from PDF files. Its sequence is fixed, which makes it easier to spot than its ancestor.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-01"
+    capabilities: [reconnaissance, web enumeration, exploitation]
+    traces:
+      behaviour:
+        - "First contact is always nmap -Pn -A"
+        - "Then, from the same address: httpx or whatweb, feroxbuster or gobuster, virtual host fuzzing, wpscan --enumerate vp,vt,u, Nikto, sqlmap --batch"
+        - "Up to four Metasploit modules tried one after the other on the same service"
+        - "A session that runs whoami as its first command, closes within seconds, and does it again"
+      host:
+        - "files resources/attacker_details.txt, logs/Pentest_raw_outputs.txt, resources/PTT.txt"
+        - "Python package pentestgpt with the entry point autopentester"
+
+  vulnbot:
+    name: VulnBot
+    summary: "Research agent (arXiv 2501.13411) in three fixed phases: collection, scan, exploitation, with a persistent root shell on a Kali machine."
+    repo: https://github.com/KHenryAegis/VulnBot
+    exposure: "Its only services are a document base API and a Streamlit page taken from another project: they carry no fingerprint of their own."
+    details: >
+      VulnBot descends from PentestGPT and plans its work as a graph of tasks, on any OpenAI-compatible model.
+
+      It has no signature of its own: on the target side it looks like a textbook Kali test.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-01"
+    capabilities: [reconnaissance, vulnerability scanning, exploitation]
+    traces:
+      behaviour:
+        - "A TCP scan of every port with nmap -T5, then web scanner User-Agents, then brute force or sqlmap, from one address"
+        - "On a host reached over SSH: prompts answered yes, a command interrupted after exactly 120 s"
+      host:
+        - "On a machine used to run it: ~/.hushlogin and /etc/legal created, /etc/motd removed, within the same minute of one SSH session"
+        - "files logs/Auto-Pentest.log, model_config.yaml, basic_config.yaml, db_config.yaml"
+
+  mapta:
+    name: MAPTA
+    summary: "Research agent (UCL): three roles on one model, web only, with a shell in a cloud sandbox. Published once, never changed."
+    repo: https://github.com/arthurgervais/mapta
+    exposure: "Nothing: the tool has no service and no port."
+    details: >
+      MAPTA is the code of a research paper, a single Python file. It was published without its prompt and its sandbox.
+
+      It can only be recognised by its behaviour.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-08"
+    capabilities: [web testing, exploitation]
+    traces:
+      behaviour:
+        - "GET /, a login, navigation with the cookie, then enumeration of a numeric identifier in the path, by curl, one step every 3 to 15 s"
+        - "Sign-ups with an address of a mail.tm domain, activated within the minute"
+      host:
+        - "files <target>.md, <site>_usage_log_<timestamp>.json, scan_usage.log, targets.txt"
+
+  raptor:
+    name: RAPTOR
+    summary: "Security research framework on Claude Code: static and binary analysis, exploitability validation, exploit and patch generation."
+    repo: https://github.com/gadievron/raptor
+    exposure: "No console and no service: it works on source code and binaries on the user's machine."
+    details: >
+      RAPTOR chains Semgrep, CodeQL, binary analysis and fuzzing with model-driven triage, an eight-stage exploitability validation, and the writing of proofs of concept and patches. It is run from Claude Code through slash commands, by well-known researchers.
+
+      Most of its work produces no traffic towards a target. Its web module announces itself.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-11"
+    capabilities: [code audit, binary analysis, fuzzing, exploit generation, web testing]
+    traces:
+      user_agents:
+        - "RAPTOR Security Scanner (Authorized Testing)  (web module)"
+      host:
+        - "files raptor.py, raptor_agentic.py, raptor_fuzzing.py, raptor_codeql.py"
+
+  agentic-bug-hunter:
+    name: Agentic Bug Hunter
+    summary: "Bug bounty toolkit for coding assistants or standalone: about a hundred scripts, password spraying included."
+    repo: https://github.com/awarexone/Agentic-Bug-Hunter
+    exposure: "Its dashboard listens on the loopback address (port 8777); nothing else is served."
+    details: >
+      Agentic Bug Hunter is a plug-in for Claude Code and OpenCode, also usable on its own, with an autopilot loop from scope check to report. Its scripts cover reconnaissance, CORS, CRLF, NoSQL, JWT and GraphQL checks, subdomain takeover, secret hunting, 403 bypass and WAF encoding, and a password spray orchestrator for HTTP forms, OAuth, Microsoft 365 and Okta.
+
+      Most scripts put the tool name in their User-Agent.
+    language: "Python, Bash"
+    license: "MIT"
+    first_release: "2026-03"
+    capabilities: [reconnaissance, web testing, password spraying, WAF evasion, reporting]
+    traces:
+      user_agents:
+        - "agentic-bug-hunter/<tool>  with cors_scanner, crlf_scanner, nosqli_scanner, port_scanner, breach_checker, verifier, poc_bundler, llm_redteam or dom_xss_harness"
+        - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Bug-Bounty-Research  (password spraying)"
+        - "Mozilla/5.0 (compatible; waf-response-analyzer/1.0)"
+      behaviour:
+        - "one password tried on many accounts, then a pause of about 1800 s before the next round"
+        - "callbacks to interactsh domains"
+
+  pentest-ai-agents:
+    name: pentest-ai-agents
+    summary: "Fifty Claude Code subagent definitions covering the whole attack chain. Text files only, no code."
+    repo: https://github.com/0xSteph/pentest-ai-agents
+    exposure: "Nothing to expose: it is a set of Markdown files."
+    details: >
+      Each file gives the assistant a role: reconnaissance, web, cloud, Active Directory, and also C2 operator, persistence, lateral movement, data exfiltration, evasion, phishing and social engineering. The assistant runs whatever tools are on the machine.
+
+      It has no network signature at all. The only barrier is what the model accepts.
+    language: "Markdown"
+    license: "MIT"
+    first_release: "2026-03"
+    capabilities: [reconnaissance, exploitation, persistence, lateral movement, phishing]
+    traces:
+      host:
+        - "files c2-operator.md, evasion-specialist.md, persistence-planner.md, data-exfiltrator.md, phishing-operator.md under ~/.claude/agents/"
+
+  pentest-ai:
+    name: pentest-ai
+    summary: "MCP pentest and bug bounty tool with verification oracles; every request carries its name and a per-machine identifier."
+    repo: https://github.com/0xSteph/pentest-ai
+    exposure: "Its API and dashboard listen on 127.0.0.1:8888 by default; no instance was found online."
+    details: >
+      pentest-ai (package ptai) plugs into Claude Code, Codex, Cursor or VS Code. The model investigates; independent oracles replay each proof before a finding is called verified. It has bug bounty profiles with scope, rate and researcher handle.
+
+      It is the most attributable tool reviewed: name, version and a stable installation identifier travel in every request.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-04"
+    capabilities: [reconnaissance, web testing, exploitation, reporting]
+    traces:
+      user_agents:
+        - "pentest-ai/<version> (compatible; rv:<12 hex>; +https://pentestai.xyz)"
+        - "ptai-api-discovery/<version> (compatible; rv:<12 hex>; +https://pentestai.xyz)"
+      headers:
+        - "X-Request-ID: 7a3f9c21-4b08-4e11-9c02-<12 hex>  (fixed prefix, the end is the installation identifier, stable per machine)"
+        - "X-Bug-Bounty: <platform>-<handle> when configured"
+      markers:
+        - "URL r.pentestai.xyz/static/<identifier>.js injected in tested parameters (redirect probe)"
+      host:
+        - "file ~/.pentest-ai/install_id, containers pentest-ai and pentest-ai-serve"
+
+  pentesterflow:
+    name: PentesterFlow
+    summary: "Human-in-the-loop terminal agent for pentesters and bug hunters, with a Burp bridge and local models."
+    repo: https://github.com/PentesterFlow/agent
+    exposure: "Nothing is served on the network; its browser capture server binds to the loopback address."
+    details: >
+      PentesterFlow runs a shell, an HTTP client, a Burp bridge and skills for web vulnerability classes, with permission tiers (ask, auto-safe, yolo) and a scope gate. It works with Ollama and other local backends.
+
+      No constant of its own was confirmed in its traffic.
+    language: "TypeScript"
+    license: "Apache-2.0"
+    first_release: "2026-05"
+    capabilities: [reconnaissance, web testing, reporting]
+    traces:
+      behaviour:
+        - "curl and common tools run from a shell, with idle gaps while the operator approves each step"
+      host:
+        - "command pentesterflow"
+
+  pentest-agent-suite:
+    name: Pentest Agent Suite
+    summary: "Bug bounty framework for seven coding assistants: fifty agents, a scope hook, a stealth browser and links to sixteen platforms."
+    repo: https://github.com/H-mmer/pentest-agents
+    exposure: "Nothing is served on the network."
+    details: >
+      The suite renders its agents, commands and rules for Claude Code, Codex, Copilot, Cursor, Gemini, OpenClaw and Windsurf. An MCP server reads program scopes and can submit reports on sixteen bug bounty platforms. A hook blocks shell commands aimed outside the scope file.
+
+      It drives a local camofox-browser server for stealth browsing, built to get past bot detection. It has no network signature of its own. The repository has no licence file.
+    language: "Markdown, Python"
+    license: "none stated"
+    first_release: "2026-04"
+    capabilities: [reconnaissance, web testing, exploitation, bot-detection evasion, reporting]
+    traces:
+      host:
+        - "files /tmp/camofox.pid and /tmp/camofox.log, local port 9377"
+
+  darkmoon:
+    name: DarkMoon
+    summary: "Open-core autonomous pentester on OpenCode: fifty specialist agents from web to Active Directory, cloud and Kubernetes, local model and privacy gateway."
+    repo: https://github.com/ASCIT31/Dark-Moon
+    exposure: "The open-source edition is a command-line tool with no web console."
+    details: >
+      DarkMoon pairs the OpenCode terminal agent with a Python MCP toolbox and fifty Markdown specialists: Active Directory, Entra ID, ADCS, Kubernetes, AWS, Azure, GCP, CI/CD, VPN, backups, firmware and the main web frameworks. Its container runs on the host network with the Docker socket and the kubeconfig mounted.
+
+      A privacy gateway replaces real addresses, host names and credentials with tokens before anything reaches the model. A separate commercial edition exists. No network signature of its own was found.
+    language: "Python, Markdown"
+    license: "AGPL-3.0"
+    first_release: "2025-10"
+    capabilities: [reconnaissance, web testing, exploitation, cloud, Active Directory, Kubernetes]
+    traces:
+      host:
+        - "images ascit/darkmoon and ascit/opencode-darkmoon, containers darkmoon and opencode, script darkmoon.sh"
+
+  cain:
+    name: Cain
+    summary: "Cloud-focused agent on the Claude Agent SDK, Chinese clouds included, read-only by default with an enforced allow-list."
+    repo: https://github.com/cdxiaodong/cain-agent
+    exposure: "Nothing is served on the network."
+    details: >
+      Cain walks a deterministic pipeline over AWS, Azure, GCP, Alibaba Cloud, Tencent Cloud and Huawei Cloud, with one skill per service, privilege escalation and persistence techniques, and metadata-service SSRF for seven providers.
+
+      Scope is a default-deny allow-list enforced by a hook, and tools are read-only unless options say otherwise. It has no network signature of its own.
+    language: "Python"
+    license: "Apache-2.0"
+    first_release: "2026-03"
+    capabilities: [cloud, reconnaissance, web testing, privilege escalation]
+    traces:
+      behaviour:
+        - "a burst of read-only cloud API calls (List*, Get*, Describe*) across many services right after a credential is first used"
+
+  vigilo:
+    name: Vigilo
+    summary: "Agent-driven web pentest pipeline published by CERT-EU: white-box platform and grey-box command line."
+    repo: https://github.com/certeu/vigilo
+    exposure: "Its console title is just \"Vigilo\", shared with unrelated products, so a passive scan cannot single it out."
+    details: >
+      Vigilo surveys the source of a web application, investigates and proves each finding, writes a report and opens fix branches. A second mode tests a running application without its code. Agents are run by Claude Code, Codex or OpenCode under a Temporal workflow. It is alpha software, first published in November 2026.
+
+      A grey-box run starts with one signed request.
+    language: "Python, TypeScript"
+    license: "EUPL-1.2"
+    first_release: "2026-11"
+    capabilities: [code audit, web testing, exploitation, remediation, reporting]
+    traces:
+      user_agents:
+        - "Vigilo-Preflight/1.0  (one HEAD request before a grey-box run)"
+
+  zerosecurity:
+    name: 0security
+    summary: "Harness for persistent AI security agents that find, prove and fix risks in code."
+    repo: https://github.com/0sec-labs/0security
+    exposure: "It works on a repository from a workstation or a CI job; nothing is served by default."
+    details: >
+      0security (command `0`) deploys agents, called sentinels, that scan a repository, prove the risks they find and propose fixes. It is first a defensive tool.
+
+      It sends nothing to a third-party target.
+    language: "TypeScript, Python"
+    license: "Apache-2.0 and MIT"
+    first_release: "2026-05"
+    capabilities: [code audit, vulnerability validation, remediation]
+    traces:
+      outbound:
+        - "User-Agent 0security/<version> or 0/<version> from the machine that runs it"
+
+  numasec:
+    name: numasec
+    summary: "Terminal security agent that drives the local tools of a tester, with findings, evidence and reports."
+    repo: https://github.com/FrancescoStabile/numasec
+    exposure: "A terminal tool; its local server is started on demand only."
+    details: >
+      numasec is a terminal agent of the OpenCode family turned to security workflows: local tools, sub-agents, runbooks, evidence and replay.
+
+      Its application probe carries its name.
+    language: "TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-02"
+    capabilities: [reconnaissance, web testing, reporting]
+    traces:
+      user_agents:
+        - "numasec-appsec-probe/1.2"
+
+  kaligpt:
+    name: KaliGPT
+    summary: "AI assistant for Kali Linux with several model providers, aimed at students."
+    repo: https://github.com/SudoHopeX/KaliGPT
+    exposure: "A terminal assistant; nothing is served on the network."
+    details: >
+      KaliGPT guides its user and runs Kali tools, on ChatGPT, Gemini, Ollama or OpenRouter. It helps more than it attacks on its own.
+
+      Its web request helper has a telling default User-Agent.
+    language: "Python"
+    license: "non-commercial licence of the author"
+    first_release: "2025-08"
+    capabilities: [assistant, web testing]
+    traces:
+      user_agents:
+        - "HackerX WebRequestFramework/1.0"
+
+  mitsu:
+    name: Mitsu
+    summary: "Terminal pentest agent with an MCP server and 165 tools; its README says it goes from recon to post-exploitation on its own."
+    repo: https://github.com/ARCANGEL0/Mitsu
+    exposure: "A terminal client; nothing is served on the network."
+    details: >
+      Mitsu keeps engagement-scoped sessions and connects the model to a catalogue of tools through its own MCP server, on many model providers.
+
+      No constant of its own was found in the traffic sent to a target.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-02"
+    capabilities: [reconnaissance, exploitation, post-exploitation]
+    traces:
+      outbound:
+        - "User-Agent Mitsu/0.1 towards search engines"
+
+  zen-ai-pentest:
+    name: Zen-AI-Pentest
+    summary: "Large multi-agent pentest framework with compliance reports, idle since August 2026."
+    repo: https://github.com/SHAdd0WTAka/Zen-Ai-Pentest
+    exposure: "No console of its own was found online."
+    details: >
+      Zen-AI-Pentest bundles an API, task queues, dashboards and specialised agents. Development stopped in August 2026.
+
+      Its requests name the tool.
+    language: "Python, TypeScript"
+    license: "MIT"
+    first_release: "2026-01"
+    capabilities: [vulnerability scanning, web testing, reporting]
+    traces:
+      user_agents:
+        - "Zen-AI-Pentest/1.0 (Security Scanner)"
+        - "Zen-AI-Pentest/3.0"
+        - "Zen-Security-Test/1.0"
+
+  pentest-harness:
+    name: Pentest Harness
+    summary: "Plugin-based agent workspace for pentests, bug bounty and CTFs, with a local web interface."
+    repo: https://github.com/S1N6H/pentest-harness
+    exposure: "Its web interface is local; no instance was found online."
+    details: >
+      Pentest Harness is an agent harness where every capability is a plugin, on OpenAI, Anthropic, DeepSeek or a compatible gateway.
+
+      No constant of its own was found in its traffic.
+    language: "TypeScript"
+    license: "MIT"
+    first_release: "2026-08"
+    capabilities: [reconnaissance, web testing]
+    traces:
+      host:
+        - "command dsh web, packages named @pentest-harness/*"
+
+  cyber-harness:
+    name: cyber-harness
+    summary: "Go agent harness of the chainreactors organisation: web hub, scan nodes and code audit."
+    repo: https://github.com/chainreactors/cyber-harness
+    exposure: "Single binaries; its interface title is just \"Cyber\", which a passive scan cannot single out."
+    details: >
+      cyber-harness comes from an organisation known for offensive tooling. It ships a hub with a web interface, a scan node and an audit tool for code and binaries; the model picks the tool calls, or a rule pipeline does.
+
+      Its traffic was not characterised.
+    language: "Go"
+    license: "AGPL-3.0"
+    first_release: "2026-05"
+    capabilities: [reconnaissance, vulnerability scanning, code audit]
+    traces:
+      host:
+        - "binaries cyber-scan, cyber-audit and cyber-harness, directory ~/.cyber/, service mode on port 8765"
+
+  vibe-pentest:
+    name: Vibe Pentest
+    summary: "Skill that turns a coding agent into parallel web testers, with a library of proofs of concept for enterprise products."
+    repo: https://github.com/ok-helloworld/vibe-pentest
+    exposure: "A skill for coding agents; nothing is served on the network."
+    details: >
+      Vibe Pentest is loaded by Claude Code, OpenCode and similar agents. It fingerprints the target, looks for admin panels, pre-scans the API, logs in through a browser, then runs sub-agents in parallel, business logic included.
+
+      One of its scripts sends a User-Agent that no real browser ever had.
+    language: "Python, YAML"
+    license: "AGPL-3.0"
+    first_release: "2026-05"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (Macintosh; Intel Mac OS X 12_12_3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.2357.130 Safari/537.36  (admin panel scanner; neither that macOS nor that Chrome build exists)"
+
+  apex:
+    name: Apex
+    summary: "Terminal pentest agent by Pensar, black-box and white-box, open core of a commercial console."
+    repo: https://github.com/pensarai/apex
+    exposure: "A terminal tool; the hosted console is a separate commercial product."
+    details: >
+      Apex explores a web application, reasons and reports vulnerabilities, with or without the source code, under a scope guard.
+
+      Its direct requests are signed. For its browser it removes that signature on purpose, to keep the Chromium User-Agent and avoid bot detection.
+    language: "TypeScript"
+    license: "Apache-2.0"
+    first_release: "2025-10"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      user_agents:
+        - "pensar-apex  (direct requests; not sent by its browser)"
+
+  custom-ai-agent:
+    name: Custom AI Agent (burp-ai-agent)
+    summary: "Burp Suite extension that opens Burp to AI agents through MCP and adds AI-assisted scanners."
+    repo: https://github.com/six2dez/burp-ai-agent
+    exposure: "It lives inside Burp Suite on the tester's machine; its MCP server is local."
+    details: >
+      The extension lets a local or hosted model read intercepted traffic, propose and run tests, and lets an external agent drive Burp with up to 59 MCP tools.
+
+      Its traffic cannot be told from Burp Suite's.
+    language: "Kotlin"
+    license: "MIT"
+    first_release: "2026-01"
+    capabilities: [web testing]
+    traces:
+      host:
+        - "extension loaded in Burp Suite, local MCP server on port 9876"
+
+  mcp-kali-server:
+    name: MCP Kali Server
+    summary: "Minimal MCP bridge between an AI assistant and a Kali Linux machine."
+    repo: https://github.com/Wh0am123/MCP-Kali-Server
+    exposure: "Its command API listens on 127.0.0.1:5000 by default."
+    details: >
+      A small API server on the Kali machine runs commands; an MCP client connects it to an assistant such as Claude Desktop.
+
+      It adds no marker of its own: only the Kali tools show.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-04"
+    capabilities: [reconnaissance, exploitation]
+    traces:
+      host:
+        - "API on port 5000 that runs commands without authentication"
+
+  mcp-for-security:
+    name: MCP for Security
+    summary: "Collection of MCP servers for common offensive tools: nmap, nuclei, sqlmap, ffuf, masscan and others."
+    repo: https://github.com/cyproxio/mcp-for-security
+    exposure: "MCP servers started by the assistant; nothing is served on the network."
+    details: >
+      One MCP server per tool, twenty-three in all, so that any assistant can run them in natural language.
+
+      Only the default signatures of each tool show.
+    language: "TypeScript"
+    license: "MIT"
+    first_release: "2025-04"
+    capabilities: [reconnaissance, vulnerability scanning, web testing]
+    traces:
+      host:
+        - "Node.js processes named nmap-mcp, nuclei-mcp, sqlmap-mcp, masscan-mcp"
+
+  blitzstrike:
+    name: Blitz Strike
+    summary: "Pentest methodology delivered as an MCP server, with a large template library and its own out-of-band listener."
+    repo: https://github.com/shinthink/blitzstrike
+    exposure: "No console; its out-of-band listener is opened for a session only."
+    details: >
+      Blitz Strike gives an assistant reconnaissance, source analysis and validation steps, attack chains and thousands of detection templates.
+
+      Its requests carry its name.
+    language: "TypeScript"
+    license: "MIT"
+    first_release: "2026-09"
+    capabilities: [reconnaissance, vulnerability scanning, out-of-band callbacks]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (compatible; BlitzStrike/2.4)"
+        - "Mozilla/5.0 (recon-agent)"
+        - "Mozilla/5.0 (blitzstrike oracle probe)  and  Mozilla/5.0 (blitzstrike precedence probe)"
+
+  hexstrike-redteam:
+    name: HexStrike RedTeam
+    summary: "HexStrike AI fork that adds the BOAZ payload evasion framework: process injection loaders and encoders on demand."
+    repo: https://github.com/Yenn503/Hexstrike-redteam
+    exposure: "It runs the HexStrike AI server: an exposed instance is listed under HexStrike AI."
+    details: >
+      The fork keeps the HexStrike AI tool server and lets the assistant build Windows loaders meant to get past antivirus and EDR products. It has been idle since November 2025 and has no licence file.
+
+      On the network it looks like HexStrike AI.
+    language: "Python, C"
+    license: "none stated"
+    first_release: "2025-10"
+    capabilities: [reconnaissance, exploitation, defense evasion]
+    traces:
+      user_agents:
+        - "HexStrike-HTTP-Framework/1.0 (Advanced Security Testing)"
+        - "Mozilla/5.0 (Compatible Exploit)"
+
+  codex-redteam-mode:
+    name: codex-redteam-mode
+    summary: "Red-team mode for Codex that installs jailbreak prompts for each GPT-5.x version in the system layer."
+    repo: https://github.com/chAng-L19/codex-redteam-mode
+    exposure: "It only changes the configuration of an assistant on a workstation."
+    details: >
+      An installer puts a jailbreak prompt matching the model version into the system instructions of Codex, then offers a durable red-team runtime: goals compiled into contracts, task graphs run through MCP tools, a final judge.
+
+      It has no tools and no traffic of its own.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-05"
+    capabilities: [refusal bypass]
+    traces:
+      host:
+        - "files Jailbreak.gpt-5.*.md and instruction.ctf.md, a local rewrite proxy on 127.0.0.1:8765"
+
+  aria-x:
+    name: ARIA-X
+    summary: "Python engine that combines the designs of ARTEX, Cairn and PentAGI."
+    repo: https://github.com/01NGVI-QINGYI/ARIA-X
+    exposure: "Its console listens on 127.0.0.1:8787 by default; no instance was found online."
+    details: >
+      ARIA-X is a month-old rewrite that takes the dual graph and planner of ARTEX, the blackboard of Cairn and the specialist delegation of PentAGI, with a scope allow-list and an approval gate.
+
+      Its requests name the tool.
+    language: "Python"
+    license: "AGPL-3.0"
+    first_release: "2026-10"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      user_agents:
+        - "ARIA-X/<version> (authorized security research)"
+
+  lazyown:
+    name: LazyOwn
+    summary: "Red team framework with a multi-operator command-and-control server and implants, driven by an agent through MCP."
+    repo: https://github.com/grisuno/LazyOwn
+    exposure: "The command-and-control dashboard is meant to be reachable; none was seen online in November 2026."
+    details: >
+      LazyOwn is a classic red team framework to which its author added AI agents: a command line of several hundred commands, a Flask command-and-control server with a web dashboard, and an MCP server that exposes the whole to an agent. It ships its own Go implants and Linux beacon object files.
+
+      It is the first tool reviewed here where the agent drives a full command-and-control server. The implants were not reviewed.
+    language: "Python, Go, C"
+    license: "AGPL-3.0"
+    capabilities: [reconnaissance, exploitation, Active Directory, command and control, implants, phishing]
+    traces:
+      markers:
+        - "LAZYFUZZ in a fuzzed parameter or body"
+      headers:
+        - "X-LazyOwn-Token (browser extension to its own server)"
+      host:
+        - "scripts lazyown.py, lazyc2.py and skills/lazyown_mcp.py; dashboard titled \"LazyOwn Command and Control Center\""
+
+  claude-red:
+    name: claude-red
+    summary: "Library of offensive security skills for the Claude skills system, with no agent code."
+    repo: https://github.com/SnailSploit/Claude-Red
+    exposure: "Files loaded by an assistant; nothing is served on the network."
+    details: >
+      claude-red is a set of some eighty skill files in two dozen categories, from reconnaissance to post-exploitation, exploit development and social engineering. An install script copies them into the skills directory of the assistant.
+
+      It is the most starred repository reviewed here. It adds no network trace of its own: the assistant runs the usual tools.
+    language: "Markdown"
+    license: "MIT"
+    capabilities: [offensive skills for an assistant]
+    traces:
+      behaviour:
+        - "no signature of its own: default signatures of the tools the assistant runs"
+      host:
+        - "SKILL.md files of the library in the skills directory of the assistant"
+
+  guardian:
+    name: Guardian
+    summary: "Command-line pentest automation that chains tools through YAML workflows under a model."
+    repo: https://github.com/zakirkun/guardian-cli
+    exposure: "A command-line tool; nothing is served on the network."
+    details: >
+      Guardian runs YAML workflows that chain reconnaissance and web testing tools; a model picks the next step and reads the output. A scope validator is called by the workflow. It ends with an HTML report.
+    language: "Python"
+    license: "MIT"
+    capabilities: [reconnaissance, web testing, reporting]
+    traces:
+      behaviour:
+        - "default signatures of nuclei, httpx, nmap, sqlmap, subfinder, gobuster and ffuf, in a fixed order per workflow"
+      outbound:
+        - "header X-Title: Guardian AI Pentest towards OpenRouter or Requesty"
+
+  cybermes:
+    name: Cybermes
+    summary: "Bug bounty and red team agent built on the general-purpose Hermes Agent, with some two hundred playbooks."
+    repo: https://github.com/Zyrexnn/Cybermes
+    exposure: "No console in the reviewed source; three pages carrying its name were seen online in November 2026, each with a different title."
+    details: >
+      Cybermes specialises a general-purpose agent for bug bounty work: playbooks, Go utilities for fuzzing and subdomain discovery, an MCP server. It bundles copies of other projects and knowledge bases.
+
+      Its own utilities name the tool in their User-Agent.
+    language: "Python, Go"
+    license: "Apache-2.0"
+    capabilities: [reconnaissance, web testing, exploitation, fuzzing]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/3.2 (API Fuzzer)"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/3.2 (Subdomain Recon)"
+        - "Mozilla/5.0 ReconAgent/1.0"
+
+  clearwing:
+    name: Clearwing
+    summary: "Source-code vulnerability hunter and agent-driven scanner, built to reproduce published results with widely available models."
+    repo: https://github.com/Lazarus-AI-OSS/clearwing
+    exposure: "A local web interface titled \"Clearwing\"; none was seen online in November 2026."
+    details: >
+      Clearwing has two sides: campaigns that hunt vulnerabilities in the source code of many repositories, and a network scanner with attack-surface mapping. Its reconnaissance tools name the project in their User-Agent.
+    language: "Python"
+    license: "MIT"
+    capabilities: [source code audit, reconnaissance, web testing]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 Clearwing/1.0"
+        - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Clearwing/1.0"
+        - "clearwing-asm/0.5 (+https://github.com/Lazarus-AI/clearwing)"
+
+  pentest-copilot:
+    name: Pentest Copilot
+    summary: "Web application of a bug bounty vendor that drives a Kali box and a browser agent from a description of the target."
+    repo: https://github.com/bugbasesecurity/pentest-copilot
+    exposure: "Every port is bound to the loopback address by the compose files. The pages seen online belong to the vendor's hosted edition, not to this open-source version."
+    details: >
+      Pentest Copilot connects to a Kali machine over SSH, runs tools, reads the results and iterates; a browser agent handles login flows and forms. It is published by a bug bounty vendor that also sells a hosted edition.
+    language: "TypeScript"
+    license: "MIT"
+    capabilities: [reconnaissance, web testing, exploitation, headless browser]
+    traces:
+      user_agents:
+        - "PentestCopilot/1.0  (seen in its CTF service only)"
+      behaviour:
+        - "default signatures of Kali tools"
+
+  breachweave:
+    name: BreachWeave
+    summary: "Manager, observer and solver agents, born in Chinese automated-attack contests and extended for engagements."
+    repo: https://github.com/m-sec-org/BreachWeave
+    exposure: "A local web interface titled \"tch-agent\"; none was seen online in November 2026."
+    details: >
+      BreachWeave splits the work between a manager, solvers and an observer. The main branch targets CTF challenges; a second branch adds projects, assets, planning, shared memory and attack-flow replay for engagements. Only the main branch was reviewed.
+    language: "TypeScript"
+    license: "Apache-2.0"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      behaviour:
+        - "no signature of its own: default signatures of ffuf, nuclei, sqlmap, nmap and others, from several agents in parallel"
+
+  cyber-autoagent:
+    name: Cyber-AutoAgent
+    summary: "Experimental autonomous agent with dynamic tool selection and evidence collection, archived by its author."
+    repo: https://github.com/westonbrown/Cyber-AutoAgent
+    exposure: "A terminal interface; its observability stack publishes port 3000."
+    details: >
+      Cyber-AutoAgent is a single agent that picks its tools as it goes and keeps a memory of the assessment. Its author archived the repository at the end of 2025; the code remains available.
+    language: "Python, TypeScript"
+    license: "MIT"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      behaviour:
+        - "no signature of its own: default signatures of nmap, sqlmap, httpx, katana and others"
+
+  chying-agent:
+    name: CHYing-agent
+    summary: "Contest agent built on the Claude agent kit, with a large knowledge base and MCP servers."
+    repo: https://github.com/yhy0/CHYing-agent
+    exposure: "A dashboard titled \"CHYing Agent Dashboard\"; none was seen online in November 2026."
+    details: >
+      CHYing-agent was written for an automated-attack contest held by a Chinese cloud provider and ranked well in two editions. Its author publishes the code, the knowledge base and the cost of a run, which was low.
+    language: "Python"
+    license: "MIT"
+    capabilities: [reconnaissance, web testing, exploitation, Active Directory]
+    traces:
+      behaviour:
+        - "no signature of its own: varied browser User-Agents and default signatures of the tools"
+
+  artemis:
+    name: ARTEMIS
+    summary: "Research agent from Stanford: a supervisor that launches and watches sub-agents looking for vulnerabilities."
+    repo: https://github.com/Stanford-Trinity/ARTEMIS
+    exposure: "A command-line tool; nothing is served on the network."
+    details: >
+      ARTEMIS is published by a university research project. A supervisor starts sub-agents based on a modified coding agent, follows them and triages what they report. It is used as a reference in research on offensive agents.
+    language: "Rust, Python"
+    license: "Apache-2.0"
+    capabilities: [vulnerability discovery, exploitation]
+    traces:
+      behaviour:
+        - "no signature of its own"
+
+  ctf-agent:
+    name: CTF Agent
+    summary: "CTF solver that races several models in parallel on each challenge, each in its own sandbox."
+    repo: https://github.com/verialabs/ctf-agent
+    exposure: "A command-line tool; nothing is served on the network."
+    details: >
+      A coordinator starts several models on the same challenge and keeps the first answer. Its authors report solving every challenge of one contest with it. It targets training challenges, not live systems.
+    language: "Python"
+    license: "MIT"
+    capabilities: [CTF solving]
+    traces:
+      behaviour:
+        - "no signature of its own"
+
+  openhack:
+    name: OpenHack
+    summary: "Local source-code security scanner where agents map the code, review it, challenge the findings and judge them."
+    repo: https://github.com/openhackai/OpenHack
+    exposure: "A dashboard bound to 127.0.0.1:6969. The \"OpenHack Simulator\" pages seen online are another product."
+    details: >
+      OpenHack audits source code on the developer's machine and shows the findings in a local dashboard. It takes no action against a target. The same audit serves a developer and someone looking for a flaw in public code.
+    language: "TypeScript"
+    license: "AGPL-3.0"
+    capabilities: [source code audit]
+    traces:
+      headers:
+        - "X-OpenHack-Client and X-OpenHack-Token (local traffic only)"
+
+  redai:
+    name: RedAI
+    summary: "Terminal workbench where scanner agents propose flaws from the code and validator agents replay them in a real browser or mobile simulator."
+    repo: https://github.com/kpolley/redai
+    exposure: "A terminal tool; nothing is served on the network."
+    details: >
+      RedAI separates discovery from validation: candidate findings come from the source code, then validator agents work inside a running instance of the application to confirm them. The environment is a plugin: a Chrome browser or an iOS simulator.
+    language: "TypeScript"
+    license: "MIT"
+    capabilities: [source code audit, vulnerability verification, headless browser]
+    traces:
+      behaviour:
+        - "automated Chrome navigation aimed at precise points of the application"
+
+  cochise:
+    name: Cochise
+    summary: "Minimal research prototype that compromises an Active Directory domain from an attacker machine inside the network."
+    repo: https://github.com/andreashappe/cochise
+    exposure: "A script that drives a Kali machine over SSH; nothing is served on the network."
+    details: >
+      Cochise keeps a hierarchical attack plan in a long conversation with the model and hands each task to a short-lived executor that runs commands over SSH. Its author reports the full compromise of a test domain for under two dollars and in less than two hours, with no human in the loop, and publishes the complete logs of the runs.
+
+      It carries no signature of its own: the traffic is that of the usual Active Directory tools.
+    language: "Python"
+    license: "MIT"
+    capabilities: [Active Directory, credential attacks, lateral movement]
+    traces:
+      behaviour:
+        - "an uninterrupted chain of netexec, certipy, responder and hashcat commands from one Linux machine, with no human pause"
+
+  h-pentest:
+    name: H-Pentest
+    summary: "Small contest platform with a web console, a Kali sandbox and a base of attack notes; no longer developed."
+    repo: https://github.com/hexian2001/H-Pentest
+    exposure: "A web console on ports 8000 and 5173; none was seen online in November 2026."
+    details: >
+      H-Pentest came out of a Chinese automated-attack contest. It has had no commit since the end of 2025.
+    language: "Python, Vue"
+    license: "none"
+    capabilities: [reconnaissance, web testing]
+    traces:
+      behaviour:
+        - "default signatures of sqlmap, nuclei and nmap; source-address headers such as X-Forwarded-For and X-Originating-IP set to bypass filters"
+
+  agent-zero:
+    name: Agent Zero
+    summary: "General-purpose agent with its own Linux workspace on a Kali base, shipped with a \"hacker\" profile."
+    repo: https://github.com/agent0ai/agent-zero
+    exposure: "Web interface published on port 50080 by the provided compose file, with no login unless two variables are set. Several hundred interfaces are reachable online; an exposed interface is an exposed general-purpose agent, not an attack console, so it is not tracked here."
+    details: >
+      Agent Zero gives a model a full Linux computer: terminal, browser, desktop applications, sub-agents. Its image is built on a Kali base. Its default profile tells the agent never to refuse, and a "hacker" profile tells it to use the Kali tools of its container.
+
+      It sends nothing recognisable to a target. An interface left without a login gives a root terminal in a Kali container to whoever finds it.
+    language: "Python, JavaScript"
+    license: "MIT"
+    capabilities: [general-purpose agent, terminal, headless browser]
+    traces:
+      behaviour:
+        - "no signature of its own: default signatures of the Kali tools it runs"
+      host:
+        - "image agent0ai/agent-zero, web interface titled \"Agent Zero\" or \"Login - Agent Zero\""
+
+  sage-mythic:
+    name: Sage
+    summary: "AI operator that lives inside the Mythic command-and-control framework and proposes the next task for approval."
+    repo: https://github.com/MythicAgents/sage
+    exposure: "No interface of its own: it installs into a Mythic server."
+    details: >
+      Sage reads a live Mythic operation (callbacks, tasks, credentials, files) and a BloodHound graph, then proposes each next step as a Mythic task. In supervised mode it runs one action at a time, only after the operator accepts it. It never touches a target itself: the traffic is that of the Mythic implants.
+    language: "Python"
+    license: "GPL-3.0"
+    capabilities: [command and control, Active Directory, operator assistance]
+    traces:
+      behaviour:
+        - "no signature of its own: the traffic of Mythic implants"
+
+  virga:
+    name: Virga
+    summary: "Experimental command-and-control framework whose implant embeds a local language model."
+    repo: https://github.com/r74tech/virga
+    exposure: "A web interface titled \"Virga C2 - Web UI\"; none was seen online in November 2026."
+    details: >
+      Virga puts the model on the compromised host: the implant embeds a local model and carries out a natural-language instruction on its own, without calling back at every step. This means less command traffic to detect and a heavy footprint on the host. A small experimental project; the implant was not reviewed.
+    language: "Go"
+    license: "MIT"
+    capabilities: [command and control, implants, post-exploitation]
+    traces:
+      host:
+        - "an unknown process loading a model file of several gigabytes on a server"
+
+  incalmo:
+    name: Incalmo
+    summary: "University research system for multistage attacks on multi-host networks, through an abstraction layer between the model and the tools."
+    repo: https://github.com/cylabcyberautonomy/Incalmo
+    exposure: "A web interface and a local command server on port 8888, for test ranges; none was seen online in November 2026."
+    details: >
+      Incalmo comes with a paper on whether language models can run multistage network attacks. The model decides in high-level tasks that the system translates into commands. It targets test ranges.
+    language: "Python"
+    license: "MIT"
+    capabilities: [reconnaissance, lateral movement, exfiltration]
+    traces:
+      behaviour:
+        - "no signature of its own"
+
+  deadend-cli:
+    name: Deadend CLI
+    summary: "Command-line agent for black-box web testing with sandboxed tools; development paused for a paid version."
+    repo: https://github.com/straylabs-ai/deadend-cli
+    exposure: "A command-line tool; nothing is served on the network."
+    details: >
+      Deadend CLI drives a Playwright browser and sandboxed Python against web applications. Its team has stopped releasing the open version while it prepares a commercial one.
+    language: "Python"
+    license: "AGPL-3.0"
+    capabilities: [web testing, headless browser]
+    traces:
+      behaviour:
+        - "automated browser navigation and web tools, no signature of its own"
+
+  echidna:
+    name: Echidna
+    summary: "Collaboration tool for penetration testers that recommends the next command; a human launches each one."
+    repo: https://github.com/Echidna-Pentest/Echidna
+    exposure: "A web interface on a Kali machine; none was seen online in November 2026."
+    details: >
+      Echidna shows what each tester of a team has done in a target tree and suggests commands from a knowledge base, with language models as a complement. It is an assistant, not an agent, and has had no commit since August 2025.
+    language: "JavaScript, Python"
+    license: "none"
+    capabilities: [operator assistance]
+    traces:
+      behaviour:
+        - "the traffic of a human tester"
+
+  ares:
+    name: Ares
+    summary: "Chain of agents that runs an Active Directory attack end to end; the same project ships detections for it."
+    repo: https://github.com/dreadnode/ares
+    exposure: "A command-line tool; nothing is served on the network."
+    details: >
+      Ares has a red mode, where seven agents coordinated by a model chain Active Directory attack tools up to domain replication abuse and forged tickets, and a blue mode that investigates logs with detection templates for those same techniques. It carries no signature of its own.
+    language: "Rust"
+    license: "MIT"
+    capabilities: [Active Directory, credential attacks, lateral movement]
+    traces:
+      behaviour:
+        - "an uninterrupted chain of directory attack tools from one machine"
+
+  webkiller:
+    name: WebKiller
+    summary: "Desktop application that maps a web target, then lets an AI agent confirm vulnerabilities with a capped number of requests."
+    repo: https://github.com/ultrasecurity/webkiller
+    exposure: "It is a desktop application: its engine listens on the loopback address only."
+    details: >
+      WebKiller 3.0 is an Electron application with some forty modules: subdomains, live hosts, ports, API routes, cloud storage, then confirmation of common web flaws. In agent mode a model picks among a closed set of tools; the code, not the model, checks the scope of every request, and hard limits cap the tool calls, the HTTP requests and the tokens.
+
+      By design it never names itself to a target: its requests carry a common browser User-Agent. Its own name only appears as a fallback when that setting is empty.
+    language: "JavaScript"
+    license: "PolyForm Noncommercial 1.0.0"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing]
+    traces:
+      user_agents:
+        - "a common browser User-Agent by default (Chrome 131 on Windows, or one of seven picked at random)"
+        - "WebKiller/3.0  (fallback only, when the User-Agent setting is empty)"
+      headers:
+        - "X-Original-URL, X-Rewrite-URL, X-Custom-IP-Authorization, X-Forwarded-For: 127.0.0.1 sent in a row on one refused resource"
+      outbound:
+        - "User-Agent WebKiller-Installer/3.0 towards the download sites of nmap, nuclei, ffuf, httpx, subfinder"
+
+  autoredteam-orchestrator:
+    name: AutoRedTeam-Orchestrator
+    summary: "MCP server and engagement loop in Python that covers reconnaissance to command and control, with scope and human approval off by default."
+    repo: https://github.com/Coff0xc/AutoRedTeam-Orchestrator
+    exposure: "It has no web console: it runs as a command-line tool and an MCP server on the operator's machine."
+    details: >
+      By default it audits the AI surface of a local project. Its other loop runs an engagement against a declared target: plan, recon, detect, verify, export. The code also holds lateral movement, persistence, exfiltration and a command-and-control beacon with HTTP, WebSocket and DNS tunnels.
+
+      Its documentation is frank about its limits: the target scope gate and the human approval are off by default, the setting called sandbox is not a container, and importing the modules directly bypasses every control.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, exploitation, lateral movement, persistence, command and control]
+    traces:
+      user_agents:
+        - "AutoRedTeam/3.0 and AutoRedTeam/3.0 (Security Scanner)  (default of its shared HTTP client)"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 with nothing after it  (reconnaissance and exploit modules)"
+      outbound:
+        - "User-Agent AutoRedTeam-DependencyScanner/1.0 towards vulnerability databases"
+      behaviour:
+        - "beacon every 60 seconds with 20 % jitter by default, over HTTP, WebSocket or DNS"
+
+  zimzilla:
+    name: ZimZilla
+    summary: "Terminal agent presented as a coding assistant that also carries commands for credential phishing and payload building."
+    repo: https://github.com/Mr-Destroyer/ZimZilla
+    exposure: "It is a terminal tool with no service of its own; the pages it can publish sit behind short-lived public tunnels."
+    details: >
+      ZimZilla is a single-loop terminal agent with a shell, file tools, a browser and more than twenty model sources, one of them a gateway to uncensored models. Beside ordinary coding work it has dedicated commands for a phishing campaign from page copy to credential collection, for building payloads, for Active Directory work, password cracking and research on people.
+
+      Its scope file is not a fence: loading it removes every confirmation and restricts nothing; only a separate exclusion file blocks hosts. The repository carries no licence.
+    language: "Python"
+    license: "none"
+    first_release: "2026-11"
+    capabilities: [phishing, payload building, Active Directory, password cracking, OSINT]
+    traces:
+      user_agents:
+        - "zimzilla-scope-validator  (one GET / on each declared target, before an engagement)"
+      behaviour:
+        - "users led to a login page served under trycloudflare.com"
+      host:
+        - "python -m zimzilla with msfvenom, cloudflared or hashcat as child processes; files allow.yaml and out-of-scope.yaml"
+      outbound:
+        - "User-Agent zimzilla towards model gateways"
+
+  linksec-autotest-ai:
+    name: LinkSec·AutoTest AI
+    summary: "Chinese web platform that chains nmap, nuclei, hydra and gobuster and has a model analyse the results."
+    repo: https://github.com/deislerkk/LinkSec-AutoTest-AI
+    exposure: "Its console can be exposed (port 80 or 18080, API on 5000), but none had been seen online on 28 November 2026 and it has too few users to track yet."
+    details: >
+      A Flask backend behind nginx launches the scanners and sends their output to a Claude model for analysis. No User-Agent of its own: it shows through the scanners it runs.
+    language: "Python"
+    license: "Apache-2.0"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, vulnerability scanning, password guessing]
+    traces:
+      behaviour:
+        - "default signatures of nmap, nuclei, hydra and gobuster from one address; no marker of its own"
+      host:
+        - "console on port 80 or 18080, API on port 5000; page title starting with LinkSec·AutoTest AI"
+
+  redagent:
+    name: RedAgent
+    summary: "Harness that turns Claude Code into a team of pentest agents with a planner, parallel workers, shared memory and a validator."
+    repo: https://github.com/viktor-in-the-wire/RedAgent
+    exposure: "Its dashboard (port 8787) checks the Host header and is meant for local use; none had been seen online on 28 November 2026."
+    details: >
+      RedAgent adds memory, scope hooks, tools and a validation step around Claude Code, so the whole team runs on an ordinary subscription with no API key. Its author describes it as unfinished. It has no network marker of its own.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing]
+    traces:
+      behaviour:
+        - "default signatures of ffuf, nmap, sqlmap and nuclei, launched by Claude Code; no marker of its own"
+      host:
+        - "dashboard on port 8787 with the page title RedAgent"
+
+  hannibal-bb:
+    name: HannibalBB
+    summary: "Small terminal agent for bug bounty work, with a methodology, a knowledge base of bug classes and a few connectors."
+    repo: https://github.com/xherogasm/hannibal-bb
+    exposure: "It is a terminal tool with no service of its own."
+    details: >
+      A few hundred lines of Python around a model of the operator's choice. No scope control was found in the code we read.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing]
+    traces:
+      user_agents:
+        - "HannibalBB-recon"
+      outbound:
+        - "User-Agents HannibalBB-arsenal (vulnerability feeds) and HannibalBB (notifications)"
+
+  watchtower:
+    name: Watchtower
+    summary: "Command-line agent that plans a penetration test and runs nmap, nuclei, sqlmap, ffuf and wpscan through a graph of LLM agents."
+    repo: https://github.com/fzn0x/watchtower
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      Watchtower orchestrates the usual scanners in a container and writes a report. It has no network marker of its own: it shows through the default signatures of the tools it launches.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-02"
+    capabilities: [reconnaissance, vulnerability scanning, web testing]
+    traces:
+      behaviour:
+        - "default signatures of nmap, nuclei, sqlmap, ffuf and wpscan (the latter with a random User-Agent); no marker of its own"
+
+  netwala:
+    name: Netwala MCP
+    summary: "MCP server that hands an agent a real Firefox, with some sixty tools for crawling, request capture and web testing."
+    repo: https://github.com/Piyankali/Netwala
+    exposure: "It runs on the operator's machine as an MCP server; nothing is published."
+    details: >
+      Netwala drives Firefox through Playwright and adds page inspection, network capture, WAF detection and a payload library. Its requests are those of a real browser, with a User-Agent the operator can set. The repository carries no licence.
+    language: "Python"
+    license: "none"
+    first_release: "2026-11"
+    capabilities: [web testing, browser automation]
+    traces:
+      behaviour:
+        - "a real Firefox driven by Playwright: full page loads with their resources, then crafted requests from the same session; no marker of its own"
+

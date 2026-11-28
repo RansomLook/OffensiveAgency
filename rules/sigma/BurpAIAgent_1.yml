@@ -1,0 +1,21 @@
+title: Custom AI Agent - Burp extension loaded
+id: 7117df76-a530-5432-ac7e-f989e041998f
+status: experimental
+description: File of the Custom AI Agent extension present on a workstation.
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: burp-ai-agent
+    TargetFilename|endswith: .jar
+  condition: selection
+falsepositives:
+- Internal penetration testers
+level: low

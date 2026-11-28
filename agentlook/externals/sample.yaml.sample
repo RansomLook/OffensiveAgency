@@ -1,0 +1,23 @@
+# Queries of one external source, in the syntax of that search engine.
+# Copy to <name>.yaml, next to <name>.py.
+#
+# One query per tool and per family. The families are the ones of signatures/sigs.yaml, so
+# that the same clue seen by ONYPHE and by this source never counts twice. Each returned row
+# usually costs quota: prefer one OR query per family to one query per indicator.
+#
+# family   : family of sigs.yaml this query stands for (title, favicon, cert, page, header ...)
+# query    : the query, without any date: the module adds the day
+# title_re : optional, keep a row only if its page title matches (same meaning as in sigs.yaml)
+#
+# The tool keys are the slugs of sigs.yaml. A tool that is not there is ignored.
+
+tools:
+  artex:
+  - family: title
+    query: title:"Autonomous Penetration Testing Console"
+  - family: favicon
+    query: favicon.md5:cd3ebd16437d6d3963592f7365dd3980
+  hexstrike:
+  - family: title
+    query: title:"HexStrike"
+    title_re: '(?i)hexstrike ai'

@@ -1,0 +1,21 @@
+title: RedAI - Tool run on a host
+id: 86801bfa-196c-59a1-8c60-66ce1aba3b5c
+status: experimental
+description: RedAI or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/redai
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - redai
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

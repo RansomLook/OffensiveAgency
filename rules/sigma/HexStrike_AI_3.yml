@@ -1,0 +1,23 @@
+title: HexStrike AI - Tool server started on a host
+id: 7da42da3-3613-5f84-9a49-eb7d48c4c1cf
+status: experimental
+description: Flask server or MCP client of HexStrike AI started. On one of our servers, points to an intruder who installed the tool there, which opens unauthenticated command execution on 0.0.0.0:8888.
+references:
+- https://www.offensive.agency/agent/hexstrike
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.execution
+- attack.t1059.006
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - hexstrike_server.py
+    - hexstrike_mcp.py
+  condition: selection
+falsepositives:
+- None known in production
+level: high

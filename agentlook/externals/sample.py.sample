@@ -1,0 +1,73 @@
+"""Template of an external source. Copy it to ``<name>.py`` (and ``sample.yaml.sample`` to
+``<name>.yaml``), then fill in the two functions for the search engine you have an account on.
+
+The file name is the name of the source: it is the key of its settings in config/generic.json
+
+    "externals": {"<name>": {"key": "...", "endpoint": "https://api.example.org", "min_quota": 1000}}
+
+and the suffix of the files it writes. Your copies are ignored by git (see .gitignore): an
+account, its quota and the query syntax of an engine are yours, not the project's.
+
+Rules of the house:
+- passive only: query the search engine, never a host it returned;
+- never log a URL or a header that carries the key;
+- raise ExternalError when the engine refuses a call, so the other sources go on.
+"""
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections.abc import Iterator
+from typing import Any
+
+from agentlook.external import ExternalError
+
+PAUSE = 1.0  # seconds between two calls
+
+
+def _get(cfg: dict[str, Any], path: str, **params: Any) -> dict[str, Any]:
+    endpoint = str(cfg.get("endpoint") or "").rstrip("/")
+    if not endpoint.startswith("https://"):
+        raise ExternalError("endpoint must be an https URL")
+    req = urllib.request.Request(f"{endpoint}{path}?{urllib.parse.urlencode(params)}",
+                                 headers={"Authorization": f"Bearer {cfg['key']}", "Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise ExternalError(f"HTTP {e.code}") from None
+    except (urllib.error.URLError, TimeoutError, ValueError) as e:
+        raise ExternalError(type(e).__name__) from None
+    time.sleep(PAUSE)
+    return data
+
+
+def quota_left(cfg: dict[str, Any]) -> int | None:
+    """Rows (or credits) left on the account, or None when the engine does not say.
+
+    The collection stops for this source when the number is under ``min_quota``.
+    Delete this function if your engine has no quota.
+    """
+    return int(_get(cfg, "/account").get("remaining", 0))
+
+
+def search(query: str, day: str, cfg: dict[str, Any]) -> Iterator[dict[str, Any]]:
+    """Yield every host that matched ``query`` on ``day`` (YYYY-MM-DD).
+
+    ``query`` comes from your YAML file, in the syntax of your engine. Restricting it to one
+    day is up to you, since each engine writes dates its own way. All keys but ``ip`` are optional.
+    """
+    page = 1
+    while True:
+        data = _get(cfg, "/search", q=f"({query}) AND seen:{day}", page=page)
+        hits = data.get("hits") or []
+        for h in hits:
+            yield {"ip": h["ip"], "port": h.get("port"), "tls": bool(h.get("tls")), "hostname": h.get("hostname"),
+                   "title": h.get("title"), "country": h.get("country"), "asn": h.get("asn"), "organization": h.get("org"),
+                   "cert_subject_cn": h.get("cert_subject_cn"), "cert_issuer_cn": h.get("cert_issuer_cn")}
+        if not hits or page >= int(data.get("pages") or 1):
+            break
+        page += 1

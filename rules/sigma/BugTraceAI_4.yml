@@ -1,0 +1,21 @@
+title: BugTraceAI - Proof file BT7331 dropped on a web server
+id: 7b193abc-7a75-50ae-840c-44b901c8b513
+status: experimental
+description: Creation of a file whose name starts with BT7331_ (PHP upload proof of BugTraceAI) in a web tree.
+references:
+- https://www.offensive.agency/agent/bugtraceai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|contains: /BT7331_
+  condition: selection
+falsepositives:
+- None known
+level: critical

@@ -1,0 +1,22 @@
+title: Cybermes - Own User-Agents in web logs
+id: 228a2103-04e0-5bb8-9935-737f8b5fe578
+status: experimental
+description: Requests carrying a User-Agent specific to Cybermes.
+references:
+- https://www.offensive.agency/agent/cybermes
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains:
+    - Cybermes/
+    - ReconAgent/1.0
+  condition: selection
+falsepositives:
+- Planned security audit using Cybermes
+level: high

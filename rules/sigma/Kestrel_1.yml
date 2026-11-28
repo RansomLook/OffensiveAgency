@@ -1,0 +1,20 @@
+title: KESTREL - User-Agent kestrel-enrich in web logs
+id: 523da202-a4bc-5bbb-8ec1-fe1ce5e05107
+status: experimental
+description: 'Enrichment probe of KESTREL, an ARTEX derivative that renames itself with one command: the name in the User-Agent follows the renaming.'
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: kestrel-enrich/
+  condition: selection
+falsepositives:
+- Planned security audit using KESTREL (rule out with the audit calendar)
+level: high

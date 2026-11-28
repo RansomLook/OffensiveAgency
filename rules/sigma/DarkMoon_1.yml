@@ -1,0 +1,26 @@
+title: DarkMoon - Images or launch script on a server
+id: 7fc852be-ca79-58da-a308-2af004dda76f
+status: experimental
+description: Docker images of DarkMoon or its script started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/darkmoon
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.resource-development
+- attack.t1588.002
+- attack.execution
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - ascit/darkmoon
+    - ascit/opencode-darkmoon
+    - darkmoon.sh
+  condition: selection
+falsepositives:
+- Planned security audit using DarkMoon
+level: high

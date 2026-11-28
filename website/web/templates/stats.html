@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Statistics · offensive.agency{% endblock %}
+{% block content %}
+<h1>Statistics</h1>
+{% if not s %}<p class="muted">No data yet.</p>{% else %}
+<p class="lede">Active window: {{ s.active_since }} to {{ s.ref_day }}. {{ s.active | n }} active IPs, {{ s.total | n }} in all history.</p>
+<div class="card">
+  <h2>IPs seen per day, per agent</h2>
+  {% set names = {} %}{% for slug, t in tools.items() %}{% set _ = names.update({slug: t.name}) %}{% endfor %}
+  {{ lines(s.days, s.series, names) }}
+  <p class="muted">An IP is scanned about once a week, so a daily point is a sample and not the whole population.</p>
+</div>
+<div class="grid-2">
+  <div class="card"><h2>Active IPs per agent</h2>
+    {% set rows = [] %}{% set cols = {} %}{% for slug, t in s.tools.items() %}{% if t.active %}{% set _ = rows.append((t.name, t.active)) %}{% set _ = cols.update({t.name: color(slug)}) %}{% endif %}{% endfor %}
+    {{ bars(rows | sort(attribute=1, reverse=true), cols) }}</div>
+  <div class="card"><h2>Agents sharing an IP</h2>{{ bars(s.pairs) }}</div>
+  <div class="card"><h2>Network type of active IPs</h2>
+    {% set rows = [] %}{% for k, n in s.kinds.items() %}{% set _ = rows.append((kinds[k].label, n)) %}{% endfor %}
+    {{ bars(rows | sort(attribute=1, reverse=true)) }}
+    <p class="muted">{{ s.domains }} domains, {{ s.domains_cdn }} behind a CDN.</p></div>
+  <div class="card"><h2>Countries</h2>{{ bars(s.countries) }}</div>
+  <div class="card"><h2>Hosters</h2>{{ bars(s.orgs) }}</div>
+  <div class="card"><h2>C2 frameworks on the same IP</h2>{{ bars(s.c2) }}</div>
+  <div class="card"><h2>Clusters</h2>
+    {% set rows = [] %}{% for slug, n in s.clusters.items() %}{% set _ = rows.append((clusters[slug].name, n)) %}{% endfor %}
+    {{ bars(rows) }}</div>
+</div>
+{% endif %}
+{% endblock %}

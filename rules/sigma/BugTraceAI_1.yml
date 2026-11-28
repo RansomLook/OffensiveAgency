@@ -1,0 +1,20 @@
+title: BugTraceAI - User-Agent named after the tool
+id: 868a1e45-ffa4-51da-9a1d-b15f2d879480
+status: experimental
+description: Detects the requests sent by the components of BugTraceAI (XSS fuzzer, nuclei in authenticated scan, BugTraceAI-API, web browsing of the chat), which announce the project name in their User-Agent.
+references:
+- https://www.offensive.agency/agent/bugtraceai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: bugtraceai
+  condition: selection
+falsepositives:
+- Planned security audit using BugTraceAI (rule out with the audit calendar)
+level: high

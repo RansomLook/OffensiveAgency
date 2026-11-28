@@ -1,0 +1,20 @@
+title: AntiFox - User-Agent antifox/1.0 of the page reader
+id: 0282865d-a5e2-5919-af1c-279e4e271972
+status: experimental
+description: Requests carrying the User-Agent that the page reader of AntiFox sets since 2026-11-23 (it was norma/0.4 before, as in ARTEX and its other derivatives). Marks the reading of pages by the agent, not its scanners.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: antifox/1.0
+  condition: selection
+falsepositives:
+- Planned security audit using AntiFox (rule out with the audit calendar)
+level: high

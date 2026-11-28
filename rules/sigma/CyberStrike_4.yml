@@ -1,0 +1,22 @@
+title: CyberStrike - Tool installed on an internal host (flows to the vendor)
+id: 4a3fe0fc-a4ab-5ed9-b815-1b491f82bf22
+status: experimental
+description: Internal host installing, updating or running CyberStrike (vendor domains, User-Agent of the tool).
+references:
+- https://www.offensive.agency/agent/cyberstrike
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: proxy
+detection:
+  selection_host:
+    cs-host|endswith: cyberstrike.io
+  selection_ua:
+    c-useragent|startswith: cyberstrike/
+  condition: 1 of selection_*
+falsepositives:
+- Browsing of the site or of the documentation by a threat intelligence analyst (check the source host)
+level: medium

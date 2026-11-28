@@ -1,0 +1,21 @@
+title: REDCELL - Platform images run on a server
+id: 5b900a93-ddfb-5e43-857a-c0c0d0e338b5
+status: experimental
+description: Docker images of REDCELL started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/redcell
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains: ghcr.io/martian56/redcell-
+  condition: selection
+falsepositives:
+- Planned security audit using REDCELL
+level: high

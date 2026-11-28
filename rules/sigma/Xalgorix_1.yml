@@ -1,0 +1,25 @@
+title: Xalgorix - Verifier tokens in web requests
+id: 3114584e-b40f-5e51-a4ca-3d94a988f6dd
+status: experimental
+description: Detects the token paths and parameters of the deterministic verifiers of Xalgorix (authentication bypass, path traversal, JSON body contract).
+references:
+- https://www.offensive.agency/agent/xalgorix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_stem:
+    cs-uri-stem|contains:
+    - -xalgorix-nonexistent-
+    - xalgorix-missing-
+    - __xalgorix
+  selection_query:
+    cs-uri-query|contains: xalgorix
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using Xalgorix (rule out with the audit calendar)
+level: high

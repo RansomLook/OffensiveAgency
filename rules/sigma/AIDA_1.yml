@@ -1,0 +1,31 @@
+title: AIDA - Containers or images of the platform on a server
+id: a58a03e4-27ce-5125-9c00-b2ed8af8e375
+status: experimental
+description: 'AIDA containers or Docker images started on an internal server or workstation: an intruder attacking from our network, or an undeclared use.'
+references:
+- https://www.offensive.agency/agent/aida
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.resource-development
+- attack.t1588.002
+- attack.execution
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_image:
+    CommandLine|contains:
+    - vasco0x4/aida-backend
+    - vasco0x4/aida-frontend
+    - vasco0x4/aida-pentest
+  selection_exec:
+    CommandLine|contains|all:
+    - docker
+    - exec
+    - aida-pentest
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using AIDA (rule out with the audit calendar)
+level: high

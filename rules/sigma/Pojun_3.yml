@@ -1,0 +1,20 @@
+title: Pojun/generic - Chrome 131 Windows without client hints headers
+id: 772ff55a-c847-5aa5-82ca-97ec7696d898
+status: experimental
+description: Requests announcing Chrome 131 on Windows. The rule alone is not enough; the useful alert is the correlation with the absence of the sec-ch-ua header and a high volume from one source.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+  condition: selection
+falsepositives:
+- Real users still on Chrome 131
+level: low

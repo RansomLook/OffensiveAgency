@@ -1,0 +1,17 @@
+title: Cairn - Outbound connection from an exposed server to the Internet
+id: b9737065-d4fe-5598-b6f1-67d8cbe98f79
+name: cairn_outbound_to_external
+status: experimental
+description: Baseline rule, connections initiated by an exposed server to the Internet.
+author: RansomLook Team
+date: 2026-11-10
+logsource:
+  category: firewall
+detection:
+  selection:
+    src_zone: dmz
+    dst_zone: internet
+  condition: selection
+level: informational
+references:
+- https://www.offensive.agency/agent/cairn

@@ -1,0 +1,30 @@
+title: BugTraceAI - Probe markers in HTTP parameters
+id: 8bc52c4a-fdc4-5be4-9813-7b0331ad49bc
+status: experimental
+description: Detects the hard-coded probes of BugTraceAI (reflection, survival of XSS characters, command injection, SSTI, XXE, prototype pollution, IDOR) in the query string.
+references:
+- https://www.offensive.agency/agent/bugtraceai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+    - bugtraceomni7x9z
+    - BT7331
+    - BTAIRCE7331
+    - BUGTRACEAI
+    - BUGTRACE_XXE_CONFIRMED
+    - pp_bugtrace_12345
+    - __BUGTRACE_ID__
+    - btai_baseline_test
+    - 1000003\*1000003
+    - 1000003%2A1000003
+  condition: selection
+falsepositives:
+- Planned security audit using BugTraceAI
+level: high

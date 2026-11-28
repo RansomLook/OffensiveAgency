@@ -1,0 +1,21 @@
+title: Cochise - Tool run on a host
+id: ddedbe82-e1e3-5507-b06e-209ce1865d66
+status: experimental
+description: Cochise or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/cochise
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - cochise
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: medium

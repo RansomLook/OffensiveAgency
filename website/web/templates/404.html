@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<div class="empty"><img src="{{ url_for('static', filename='img/logo.png') }}" width="150" height="150" alt=""><h1>404</h1><p class="muted">This page or this host is not in the tracker.</p><p><a class="btn" href="{{ url_for('index') }}">Back to the latest hosts</a></p></div>{% endblock %}

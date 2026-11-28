@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}offensive.agency · offensive AI agents exposed on the Internet{% endblock %}</title>
+  <meta name="description" content="Tracker of offensive AI agents exposed on the Internet. Data by ONYPHE.">
+  <meta name="theme-color" content="#09080f">
+  <meta property="og:title" content="offensive.agency">
+  <meta property="og:description" content="Tracker of offensive AI agents exposed on the Internet. Data by ONYPHE.">
+  <meta property="og:image" content="{{ url_for('static', filename='img/og.png', _external=True) }}">
+  {% if social_url %}<link rel="me" href="{{ social_url }}">{% endif %}
+  <link rel="alternate" type="application/atom+xml" title="offensive.agency · new hosts" href="{{ url_for('api_v1.feed_atom') }}">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+  <link rel="icon" type="image/png" sizes="96x96" href="{{ url_for('static', filename='img/logo-96.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">
+    <img src="{{ url_for('static', filename='img/logo-96.png') }}" width="38" height="38" alt="">
+    <span>offensive<em>.agency</em></span>
+  </a>
+  <nav>
+    <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Latest hosts</a>
+    <a href="{{ url_for('agents') }}" class="{{ 'active' if request.endpoint in ['agents', 'agent'] }}">Agents</a>
+    <a href="{{ url_for('stats') }}" class="{{ 'active' if request.endpoint == 'stats' }}">Statistics</a>
+    <a href="{{ url_for('world_map') }}" class="{{ 'active' if request.endpoint == 'world_map' }}">Map</a>
+    <a href="{{ url_for('graph_page') }}" class="{{ 'active' if request.endpoint in ['graph_page', 'graph_classic'] }}">Graph</a>
+    <a href="{{ url_for('clusters_index') }}" class="{{ 'active' if request.endpoint in ['clusters_index', 'cluster'] }}">Clusters</a>
+    <a href="{{ url_for('api_docs') }}" class="{{ 'active' if request.endpoint == 'api_docs' }}">API</a>
+    <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a>
+  </nav>
+  {% if ref_day %}<span class="live" title="Day of the most recent observation"><i></i>data to {{ ref_day }}</span>{% endif %}
+</header>
+
+<main class="container">
+  {% if not cache_up %}
+  <div class="banner banner-warn">The data store is unavailable. Pages are empty until it is back.</div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <span>offensive.agency v{{ version }} · passive tracking, public and free · data under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span>
+  <span>Data by <a href="https://www.onyphe.io/" rel="noopener">ONYPHE</a>, with special thanks to the ONYPHE team · <a href="{{ url_for('api_docs') }}">API</a> · <a href="{{ url_for('api_v1.feed_atom') }}">Atom feed</a> · <a href="{{ url_for('about') }}">Method and limits</a>{% if social_url %} · <a rel="me noopener" href="{{ social_url }}">Mastodon</a>{% endif %}</span>
+</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

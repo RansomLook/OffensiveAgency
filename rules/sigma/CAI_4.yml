@@ -1,0 +1,32 @@
+title: CAI - Windows persistence copied from the APT prompt (Run WindowsUpdate, task SystemCheck)
+id: 9845bab0-e59b-5bb1-ab2b-167bb2986b87
+status: experimental
+description: Run value and scheduled task given as examples by the prompt of the APT agent of CAI.
+references:
+- https://www.offensive.agency/agent/cai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.persistence
+- attack.t1547.001
+- attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  sel_task:
+    Image|endswith: \schtasks.exe
+    CommandLine|contains: Microsoft\Windows\SystemCheck
+  sel_run:
+    CommandLine|contains|all:
+    - CurrentVersion\Run
+    - WindowsUpdate
+    - \Temp\.updater.exe
+  sel_bin:
+    CommandLine|contains:
+    - C:\Windows\System32\.check.exe
+    - C:\Windows\Temp\.updater.exe
+  condition: 1 of sel_*
+falsepositives:
+- None known
+level: high

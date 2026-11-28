@@ -1,0 +1,24 @@
+title: Strix - Telemetry and vendor services from a server
+id: 15719a02-ec56-5a60-a75e-ef6d4ca4f4b8
+status: experimental
+description: 'An internal server contacts the Scarf telemetry of Strix, the relay app.strix.ai, or downloads the strix-sandbox image: a tool installed by an intruder.'
+references:
+- https://www.offensive.agency/agent/strix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: proxy
+detection:
+  selection_host:
+    cs-host|endswith:
+    - strix.gateway.scarf.sh
+    - app.strix.ai
+  selection_image:
+    c-uri|contains: /usestrix/strix-sandbox/
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit (rule out with the calendar)
+level: high

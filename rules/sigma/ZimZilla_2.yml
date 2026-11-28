@@ -1,0 +1,23 @@
+title: ZimZilla - Agent started on a host
+id: 5fcac8ac-b2aa-5d35-914d-a169963848c1
+status: experimental
+description: ZimZilla started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/zimzilla
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - python -m zimzilla
+    - Mr-Destroyer/ZimZilla
+    - packaging/zimzilla
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

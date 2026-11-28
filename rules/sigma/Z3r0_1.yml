@@ -1,0 +1,20 @@
+title: Z3r0 - Configuration files of the workbench on a host
+id: c15eeef8-812c-596f-ad17-018af24d54f9
+status: experimental
+description: Creation of the Z3r0 configuration directory on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/z3r0
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: /.z3r0/config.json
+  condition: selection
+falsepositives:
+- Planned security audit using Z3r0
+level: high

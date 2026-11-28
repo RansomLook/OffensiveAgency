@@ -1,0 +1,29 @@
+title: Cain/generic - Burst of AWS IAM enumeration
+id: 0d8ca7df-2339-5354-8bdb-abd9f5be8bcc
+status: experimental
+description: IAM enumeration calls. Not specific to Cain. The rule records each call; the useful alert is the correlation, in the SIEM, of many distinct calls for one identity within a few minutes.
+references:
+- https://www.offensive.agency/agent/cain
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.discovery
+- attack.t1087.004
+- attack.t1069.003
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: iam.amazonaws.com
+    eventName:
+    - ListUsers
+    - ListRoles
+    - ListPolicies
+    - ListAttachedUserPolicies
+    - ListAttachedRolePolicies
+    - GetAccountAuthorizationDetails
+  condition: selection
+falsepositives:
+- Authorised cloud inventory and compliance tools
+level: low

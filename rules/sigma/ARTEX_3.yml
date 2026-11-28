@@ -1,0 +1,24 @@
+title: ARTEX - Tool deployed by an intruder (listening on 8787 and 8788)
+id: b9e5bc77-078d-50f6-99b6-acaf7dc01656
+status: experimental
+description: ARTEX binary installed by an intruder on a compromised server, opening the console and MITM proxy ports to attack from our network.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.command-and-control
+logsource:
+  category: network_connection
+  product: linux
+detection:
+  selection:
+    Image|endswith: /artex
+    Initiated: 'false'
+    DestinationPort:
+    - 8787
+    - 8788
+  condition: selection
+falsepositives:
+- None known
+level: high

@@ -1,0 +1,20 @@
+title: CyberStrikeAI - Webshell driven by the CyberStrikeAI manager
+id: cd0058f9-a1d8-5bf4-bc9b-51f376859977
+status: experimental
+description: Detects the requests of the webshell manager of CyberStrikeAI (offensive AI agent with a built-in C2) to a webshell already dropped on one of our web servers.
+references:
+- https://www.offensive.agency/agent/cyberstrikeai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: CyberStrikeAI-WebShell
+  condition: selection
+falsepositives:
+- None known
+level: critical

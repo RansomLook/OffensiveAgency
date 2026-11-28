@@ -1,0 +1,21 @@
+title: Xalgorix - PHP code in the User-Agent (log poisoning)
+id: 7f74acb5-3d2c-5616-84e3-1cd576768ae4
+status: experimental
+description: User-Agent containing PHP code, first step of the access.log poisoning that the Xalgorix prompt pushes to use to turn a file inclusion into code execution. Generic technique.
+references:
+- https://www.offensive.agency/agent/xalgorix
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.initial-access
+- attack.t1190
+- attack.execution
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: <?php
+  condition: selection
+falsepositives:
+- Authorised vulnerability scanners
+level: high

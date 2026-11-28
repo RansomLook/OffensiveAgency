@@ -1,0 +1,29 @@
+title: AIDA - Launcher, MCP server or host agent running
+id: 464fc016-d056-5628-924a-fe08f2d06aa6
+status: experimental
+description: Execution of the aida.py launcher, of the AIDA MCP server or of its execution agent on the host, or of a coding assistant loaded with the AIDA MCP configuration.
+references:
+- https://www.offensive.agency/agent/aida
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  category: process_creation
+detection:
+  selection_scripts:
+    CommandLine|contains:
+    - aida_mcp_server.py
+    - aida.py --assessment
+    - 'aida.py -a '
+  selection_agent:
+    CommandLine|contains|all:
+    - host_agent.py
+    - .aida
+  selection_mcp:
+    CommandLine|contains: .aida/mcp-config.json
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using AIDA
+level: high

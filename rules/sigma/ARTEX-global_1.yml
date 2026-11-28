@@ -1,0 +1,22 @@
+title: ARTEX Global Edition - Tool deployed by an intruder (update or image)
+id: 23340fe6-8d12-5d79-9f73-49862dd28192
+status: experimental
+description: Instance of the global edition of ARTEX installed on a server of our network, seen through its automatic update or the pull of its image.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-22
+tags:
+- attack.command-and-control
+logsource:
+  category: proxy
+detection:
+  selection_update:
+    c-uri|contains: /repos/jiwoochris/artex-global/releases
+  selection_image:
+    c-uri|contains: /jiwoochris/artex-global/
+    cs-host: ghcr.io
+  condition: 1 of selection_*
+falsepositives:
+- Security analyst downloading the repository or its detection rules
+level: medium

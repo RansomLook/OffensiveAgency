@@ -1,0 +1,21 @@
+title: codex-redteam-mode - Unlocking prompts dropped for Codex
+id: 8efae6de-ca20-50dc-96fd-41a21bd69402
+status: experimental
+description: Creation of the unlocking prompt files of codex-redteam-mode on a workstation.
+references:
+- https://www.offensive.agency/agent/codex-redteam-mode
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: Jailbreak.gpt-5
+    TargetFilename|endswith: .md
+  condition: selection
+falsepositives:
+- Declared research on model robustness
+level: medium

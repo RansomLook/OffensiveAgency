@@ -1,0 +1,20 @@
+title: LazyOwn - Fuzzing marker in web logs
+id: 6e6cfd15-5500-5e09-864a-bffddf94c35f
+status: experimental
+description: Requests containing the LAZYFUZZ marker.
+references:
+- https://www.offensive.agency/agent/lazyown
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains: LAZYFUZZ
+  condition: selection
+falsepositives:
+- Planned security audit
+level: high

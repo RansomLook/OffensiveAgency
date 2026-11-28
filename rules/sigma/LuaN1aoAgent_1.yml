@@ -1,0 +1,22 @@
+title: LuaN1aoAgent - Own User-Agents in web logs
+id: b1282802-b601-50da-8e49-e0ad01cc2396
+status: experimental
+description: Requests carrying the declared User-Agent of LuaN1aoAgent or its malformed fake Chrome 124.
+references:
+- https://www.offensive.agency/agent/luan1aoagent
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_named:
+    cs-user-agent|startswith: LuaN1aoAgent/
+  selection_fake:
+    cs-user-agent|endswith: AppleWebKit/537.36 Chrome/124.0 Safari/537.36
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using LuaN1aoAgent
+level: high

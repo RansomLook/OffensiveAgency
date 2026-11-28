@@ -1,0 +1,20 @@
+title: OpenHack - Resolution of the install domain
+id: 1d77b4a3-6315-54d8-a412-99825a385e6d
+status: experimental
+description: DNS resolution of the OpenHack install domain from our network.
+references:
+- https://www.offensive.agency/agent/openhack
+author: RansomLook Team
+date: 2026-11-26
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: dns
+detection:
+  selection:
+    query|endswith: install.openhack.com
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: medium

@@ -1,0 +1,21 @@
+title: WSARTEX - Own User-Agents in web logs
+id: b1770961-1458-5ad7-a9e7-041eb129dc40
+status: experimental
+description: Requests carrying a User-Agent specific to WSARTEX.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - wsartex-enrich/
+  condition: selection
+falsepositives:
+- Planned security audit using WSARTEX
+level: high

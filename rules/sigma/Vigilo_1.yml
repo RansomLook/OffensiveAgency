@@ -1,0 +1,20 @@
+title: Vigilo - Preliminary probe in web logs
+id: 8ea0d364-09ef-5c8a-af18-807d667a2381
+status: experimental
+description: Request carrying the User-Agent of the preliminary probe of Vigilo, sent at the start of a grey-box test.
+references:
+- https://www.offensive.agency/agent/vigilo
+author: RansomLook Team
+date: 2026-11-23
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: Vigilo-Preflight/
+  condition: selection
+falsepositives:
+- Planned security audit using Vigilo
+level: medium

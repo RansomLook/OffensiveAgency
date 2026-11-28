@@ -1,0 +1,20 @@
+title: MAPTA - Orchestrator installed on an internal server (reading mail.tm)
+id: 6bec7898-a255-5964-b95c-11a4525d67a9
+status: experimental
+description: An internal server queries the reading API of the disposable mailboxes of mail.tm. Unusual for a server; may point to an agent orchestrator (MAPTA or another) installed by an intruder.
+references:
+- https://www.offensive.agency/agent/mapta
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.resource-development
+- attack.t1585.002
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-host: api.mail.tm
+  condition: selection
+falsepositives:
+- Manual use of mail.tm from a user workstation (restrict the rule to servers)
+level: medium

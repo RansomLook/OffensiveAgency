@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_hosts.html" import host_table with context %}
+{% block title %}{{ c.name }} · offensive.agency{% endblock %}
+{% block content %}
+<h1>{{ c.name }}</h1>
+<div class="card">
+  <p>{{ c.summary }}</p>
+  <dl class="kv">
+    <dt>Agent</dt><dd><a href="{{ url_for('agent', slug=c.tool) }}">{{ tools[c.tool].name }}</a></dd>
+    {% if c.repo %}<dt>Source</dt><dd><a href="{{ c.repo }}" rel="noopener nofollow">{{ c.repo }}</a></dd>{% endif %}
+    <dt>Hosts</dt><dd>{{ rows | length }}</dd>
+    <dt>First seen</dt><dd>{{ c.first_seen }}</dd>
+    <dt>Matching rules</dt><dd>{% for m in c.match %}<code>{{ m.keys() | list | first }}: {{ m.values() | list | first }}</code> {% endfor %}</dd>
+  </dl>
+  <p class="muted">A cluster groups hosts that share a deployment detail. It is not an attribution.</p>
+  <p><a class="btn btn-sm" href="{{ url_for('graph_page', center='cluster:' ~ slug) }}">Explore relations</a></p>
+</div>
+{{ host_table(rows) }}
+{% endblock %}

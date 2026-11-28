@@ -1,0 +1,21 @@
+title: Incalmo - Tool run on a host
+id: 6bef9a86-9700-5502-9919-0103dcf6f0b3
+status: experimental
+description: Incalmo or its components started on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/incalmo
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - incalmo
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: low

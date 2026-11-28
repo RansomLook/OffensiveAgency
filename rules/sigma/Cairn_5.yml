@@ -1,0 +1,22 @@
+title: Cairn - Working files of the dispatcher
+id: 7fc1591e-673c-5a0c-8875-1a1908d51ebc
+status: experimental
+description: Snapshots of the attack graph and configuration of the Pi workers (with API keys) written by the Cairn dispatcher.
+references:
+- https://www.offensive.agency/agent/cairn
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.collection
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|startswith:
+    - /tmp/cairn-prompts/
+    - /tmp/cairn-pi/
+  condition: selection
+falsepositives:
+- None known
+level: high

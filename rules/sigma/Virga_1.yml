@@ -1,0 +1,20 @@
+title: Virga - Local model file written on a server
+id: fb1bed8b-4919-57b5-8a26-ba881726db99
+status: experimental
+description: A language model file written on a server, outside the expected directories.
+references:
+- https://www.offensive.agency/agent/virga
+author: RansomLook Team
+date: 2026-11-24
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith: .gguf
+  condition: selection
+falsepositives:
+- Data science team
+level: low

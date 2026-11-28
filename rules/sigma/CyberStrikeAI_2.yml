@@ -1,0 +1,23 @@
+title: CyberStrikeAI - Resolution of a dnslog.cn subdomain
+id: 35c08702-20fe-5b74-8c17-1e2205a96d40
+status: experimental
+description: Resolution of a subdomain of dnslog.cn, an out-of-band callback service used by CyberStrikeAI (and by other tools of the Chinese ecosystem) to confirm a blind injection, an SSRF, an XXE or a code execution.
+references:
+- https://www.offensive.agency/agent/cyberstrikeai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.exfiltration
+- attack.t1048
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: dns
+detection:
+  selection:
+    query|endswith: .dnslog.cn
+  condition: selection
+falsepositives:
+- Planned security tests using dnslog.cn (rule out with the audit calendar)
+- Vulnerability research by staff on an analysis workstation
+level: high

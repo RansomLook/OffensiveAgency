@@ -1,0 +1,20 @@
+title: AntiFox - Enrichment probe User-Agent
+id: e03e6f60-c469-5344-8e28-165b0904c660
+status: experimental
+description: Requests of the asset enrichment probe of AntiFox (an ARTEX derivative), which reads the page title of the targets.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-11-22
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: antifox-enrich/
+  condition: selection
+falsepositives:
+- Planned security audit using AntiFox (rule out with the audit calendar)
+level: high

@@ -1,0 +1,18 @@
+title: Cairn - Inbound connection from the Internet to an exposed server
+id: 99a9f9ed-7a17-5a07-a422-5fea19f233c9
+name: cairn_inbound_from_external
+status: experimental
+description: Baseline rule, inbound connections allowed to the exposed zone.
+author: RansomLook Team
+date: 2026-11-10
+logsource:
+  category: firewall
+detection:
+  selection:
+    action: allow
+    dst_zone: dmz
+    src_zone: internet
+  condition: selection
+level: informational
+references:
+- https://www.offensive.agency/agent/cairn

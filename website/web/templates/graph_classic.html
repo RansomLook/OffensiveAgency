@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Relationship graph · offensive.agency{% endblock %}
+{% block content %}
+<h1>Relationship graph <span class="pill">classic view</span></h1>
+<p class="note"><span>This is the earlier view of the graph, kept for the path search and the comparison of two dates. <a href="{{ url_for('graph_page', **request.args) }}">Open the current view</a>.</span></p>
+<p class="muted">Agents, addresses, names, networks and certificates, linked by what was observed. Every link has a type, a qualification, a first and a last day, and the evidence behind it. <strong>A link is an observation, not an attribution</strong>: hosts that share a network, a certificate or a build are not shown to belong to one operator.</p>
+{% if s %}
+<div id="graph-app" data-api="{{ url_for('api_v1.api_graph') }}" data-defaults='{{ {"types": default_types, "nodes": limits.nodes, "depth": 1, "days": [s.days[0], s.days[-1]], "ref_day": s.ref_day, "through": through, "limits": limits} | tojson }}'
+     data-taxonomy='{{ {"entities": entity_types, "relations": relation_types, "confidence": confidence} | tojson }}'
+     data-colors='{% set cols = {} %}{% for slug in tools %}{% set _ = cols.update({slug: color(slug)}) %}{% endfor %}{{ cols | tojson }}'>
+  <form class="filters card graph-filters" id="graph-form" autocomplete="off">
+    <div class="graph-modes">
+      <div class="seg" role="group" aria-label="Mode">
+        <button type="button" class="seg-on" data-mode="graph" aria-pressed="true">Graph</button>
+        <button type="button" data-mode="path" aria-pressed="false">Path between two entities</button>
+        <button type="button" data-mode="compare" aria-pressed="false">Compare two dates</button>
+      </div>
+      <span class="inline-right">
+        <button type="button" class="btn btn-sm" id="graph-save">Save this view</button>
+        <button type="button" class="btn btn-sm" id="graph-saved" aria-haspopup="true">Saved views</button>
+      </span>
+    </div>
+    <fieldset class="graph-mode-row" id="graph-path-row" hidden>
+      <legend class="chips-lbl">Path</legend>
+      <div class="graph-search"><input class="input" type="search" id="graph-start" placeholder="From: agent, IP, domain, certificate…" aria-label="Start of the path"><ul class="graph-suggest" role="listbox" hidden></ul></div>
+      <div class="graph-search"><input class="input" type="search" id="graph-end" placeholder="To: agent, IP, domain, certificate…" aria-label="End of the path"><ul class="graph-suggest" role="listbox" hidden></ul></div>
+      <label class="map-ctl">Longest <select class="input" name="max_hops">{% for d in range(1, limits.max_hops + 1) %}<option value="{{ d }}" {{ 'selected' if d == limits.hops }}>{{ d }} step{{ 's' if d > 1 }}</option>{% endfor %}</select></label>
+      <label class="map-ctl">Paths <select class="input" name="max_paths">{% for n in [5, 10, 25] %}<option value="{{ n }}" {{ 'selected' if n == limits.paths }}>{{ n }}</option>{% endfor %}</select></label>
+      <label class="check" title="Correlations are shared technical features (certificate, cluster rule)."><input type="checkbox" name="no_correlation" value="1"> without correlations</label>
+      <div class="chips" role="group" aria-label="Entity types a path may pass through">
+        <span class="chips-lbl">May pass through</span>
+        {% for k, v in entity_types.items() %}
+        <label class="chip" title="{{ v.description }}"><input type="checkbox" name="through" value="{{ k }}" {{ 'checked' if k in through }}>{{ v.label }}</label>
+        {% endfor %}
+      </div>
+      <button class="btn btn-primary btn-sm" type="button" id="graph-find">Find paths</button>
+      <p class="muted graph-hint">A path is a chain of observed relations, not a proof that its two ends belong together. Agents, ASNs, hosters and ports link thousands of unrelated hosts: they are left out unless you tick them.</p>
+    </fieldset>
+    <fieldset class="graph-mode-row" id="graph-compare-row" hidden>
+      <legend class="chips-lbl">Compare</legend>
+      <label class="map-ctl">First date <input class="input" type="date" name="at_a" min="{{ s.days[0] }}" max="{{ s.days[-1] }}"></label>
+      <label class="map-ctl">Second date <input class="input" type="date" name="at_b" min="{{ s.days[0] }}" max="{{ s.days[-1] }}"></label>
+      <label class="map-ctl">Window <select class="input" name="window">{% for n in [1, 3, 7, 14, 30] %}<option value="{{ n }}" {{ 'selected' if n == limits.window }}>{{ n }} day{{ 's' if n > 1 }}</option>{% endfor %}</select></label>
+      <p class="muted graph-hint">A relation counts at a date when a scan recorded it during the window ending on that date. History starts on {{ s.days[0] }}. “Not observed” means no scan recorded it: it does not mean removed.</p>
+    </fieldset>
+    <div class="graph-search" id="graph-search-main">
+      <input class="input" type="search" id="graph-q" placeholder="Find an agent, an IP, a domain, an ASN, a certificate…" aria-label="Find an entity" aria-controls="graph-suggest">
+      <ul id="graph-suggest" class="graph-suggest" role="listbox" hidden></ul>
+    </div>
+    <label class="map-ctl">Depth <select class="input" name="depth">{% for d in range(1, limits.depth + 1) %}<option value="{{ d }}">{{ d }}</option>{% endfor %}</select></label>
+    <label class="map-ctl">Nodes <select class="input" name="nodes">{% for n in [50, 150, 300, 600] %}{% if n <= limits.max_nodes %}<option value="{{ n }}" {{ 'selected' if n == limits.nodes }}>{{ n }}</option>{% endif %}{% endfor %}</select></label>
+    <label class="map-ctl" data-only="graph path">From <input class="input" type="date" name="from" min="{{ s.days[0] }}" max="{{ s.days[-1] }}"></label>
+    <label class="map-ctl" data-only="graph path">to <input class="input" type="date" name="to" min="{{ s.days[0] }}" max="{{ s.days[-1] }}"></label>
+    <label class="check" data-only="graph path"><input type="checkbox" name="scope" value="active"> seen in the last 7 days only</label>
+    <select class="input" name="agent" aria-label="Agent">
+      <option value="">Any agent</option>
+      {% for slug, t in tools.items() %}<option value="{{ slug }}">{{ t.name }}</option>{% endfor %}
+    </select>
+    <input class="input graph-short" type="text" name="country" placeholder="Country (FR,DE)" aria-label="Countries" maxlength="40">
+    <input class="input graph-short" type="text" name="asn" placeholder="ASN (AS16276)" aria-label="ASN" maxlength="60">
+    <input class="input graph-short" type="text" name="org" placeholder="Hoster" aria-label="Hoster" maxlength="60">
+    <div class="chips" role="group" aria-label="Entity types shown">
+      <span class="chips-lbl">Show</span>
+      {% for k, v in entity_types.items() %}
+      <label class="chip" title="{{ v.description }}"><input type="checkbox" name="types" value="{{ k }}" {{ 'checked' if k in default_types }}><svg class="glyph" viewBox="-8 -8 16 16" width="14" height="14" aria-hidden="true"><path class="shape shape-{{ k }}" data-shape="{{ k }}"/></svg>{{ v.label }}</label>
+      {% endfor %}
+    </div>
+    <div class="chips" role="group" aria-label="Qualification">
+      <span class="chips-lbl">Qualification</span>
+      {% for k, v in confidence.items() %}
+      <label class="chip" title="{{ v }}"><input type="checkbox" name="confidence" value="{{ k }}" checked><svg class="glyph" viewBox="0 0 26 8" width="26" height="8" aria-hidden="true"><line class="edge edge-{{ k }}" x1="1" y1="4" x2="25" y2="4"/></svg>{{ k }}</label>
+      {% endfor %}
+    </div>
+    <details class="graph-more">
+      <summary>Relation types</summary>
+      <div class="chips" role="group" aria-label="Relation types">
+        {% for k, v in relation_types.items() %}
+        <label class="chip" title="{{ v.meaning }}"><input type="checkbox" name="relations" value="{{ k }}" checked>{{ entity_types[v.source].label }} {{ v.label }} {{ entity_types[v.target].label | lower }}</label>
+        {% endfor %}
+      </div>
+    </details>
+    <div class="graph-chips" id="graph-chips" aria-label="Active filters"></div>
+    <button class="btn btn-sm" type="button" id="graph-reset" title="Back to the default filters. Saved views are kept.">Reset filters</button>
+    <span class="inline-right">
+      <a class="btn btn-sm" id="graph-json" href="{{ url_for('api_v1.api_graph') }}">JSON</a>
+      <a class="btn btn-sm" id="graph-csv" href="{{ url_for('api_v1.api_graph_export', format='csv') }}" data-only="graph">CSV</a>
+      <a class="btn btn-sm" id="graph-graphml" href="{{ url_for('api_v1.api_graph_export', format='graphml') }}" data-only="graph">GraphML</a>
+      <button class="btn btn-sm" type="button" id="graph-svg-export" title="Picture of the graph as drawn, with its legend and date">SVG</button>
+      <button class="btn btn-sm" type="button" id="graph-png-export" title="Picture of the graph as drawn, with its legend and date">PNG</button>
+    </span>
+  </form>
+  <div class="card graph-saved-list" id="graph-saved-list" hidden></div>
+
+  <div class="map-layout graph-layout" id="graph-layout">
+    <div class="card graph-card">
+      <div class="map-bar">
+        <span id="graph-status" class="muted" role="status">Loading…</span>
+        <span class="inline-right">
+          <button type="button" class="btn btn-sm" id="graph-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="btn btn-sm" id="graph-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" class="btn btn-sm" id="graph-fit">Fit</button>
+          <button type="button" class="btn btn-sm" id="graph-relayout">Rearrange</button>
+          <button type="button" class="btn btn-sm" id="graph-full" aria-pressed="false">Full screen</button>
+        </span>
+      </div>
+      <div class="banner banner-warn graph-partial" id="graph-partial" role="status" hidden></div>
+      <div class="graph-wrap">
+        <div class="graph-state" id="graph-state" hidden></div>
+        <svg id="graph-svg" class="graph-svg" role="img" aria-label="Relationship graph. The same data is listed in the panel and available as JSON.">
+          <g id="graph-view"><g id="graph-edges"></g><g id="graph-nodes"></g></g>
+        </svg>
+      </div>
+      <div class="map-legend graph-legend">
+        <span>Links</span>
+        <span><svg viewBox="0 0 26 8" width="26" height="8"><line class="edge edge-confirmed" x1="1" y1="4" x2="25" y2="4"/></svg>confirmed</span>
+        <span><svg viewBox="0 0 26 8" width="26" height="8"><line class="edge edge-probable" x1="1" y1="4" x2="25" y2="4"/></svg>probable</span>
+        <span><svg viewBox="0 0 26 8" width="26" height="8"><line class="edge edge-correlation" x1="1" y1="4" x2="25" y2="4"/></svg>correlation (shared feature, not ownership)</span>
+        <span><svg viewBox="0 0 26 8" width="26" height="8"><line class="edge edge-confirmed edge-old" x1="1" y1="4" x2="25" y2="4"/></svg>not seen in the last 7 days</span>
+        <span><b class="graph-plus">+12</b>relations not loaded: select the node, then “Explore relations”</span>
+      </div>
+      <div class="map-legend graph-legend" id="graph-legend-nodes">
+        <span>Entities</span>
+        {% for k, v in entity_types.items() %}<span title="{{ v.description }}"><svg class="glyph" viewBox="-8 -8 16 16" width="14" height="14" aria-hidden="true"><path class="shape shape-{{ k }}" data-shape="{{ k }}"/></svg>{{ v.label }}</span>{% endfor %}
+      </div>
+      <div class="map-legend graph-legend" id="graph-legend-compare" hidden>
+        <span>Comparison</span>
+        <span><svg viewBox="0 0 26 8" width="26" height="8"><line class="edge edge-confirmed" x1="1" y1="4" x2="25" y2="4"/></svg>observed at both dates</span>
+        <span><svg viewBox="0 0 26 8" width="26" height="8"><line class="edge edge-confirmed st-appeared" x1="1" y1="4" x2="25" y2="4"/></svg><b class="st-mark st-mark-appeared">+</b>appeared</span>
+        <span><svg viewBox="0 0 26 8" width="26" height="8"><line class="edge edge-confirmed st-not_observed" x1="1" y1="4" x2="25" y2="4"/></svg><b class="st-mark st-mark-not_observed">−</b>not observed at the second date (not a proof of removal)</span>
+      </div>
+      <p class="muted map-foot">Click a node or a link to read what it is and why it is there. Double-click a node to centre the graph on it. Drag to move, scroll to zoom. Keyboard: Tab to a node, Enter to select it, E to explore its relations, C to centre on it. Agents, networks, ports, services and clusters are not walked through beyond the centre: they link hosts that have nothing else in common. A certificate is drawn at first only when at least two addresses present it. Dates are UTC days.</p>
+    </div>
+    <aside class="card graph-side" id="graph-panel" aria-live="polite">
+      <h2>Details</h2>
+      <p class="muted">Nothing selected.</p>
+    </aside>
+  </div>
+  <noscript><div class="banner banner-warn">The graph needs JavaScript. The same data is available from <a href="{{ url_for('api_docs') }}">the API</a>.</div></noscript>
+</div>
+<script src="{{ url_for('static', filename='js/graph.js') }}" defer></script>
+{% else %}
+<div class="card"><p class="muted">No data yet.</p></div>
+{% endif %}
+{% endblock %}

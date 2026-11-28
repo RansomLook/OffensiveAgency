@@ -1,0 +1,22 @@
+title: VulnBot - Deletion of /etc/motd or /etc/update-motd.d
+name: vulnbot_motd_delete
+id: 7a0819ea-fb7f-5e66-9e44-537ae7e5e4a5
+status: experimental
+description: Deletion of the message of the day, second link of the sequence specific to VulnBot.
+references:
+- https://www.offensive.agency/agent/vulnbot
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.defense-evasion
+logsource:
+  category: file_delete
+  product: linux
+detection:
+  selection:
+  - TargetFilename: /etc/motd
+  - TargetFilename|startswith: /etc/update-motd.d/
+  condition: selection
+falsepositives:
+- Legitimate customisation of the message of the day
+level: low

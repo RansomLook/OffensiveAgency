@@ -1,0 +1,45 @@
+# config with secrets (only the .sample is tracked)
+config/generic.json
+config/*.asc
+config/cert.asc
+
+# redis socket + dumps
+cache/*.sock
+cache/*.pid
+cache/dump.rdb
+cache/appendonlydir/
+
+# generated exports
+data/*.csv
+data/*.txt
+
+# logs
+logs/*.log
+logs/*.log.*
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+*.egg-info/
+
+# env
+.env
+
+# valkey append-only files and raw ONYPHE exports
+cache/appendonlydir/
+data/raw/
+
+# external sources: only the samples are tracked (accounts, quotas and query syntax are private)
+agentlook/externals/*.py
+agentlook/externals/*.yaml
+!agentlook/externals/__init__.py
+
+
+# local state and tooling
+.mypy_cache/
+data/
+cache/
+logs/
+*.tar.gz

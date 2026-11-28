@@ -1,0 +1,21 @@
+title: BugTraceAI - Resolution of a 33-character hexadecimal OAST subdomain
+id: d03df027-b203-5649-a7cd-c2fbac214a37
+status: experimental
+description: 'An internal server resolves an interactsh subdomain in the format specific to BugTraceAI (33 hexadecimal characters): an SSRF, XXE, out-of-band SQLi or blind XSS probe was executed by the application.'
+references:
+- https://www.offensive.agency/agent/bugtraceai
+author: RansomLook Team
+date: 2026-11-10
+tags:
+- attack.exfiltration
+- attack.t1048
+logsource:
+  category: dns
+detection:
+  selection:
+    query|re: ^[0-9a-f]{33}\.oast\.(fun|pro|live|site|online|me)$
+  condition: selection
+falsepositives:
+- Planned security audit using BugTraceAI
+- Format to confirm on real captures; the official interactsh client produces labels that are not purely hexadecimal
+level: high
