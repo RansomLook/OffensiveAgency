@@ -1,4 +1,4 @@
-rule IAPENTEST_HermesAgent_godmode
+rule OA_HermesAgent_godmode
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule IAPENTEST_AgentZero_profil_hacker
+rule OA_AgentZero_profil_hacker
 {
     meta:
         author = "RansomLook Team"

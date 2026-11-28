@@ -1,4 +1,4 @@
-rule IAPENTEST_ZeroSecurity_outil
+rule OA_ZeroSecurity_outil
 {
     meta:
         author = "RansomLook Team"

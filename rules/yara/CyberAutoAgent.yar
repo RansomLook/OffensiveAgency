@@ -1,4 +1,4 @@
-rule IAPENTEST_CyberAutoAgent_outil
+rule OA_CyberAutoAgent_outil
 {
     meta:
         author = "RansomLook Team"

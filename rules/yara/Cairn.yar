@@ -1,4 +1,4 @@
-rule IAPENTEST_Cairn_prompts_config
+rule OA_Cairn_prompts_config
 {
     meta:
         author = "RansomLook Team"

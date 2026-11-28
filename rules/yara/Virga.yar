@@ -1,4 +1,4 @@
-rule IAPENTEST_Virga_outil
+rule OA_Virga_outil
 {
     meta:
         author = "RansomLook Team"

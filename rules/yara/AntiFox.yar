@@ -1,4 +1,4 @@
-rule IAPENTEST_AntiFox_binary
+rule OA_AntiFox_binary
 {
     meta:
         author = "RansomLook Team"

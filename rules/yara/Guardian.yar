@@ -1,4 +1,4 @@
-rule IAPENTEST_Guardian_outil
+rule OA_Guardian_outil
 {
     meta:
         author = "RansomLook Team"

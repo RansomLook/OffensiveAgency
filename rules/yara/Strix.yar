@@ -1,4 +1,4 @@
-rule IAPENTEST_Strix_toolkit
+rule OA_Strix_toolkit
 {
     meta:
         author = "RansomLook Team"

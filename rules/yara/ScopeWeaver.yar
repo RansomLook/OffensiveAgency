@@ -1,4 +1,4 @@
-rule IAPENTEST_ScopeWeaver_outil
+rule OA_ScopeWeaver_outil
 {
     meta:
         author = "RansomLook Team"

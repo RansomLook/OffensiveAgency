@@ -1,4 +1,4 @@
-rule IAPENTEST_Mitsu_outil
+rule OA_Mitsu_outil
 {
     meta:
         author = "RansomLook Team"

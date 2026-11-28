@@ -1,4 +1,4 @@
-rule IAPENTEST_AutoCVE_outil
+rule OA_AutoCVE_outil
 {
     meta:
         author = "RansomLook Team"

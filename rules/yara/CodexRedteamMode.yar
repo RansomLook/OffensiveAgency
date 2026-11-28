@@ -1,4 +1,4 @@
-rule IAPENTEST_CodexRedteamMode_outil
+rule OA_CodexRedteamMode_outil
 {
     meta:
         author = "RansomLook Team"

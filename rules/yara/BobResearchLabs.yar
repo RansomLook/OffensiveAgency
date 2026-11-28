@@ -1,4 +1,4 @@
-rule IAPENTEST_BobResearchLabs_binary
+rule OA_BobResearchLabs_binary
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule IAPENTEST_YueLuo_outil
+rule OA_YueLuo_outil
 {
     meta:
         author = "RansomLook Team"

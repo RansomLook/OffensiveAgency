@@ -1,4 +1,4 @@
-rule IAPENTEST_Sage_outil
+rule OA_Sage_outil
 {
     meta:
         author = "RansomLook Team"

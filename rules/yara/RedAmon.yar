@@ -1,4 +1,4 @@
-rule IAPENTEST_RedAmon_markers
+rule OA_RedAmon_markers
 {
     meta:
         author = "RansomLook Team"

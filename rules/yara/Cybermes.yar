@@ -1,4 +1,4 @@
-rule IAPENTEST_Cybermes_outil
+rule OA_Cybermes_outil
 {
     meta:
         author = "RansomLook Team"

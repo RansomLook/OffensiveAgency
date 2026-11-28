@@ -1,4 +1,4 @@
-rule IAPENTEST_DeepAudit_outil
+rule OA_DeepAudit_outil
 {
     meta:
         author = "RansomLook Team"

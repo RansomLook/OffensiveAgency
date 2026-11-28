@@ -1,4 +1,4 @@
-rule IAPENTEST_BurpAIAgent_extension
+rule OA_BurpAIAgent_extension
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule IAPENTEST_KaliGPT_outil
+rule OA_KaliGPT_outil
 {
     meta:
         author = "RansomLook Team"

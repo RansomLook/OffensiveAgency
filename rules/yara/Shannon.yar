@@ -1,4 +1,4 @@
-rule IAPENTEST_Shannon_report_pdf
+rule OA_Shannon_report_pdf
 {
     meta:
         author = "RansomLook Team"
@@ -12,7 +12,7 @@ rule IAPENTEST_Shannon_report_pdf
         uint32(0) == 0x46445025 and $a1 and $t1
 }
 
-rule IAPENTEST_Shannon_toolkit
+rule OA_Shannon_toolkit
 {
     meta:
         author = "RansomLook Team"

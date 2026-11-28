@@ -1,4 +1,4 @@
-rule IAPENTEST_ARTEXCC_outil
+rule OA_ARTEXCC_outil
 {
     meta:
         author = "RansomLook Team"

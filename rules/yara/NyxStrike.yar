@@ -1,4 +1,4 @@
-rule IAPENTEST_NyxStrike_outil
+rule OA_NyxStrike_outil
 {
     meta:
         author = "RansomLook Team"

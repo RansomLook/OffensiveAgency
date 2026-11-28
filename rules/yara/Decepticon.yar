@@ -1,4 +1,4 @@
-rule IAPENTEST_Decepticon_outil
+rule OA_Decepticon_outil
 {
     meta:
         author = "RansomLook Team"

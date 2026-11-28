@@ -1,4 +1,4 @@
-rule IAPENTEST_ARTEX_binary
+rule OA_ARTEX_binary
 {
     meta:
         author = "RansomLook Team"

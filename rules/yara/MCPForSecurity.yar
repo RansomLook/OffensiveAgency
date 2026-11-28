@@ -1,4 +1,4 @@
-rule IAPENTEST_MCPForSecurity_outil
+rule OA_MCPForSecurity_outil
 {
     meta:
         author = "RansomLook Team"

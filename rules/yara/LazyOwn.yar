@@ -1,4 +1,4 @@
-rule IAPENTEST_LazyOwn_outil
+rule OA_LazyOwn_outil
 {
     meta:
         author = "RansomLook Team"

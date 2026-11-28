@@ -1,4 +1,4 @@
-rule IAPENTEST_NeuroSploit_outil
+rule OA_NeuroSploit_outil
 {
     meta:
         author = "RansomLook Team"

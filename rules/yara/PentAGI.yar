@@ -1,4 +1,4 @@
-rule IAPENTEST_PentAGI_backend
+rule OA_PentAGI_backend
 {
     meta:
         author = "RansomLook Team"

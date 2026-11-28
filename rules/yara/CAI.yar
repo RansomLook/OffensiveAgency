@@ -1,4 +1,4 @@
-rule IAPENTEST_CAI_package
+rule OA_CAI_package
 {
     meta:
         author = "RansomLook Team"

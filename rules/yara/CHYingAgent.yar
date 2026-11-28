@@ -1,4 +1,4 @@
-rule IAPENTEST_CHYingAgent_outil
+rule OA_CHYingAgent_outil
 {
     meta:
         author = "RansomLook Team"

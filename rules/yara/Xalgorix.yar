@@ -1,4 +1,4 @@
-rule IAPENTEST_Xalgorix_binary
+rule OA_Xalgorix_binary
 {
     meta:
         author = "RansomLook Team"

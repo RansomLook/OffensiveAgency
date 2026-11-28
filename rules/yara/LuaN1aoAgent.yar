@@ -1,4 +1,4 @@
-rule IAPENTEST_LuaN1aoAgent_outil
+rule OA_LuaN1aoAgent_outil
 {
     meta:
         author = "RansomLook Team"

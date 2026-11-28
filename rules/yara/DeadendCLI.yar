@@ -1,4 +1,4 @@
-rule IAPENTEST_DeadendCLI_outil
+rule OA_DeadendCLI_outil
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule IAPENTEST_Clearwing_outil
+rule OA_Clearwing_outil
 {
     meta:
         author = "RansomLook Team"

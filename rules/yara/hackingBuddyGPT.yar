@@ -1,4 +1,4 @@
-rule IAPENTEST_hackingBuddyGPT_markers_in_history
+rule OA_hackingBuddyGPT_markers_in_history
 {
     meta:
         author = "RansomLook Team"
@@ -12,7 +12,7 @@ rule IAPENTEST_hackingBuddyGPT_markers_in_history
         $start and $end
 }
 
-rule IAPENTEST_hackingBuddyGPT_source
+rule OA_hackingBuddyGPT_source
 {
     meta:
         author = "RansomLook Team"

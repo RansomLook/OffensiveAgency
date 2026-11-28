@@ -1,4 +1,4 @@
-rule IAPENTEST_FORANG_outil
+rule OA_FORANG_outil
 {
     meta:
         author = "RansomLook Team"

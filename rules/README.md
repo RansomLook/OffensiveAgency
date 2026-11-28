@@ -5,7 +5,7 @@ with the agent descriptions: each rule points to the page of its agent on offens
 
 | Directory | Content |
 |---|---|
-| `suricata/offensive-agency.rules` | 226 Suricata rules (sid 9911101 to 9920302, private range) |
+| `suricata/offensive-agency.rules` | 226 Suricata rules (sid 9410001 to 9410226, private range; a rule keeps its number once published) |
 | `sigma/` | 198 Sigma rules, one file per rule |
 | `yara/` | 99 YARA rules in 95 files, for the files and images of the tools |
 

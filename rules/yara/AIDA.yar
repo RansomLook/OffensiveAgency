@@ -1,4 +1,4 @@
-rule IAPENTEST_AIDA_plateforme
+rule OA_AIDA_plateforme
 {
     meta:
         author = "RansomLook Team"

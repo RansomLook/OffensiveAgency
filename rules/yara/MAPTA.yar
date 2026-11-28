@@ -1,4 +1,4 @@
-rule IAPENTEST_MAPTA_main
+rule OA_MAPTA_main
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule IAPENTEST_Cain_outil
+rule OA_Cain_outil
 {
     meta:
         author = "RansomLook Team"

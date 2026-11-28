@@ -1,4 +1,4 @@
-rule IAPENTEST_Pojun_plateforme
+rule OA_Pojun_plateforme
 {
     meta:
         author = "RansomLook Team"

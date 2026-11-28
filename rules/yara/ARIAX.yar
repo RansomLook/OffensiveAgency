@@ -1,4 +1,4 @@
-rule IAPENTEST_ARIAX_outil
+rule OA_ARIAX_outil
 {
     meta:
         author = "RansomLook Team"

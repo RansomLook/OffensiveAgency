@@ -1,4 +1,4 @@
-rule IAPENTEST_HexStrike_AI_server
+rule OA_HexStrike_AI_server
 {
     meta:
         author = "RansomLook Team"
@@ -15,7 +15,7 @@ rule IAPENTEST_HexStrike_AI_server
         any of ($s1, $s2, $s3, $s4, $s5)
 }
 
-rule IAPENTEST_HexStrike_AI_polyglot_webshell
+rule OA_HexStrike_AI_polyglot_webshell
 {
     meta:
         author = "RansomLook Team"

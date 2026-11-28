@@ -1,4 +1,4 @@
-rule IAPENTEST_Vigilo_outil
+rule OA_Vigilo_outil
 {
     meta:
         author = "RansomLook Team"

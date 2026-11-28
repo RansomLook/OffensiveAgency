@@ -1,4 +1,4 @@
-rule IAPENTEST_BugTraceAI_upload_proof
+rule OA_BugTraceAI_upload_proof
 {
     meta:
         author = "RansomLook Team"
@@ -12,7 +12,7 @@ rule IAPENTEST_BugTraceAI_upload_proof
         filesize < 4KB and $php and $m
 }
 
-rule IAPENTEST_BugTraceAI_toolkit
+rule OA_BugTraceAI_toolkit
 {
     meta:
         author = "RansomLook Team"

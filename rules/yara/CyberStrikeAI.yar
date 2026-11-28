@@ -1,4 +1,4 @@
-rule IAPENTEST_CyberStrikeAI_binary
+rule OA_CyberStrikeAI_binary
 {
     meta:
         author = "RansomLook Team"

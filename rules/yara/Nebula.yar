@@ -1,4 +1,4 @@
-rule IAPENTEST_Nebula_runtime
+rule OA_Nebula_runtime
 {
     meta:
         author = "RansomLook Team"

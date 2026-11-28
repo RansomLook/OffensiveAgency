@@ -1,4 +1,4 @@
-rule IAPENTEST_VulnBot_source
+rule OA_VulnBot_source
 {
     meta:
         author = "RansomLook Team"

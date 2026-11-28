@@ -1,4 +1,4 @@
-rule IAPENTEST_BlitzStrike_outil
+rule OA_BlitzStrike_outil
 {
     meta:
         author = "RansomLook Team"

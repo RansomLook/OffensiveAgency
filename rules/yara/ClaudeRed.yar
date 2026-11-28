@@ -1,4 +1,4 @@
-rule IAPENTEST_ClaudeRed_competences
+rule OA_ClaudeRed_competences
 {
     meta:
         author = "RansomLook Team"

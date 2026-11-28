@@ -1,4 +1,4 @@
-rule IAPENTEST_ARTEMIS_outil
+rule OA_ARTEMIS_outil
 {
     meta:
         author = "RansomLook Team"

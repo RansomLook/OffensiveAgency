@@ -1,4 +1,4 @@
-rule IAPENTEST_HexStrikeRedTeam_outil
+rule OA_HexStrikeRedTeam_outil
 {
     meta:
         author = "RansomLook Team"
