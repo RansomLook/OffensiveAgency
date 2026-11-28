@@ -1,0 +1,23 @@
+title: CVEngine - Platform started on a host
+id: ee29f529-ac72-5d88-8e60-d0161371bbb1
+status: experimental
+description: CVEngine platform or its probe started on an internal server.
+references:
+- https://www.offensive.agency/agent/cvengine
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - cvengine-sentinel
+    - cvengine/web
+    - CVENGINE_ALLOW_PRIVATE_TARGETS
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

@@ -376,6 +376,11 @@ poetry run python tools/graph_v2_test.py                  # the graph, on a data
 
 The two browser tests of the graph need a running instance and Playwright, see [Relationship graph](#relationship-graph).
 
+## Contributing
+
+Source: [github.com/RansomLook/OffensiveAgency](https://github.com/RansomLook/OffensiveAgency). False positives,
+fingerprints, new agents and detection rules are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Credits
 
 - **[ONYPHE](https://www.onyphe.io/)** provides the data and is the partner of this tracker.

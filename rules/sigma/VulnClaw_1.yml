@@ -1,0 +1,20 @@
+title: VulnClaw - User-Agent VulnClaw- in web logs
+id: 7f9cf54b-7b67-5822-b97d-3f5f9986545a
+status: experimental
+description: 'Hard-coded User-Agents of two VulnClaw tools: the batch HTTP probe (VulnClaw-http_probe_batch/1.0) and the proof replay (VulnClaw-replay/1.0). The agent''s other requests carry no marker.'
+references:
+- https://www.offensive.agency/agent/vulnclaw
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: VulnClaw-
+  condition: selection
+falsepositives:
+- Planned security audit using VulnClaw (rule out with the audit calendar)
+level: high

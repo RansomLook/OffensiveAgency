@@ -1,0 +1,23 @@
+title: Claude Code CyberSecurity Skills - Tool started on a host
+id: de93ce46-8981-5f36-8b1e-4d97227ba619
+status: experimental
+description: Claude Code CyberSecurity Skills tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - claude-code-cybersecurity-skill
+    - subdomain_enum.py
+    - tech_fingerprint.py
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

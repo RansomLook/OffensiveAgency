@@ -1,0 +1,21 @@
+title: operant-mcp - Tool started on a host
+id: 6033f4e2-4f6f-5d5f-8171-279eb1bad685
+status: experimental
+description: operant-mcp tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/operant-mcp
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - operant-mcp
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

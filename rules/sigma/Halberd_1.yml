@@ -1,0 +1,23 @@
+title: Halberd - Cloud attack tool started on a host
+id: fafedf5b-5c32-55a8-884b-a08d3d458876
+status: experimental
+description: Halberd tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/halberd
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - halberd.py
+    - HALBERD_HOST
+    - HALBERD_PORT
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

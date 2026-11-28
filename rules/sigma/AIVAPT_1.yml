@@ -1,0 +1,21 @@
+title: AI-VAPT - Tool started on a host
+id: 83caff58-c63a-5422-b709-70b6e3a0ade0
+status: experimental
+description: AI-VAPT tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/ai-vapt
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - ai-vapt
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: informational

@@ -1,0 +1,23 @@
+title: BruteForceAI - Tool started on a host
+id: 052223ff-9c7f-5bbb-ab9c-df3874804ba5
+status: experimental
+description: BruteForceAI login attack tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/bruteforceai
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - BruteForceAI.py
+    - BruteForceCore.py
+    - --mode passwordspray
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: high

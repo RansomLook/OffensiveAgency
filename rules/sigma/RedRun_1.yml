@@ -1,0 +1,23 @@
+title: red-run - Tool started on a host
+id: 86a90d8d-a710-5649-b7c1-a2a8c453fcb3
+status: experimental
+description: red-run tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/red-run
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - red-run-ctf
+    - sliver-server/server.py
+    - shell-server/server.py
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

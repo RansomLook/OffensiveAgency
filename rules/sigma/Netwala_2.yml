@@ -1,0 +1,23 @@
+title: Netwala - MCP server started on a host
+id: c8ee70c4-ccf5-55b5-89d5-9aeff7e76769
+status: experimental
+description: Netwala MCP server (agent-driven browser) started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/netwala
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - netwala.py
+    - start_netwala.sh
+    - NETWALA_
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

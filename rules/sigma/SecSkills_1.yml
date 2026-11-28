@@ -1,0 +1,21 @@
+title: SecSkills - Tool started on a host
+id: fe2d04de-f82d-5025-8ab8-17ddf8b500bb
+status: experimental
+description: SecSkills tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/secskills
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - skills/secskills
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: low

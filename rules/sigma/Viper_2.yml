@@ -1,0 +1,20 @@
+title: Viper - Resolution of the vendor domain
+id: 98387662-165d-576d-86e5-1958f35dbdcf
+status: experimental
+description: Internal workstation or server resolving the Viper vendor domain (installation, documentation, licence).
+references:
+- https://www.offensive.agency/agent/viper
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: dns
+detection:
+  selection:
+    query|endswith: viperrtp.com
+  condition: selection
+falsepositives:
+- Documentation lookup by a security team
+level: low

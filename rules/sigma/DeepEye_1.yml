@@ -1,0 +1,20 @@
+title: Deep Eye - User-Agent Deep-Eye/ in web logs
+id: 2afdfb2e-5735-53f4-921f-8bd2b3081310
+status: experimental
+description: Default User-Agent of the Deep Eye scanner (Deep-Eye/1.0, Deep-Eye/1.0 (Security Scanner), Deep-Eye/1.4 (Security Scanner)). Configurable, and replaced by a browser User-Agent when rotation is enabled.
+references:
+- https://www.offensive.agency/agent/deep-eye
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: Deep-Eye/
+  condition: selection
+falsepositives:
+- Planned security audit using Deep Eye (rule out with the audit calendar)
+level: high

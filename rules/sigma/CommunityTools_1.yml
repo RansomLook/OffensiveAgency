@@ -1,0 +1,23 @@
+title: Transilience Community Tools - Tool started on a host
+id: 47d7df29-2fcc-5640-9fb2-2198295d39da
+status: experimental
+description: Transilience Community Tools tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/communitytools
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - communitytools
+    - kev-lookup.py
+    - nvd-lookup.py
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

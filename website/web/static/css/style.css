@@ -467,3 +467,11 @@ a.pill:hover { text-decoration: none; border-color: var(--line-2); color: var(--
 kbd { font-family: var(--mono); font-size: .82em; padding: 1px 5px; border: 1px solid var(--line-2); border-radius: 5px; background: var(--surface-2); }
 .graph-suggest a { display: block; padding: .4rem .55rem; border-radius: 7px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .graph-suggest a:hover, .graph-suggest a:focus-visible { background: rgba(255,255,255,.08); text-decoration: none; outline: none; }
+
+/* How it works: static diagrams on the agent page */
+.howitworks figure { margin: 1.2rem 0 0; }
+.howitworks figcaption { color: var(--text-2); font-size: .9rem; font-weight: 600; margin-bottom: .5rem; }
+.howitworks figure a { display: block; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; padding: .6rem; background: rgba(255,255,255,.02); }
+.howitworks img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.howitworks details { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.howitworks summary { cursor: pointer; font-weight: 600; color: var(--text); }

@@ -1,0 +1,23 @@
+title: AI-OPS - Tool started on a host
+id: d5f7df5f-be4e-549b-b9d1-37f1f4eb6d70
+status: experimental
+description: AI-OPS tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/ai-ops
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - ai-ops-cli
+    - ai_ops.api
+    - X-AI-OPS-ApiKey
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: low

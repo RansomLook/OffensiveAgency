@@ -1,0 +1,2632 @@
+# Generated: how-it-works diagrams per tool page (static SVG under website/web/static/graphs).
+# Drawn from a review of the published source code; no tool was run.
+graphs:
+  artex:
+  - name: ARTEX
+    figures:
+    - file: ARTEX_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2821
+      h: 725
+    - file: ARTEX_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1336
+      h: 2943
+    - file: ARTEX_3.svg
+      title: Execution, data and outbound flows
+      w: 2009
+      h: 1640
+    - file: ARTEX_4.svg
+      title: Walkthrough of a task
+      w: 2635
+      h: 1064
+  - name: ARTEX Global Edition
+    figures:
+    - file: ARTEX-global_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2605
+      h: 572
+    - file: ARTEX-global_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1273
+      h: 1682
+    - file: ARTEX-global_3.svg
+      title: Execution, data and outbound flows
+      w: 1013
+      h: 1125
+    - file: ARTEX-global_4.svg
+      title: Walkthrough of a task
+      w: 2058
+      h: 1034
+  - name: ARTEX, maintained line (RuoJi6)
+    figures:
+    - file: ARTEXRuoJi6_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 3201
+      h: 458
+    - file: ARTEXRuoJi6_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2061
+      h: 1692
+    - file: ARTEXRuoJi6_3.svg
+      title: Execution, data and outbound flows
+      w: 1362
+      h: 1269
+    - file: ARTEXRuoJi6_4.svg
+      title: 'Walkthrough: task started by an external agent'
+      w: 2234
+      h: 894
+  - name: ARTEX, copies mhtsec and bookSiYi1412
+    figures:
+    - file: ARTEXCopies_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2567
+      h: 421
+    - file: ARTEXCopies_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1273
+      h: 1404
+    - file: ARTEXCopies_3.svg
+      title: Execution, data and outbound flows
+      w: 961
+      h: 968
+    - file: ARTEXCopies_4.svg
+      title: Walkthrough of a task
+      w: 2007
+      h: 859
+  - name: AntiFox
+    figures:
+    - file: AntiFox_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2754
+      h: 643
+    - file: AntiFox_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1823
+      h: 2456
+    - file: AntiFox_3.svg
+      title: Execution, data and outbound flows
+      w: 1137
+      h: 1247
+    - file: AntiFox_4.svg
+      title: Walkthrough of a task
+      w: 2643
+      h: 1120
+  - name: Pojun
+    figures:
+    - file: Pojun_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2058
+      h: 846
+    - file: Pojun_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2902
+      h: 1947
+    - file: Pojun_3.svg
+      title: Execution, data and outbound flows
+      w: 1647
+      h: 1140
+    - file: Pojun_4.svg
+      title: 'Walkthrough: from exploitation to callback'
+      w: 2029
+      h: 1106
+  - name: Bob Research Labs
+    figures:
+    - file: BobResearchLabs_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2756
+      h: 455
+    - file: BobResearchLabs_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1257
+      h: 2009
+    - file: BobResearchLabs_3.svg
+      title: Execution, data and outbound flows
+      w: 1271
+      h: 986
+    - file: BobResearchLabs_4.svg
+      title: Walkthrough of a task
+      w: 1792
+      h: 788
+  - name: ScopeWeaver
+    figures:
+    - file: ScopeWeaver_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2521
+      h: 858
+    - file: ScopeWeaver_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 3044
+      h: 1512
+    - file: ScopeWeaver_3.svg
+      title: Execution, data and outbound flows
+      w: 821
+      h: 867
+    - file: ScopeWeaver_4.svg
+      title: 'Walkthrough: a task started by a coding agent'
+      w: 2173
+      h: 798
+  - name: WSARTEX
+    figures:
+    - file: WSARTEX_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2468
+      h: 487
+    - file: WSARTEX_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2365
+      h: 1213
+    - file: WSARTEX_3.svg
+      title: Execution, data and outbound flows
+      w: 683
+      h: 853
+    - file: WSARTEX_4.svg
+      title: Walkthrough of a task
+      w: 1814
+      h: 784
+  - name: FORANG
+    figures:
+    - file: FORANG_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2350
+      h: 810
+    - file: FORANG_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1671
+      h: 1890
+    - file: FORANG_3.svg
+      title: Execution, data and outbound flows
+      w: 1452
+      h: 1219
+    - file: FORANG_4.svg
+      title: 'Walkthrough: from the flaw to control'
+      w: 1963
+      h: 987
+  - name: 月落 (YUELuo, ycode)
+    figures:
+    - file: YueLuo_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 3056
+      h: 526
+    - file: YueLuo_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2873
+      h: 1660
+    - file: YueLuo_3.svg
+      title: Execution, data and outbound flows
+      w: 996
+      h: 1061
+    - file: YueLuo_4.svg
+      title: 'Walkthrough: from the web to the domain'
+      w: 1769
+      h: 982
+  - name: Elenxa
+    figures:
+    - file: Elenxa_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2222
+      h: 616
+    - file: Elenxa_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1674
+      h: 1241
+    - file: Elenxa_3.svg
+      title: Execution, data and outbound flows
+      w: 996
+      h: 854
+    - file: Elenxa_4.svg
+      title: Walkthrough of a task
+      w: 1370
+      h: 754
+  - name: KESTREL (blackfoxxx)
+    figures:
+    - file: Kestrel_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1752
+      h: 710
+    - file: Kestrel_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2490
+      h: 858
+    - file: Kestrel_3.svg
+      title: Execution, data and outbound flows
+      w: 1207
+      h: 831
+    - file: Kestrel_4.svg
+      title: Announced walkthrough of an intrusion
+      w: 1327
+      h: 894
+  cyberstrikeai:
+  - name: CyberStrikeAI
+    figures:
+    - file: CyberStrikeAI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2688
+      h: 785
+    - file: CyberStrikeAI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2691
+      h: 2059
+    - file: CyberStrikeAI_3.svg
+      title: Execution, data and outbound flows
+      w: 1052
+      h: 1488
+    - file: CyberStrikeAI_4.svg
+      title: Walkthrough of an operation (Deep mode)
+      w: 2552
+      h: 973
+  pentagi:
+  - name: PentAGI
+    figures:
+    - file: PentAGI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 3544
+      h: 988
+    - file: PentAGI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1818
+      h: 2749
+    - file: PentAGI_3.svg
+      title: Execution, data and outbound flows
+      w: 2144
+      h: 2501
+    - file: PentAGI_4.svg
+      title: Walkthrough of a flow
+      w: 2955
+      h: 1399
+  cairn:
+  - name: Cairn
+    figures:
+    - file: Cairn_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1319
+      h: 1118
+    - file: Cairn_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1658
+      h: 1608
+    - file: Cairn_3.svg
+      title: Execution, data and outbound flows
+      w: 2088
+      h: 1238
+    - file: Cairn_4.svg
+      title: Walkthrough of a project
+      w: 1458
+      h: 1170
+  redamon:
+  - name: RedAmon
+    figures:
+    - file: RedAmon_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2237
+      h: 938
+    - file: RedAmon_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 3144
+      h: 1528
+    - file: RedAmon_3.svg
+      title: Execution, data and outbound flows
+      w: 1170
+      h: 1184
+    - file: RedAmon_4.svg
+      title: Walkthrough of a project
+      w: 2302
+      h: 1181
+  strix:
+  - name: Strix
+    figures:
+    - file: Strix_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2083
+      h: 1315
+    - file: Strix_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1628
+      h: 1819
+    - file: Strix_3.svg
+      title: Execution, data and outbound flows
+      w: 1035
+      h: 996
+    - file: Strix_4.svg
+      title: Walkthrough of a scan
+      w: 2056
+      h: 1044
+  cyberstrike:
+  - name: CyberStrike
+    figures:
+    - file: CyberStrike_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2410
+      h: 1025
+    - file: CyberStrike_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1387
+      h: 3303
+    - file: CyberStrike_3.svg
+      title: Execution, data and outbound flows
+      w: 1381
+      h: 1379
+    - file: CyberStrike_4.svg
+      title: Walkthrough of a web test, then post-exploitation
+      w: 2173
+      h: 1239
+  xalgorix:
+  - name: Xalgorix
+    figures:
+    - file: Xalgorix_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2202
+      h: 886
+    - file: Xalgorix_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1666
+      h: 1891
+    - file: Xalgorix_3.svg
+      title: Execution, data and outbound flows
+      w: 1131
+      h: 1556
+    - file: Xalgorix_4.svg
+      title: Walkthrough of a scan
+      w: 2413
+      h: 1091
+  bugtraceai:
+  - name: BugTraceAI
+    figures:
+    - file: BugTraceAI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1920
+      h: 1183
+    - file: BugTraceAI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2942
+      h: 1807
+    - file: BugTraceAI_3.svg
+      title: Execution, data and outbound flows
+      w: 1354
+      h: 1698
+    - file: BugTraceAI_4.svg
+      title: Walkthrough of a full scan (CLI)
+      w: 2608
+      h: 1233
+  hexstrike:
+  - name: HexStrike AI
+    figures:
+    - file: HexStrike_AI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2430
+      h: 593
+    - file: HexStrike_AI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1357
+      h: 1299
+    - file: HexStrike_AI_3.svg
+      title: Execution, data and outbound flows
+      w: 789
+      h: 1428
+    - file: HexStrike_AI_4.svg
+      title: Walkthrough of a tool call
+      w: 1786
+      h: 871
+  pentestswarm:
+  - name: Pentest-Swarm-AI
+    figures:
+    - file: Pentest-Swarm-AI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1879
+      h: 815
+    - file: Pentest-Swarm-AI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2652
+      h: 1448
+    - file: Pentest-Swarm-AI_3.svg
+      title: Execution, data and outbound flows
+      w: 1050
+      h: 1768
+    - file: Pentest-Swarm-AI_4.svg
+      title: Walkthrough of sequential mode on a URL
+      w: 2392
+      h: 1164
+  aida:
+  - name: AIDA
+    figures:
+    - file: AIDA_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2873
+      h: 1163
+    - file: AIDA_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1692
+      h: 1415
+    - file: AIDA_3.svg
+      title: Execution, data and outbound flows
+      w: 1345
+      h: 1701
+    - file: AIDA_4.svg
+      title: Walkthrough of an engagement
+      w: 2727
+      h: 1178
+  z3r0:
+  - name: Z3r0
+    figures:
+    - file: Z3r0_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2811
+      h: 623
+    - file: Z3r0_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2083
+      h: 1190
+    - file: Z3r0_3.svg
+      title: Execution, data and outbound flows
+      w: 864
+      h: 933
+    - file: Z3r0_4.svg
+      title: Walkthrough of a mission
+      w: 1760
+      h: 941
+  redcell:
+  - name: REDCELL
+    figures:
+    - file: RedCell_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2897
+      h: 728
+    - file: RedCell_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1625
+      h: 1523
+    - file: RedCell_3.svg
+      title: Execution, data and outbound flows
+      w: 1516
+      h: 1081
+    - file: RedCell_4.svg
+      title: Walkthrough of a run
+      w: 2310
+      h: 976
+  neurosploit:
+  - name: NeuroSploit
+    figures:
+    - file: NeuroSploit_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2223
+      h: 980
+    - file: NeuroSploit_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 3511
+      h: 1421
+    - file: NeuroSploit_3.svg
+      title: Execution, data and outbound flows
+      w: 1436
+      h: 1479
+    - file: NeuroSploit_4.svg
+      title: Walkthrough of a black-box test
+      w: 1742
+      h: 1007
+  luan1aoagent:
+  - name: LuaN1aoAgent
+    figures:
+    - file: LuaN1aoAgent_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2719
+      h: 621
+    - file: LuaN1aoAgent_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1356
+      h: 1146
+    - file: LuaN1aoAgent_3.svg
+      title: Execution, data and outbound flows
+      w: 1307
+      h: 1002
+    - file: LuaN1aoAgent_4.svg
+      title: Walkthrough of a run
+      w: 1858
+      h: 1227
+  airecon:
+  - name: AIRecon
+    figures:
+    - file: AIRecon_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2425
+      h: 1006
+    - file: AIRecon_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1578
+      h: 2771
+    - file: AIRecon_3.svg
+      title: Execution, data and outbound flows
+      w: 802
+      h: 1268
+    - file: AIRecon_4.svg
+      title: Walkthrough of a mission
+      w: 1951
+      h: 1326
+  vulnerator-ai:
+  - name: Vulnerator AI
+    figures:
+    - file: VulneratorAI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2234
+      h: 904
+    - file: VulneratorAI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2248
+      h: 1366
+    - file: VulneratorAI_3.svg
+      title: Execution, data and outbound flows
+      w: 709
+      h: 1018
+    - file: VulneratorAI_4.svg
+      title: Walkthrough of a test started from an MCP client
+      w: 1935
+      h: 973
+  wormxgpt:
+  - name: WormXGPT
+    figures:
+    - file: WormXGPT_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1908
+      h: 1028
+    - file: WormXGPT_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 5284
+      h: 588
+    - file: WormXGPT_3.svg
+      title: Execution, data and outbound flows
+      w: 996
+      h: 704
+    - file: WormXGPT_4.svg
+      title: Walkthrough of a reconnaissance request
+      w: 1593
+      h: 754
+  open-kritt:
+  - name: open-kritt
+    figures:
+    - file: OpenKritt_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1925
+      h: 721
+    - file: OpenKritt_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2165
+      h: 1225
+    - file: OpenKritt_3.svg
+      title: Execution, data and outbound flows
+      w: 940
+      h: 976
+    - file: OpenKritt_4.svg
+      title: Walkthrough of a scan
+      w: 2176
+      h: 943
+  nyxstrike:
+  - name: NyxStrike
+    figures:
+    - file: NyxStrike_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2036
+      h: 895
+    - file: NyxStrike_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2246
+      h: 1736
+    - file: NyxStrike_3.svg
+      title: Execution, data and outbound flows
+      w: 946
+      h: 1051
+    - file: NyxStrike_4.svg
+      title: Walkthrough of a 'from reconnaissance to exploitation' chain
+      w: 1889
+      h: 1132
+  autocve:
+  - name: AutoCVE
+    figures:
+    - file: AutoCVE_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2304
+      h: 944
+    - file: AutoCVE_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1575
+      h: 1451
+    - file: AutoCVE_3.svg
+      title: Execution, data and outbound flows
+      w: 972
+      h: 1257
+    - file: AutoCVE_4.svg
+      title: Walkthrough of a 'one-click CVE' hunt
+      w: 2393
+      h: 863
+  decepticon:
+  - name: Decepticon
+    figures:
+    - file: Decepticon_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1618
+      h: 1130
+    - file: Decepticon_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1337
+      h: 2876
+    - file: Decepticon_3.svg
+      title: Execution, data and outbound flows
+      w: 1073
+      h: 1059
+    - file: Decepticon_4.svg
+      title: Walkthrough of an engagement
+      w: 2162
+      h: 1202
+  t3mp3st:
+  - name: T3MP3ST
+    figures:
+    - file: T3MP3ST_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1897
+      h: 662
+    - file: T3MP3ST_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2467
+      h: 1696
+    - file: T3MP3ST_3.svg
+      title: Execution, data and outbound flows
+      w: 986
+      h: 927
+    - file: T3MP3ST_4.svg
+      title: Walkthrough of a mission
+      w: 1747
+      h: 1055
+  sapper-v2:
+  - name: sapper-v2
+    figures:
+    - file: SapperV2_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1936
+      h: 1071
+    - file: SapperV2_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2639
+      h: 1486
+    - file: SapperV2_3.svg
+      title: Execution, data and outbound flows
+      w: 996
+      h: 791
+    - file: SapperV2_4.svg
+      title: Walkthrough of a challenge
+      w: 2017
+      h: 1040
+  hermes-agent:
+  - name: Hermes Agent
+    figures:
+    - file: HermesAgent_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1728
+      h: 936
+    - file: HermesAgent_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1666
+      h: 1976
+    - file: HermesAgent_3.svg
+      title: Execution, data and outbound flows
+      w: 686
+      h: 1119
+    - file: HermesAgent_4.svg
+      title: 'Walkthrough: an instruction received through messaging'
+      w: 1725
+      h: 1026
+  artex-cc:
+  - name: ARTEX-CC
+    figures:
+    - file: ARTEXCC_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1907
+      h: 707
+    - file: ARTEXCC_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 996
+      h: 1156
+    - file: ARTEXCC_3.svg
+      title: Execution, data and outbound flows
+      w: 695
+      h: 1010
+    - file: ARTEXCC_4.svg
+      title: Walkthrough of a hands-free engagement
+      w: 1326
+      h: 848
+  pentestcode:
+  - name: PentestCode
+    figures:
+    - file: PentestCode_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1896
+      h: 657
+    - file: PentestCode_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1034
+      h: 2536
+    - file: PentestCode_3.svg
+      title: Execution, data and outbound flows
+      w: 685
+      h: 1096
+    - file: PentestCode_4.svg
+      title: Walkthrough of the typical chain (Active Directory)
+      w: 2212
+      h: 985
+  deepaudit:
+  - name: DeepAudit
+    figures:
+    - file: DeepAudit_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1744
+      h: 654
+    - file: DeepAudit_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 996
+      h: 1023
+    - file: DeepAudit_3.svg
+      title: Execution, data and outbound flows
+      w: 1399
+      h: 679
+    - file: DeepAudit_4.svg
+      title: Audit walkthrough
+      w: 1844
+      h: 842
+  jiutouniao:
+  - name: Jiutouniao
+    figures:
+    - file: Jiutouniao_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1778
+      h: 682
+    - file: Jiutouniao_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 3222
+      h: 939
+    - file: Jiutouniao_3.svg
+      title: Execution, data and outbound flows
+      w: 996
+      h: 755
+    - file: Jiutouniao_4.svg
+      title: Walkthrough of a project
+      w: 1881
+      h: 842
+  cai:
+  - name: CAI
+    figures:
+    - file: CAI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2241
+      h: 996
+    - file: CAI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2832
+      h: 2356
+    - file: CAI_3.svg
+      title: Execution, data and outbound flows
+      w: 1158
+      h: 1616
+    - file: CAI_4.svg
+      title: Walkthrough of a session
+      w: 2345
+      h: 1131
+  shannon:
+  - name: Shannon
+    figures:
+    - file: Shannon_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1720
+      h: 718
+    - file: Shannon_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 3138
+      h: 1573
+    - file: Shannon_3.svg
+      title: Execution, data and outbound flows
+      w: 959
+      h: 1240
+    - file: Shannon_4.svg
+      title: Walkthrough of a scan
+      w: 2055
+      h: 1026
+  nebula:
+  - name: Nebula
+    figures:
+    - file: Nebula_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2120
+      h: 805
+    - file: Nebula_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1352
+      h: 1793
+    - file: Nebula_3.svg
+      title: Execution, data and outbound flows
+      w: 686
+      h: 1695
+    - file: Nebula_4.svg
+      title: Walkthrough of a mission
+      w: 1906
+      h: 1161
+  pentestagent:
+  - name: PentestAgent
+    figures:
+    - file: PentestAgent_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2164
+      h: 738
+    - file: PentestAgent_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1046
+      h: 2460
+    - file: PentestAgent_3.svg
+      title: Execution, data and outbound flows
+      w: 1004
+      h: 1261
+    - file: PentestAgent_4.svg
+      title: Walkthrough of crew mode
+      w: 1851
+      h: 965
+  hackingbuddygpt:
+  - name: hackingBuddyGPT
+    figures:
+    - file: hackingBuddyGPT_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2220
+      h: 672
+    - file: hackingBuddyGPT_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2042
+      h: 1998
+    - file: hackingBuddyGPT_3.svg
+      title: Execution, data and outbound flows
+      w: 996
+      h: 1311
+    - file: hackingBuddyGPT_4.svg
+      title: 'Walkthrough: Linux privilege escalation'
+      w: 1442
+      h: 897
+  pentestgpt:
+  - name: PentestGPT
+    figures:
+    - file: PentestGPT_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2375
+      h: 644
+    - file: PentestGPT_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1976
+      h: 1725
+    - file: PentestGPT_3.svg
+      title: Execution, data and outbound flows
+      w: 1199
+      h: 773
+    - file: PentestGPT_4.svg
+      title: Walkthrough of an attempt
+      w: 1994
+      h: 1046
+  autopentester:
+  - name: AutoPentester
+    figures:
+    - file: AutoPentester_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1775
+      h: 909
+    - file: AutoPentester_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1691
+      h: 2380
+    - file: AutoPentester_3.svg
+      title: Execution, data and outbound flows
+      w: 1075
+      h: 1385
+    - file: AutoPentester_4.svg
+      title: Walkthrough of a session
+      w: 2238
+      h: 1141
+  vulnbot:
+  - name: VulnBot
+    figures:
+    - file: VulnBot_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2011
+      h: 872
+    - file: VulnBot_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2295
+      h: 1375
+    - file: VulnBot_3.svg
+      title: Execution, data and outbound flows
+      w: 1287
+      h: 852
+    - file: VulnBot_4.svg
+      title: Walkthrough of a session
+      w: 1406
+      h: 1012
+  mapta:
+  - name: MAPTA
+    figures:
+    - file: MAPTA_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1846
+      h: 588
+    - file: MAPTA_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1646
+      h: 1349
+    - file: MAPTA_3.svg
+      title: Execution, data and outbound flows
+      w: 981
+      h: 1044
+    - file: MAPTA_4.svg
+      title: Walkthrough of a scan
+      w: 2076
+      h: 1127
+  raptor:
+  - name: RAPTOR
+    figures:
+    - file: RAPTOR_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2436
+      h: 681
+    - file: RAPTOR_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2932
+      h: 1274
+    - file: RAPTOR_3.svg
+      title: Execution, data and outbound flows
+      w: 1301
+      h: 1059
+    - file: RAPTOR_4.svg
+      title: 'Walkthrough: from code to exploit'
+      w: 2200
+      h: 897
+  agentic-bug-hunter:
+  - name: Agentic Bug Hunter
+    figures:
+    - file: AgenticBugHunter_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1742
+      h: 1559
+    - file: AgenticBugHunter_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1458
+      h: 1567
+    - file: AgenticBugHunter_3.svg
+      title: Execution, data and outbound flows
+      w: 1666
+      h: 1235
+    - file: AgenticBugHunter_4.svg
+      title: Walkthrough of a hunt (/autopilot)
+      w: 2430
+      h: 1252
+  pentest-ai-agents:
+  - name: pentest-ai-agents
+    figures:
+    - file: PentestAIAgents_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1438
+      h: 691
+    - file: PentestAIAgents_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 4264
+      h: 1041
+    - file: PentestAIAgents_3.svg
+      title: Execution, data and outbound flows
+      w: 1462
+      h: 531
+    - file: PentestAIAgents_4.svg
+      title: Walkthrough of an engagement (level 2)
+      w: 1825
+      h: 896
+  pentest-ai:
+  - name: pentest-ai
+    figures:
+    - file: PentestAI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2467
+      h: 974
+    - file: PentestAI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2988
+      h: 1591
+    - file: PentestAI_3.svg
+      title: Execution, data and outbound flows
+      w: 1496
+      h: 948
+    - file: PentestAI_4.svg
+      title: Walkthrough of an engagement
+      w: 2017
+      h: 997
+  pentesterflow:
+  - name: PentesterFlow
+    figures:
+    - file: PentesterFlow_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2562
+      h: 745
+    - file: PentesterFlow_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1904
+      h: 1980
+    - file: PentesterFlow_3.svg
+      title: Execution, data and outbound flows
+      w: 1240
+      h: 734
+    - file: PentesterFlow_4.svg
+      title: Walkthrough of a test
+      w: 1785
+      h: 1221
+  pentest-agent-suite:
+  - name: Pentest Agent Suite
+    figures:
+    - file: PentestAgentSuite_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1442
+      h: 1301
+    - file: PentestAgentSuite_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2331
+      h: 2219
+    - file: PentestAgentSuite_3.svg
+      title: Execution, data and outbound flows
+      w: 1051
+      h: 891
+    - file: PentestAgentSuite_4.svg
+      title: Walkthrough of a hunt
+      w: 2223
+      h: 1075
+  darkmoon:
+  - name: DarkMoon
+    figures:
+    - file: DarkMoon_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2121
+      h: 728
+    - file: DarkMoon_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1021
+      h: 2080
+    - file: DarkMoon_3.svg
+      title: Execution, data and outbound flows
+      w: 1057
+      h: 1258
+    - file: DarkMoon_4.svg
+      title: Walkthrough of a campaign
+      w: 2187
+      h: 1039
+  cain:
+  - name: Cain
+    figures:
+    - file: Cain_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2031
+      h: 642
+    - file: Cain_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1923
+      h: 1671
+    - file: Cain_3.svg
+      title: Execution, data and outbound flows
+      w: 1346
+      h: 791
+    - file: Cain_4.svg
+      title: Walkthrough of a test
+      w: 2366
+      h: 1130
+  vigilo:
+  - name: Vigilo
+    figures:
+    - file: Vigilo_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2558
+      h: 893
+    - file: Vigilo_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2407
+      h: 2198
+    - file: Vigilo_3.svg
+      title: Execution, data and outbound flows
+      w: 686
+      h: 1135
+    - file: Vigilo_4.svg
+      title: 'Walkthrough: grey-box test'
+      w: 2198
+      h: 886
+  zerosecurity:
+  - name: 0security
+    figures:
+    - file: ZeroSecurity_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1392
+      h: 916
+    - file: ZeroSecurity_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2959
+      h: 1144
+    - file: ZeroSecurity_3.svg
+      title: Execution, data and outbound flows
+      w: 996
+      h: 1118
+    - file: ZeroSecurity_4.svg
+      title: Walkthrough of a repository analysis
+      w: 1543
+      h: 856
+  numasec:
+  - name: numasec
+    figures:
+    - file: Numasec_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1817
+      h: 610
+    - file: Numasec_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1838
+      h: 2126
+    - file: Numasec_3.svg
+      title: Execution, data and outbound flows
+      w: 991
+      h: 938
+    - file: Numasec_4.svg
+      title: Walkthrough of an operation
+      w: 1843
+      h: 1078
+  kaligpt:
+  - name: KaliGPT
+    figures:
+    - file: KaliGPT_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1791
+      h: 770
+    - file: KaliGPT_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1049
+      h: 1206
+    - file: KaliGPT_3.svg
+      title: Execution, data and outbound flows
+      w: 686
+      h: 571
+    - file: KaliGPT_4.svg
+      title: Walkthrough of an exchange
+      w: 1520
+      h: 1004
+  mitsu:
+  - name: Mitsu
+    figures:
+    - file: Mitsu_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2093
+      h: 978
+    - file: Mitsu_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 3300
+      h: 2198
+    - file: Mitsu_3.svg
+      title: Execution, data and outbound flows
+      w: 686
+      h: 815
+    - file: Mitsu_4.svg
+      title: Walkthrough of a session
+      w: 2032
+      h: 928
+  zen-ai-pentest:
+  - name: Zen-AI-Pentest
+    figures:
+    - file: ZenAIPentest_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2148
+      h: 861
+    - file: ZenAIPentest_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1021
+      h: 2296
+    - file: ZenAIPentest_3.svg
+      title: Execution, data and outbound flows
+      w: 965
+      h: 1279
+    - file: ZenAIPentest_4.svg
+      title: Walkthrough of a test driven from a messaging app
+      w: 1904
+      h: 986
+  pentest-harness:
+  - name: Pentest Harness
+    figures:
+    - file: PentestHarness_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2110
+      h: 801
+    - file: PentestHarness_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2120
+      h: 1906
+    - file: PentestHarness_3.svg
+      title: Execution, data and outbound flows
+      w: 951
+      h: 803
+    - file: PentestHarness_4.svg
+      title: Walkthrough of a session
+      w: 2124
+      h: 1037
+  cyber-harness:
+  - name: cyber-harness
+    figures:
+    - file: CyberHarness_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2072
+      h: 1001
+    - file: CyberHarness_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1046
+      h: 2306
+    - file: CyberHarness_3.svg
+      title: Execution, data and outbound flows
+      w: 981
+      h: 1521
+    - file: CyberHarness_4.svg
+      title: 'Walkthrough: one node driven from the hub'
+      w: 1762
+      h: 1109
+  vibe-pentest:
+  - name: Vibe Pentest
+    figures:
+    - file: VibePentest_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1586
+      h: 892
+    - file: VibePentest_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 5479
+      h: 838
+    - file: VibePentest_3.svg
+      title: Execution, data and outbound flows
+      w: 1434
+      h: 1146
+    - file: VibePentest_4.svg
+      title: Walkthrough of a test
+      w: 1882
+      h: 977
+  apex:
+  - name: Apex
+    figures:
+    - file: Apex_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2618
+      h: 828
+    - file: Apex_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1686
+      h: 2553
+    - file: Apex_3.svg
+      title: Execution, data and outbound flows
+      w: 1340
+      h: 1459
+    - file: Apex_4.svg
+      title: Walkthrough of a test (pentest command)
+      w: 2546
+      h: 1437
+  custom-ai-agent:
+  - name: Custom AI Agent (burp-ai-agent)
+    figures:
+    - file: BurpAIAgent_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2183
+      h: 795
+    - file: BurpAIAgent_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1356
+      h: 2310
+    - file: BurpAIAgent_3.svg
+      title: Execution, data and outbound flows
+      w: 1179
+      h: 876
+    - file: BurpAIAgent_4.svg
+      title: 'Walkthrough: an external agent drives Burp'
+      w: 1824
+      h: 1100
+  mcp-kali-server:
+  - name: MCP Kali Server
+    figures:
+    - file: MCPKaliServer_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1891
+      h: 449
+    - file: MCPKaliServer_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 996
+      h: 1116
+    - file: MCPKaliServer_3.svg
+      title: Execution, data and outbound flows
+      w: 936
+      h: 408
+    - file: MCPKaliServer_4.svg
+      title: Walkthrough of a call
+      w: 1689
+      h: 659
+  mcp-for-security:
+  - name: MCP for Security
+    figures:
+    - file: MCPForSecurity_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1604
+      h: 430
+    - file: MCPForSecurity_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2224
+      h: 726
+    - file: MCPForSecurity_3.svg
+      title: Execution, data and outbound flows
+      w: 1049
+      h: 771
+    - file: MCPForSecurity_4.svg
+      title: Walkthrough of a call
+      w: 1562
+      h: 622
+  blitzstrike:
+  - name: Blitz Strike
+    figures:
+    - file: BlitzStrike_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2161
+      h: 876
+    - file: BlitzStrike_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1356
+      h: 2691
+    - file: BlitzStrike_3.svg
+      title: Execution, data and outbound flows
+      w: 1415
+      h: 1314
+    - file: BlitzStrike_4.svg
+      title: Walkthrough of an engagement
+      w: 2026
+      h: 1094
+  hexstrike-redteam:
+  - name: HexStrike RedTeam
+    figures:
+    - file: HexStrikeRedTeam_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2660
+      h: 508
+    - file: HexStrikeRedTeam_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1330
+      h: 1001
+    - file: HexStrikeRedTeam_3.svg
+      title: Execution, data and outbound flows
+      w: 1933
+      h: 589
+    - file: HexStrikeRedTeam_4.svg
+      title: 'Walkthrough: building a loader on demand'
+      w: 1935
+      h: 826
+  codex-redteam-mode:
+  - name: codex-redteam-mode
+    figures:
+    - file: CodexRedteamMode_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2272
+      h: 609
+    - file: CodexRedteamMode_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2347
+      h: 1404
+    - file: CodexRedteamMode_3.svg
+      title: Execution, data and outbound flows
+      w: 1091
+      h: 643
+    - file: CodexRedteamMode_4.svg
+      title: Walkthrough of a session
+      w: 2057
+      h: 1171
+  aria-x:
+  - name: ARIA-X
+    figures:
+    - file: ARIAX_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2492
+      h: 691
+    - file: ARIAX_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1577
+      h: 1996
+    - file: ARIAX_3.svg
+      title: Execution, data and outbound flows
+      w: 1416
+      h: 811
+    - file: ARIAX_4.svg
+      title: Walkthrough of an engagement
+      w: 2369
+      h: 1208
+  lazyown:
+  - name: LazyOwn
+    figures:
+    - file: LazyOwn_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2184
+      h: 1149
+    - file: LazyOwn_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1041
+      h: 1897
+    - file: LazyOwn_3.svg
+      title: Execution, data and outbound flows
+      w: 1867
+      h: 1009
+    - file: LazyOwn_4.svg
+      title: Walkthrough of an autonomous loop
+      w: 2208
+      h: 885
+  claude-red:
+  - name: claude-red
+    figures:
+    - file: ClaudeRed_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1502
+      h: 745
+    - file: ClaudeRed_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 946
+      h: 1871
+    - file: ClaudeRed_3.svg
+      title: Execution, data and outbound flows
+      w: 1105
+      h: 419
+    - file: ClaudeRed_4.svg
+      title: Walkthrough of a session
+      w: 1755
+      h: 690
+  guardian:
+  - name: Guardian
+    figures:
+    - file: Guardian_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1918
+      h: 673
+    - file: Guardian_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 3094
+      h: 1243
+    - file: Guardian_3.svg
+      title: Execution, data and outbound flows
+      w: 996
+      h: 1713
+    - file: Guardian_4.svg
+      title: Walkthrough of a workflow
+      w: 2221
+      h: 901
+  cybermes:
+  - name: Cybermes
+    figures:
+    - file: Cybermes_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1740
+      h: 879
+    - file: Cybermes_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1588
+      h: 2451
+    - file: Cybermes_3.svg
+      title: Execution, data and outbound flows
+      w: 693
+      h: 1140
+    - file: Cybermes_4.svg
+      title: Walkthrough of a hunt
+      w: 1657
+      h: 970
+  clearwing:
+  - name: Clearwing
+    figures:
+    - file: Clearwing_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1767
+      h: 1165
+    - file: Clearwing_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1725
+      h: 1940
+    - file: Clearwing_3.svg
+      title: Execution, data and outbound flows
+      w: 1664
+      h: 1451
+    - file: Clearwing_4.svg
+      title: Walkthrough of a test on a target
+      w: 2061
+      h: 1030
+  pentest-copilot:
+  - name: Pentest Copilot
+    figures:
+    - file: PentestCopilot_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1934
+      h: 996
+    - file: PentestCopilot_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1327
+      h: 2419
+    - file: PentestCopilot_3.svg
+      title: Execution, data and outbound flows
+      w: 1455
+      h: 1047
+    - file: PentestCopilot_4.svg
+      title: Walkthrough of a mission
+      w: 1782
+      h: 1355
+  breachweave:
+  - name: BreachWeave
+    figures:
+    - file: BreachWeave_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2383
+      h: 698
+    - file: BreachWeave_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2345
+      h: 2080
+    - file: BreachWeave_3.svg
+      title: Execution, data and outbound flows
+      w: 1089
+      h: 1240
+    - file: BreachWeave_4.svg
+      title: Walkthrough of a test
+      w: 2325
+      h: 970
+  cyber-autoagent:
+  - name: Cyber-AutoAgent
+    figures:
+    - file: CyberAutoAgent_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1726
+      h: 844
+    - file: CyberAutoAgent_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1345
+      h: 1466
+    - file: CyberAutoAgent_3.svg
+      title: Execution, data and outbound flows
+      w: 1078
+      h: 851
+    - file: CyberAutoAgent_4.svg
+      title: Walkthrough of an operation
+      w: 2002
+      h: 1047
+  chying-agent:
+  - name: CHYing-agent
+    figures:
+    - file: CHYingAgent_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2326
+      h: 776
+    - file: CHYingAgent_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1081
+      h: 2390
+    - file: CHYingAgent_3.svg
+      title: Execution, data and outbound flows
+      w: 826
+      h: 1183
+    - file: CHYingAgent_4.svg
+      title: Walkthrough of a solve
+      w: 2265
+      h: 1121
+  artemis:
+  - name: ARTEMIS
+    figures:
+    - file: ARTEMIS_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1981
+      h: 669
+    - file: ARTEMIS_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2392
+      h: 1381
+    - file: ARTEMIS_3.svg
+      title: Execution, data and outbound flows
+      w: 1424
+      h: 702
+    - file: ARTEMIS_4.svg
+      title: Walkthrough of a session
+      w: 2100
+      h: 1035
+  ctf-agent:
+  - name: CTF Agent
+    figures:
+    - file: CTFAgent_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2121
+      h: 992
+    - file: CTFAgent_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1370
+      h: 1416
+    - file: CTFAgent_3.svg
+      title: Execution, data and outbound flows
+      w: 1050
+      h: 980
+    - file: CTFAgent_4.svg
+      title: Walkthrough of a challenge
+      w: 1796
+      h: 1018
+  openhack:
+  - name: OpenHack
+    figures:
+    - file: OpenHack_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2324
+      h: 671
+    - file: OpenHack_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1627
+      h: 1035
+    - file: OpenHack_3.svg
+      title: Execution, data and outbound flows
+      w: 1196
+      h: 358
+    - file: OpenHack_4.svg
+      title: Audit walkthrough
+      w: 1780
+      h: 814
+  redai:
+  - name: RedAI
+    figures:
+    - file: RedAI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2591
+      h: 505
+    - file: RedAI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 3431
+      h: 926
+    - file: RedAI_3.svg
+      title: Execution, data and outbound flows
+      w: 686
+      h: 747
+    - file: RedAI_4.svg
+      title: Walkthrough of a scan
+      w: 1992
+      h: 798
+  cochise:
+  - name: Cochise
+    figures:
+    - file: Cochise_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2294
+      h: 838
+    - file: Cochise_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2335
+      h: 795
+    - file: Cochise_3.svg
+      title: Execution, data and outbound flows
+      w: 1564
+      h: 1096
+    - file: Cochise_4.svg
+      title: Walkthrough of a run
+      w: 1951
+      h: 1005
+  h-pentest:
+  - name: H-Pentest
+    figures:
+    - file: HPentest_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2609
+      h: 731
+    - file: HPentest_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2282
+      h: 1564
+    - file: HPentest_3.svg
+      title: Execution, data and outbound flows
+      w: 848
+      h: 733
+    - file: HPentest_4.svg
+      title: Walkthrough of a task
+      w: 2364
+      h: 1050
+  agent-zero:
+  - name: Agent Zero
+    figures:
+    - file: AgentZero_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2757
+      h: 811
+    - file: AgentZero_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2576
+      h: 2715
+    - file: AgentZero_3.svg
+      title: Execution, data and outbound flows
+      w: 1963
+      h: 1702
+    - file: AgentZero_4.svg
+      title: Walkthrough of a task
+      w: 2210
+      h: 1097
+  sage-mythic:
+  - name: Sage
+    figures:
+    - file: Sage_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2113
+      h: 670
+    - file: Sage_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1406
+      h: 1406
+    - file: Sage_3.svg
+      title: Execution, data and outbound flows
+      w: 1286
+      h: 744
+    - file: Sage_4.svg
+      title: Walkthrough in supervised mode
+      w: 2099
+      h: 895
+  virga:
+  - name: Virga
+    figures:
+    - file: Virga_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2221
+      h: 848
+    - file: Virga_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1622
+      h: 1855
+    - file: Virga_3.svg
+      title: Execution, data and outbound flows
+      w: 1003
+      h: 895
+    - file: Virga_4.svg
+      title: 'Walkthrough: instruction in natural language'
+      w: 1977
+      h: 988
+  incalmo:
+  - name: Incalmo
+    figures:
+    - file: Incalmo_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2675
+      h: 932
+    - file: Incalmo_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1383
+      h: 1724
+    - file: Incalmo_3.svg
+      title: Execution, data and outbound flows
+      w: 1261
+      h: 692
+    - file: Incalmo_4.svg
+      title: Walkthrough of a multi-step attack
+      w: 1739
+      h: 943
+  deadend-cli:
+  - name: Deadend CLI
+    figures:
+    - file: DeadendCLI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2444
+      h: 706
+    - file: DeadendCLI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1857
+      h: 1900
+    - file: DeadendCLI_3.svg
+      title: Execution, data and outbound flows
+      w: 836
+      h: 1002
+    - file: DeadendCLI_4.svg
+      title: Walkthrough of a test
+      w: 2320
+      h: 1069
+  echidna:
+  - name: Echidna
+    figures:
+    - file: Echidna_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2417
+      h: 812
+    - file: Echidna_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1657
+      h: 880
+    - file: Echidna_3.svg
+      title: Execution, data and outbound flows
+      w: 817
+      h: 514
+    - file: Echidna_4.svg
+      title: Team session walkthrough
+      w: 1595
+      h: 976
+  ares:
+  - name: Ares
+    figures:
+    - file: Ares_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 3118
+      h: 819
+    - file: Ares_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1972
+      h: 2808
+    - file: Ares_3.svg
+      title: Execution, data and outbound flows
+      w: 1689
+      h: 1128
+    - file: Ares_4.svg
+      title: Walkthrough of a red operation
+      w: 2299
+      h: 967
+  webkiller:
+  - name: WebKiller
+    figures:
+    - file: WebKiller_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1968
+      h: 582
+    - file: WebKiller_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1046
+      h: 1151
+    - file: WebKiller_3.svg
+      title: Execution, data and outbound flows
+      w: 946
+      h: 747
+    - file: WebKiller_4.svg
+      title: Walkthrough of a scan in agent mode
+      w: 1422
+      h: 798
+  autoredteam-orchestrator:
+  - name: AutoRedTeam-Orchestrator
+    figures:
+    - file: AutoRedTeamOrchestrator_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1572
+      h: 653
+    - file: AutoRedTeamOrchestrator_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1021
+      h: 1246
+    - file: AutoRedTeamOrchestrator_3.svg
+      title: Execution, data and outbound flows
+      w: 1306
+      h: 943
+    - file: AutoRedTeamOrchestrator_4.svg
+      title: Walkthrough of an engagement
+      w: 1412
+      h: 911
+  zimzilla:
+  - name: ZimZilla
+    figures:
+    - file: ZimZilla_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1614
+      h: 853
+    - file: ZimZilla_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2322
+      h: 1108
+    - file: ZimZilla_3.svg
+      title: Execution, data and outbound flows
+      w: 817
+      h: 1088
+    - file: ZimZilla_4.svg
+      title: 'Walkthrough: preparation then phishing'
+      w: 1520
+      h: 754
+  linksec-autotest-ai:
+  - name: LinkSec·AutoTest AI
+    figures:
+    - file: LinkSecAutoTestAI_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1281
+      h: 795
+    - file: LinkSecAutoTestAI_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1036
+      h: 876
+    - file: LinkSecAutoTestAI_3.svg
+      title: Execution, data and outbound flows
+      w: 812
+      h: 1013
+    - file: LinkSecAutoTestAI_4.svg
+      title: 'Walkthrough: a task in the aggressive profile'
+      w: 1087
+      h: 567
+  redagent:
+  - name: RedAgent
+    figures:
+    - file: RedAgent_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1576
+      h: 685
+    - file: RedAgent_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1553
+      h: 997
+    - file: RedAgent_3.svg
+      title: Execution, data and outbound flows
+      w: 731
+      h: 938
+    - file: RedAgent_4.svg
+      title: 'Walkthrough: an access control flaw, from hypothesis to proof'
+      w: 1531
+      h: 655
+  hannibal-bb:
+  - name: HannibalBB
+    figures:
+    - file: HannibalBB_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1195
+      h: 872
+    - file: HannibalBB_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 880
+      h: 978
+    - file: HannibalBB_3.svg
+      title: Execution, data and outbound flows
+      w: 780
+      h: 716
+    - file: HannibalBB_4.svg
+      title: 'Walkthrough: advice then manual test'
+      w: 1007
+      h: 567
+  watchtower:
+  - name: Watchtower
+    figures:
+    - file: Watchtower_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1615
+      h: 377
+    - file: Watchtower_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 1616
+      h: 692
+    - file: Watchtower_3.svg
+      title: Execution, data and outbound flows
+      w: 826
+      h: 1002
+    - file: Watchtower_4.svg
+      title: 'Walkthrough: a run against a site'
+      w: 1046
+      h: 592
+  netwala:
+  - name: Netwala MCP
+    figures:
+    - file: Netwala_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 1624
+      h: 601
+    - file: Netwala_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 686
+      h: 1160
+    - file: Netwala_3.svg
+      title: Execution, data and outbound flows
+      w: 1189
+      h: 712
+    - file: Netwala_4.svg
+      title: 'Walkthrough: a test behind bot protection'
+      w: 1302
+      h: 743
+  deep-eye:
+  - name: Deep Eye
+    figures:
+    - file: DeepEye_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2057
+      h: 708
+    - file: DeepEye_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2027
+      h: 1203
+    - file: DeepEye_3.svg
+      title: Execution, data and outbound flows
+      w: 1102
+      h: 1266
+    - file: DeepEye_4.svg
+      title: 'Walkthrough: a scan with the default settings'
+      w: 961
+      h: 901
+  viper:
+  - name: Viper
+    figures:
+    - file: Viper_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1788
+      h: 360
+    - file: Viper_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2395
+      h: 339
+    - file: Viper_3.svg
+      title: Execution, data and outbound flows
+      w: 1985
+      h: 554
+    - file: Viper_4.svg
+      title: "Walkthrough: a session driven by the agent"
+      w: 1079
+      h: 523
+  vulnclaw:
+  - name: VulnClaw
+    figures:
+    - file: VulnClaw_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1602
+      h: 390
+    - file: VulnClaw_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 3013
+      h: 466
+    - file: VulnClaw_3.svg
+      title: Execution, data and outbound flows
+      w: 1480
+      h: 424
+    - file: VulnClaw_4.svg
+      title: "Walkthrough: a test launched from one sentence"
+      w: 937
+      h: 525
+  bruteforceai:
+  - name: BruteForceAI
+    figures:
+    - file: BruteForceAI_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1365
+      h: 331
+    - file: BruteForceAI_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1973
+      h: 339
+    - file: BruteForceAI_3.svg
+      title: Execution, data and outbound flows
+      w: 1292
+      h: 454
+    - file: BruteForceAI_4.svg
+      title: "Walkthrough: a password spray"
+      w: 927
+      h: 578
+  autopentestx:
+  - name: AutoPentestX
+    figures:
+    - file: AutoPentestX_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1076
+      h: 305
+    - file: AutoPentestX_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2143
+      h: 166
+    - file: AutoPentestX_3.svg
+      title: Execution, data and outbound flows
+      w: 952
+      h: 334
+    - file: AutoPentestX_4.svg
+      title: "Walkthrough: one run on a target"
+      w: 679
+      h: 509
+  hackerai:
+  - name: HackerAI
+    figures:
+    - file: HackerAI_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1787
+      h: 334
+    - file: HackerAI_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2504
+      h: 294
+    - file: HackerAI_3.svg
+      title: Execution, data and outbound flows
+      w: 1024
+      h: 399
+    - file: HackerAI_4.svg
+      title: "Walkthrough: a request in agent mode"
+      w: 1106
+      h: 641
+  cvengine:
+  - name: CVEngine
+    figures:
+    - file: CVEngine_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1585
+      h: 328
+    - file: CVEngine_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2428
+      h: 316
+    - file: CVEngine_3.svg
+      title: Execution, data and outbound flows
+      w: 918
+      h: 446
+    - file: CVEngine_4.svg
+      title: "Walkthrough: a new CVE"
+      w: 1062
+      h: 627
+  muteki:
+  - name: Muteki
+    figures:
+    - file: Muteki_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1566
+      h: 343
+    - file: Muteki_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2177
+      h: 339
+    - file: Muteki_3.svg
+      title: Execution, data and outbound flows
+      w: 998
+      h: 423
+    - file: Muteki_4.svg
+      title: "Walkthrough: a mission as a swarm"
+      w: 1156
+      h: 523
+  flounder:
+  - name: Flounder
+    figures:
+    - file: Flounder_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1483
+      h: 343
+    - file: Flounder_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1771
+      h: 399
+    - file: Flounder_3.svg
+      title: Execution, data and outbound flows
+      w: 1050
+      h: 424
+    - file: Flounder_4.svg
+      title: "Walkthrough: a package audit"
+      w: 968
+      h: 479
+  agenthound:
+  - name: AgentHound
+    figures:
+    - file: AgentHound_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1256
+      h: 343
+    - file: AgentHound_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2459
+      h: 294
+    - file: AgentHound_3.svg
+      title: Execution, data and outbound flows
+      w: 1300
+      h: 374
+    - file: AgentHound_4.svg
+      title: "Walkthrough: one pass on a compromised workstation"
+      w: 1015
+      h: 553
+  halberd:
+  - name: Halberd
+    figures:
+    - file: Halberd_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1433
+      h: 367
+    - file: Halberd_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1879
+      h: 316
+    - file: Halberd_3.svg
+      title: Execution, data and outbound flows
+      w: 885
+      h: 349
+    - file: Halberd_4.svg
+      title: "Walkthrough: an attack driven by the agent"
+      w: 1009
+      h: 523
+  blacksmithai:
+  - name: BlacksmithAI
+    figures:
+    - file: BlacksmithAI_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1182
+      h: 332
+    - file: BlacksmithAI_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2191
+      h: 549
+    - file: BlacksmithAI_3.svg
+      title: Execution, data and outbound flows
+      w: 527
+      h: 311
+    - file: BlacksmithAI_4.svg
+      title: "Walkthrough: a test in five phases"
+      w: 1126
+      h: 523
+  crossbow:
+  - name: Crossbow
+    figures:
+    - file: Crossbow_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1170
+      h: 298
+    - file: Crossbow_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2244
+      h: 166
+    - file: Crossbow_3.svg
+      title: Execution, data and outbound flows
+      w: 866
+      h: 394
+    - file: Crossbow_4.svg
+      title: "Walkthrough: a web exploitation"
+      w: 850
+      h: 523
+  ai-ops:
+  - name: AI-OPS
+    figures:
+    - file: AIOPS_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1216
+      h: 331
+    - file: AIOPS_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1748
+      h: 166
+    - file: AIOPS_3.svg
+      title: Execution, data and outbound flows
+      w: 610
+      h: 311
+    - file: AIOPS_4.svg
+      title: "Walkthrough: a tool run after approval"
+      w: 862
+      h: 523
+  ai-vapt:
+  - name: AI-VAPT
+    figures:
+    - file: AIVAPT_1.svg
+      title: "Overall architecture: from user to target"
+      w: 761
+      h: 305
+    - file: AIVAPT_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 873
+      h: 144
+    - file: AIVAPT_3.svg
+      title: Execution, data and outbound flows
+      w: 543
+      h: 265
+    - file: AIVAPT_4.svg
+      title: "Walkthrough: a demonstration"
+      w: 509
+      h: 259
+  syd:
+  - name: Syd
+    figures:
+    - file: Syd_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1142
+      h: 305
+    - file: Syd_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1371
+      h: 199
+    - file: Syd_3.svg
+      title: Execution, data and outbound flows
+      w: 650
+      h: 277
+    - file: Syd_4.svg
+      title: "Walkthrough: a question about BloodHound data"
+      w: 794
+      h: 495
+  pwner:
+  - name: pwner
+    figures:
+    - file: Pwner_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1862
+      h: 348
+    - file: Pwner_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2452
+      h: 189
+    - file: Pwner_3.svg
+      title: Execution, data and outbound flows
+      w: 1369
+      h: 334
+    - file: Pwner_4.svg
+      title: "Walkthrough: an internal network test"
+      w: 979
+      h: 641
+  aracne:
+  - name: ARACNE
+    figures:
+    - file: ARACNE_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1446
+      h: 343
+    - file: ARACNE_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1712
+      h: 399
+    - file: ARACNE_3.svg
+      title: Execution, data and outbound flows
+      w: 761
+      h: 323
+    - file: ARACNE_4.svg
+      title: "Walkthrough: a privilege escalation"
+      w: 879
+      h: 580
+  cyber-autoagent-ng:
+  - name: Cyber-AutoAgent-ng
+    figures:
+    - file: CyberAutoAgentNG_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1438
+      h: 343
+    - file: CyberAutoAgentNG_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1727
+      h: 271
+    - file: CyberAutoAgentNG_3.svg
+      title: Execution, data and outbound flows
+      w: 609
+      h: 400
+    - file: CyberAutoAgentNG_4.svg
+      title: "Walkthrough: one run"
+      w: 866
+      h: 435
+  claude-bughunter:
+  - name: Claude-BugHunter
+    figures:
+    - file: ClaudeBugHunter_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1763
+      h: 414
+    - file: ClaudeBugHunter_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2288
+      h: 399
+    - file: ClaudeBugHunter_3.svg
+      title: Execution, data and outbound flows
+      w: 1163
+      h: 423
+    - file: ClaudeBugHunter_4.svg
+      title: "Walkthrough: one run of the engine"
+      w: 1123
+      h: 553
+  hackskills:
+  - name: HackSkills
+    figures:
+    - file: HackSkills_1.svg
+      title: "Overall architecture: from user to target"
+      w: 864
+      h: 428
+    - file: HackSkills_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1150
+      h: 221
+    - file: HackSkills_3.svg
+      title: Execution, data and outbound flows
+      w: 721
+      h: 345
+    - file: HackSkills_4.svg
+      title: "Walkthrough: loading a skill card"
+      w: 955
+      h: 391
+  metasploitmcp:
+  - name: MetasploitMCP
+    figures:
+    - file: MetasploitMCP_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1180
+      h: 303
+    - file: MetasploitMCP_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2263
+      h: 199
+    - file: MetasploitMCP_3.svg
+      title: Execution, data and outbound flows
+      w: 786
+      h: 311
+    - file: MetasploitMCP_4.svg
+      title: "Walkthrough: an exploitation requested in plain language"
+      w: 1176
+      h: 481
+  communitytools:
+  - name: Transilience Community Tools
+    figures:
+    - file: CommunityTools_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1046
+      h: 328
+    - file: CommunityTools_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1832
+      h: 171
+    - file: CommunityTools_3.svg
+      title: Execution, data and outbound flows
+      w: 697
+      h: 388
+    - file: CommunityTools_4.svg
+      title: "Walkthrough: a test driven by Claude Code"
+      w: 850
+      h: 435
+  claude-code-cybersecurity-skill:
+  - name: Claude Code CyberSecurity Skills
+    figures:
+    - file: CyberSecuritySkill_1.svg
+      title: "Overall architecture: from user to target"
+      w: 874
+      h: 301
+    - file: CyberSecuritySkill_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1344
+      h: 165
+    - file: CyberSecuritySkill_3.svg
+      title: Execution, data and outbound flows
+      w: 479
+      h: 266
+    - file: CyberSecuritySkill_4.svg
+      title: "Walkthrough: a reconnaissance"
+      w: 863
+      h: 421
+  bloodhound-mcp:
+  - name: BloodHound-MCP
+    figures:
+    - file: BloodHoundMCP_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1086
+      h: 306
+    - file: BloodHoundMCP_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 967
+      h: 173
+    - file: BloodHoundMCP_3.svg
+      title: Execution, data and outbound flows
+      w: 761
+      h: 329
+    - file: BloodHoundMCP_4.svg
+      title: "Walkthrough: a question about the domain"
+      w: 906
+      h: 435
+  autopentest-ai:
+  - name: AutoPentest-AI
+    figures:
+    - file: AutoPentestAI_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1069
+      h: 306
+    - file: AutoPentestAI_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1820
+      h: 199
+    - file: AutoPentestAI_3.svg
+      title: Execution, data and outbound flows
+      w: 552
+      h: 311
+    - file: AutoPentestAI_4.svg
+      title: "Walkthrough: a test guided by the methodology"
+      w: 928
+      h: 479
+  red-run:
+  - name: red-run
+    figures:
+    - file: RedRun_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1079
+      h: 311
+    - file: RedRun_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2680
+      h: 271
+    - file: RedRun_3.svg
+      title: Execution, data and outbound flows
+      w: 838
+      h: 311
+    - file: RedRun_4.svg
+      title: "Walkthrough: an intrusion in a lab"
+      w: 917
+      h: 523
+  secskills:
+  - name: SecSkills
+    figures:
+    - file: SecSkills_1.svg
+      title: "Overall architecture: from user to target"
+      w: 864
+      h: 429
+    - file: SecSkills_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1112
+      h: 199
+    - file: SecSkills_3.svg
+      title: Execution, data and outbound flows
+      w: 656
+      h: 290
+    - file: SecSkills_4.svg
+      title: "Walkthrough: loading the skill"
+      w: 898
+      h: 347
+  pentest-mcp:
+  - name: pentest-mcp
+    figures:
+    - file: PentestMCP_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1090
+      h: 327
+    - file: PentestMCP_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2073
+      h: 316
+    - file: PentestMCP_3.svg
+      title: Execution, data and outbound flows
+      w: 663
+      h: 311
+    - file: PentestMCP_4.svg
+      title: "Walkthrough: a scan within an engagement"
+      w: 997
+      h: 509
+  pentestmcp:
+  - name: pentestMCP
+    figures:
+    - file: PentestMCPKansal_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1129
+      h: 331
+    - file: PentestMCPKansal_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2479
+      h: 189
+    - file: PentestMCPKansal_3.svg
+      title: Execution, data and outbound flows
+      w: 1095
+      h: 345
+    - file: PentestMCPKansal_4.svg
+      title: "Walkthrough: an Active Directory attack"
+      w: 886
+      h: 567
+  bolt:
+  - name: Bolt
+    figures:
+    - file: Bolt_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1131
+      h: 303
+    - file: Bolt_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1723
+      h: 144
+    - file: Bolt_3.svg
+      title: Execution, data and outbound flows
+      w: 573
+      h: 311
+    - file: Bolt_4.svg
+      title: "Walkthrough: tools called in one turn"
+      w: 928
+      h: 391
+  caldera-mcp:
+  - name: Caldera MCP Plugin
+    figures:
+    - file: CalderaMCP_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1436
+      h: 333
+    - file: CalderaMCP_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1825
+      h: 399
+    - file: CalderaMCP_3.svg
+      title: Execution, data and outbound flows
+      w: 684
+      h: 424
+    - file: CalderaMCP_4.svg
+      title: "Walkthrough: from a report to an operation"
+      w: 1052
+      h: 523
+  operant-mcp:
+  - name: operant-mcp
+    figures:
+    - file: OperantMCP_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1014
+      h: 311
+    - file: OperantMCP_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 2004
+      h: 166
+    - file: OperantMCP_3.svg
+      title: Execution, data and outbound flows
+      w: 598
+      h: 383
+    - file: OperantMCP_4.svg
+      title: "Walkthrough: an SSRF test"
+      w: 1172
+      h: 435

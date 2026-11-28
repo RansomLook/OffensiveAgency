@@ -1,0 +1,21 @@
+title: ARACNE - End-of-command marker on a host attacked over SSH
+id: 7b03f793-a294-520b-90a1-59ea2bf446f9
+status: experimental
+description: Every command ARACNE sends in an SSH session is followed by a marker __ARACNE_EXIT__<n>__ used to read the return code. Its presence on a server indicates a session driven by the agent.
+references:
+- https://www.offensive.agency/agent/aracne
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.execution
+- attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains: __ARACNE_EXIT__
+  condition: selection
+falsepositives:
+- Research test bench using ARACNE (to be declared)
+level: high

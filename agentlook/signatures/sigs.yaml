@@ -601,6 +601,7 @@ tools:
       host:
         - "binary pentestswarm, files ~/.pentestswarm/authorization.json and audit.jsonl"
         - "image ghcr.io/armur-ai/pentestswarm, npm package @armurai/pentestswarm"
+        - "since version 0.3.7: read-only API server on port 8080, every interface, no authentication (/api/v1/campaigns, /api/v1/health); it serves the campaigns and their findings"
       outbound:
         - "User-Agent pentestswarm-cli towards api.github.com"
         - "User-Agent pentestswarm-webhook/1.0 with X-PentestSwarm-Signature"
@@ -1066,11 +1067,11 @@ tools:
 
   jiutouniao:
     name: Jiutouniao
-    summary: "Chinese platform that runs a penetration test in eight phases, each driven by its own set of instructions, with human approval of risky actions."
+    summary: "Chinese platform that runs a penetration test in eight phases, each driven by its own set of instructions; an automatic arbiter approves risky actions by default."
     repo: https://github.com/shihao101/jiutouniao
     default_port: 8787
     details: >
-      Jiutouniao (九头鸟) has a lead agent and eight phase agents: assets, reconnaissance, threat modelling, vulnerability discovery, exploitation, optional post-exploitation, wrap-up and report. It ships sqlmap and calls nuclei, nmap, ffuf, Metasploit, hydra and Impacket. Read-only actions run on their own; writing and exploiting need an approval in the console, and a production profile forbids implants and persistence. These controls are described by the author and were not verified in the code.
+      Jiutouniao (九头鸟) has a lead agent and eight phase agents: assets, reconnaissance, threat modelling, vulnerability discovery, exploitation, optional post-exploitation, wrap-up and report. It ships sqlmap and calls nuclei, nmap, ffuf, Metasploit, hydra and Impacket. Its documentation promises human approval of writing and exploiting. Since version 7.1.0 the default hands that decision to an automatic arbiter: writes pass, high-risk actions are settled by rules and a quota, and a human only decides when the operator picks the manual policy. A strict scope and a production profile that forbids implants, persistence and bulk export stay on by default.
 
       Its console listens on port 8787, published on every interface by default in the Docker setup, and an optional profile opens a public tunnel to it. It is tracked on its page title alone, so a match is probable, never confirmed. No instance had been seen online when tracking started (28 November 2026): an empty list here means none was found, not that none exists.
     language: "Python, Go, Vue"
@@ -1088,3 +1089,80 @@ tools:
     indicators:
       - {family: title, name: title, query: 'html.title.text:"九头鸟（鬼車）"'}
 
+  viper:
+    name: Viper
+    summary: "Closed-source red team platform built on Metasploit, with a built-in AI agent and an MCP server that drive sessions in plain language."
+    repo: https://github.com/FunnyWolf/Viper
+    repo_note: "The public repository only holds the documentation; the platform ships as a closed Docker image."
+    default_port: 60000
+    details: >
+      Viper is a command-and-control platform: payloads, listeners, meterpreter sessions, routes and more than a hundred post-exploitation modules. A built-in AI agent drives it in plain language, and an MCP server opens it to an external AI client. Nothing here could be checked in code, since only the documentation is public.
+
+      Its web console listens on HTTPS port 60000. The vendor documents how to hide it from scanners, so the hosts listed are a floor. The page title alone ("VIPER") is a common word and is only kept on that port; the two console icons are counted as one family. The image ships with one self-signed certificate, which also finds consoles that were renamed or moved to another port.
+
+      A match says that the console is exposed, not what it is used for.
+    language: "closed (documentation only)"
+    license: "none"
+    first_release: "2020-05"
+    capabilities: [command and control, post-exploitation, lateral movement]
+    traces:
+      outbound:
+        - "TLS to viperrtp.com for installation and licensing"
+      behaviour:
+        - "Metasploit (meterpreter) sessions to the platform's listeners"
+      host:
+        - "Docker container viper-c, image viperplatform/viper, directory /root/VIPER"
+    indicators:
+      - {family: title, name: title_60000, query: 'html.title.raw:"VIPER" tcp.dest:60000', title_in: ["VIPER"], port: 60000}
+      - {family: favicon, name: favicon_a, query: 'favicon.data.md5:a7469955bff5e489d2270d9b389064e1'}
+      - {family: favicon, name: favicon_b, query: 'favicon.data.md5:fc623329e7a8dc2f2beeedf270ad9289'}
+      # self-signed certificate shipped with the image: also finds renamed consoles and consoles moved to another port
+      - {family: cert, name: cert_image, query: 'cert.fingerprint.sha256:4de3278507c89d2242a12c20b74878e3f84970c463a924771f156a3da7d7b5a1'}
+
+  vulnclaw:
+    name: VulnClaw
+    summary: "Autonomous web penetration testing agent with parallel sub-agents, launched from a single sentence."
+    repo: https://github.com/Netw0rkNoob/VulnClaw
+    default_port: 7788
+    details: >
+      The model decides each action and can fan out sub-agents in parallel. A session scope can be set and is checked in code, but it is optional, and the prompts state that every target is authorised.
+
+      Its web interface listens on port 7788 and is published on all interfaces by the Docker image, behind a token. It is tracked on its page title alone, so a match is probable, not confirmed. Many addresses of one hosting range can answer for a single deployment: count deployments, not addresses.
+    language: "Python, Rust"
+    license: "MIT"
+    first_release: "2026-04"
+    capabilities: [reconnaissance, web testing, exploitation, reporting]
+    traces:
+      user_agents:
+        - "VulnClaw-http_probe_batch/1.0"
+        - "VulnClaw-replay/1.0"
+      outbound:
+        - "User-Agents VulnClaw/0.3 CVE-Lookup and VulnClaw/hackerone_scope"
+      behaviour:
+        - "batch HTTP probes, then unmarked test requests, then a single replay of a confirmed finding"
+    indicators:
+      - {family: title, name: title, query: 'html.title.raw:"VulnClaw Web UI"', title_in: ["VulnClaw Web UI"]}
+
+  muteki:
+    name: Muteki
+    summary: "Control plane that runs a swarm of coding agents (Claude Code, Codex, Cursor and others) on pentest, bug bounty and CTF workflows."
+    repo: https://github.com/FishCodeTech/muteki
+    default_port: 3001
+    details: >
+      Workers run in containers with the assistants' permission prompts lifted. For bug bounty workflows their traffic leaves through an egress gateway that only opens the targets authorised by a policy the operator writes. Asset search connectors query Internet mapping engines.
+
+      Its web console is seen on port 3001 under two page titles, each with its own icon. A host is confirmed when both a title and an icon are seen.
+    language: "Rust, TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-06"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      outbound:
+        - "User-Agent Muteki-SRC/<version> to asset search engines"
+      host:
+        - "MUTEKI_* variables, muteki.sqlite, coding agents started with --dangerously-skip-permissions"
+    indicators:
+      - {family: title, name: title_command_deck, query: 'html.title.raw:"Project Muteki — Command Deck"', title_in: ["Project Muteki — Command Deck"]}
+      - {family: title, name: title_workbench, query: 'html.title.raw:"Muteki — Agent 安全工作台"', title_in: ["Muteki — Agent 安全工作台"]}
+      - {family: favicon, name: favicon_command_deck, query: 'favicon.data.md5:4baa12ee1d886601a66e470367ef859a'}
+      - {family: favicon, name: favicon_workbench, query: 'favicon.data.md5:2af4fffbfde3f90ada033d31d73db54e'}

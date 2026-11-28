@@ -15,6 +15,10 @@ dependencies = [
     "gunicorn (>=22.0,<23.0)",
 ]
 
+[project.urls]
+Homepage = "https://www.offensive.agency"
+Repository = "https://github.com/RansomLook/OffensiveAgency"
+
 [project.scripts]
 start = "bin.start:main"
 stop = "bin.stop:main"

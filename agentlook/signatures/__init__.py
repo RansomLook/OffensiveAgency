@@ -42,6 +42,16 @@ def load_forks() -> dict[str, Any]:
         return (yaml.safe_load(f) or {}).get("forks") or {}
 
 
+@lru_cache(maxsize=None)
+def load_graphs() -> dict[str, Any]:
+    """How-it-works diagrams per tool: static SVG files listed in graphs.yaml (generated file, may be absent)."""
+    path = _DIR / "graphs.yaml"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as f:
+        return (yaml.safe_load(f) or {}).get("graphs") or {}
+
+
 def _github(repo: str) -> bool:
     return repo.replace("-", "").replace("_", "").replace(".", "").replace("/", "", 1).isalnum() and repo.count("/") == 1
 

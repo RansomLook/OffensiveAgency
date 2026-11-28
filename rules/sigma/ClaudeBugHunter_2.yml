@@ -1,0 +1,20 @@
+title: Claude-BugHunter - User-Agent Chrome/124.0 with truncated version
+id: 2bbcf6ee-8e11-5bd3-a981-43b8f1a2bd7d
+status: experimental
+description: 'Hard-coded User-Agent of the Claude-BugHunter reconnaissance engine: a Chrome 124 on macOS whose version stops at ''124.0'', whereas a real Chrome gives four numbers. Other scripts may carry the same string.'
+references:
+- https://www.offensive.agency/agent/claude-bughunter
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|endswith: Chrome/124.0 Safari/537.36
+  condition: selection
+falsepositives:
+- In-house scripts carrying the same string
+level: medium

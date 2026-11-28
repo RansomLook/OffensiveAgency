@@ -1,0 +1,23 @@
+title: Deep Eye - Scanner started on a host
+id: 0b9f3fbc-2bc2-5843-a644-d40c65ed555d
+status: experimental
+description: Deep Eye scanner started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/deep-eye
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - deep_eye.py
+    - .deep-venv
+    - build_cve_rag_index.py
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

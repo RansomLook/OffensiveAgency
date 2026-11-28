@@ -1,0 +1,22 @@
+title: HackSkills - Tool started on a host
+id: 89c27d33-d4a5-54eb-b8be-99ed54807d55
+status: experimental
+description: HackSkills tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/hackskills
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - hack-skills.zip
+    - build-hack-skills-zip
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: low

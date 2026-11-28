@@ -15,7 +15,7 @@ from agentlook import store
 from agentlook.db import ping
 from agentlook.default.config import get_config
 from agentlook.signatures import load_clusters, load_networks, load_sigs, tools
-from agentlook.signatures import TRACE_LABELS, catalog, profile
+from agentlook.signatures import TRACE_LABELS, catalog, load_graphs, profile
 
 from . import api as api_v1
 from . import graph_api  # noqa: F401  (declares the /api/v1/graph endpoints on the same blueprint)
@@ -196,11 +196,11 @@ def agents() -> str:
 def agent(slug: str) -> str:
     if slug in catalog():
         return render_template("agent.html", slug=slug, tool=catalog()[slug], tracked=False, profile=profile(slug),
-                               trace_labels=TRACE_LABELS, s=_summary())
+                               trace_labels=TRACE_LABELS, s=_summary(), graphs=load_graphs().get(slug, []))
     if slug not in tools():
         abort(404)
     return render_template("agent.html", slug=slug, tool=tools()[slug], device_tag=load_sigs()["device_tag"], profile=profile(slug),
-                           tracked=True, trace_labels=TRACE_LABELS, **_listing(f"tool:{slug}"))
+                           tracked=True, trace_labels=TRACE_LABELS, graphs=load_graphs().get(slug, []), **_listing(f"tool:{slug}"))
 
 
 @app.route("/host/<ip>")

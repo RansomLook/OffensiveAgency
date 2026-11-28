@@ -1,0 +1,24 @@
+title: Muteki - Control plane started on a host
+id: c9e35e91-b9fe-5ede-9946-f0c153231b82
+status: experimental
+description: Muteki agent control plane started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/muteki
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - muteki-web
+    - MUTEKI_BLACKBOARD
+    - muteki.sqlite
+    - MUTEKI_WORKER_ID
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

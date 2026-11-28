@@ -1,0 +1,20 @@
+title: HannibalBB - User-Agent HannibalBB-recon in web logs
+id: 567ec03a-04fc-5aa3-abbf-b764692f0661
+status: experimental
+description: Single request by which HannibalBB reads the status code and security headers of a URL. The only request the tool itself sends to a target.
+references:
+- https://www.offensive.agency/agent/hannibal-bb
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: HannibalBB-recon
+  condition: selection
+falsepositives:
+- Planned security audit using HannibalBB (rule out with the audit calendar)
+level: high

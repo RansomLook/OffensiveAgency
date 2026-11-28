@@ -57,6 +57,25 @@
   {% endif %}
 </div>
 {% endif %}
+{% if graphs %}
+<div class="card howitworks">
+  <h2>How it works</h2>
+  <p class="muted">Drawn from a review of the published source code; no tool was run. A diagram shows what the code can do, not what a given operator did. Click a diagram to open it full size.</p>
+  {% for g in graphs %}
+  {% if loop.first %}
+  {% for f in g.figures %}
+  <figure><figcaption>{{ loop.index }}. {{ f.title }}</figcaption><a href="{{ url_for('static', filename='graphs/' ~ f.file) }}"><img src="{{ url_for('static', filename='graphs/' ~ f.file) }}" width="{{ f.w }}" height="{{ f.h }}" loading="lazy" alt="{{ g.name }}: {{ f.title }}"></a></figure>
+  {% endfor %}
+  {% else %}
+  <details><summary>{{ g.name }}</summary>
+  {% for f in g.figures %}
+  <figure><figcaption>{{ loop.index }}. {{ f.title }}</figcaption><a href="{{ url_for('static', filename='graphs/' ~ f.file) }}"><img src="{{ url_for('static', filename='graphs/' ~ f.file) }}" width="{{ f.w }}" height="{{ f.h }}" loading="lazy" alt="{{ g.name }}: {{ f.title }}"></a></figure>
+  {% endfor %}
+  </details>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endif %}
 {% if s and tracked %}
 <div class="tiles">
   <div class="tile tile-hot"><span class="tile-num">{{ st.active | n }}</span><span class="tile-lbl">active IPs (last 7 days)</span></div>

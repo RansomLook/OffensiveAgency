@@ -1,0 +1,20 @@
+title: LinkSec AutoTest AI - Working files of the scan engine
+id: 112b8ea3-127a-54d6-9100-69465df877ad
+status: experimental
+description: Temporary files the scan engine of LinkSec AutoTest AI writes for each task (target list and nuclei output).
+references:
+- https://www.offensive.agency/agent/linksec-autotest-ai
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|startswith: /tmp/linksec_
+  condition: selection
+falsepositives:
+- None known
+level: medium

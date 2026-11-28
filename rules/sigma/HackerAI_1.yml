@@ -1,0 +1,20 @@
+title: HackerAI - Resolution of the service domain
+id: 05568e91-3a9a-58c3-b6f8-b28225d71fb2
+status: experimental
+description: Internal workstation resolving the HackerAI service domain (online penetration testing assistant).
+references:
+- https://www.offensive.agency/agent/hackerai
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: dns
+detection:
+  selection:
+    query|endswith: hackerai.co
+  condition: selection
+falsepositives:
+- Security team evaluating the service (to be declared)
+level: low

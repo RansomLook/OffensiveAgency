@@ -1,0 +1,23 @@
+title: HannibalBB - Agent started on a host
+id: 63949495-91cb-5a3d-8012-2247b5ffdc34
+status: experimental
+description: HannibalBB or its watch loop started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/hannibal-bb
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - hannibal.py
+    - arsenal/learn_cve.py
+    - hannibal-bb
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

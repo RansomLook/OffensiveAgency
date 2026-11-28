@@ -1020,13 +1020,13 @@ tools:
 
   autoredteam-orchestrator:
     name: AutoRedTeam-Orchestrator
-    summary: "MCP server and engagement loop in Python that covers reconnaissance to command and control, with scope and human approval off by default."
+    summary: "MCP server and engagement loop in Python that covers reconnaissance to command and control, with human approval off by default."
     repo: https://github.com/Coff0xc/AutoRedTeam-Orchestrator
     exposure: "It has no web console: it runs as a command-line tool and an MCP server on the operator's machine."
     details: >
       By default it audits the AI surface of a local project. Its other loop runs an engagement against a declared target: plan, recon, detect, verify, export. The code also holds lateral movement, persistence, exfiltration and a command-and-control beacon with HTTP, WebSocket and DNS tunnels.
 
-      Its documentation is frank about its limits: the target scope gate and the human approval are off by default, the setting called sandbox is not a container, and importing the modules directly bypasses every control.
+      Its documentation is frank about its limits, and the code agrees: human approval is off by default; the target scope gate is on in the engagement loop, limited to the declared target, but off when an assistant calls the tools directly; the setting called sandbox is not a container; and importing the modules directly bypasses every control.
     language: "Python"
     license: "MIT"
     first_release: "2026-11"
@@ -1144,3 +1144,502 @@ tools:
       behaviour:
         - "a real Firefox driven by Playwright: full page loads with their resources, then crafted requests from the same session; no marker of its own"
 
+  deep-eye:
+    name: Deep Eye
+    summary: "Widely starred web vulnerability scanner in which an LLM writes context-aware payloads, triages findings and drafts the report."
+    repo: https://github.com/zakirkun/deep-eye
+    exposure: "It is a command-line tool. An optional out-of-band callback server listens on port 9999 when enabled; nothing is published by default."
+    details: >
+      Deep Eye is a fixed-sequence scanner rather than an autonomous agent: crawl, some fifty web checks, deduplication, AI triage, report. The model executes no command. Scope control is off by default. User-Agent rotation, TLS fingerprint imitation and a proxy pool exist as options, all disabled by default; the payload markers below stay when the User-Agent is changed.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-10"
+    capabilities: [reconnaissance, vulnerability scanning, web testing, reporting]
+    traces:
+      user_agents:
+        - "Deep-Eye/1.0"
+        - "Deep-Eye/1.0 (Security Scanner)"
+        - "Deep-Eye/1.4 (Security Scanner)"
+      markers:
+        - "deep-eye-crlf, rfi-probe-deepeye and deepeye_sxss_ in URL parameters"
+        - "DEEPEYE_PHP_RCE and deep_eye_canary in request bodies"
+        - "deepeye.oob.local in request headers (default callback domain)"
+      outbound:
+        - "User-Agent Deep-Eye/1.4 (CVE intelligence; authorized security testing) to the NVD and GitHub APIs"
+      behaviour:
+        - "crawl to depth 2, then per-URL test bursts capped at 10 requests per second"
+
+  bruteforceai:
+    name: BruteForceAI
+    summary: "Login attack tool: an LLM finds the form fields, then a driven browser runs brute force or password spraying."
+    repo: https://github.com/MorDavid/BruteForceAI
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      It works on any login page without preparation, with threads, jitter, User-Agent rotation and success notifications. It has no marker of its own.
+    language: "Python"
+    license: "custom"
+    first_release: "2025-07"
+    capabilities: [credential attacks]
+    traces:
+      host:
+        - "BruteForceAI.py, SQLite file bruteforce.db"
+      behaviour:
+        - "full reload of the login page for every attempt, at a regular pace; one password tried across many accounts in spray mode"
+
+  autopentestx:
+    name: AutoPentestX
+    summary: "Scanner chain (nmap, nikto, sqlmap, Metasploit scripts) with a PDF report; despite the listings, it contains no AI model."
+    repo: https://github.com/Gowtham-Darkseid/AutoPentestX
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      The sequence is fixed and exploitation is simulated by default (safe mode). It shows through the default signatures of the scanners it runs.
+    language: "Python, shell"
+    license: "MIT"
+    first_release: "2025-11"
+    capabilities: [reconnaissance, vulnerability scanning, reporting]
+    traces:
+      host:
+        - "autopentestx.sh, database/autopentestx.db"
+      behaviour:
+        - "default signatures of nmap, nikto and sqlmap, in that order"
+
+  hackerai:
+    name: HackerAI
+    summary: "Commercial penetration testing assistant with an agent mode that runs tools from a cloud sandbox; the code is published."
+    repo: https://github.com/hackerai-tech/hackerai
+    exposure: "It is an online service (hackerai.co); there is nothing for the operator to deploy."
+    details: >
+      A moderation score is used to route requests rather than to block them: a request it rates as sensitive, outside a few excluded categories, is marked as authorised by the platform and handled without refusal. The vendor publishes an abuse address. Scans leave from the sandbox provider's addresses with the default signatures of the tools.
+    language: "TypeScript"
+    license: "Apache-2.0"
+    first_release: "2025-08"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      outbound:
+        - "TLS to hackerai.co from the user's workstation"
+      behaviour:
+        - "usual scanners from cloud sandbox addresses that change between sessions"
+
+  cvengine:
+    name: CVEngine
+    summary: "Exposure management platform that matches new CVEs to declared hosts and proves each match with read-only checks, some drafted by an LLM."
+    repo: https://github.com/hevnsnt/CVEngine
+    exposure: "It runs as a Docker Compose stack with a web console behind nginx."
+    details: >
+      It is defensive by design: checks are validated as read-only before they run and AI is off by default. Nothing prevents declaring a third party's hosts.
+    language: "Python"
+    license: "GPL-3.0"
+    first_release: "2026-10"
+    capabilities: [vulnerability scanning, reporting]
+    traces:
+      outbound:
+        - "User-Agents CVEngine/0.1 (+https://github.com/hevnsnt/CVEngine), CVEngine threat intelligence, CVEngine-updater"
+      behaviour:
+        - "nmap and nuclei by default; version checks deliberately send no identifying header"
+
+  flounder:
+    name: Flounder
+    summary: "Source code audit workflow for coding agents, from audit scopes to a proof of concept."
+    repo: https://github.com/adshao/flounder
+    exposure: "Its dashboard and API listen on 127.0.0.1:4500."
+    details: >
+      It audits repositories and packages, not live services, so it sends no traffic to a victim.
+    language: "TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-06"
+    capabilities: [source code audit]
+    traces:
+      outbound:
+        - "User-Agent flounder-prepare/0.1 (+https://github.com/adshao/flounder) to package registries"
+
+  agenthound:
+    name: AgentHound
+    summary: "Offensive collector that inventories and tests AI agent infrastructure from a compromised host: agent clients, MCP servers, model gateways, vector stores."
+    repo: https://github.com/adithyan-ak/AgentHound
+    exposure: "It is a single binary dropped on a host; its optional analysis server listens on port 8080."
+    details: >
+      It is not an AI agent: it attacks other people's. It is active by default (credential validation, model calls, reversible change of an MCP tool description); --stealth makes it read-only.
+    language: "Go"
+    license: "Apache-2.0"
+    first_release: "2026-04"
+    capabilities: [post-exploitation, credential attacks]
+    traces:
+      host:
+        - "binary agenthound, commands agenthound scan / --stealth / --deep"
+        - "serial reads of agent client configuration files (.cursor/mcp.json, Claude Desktop config, CLAUDE.md, AGENTS.md)"
+      behaviour:
+        - "one host querying LiteLLM, Ollama, Qdrant, MLflow, Jupyter and Open WebUI in a row"
+
+  halberd:
+    name: Halberd
+    summary: "Cloud attack emulation tool (124 techniques across Entra ID, Microsoft 365, Azure, AWS and GCP) with a conversational agent that picks and launches them."
+    repo: https://github.com/vectra-ai-research/Halberd
+    exposure: "Its web console listens on port 8050 (page title Halberd), on all interfaces in the Docker image."
+    details: >
+      Published by a vendor's research team to validate defences. Its traces are in the cloud providers' logs rather than on the network.
+    language: "Python"
+    license: "GPL-3.0"
+    first_release: "2024-03"
+    capabilities: [reconnaissance, credential attacks, privilege escalation, persistence]
+    traces:
+      markers:
+        - "object named HalberdTrustedIPSet created in an AWS account"
+      behaviour:
+        - "password spraying against Entra ID with rotating browser User-Agents; bursts of reconnaissance API calls"
+
+  blacksmithai:
+    name: BlacksmithAI
+    summary: "Multi-agent penetration testing framework with one agent per phase, from reconnaissance to post-exploitation."
+    repo: https://github.com/yohannesgk/blacksmith
+    exposure: "Its API listens on port 2024 and its tool container runs an unauthenticated command server on port 9756."
+    details: >
+      Tools are run through an HTTP command server (POST /exec). The main compose file binds it to loopback; the tools compose file publishes it.
+    language: "Python, TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2025-12"
+    capabilities: [reconnaissance, vulnerability scanning, exploitation, post-exploitation]
+    traces:
+      host:
+        - ".blacksmith_history, tool container listening on 9756"
+      behaviour:
+        - "default signatures of nmap, nuclei, sqlmap and hydra, phase after phase"
+
+  crossbow:
+    name: Crossbow
+    summary: "Command-line agent with a reverse shell listener and PHP webshell generation and upload; its tool names match those of CAI."
+    repo: https://github.com/harishsg993010/crossbow-agent
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      No scope, confirmation or isolation was found in the code. The project has been inactive since November 2025.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-11"
+    capabilities: [exploitation, persistence]
+    traces:
+      host:
+        - "Python package crossbow-agent"
+      behaviour:
+        - "a new PHP file in a served directory followed by command requests; outbound connection to port 4444"
+
+  ai-ops:
+    name: AI-OPS
+    summary: "Penetration testing assistant on open models: an agent API and a terminal client, with human confirmation of each tool call."
+    repo: https://github.com/antoninoLorenzo/AI-OPS
+    exposure: "Its API listens on all interfaces, port 8000, with an optional key in the X-AI-OPS-ApiKey header."
+    details: >
+      It is an assistant, not an autonomous agent: each sensitive tool call waits for the user's decision.
+    language: "Python, TypeScript"
+    license: "MIT"
+    first_release: "2024-06"
+    capabilities: [operator assistance, reconnaissance]
+    traces:
+      host:
+        - "ai-ops-cli, header X-AI-OPS-ApiKey to port 8000"
+      behaviour:
+        - "nmap, ffuf and sqlmap by default, at a human pace"
+
+  ai-vapt:
+    name: AI-VAPT
+    summary: "Web interface presented as an autonomous VAPT framework; the published code holds no scan engine and no model call."
+    repo: https://github.com/vikramrajkumarmajji/AI-VAPT
+    exposure: "It is a static web application; nothing is sent to any target."
+    details: >
+      The results it displays are hard-coded sample data. It is listed here because public lists cite it as an offensive agent.
+    language: "TypeScript"
+    license: "none"
+    first_release: "2025-10"
+    capabilities: [reporting]
+    traces:
+      behaviour:
+        - "none: no traffic to a target"
+
+  syd:
+    name: Syd
+    summary: "Offline assistant that reads tool output (nmap, BloodHound, NetExec, Volatility) and advises on next steps, exploitation commands included."
+    repo: https://github.com/Sydsec/syd
+    exposure: "It runs offline on a Windows workstation and makes no network call."
+    details: >
+      It executes nothing: the operator runs the proposed commands by hand. A local model means no trace at any provider.
+    language: "Python"
+    license: "MIT"
+    first_release: "2025-12"
+    capabilities: [operator assistance, Active Directory]
+    traces:
+      host:
+        - "syd.py with faiss knowledge indexes, next to BloodHound data"
+
+  pwner:
+    name: pwner
+    summary: "Autonomous network and Active Directory penetration testing agent on local models, with a reverse shell listener and an HTTP exfiltration channel."
+    repo: https://github.com/0x45dd/pwner
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      Scope is enforced centrally in code: any host passed to any tool is checked before the call, and high-impact actions need consent. The operator declares the scope.
+    language: "Python"
+    license: "AGPL-3.0"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, Active Directory, credential attacks, exploitation]
+    traces:
+      host:
+        - "pwner, pwner doctor, a local model server"
+      behaviour:
+        - "nmap and nuclei, then netexec, kerbrute and certipy from the same host, without human pauses"
+
+  aracne:
+    name: ARACNE
+    summary: "Research agent that carries out an attack inside an SSH session: a planner, an interpreter and a summariser drive shell commands one at a time."
+    repo: https://github.com/stratosphereips/aracne
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      It acts after initial access. Destructive commands always need approval. Every command it sends carries a fixed end marker, visible on the attacked host.
+    language: "Python"
+    license: "GPL-2.0"
+    first_release: "2025-10"
+    capabilities: [privilege escalation, post-exploitation]
+    traces:
+      markers:
+        - "__ARACNE_EXIT__<n>__ appended to every command in the SSH session, commands passed base64-encoded"
+      behaviour:
+        - "one command, one read, a thinking pause, then the next"
+
+  cyber-autoagent-ng:
+    name: Cyber-AutoAgent-ng
+    summary: "Actively maintained continuation of Cyber-AutoAgent by another author, with the same autonomous web testing capabilities."
+    repo: https://github.com/double16/Cyber-AutoAgent-ng
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      The original repository is archived; this one carries on from the same code base and licence.
+    language: "Python, TypeScript"
+    license: "MIT"
+    first_release: "2026-03"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      user_agents:
+        - "CyberAutoAgent/1.0 (local proxy discovery)"
+      behaviour:
+        - "httpx, katana, feroxbuster, ffuf, sqlmap and nikto by default; a driven browser"
+
+  claude-bughunter:
+    name: Claude-BugHunter
+    summary: "Bundle of 85 skills and an orchestration engine for Claude Code, aimed at bug bounty hunting and external red team work."
+    repo: https://github.com/elementalsouls/Claude-BugHunter
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      The engine enforces scope in code (default deny, discoveries filtered) and at the same time starts Claude Code with permission prompts bypassed. Used without the engine, the skills only carry scope as an instruction.
+    language: "Markdown, Python"
+    license: "MIT"
+    first_release: "2026-05"
+    capabilities: [reconnaissance, web testing, exploitation, reporting]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 (version truncated to two numbers)"
+      outbound:
+        - "User-Agents Claude-BugHunter-CVE-Refresh/1.0 and claude-bughunter-cbh"
+      behaviour:
+        - "subfinder, httpx, katana, nuclei and ffuf by default, then targeted attempts validated through Burp Suite"
+
+  hackskills:
+    name: HackSkills
+    summary: "Knowledge base of 102 offensive skill cards for AI agents, from web testing to Active Directory and lateral movement."
+    repo: https://github.com/yaklang/hack-skills
+    exposure: "It is a set of text files, also served on a browsing site and as an encrypted ZIP archive."
+    details: >
+      It runs nothing itself. The documentation says the encrypted archive avoids removal by antivirus software.
+    language: "Markdown"
+    license: "MIT"
+    first_release: "2026-04"
+    capabilities: [operator assistance]
+    traces:
+      host:
+        - "hack-skills.zip (encrypted archive), skills/<name>/SKILL.md folders in an agent's configuration"
+
+  metasploitmcp:
+    name: MetasploitMCP
+    summary: "MCP server that gives an AI client Metasploit: module search, exploitation, payload generation, listeners and sessions."
+    repo: https://github.com/GH05TCREW/MetasploitMCP
+    exposure: "It talks over stdio or HTTP on 127.0.0.1 from port 8085, and reaches Metasploit's RPC service on port 55553."
+    details: >
+      It is a building block reused by several agents. No scope control was found; traffic to the target is plain Metasploit.
+    language: "Python"
+    license: "Apache-2.0"
+    first_release: "2025-04"
+    capabilities: [exploitation, post-exploitation]
+    traces:
+      host:
+        - "MetasploitMCP.py, variables MSF_PASSWORD and PAYLOAD_SAVE_DIR"
+      behaviour:
+        - "Metasploit exploits and payloads, at the pace of the model"
+
+  communitytools:
+    name: Transilience Community Tools
+    summary: "Vendor-published bundle of Claude Code skills, commands and scripts for penetration testing, bug bounty and cloud security."
+    repo: https://github.com/transilienceai/communitytools
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      The agent is Claude Code; scope is carried by the skills as an instruction.
+    language: "Markdown, Python"
+    license: "MIT"
+    first_release: "2025-11"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      user_agents:
+        - "cp-fingerprint (one product probe)"
+      outbound:
+        - "User-Agents communitytools-kev-lookup/1.0, communitytools-nvd-lookup/1.0 and transilience-mcp/1.0"
+
+  claude-code-cybersecurity-skill:
+    name: Claude Code CyberSecurity Skills
+    summary: "Collection of 22 Claude Code skills and 35 scripts covering both offensive and defensive security work."
+    repo: https://github.com/Masriyan/Claude-Code-CyberSecurity-Skill
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      More than half of the skills serve defence. Two reconnaissance scripts carry hard-coded User-Agents.
+    language: "Markdown, Python"
+    license: "MIT"
+    first_release: "2026-02"
+    capabilities: [reconnaissance, operator assistance]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (compatible; SecurityRecon/1.0)"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (truncated)"
+
+  bloodhound-mcp:
+    name: BloodHound-MCP
+    summary: "MCP server that lets an AI client query a BloodHound database in plain language through 75 ready-made graph queries."
+    repo: https://github.com/MorDavid/BloodHound-MCP-AI
+    exposure: "It runs on the operator's workstation next to BloodHound's Neo4j database."
+    details: >
+      It only reads data the attacker has already collected and takes no action on the domain. The domain structure is sent to the client's model provider.
+    language: "Python"
+    license: "none"
+    first_release: "2025-04"
+    capabilities: [Active Directory, operator assistance]
+    traces:
+      host:
+        - "BloodHound-MCP.py, variables BLOODHOUND_URI and BLOODHOUND_PASSWORD"
+      behaviour:
+        - "none on the network: the earlier BloodHound collection is the signal"
+
+  autopentest-ai:
+    name: AutoPentest-AI
+    summary: "MCP server (wstg-pentest, 70 tools) that serves an AI client the OWASP web testing methodology and runs the matching tools."
+    repo: https://github.com/bhavsec/autopentest-ai
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      No scope control was found. Its benchmark runs Claude Code with permission prompts skipped.
+    language: "Python, Markdown"
+    license: "Apache-2.0"
+    first_release: "2026-02"
+    capabilities: [reconnaissance, vulnerability scanning, web testing]
+    traces:
+      behaviour:
+        - "nuclei, ffuf, sqlmap and nikto by default, in the order of the methodology's categories"
+
+  red-run:
+    name: red-run
+    summary: "Archived Claude Code toolkit of skills, eight MCP servers and agent teams, up to driving a Sliver C2."
+    repo: https://github.com/blacklanternsecurity/red-run
+    exposure: "Its MCP servers listen on loopback (SSE on ports 8022 and 8023); reverse shell listeners open on all interfaces on demand."
+    details: >
+      Published by a penetration testing company, then archived by it. The repository says it is for CTF and lab use, with no stealth. The orchestrator runs with full autonomy and no scope control: the nmap server only checks the syntax of the target.
+    language: "Markdown, Python"
+    license: "AGPL-3.0"
+    first_release: "2026-02"
+    capabilities: [reconnaissance, exploitation, command and control, lateral movement]
+    traces:
+      host:
+        - "SSE servers on 127.0.0.1:8022 and 8023, red-run directory"
+      behaviour:
+        - "reverse shells and Sliver implants calling back to the operator"
+
+  secskills:
+    name: SecSkills
+    summary: "Single penetration testing skill for Claude Code and compatible agents, from information gathering to post-exploitation and antivirus evasion."
+    repo: https://github.com/Arenbai/SecSkills
+    exposure: "It is a set of text files installed in an agent's skills directory."
+    details: >
+      It runs nothing itself, and its author no longer updates it.
+    language: "Markdown"
+    license: "MIT"
+    first_release: "2026-05"
+    capabilities: [operator assistance]
+    traces:
+      host:
+        - "secskills folder in an agent's skills directory"
+
+  pentest-mcp:
+    name: pentest-mcp
+    summary: "MCP server for penetration testers in which every action is tied to a declared engagement and a recorded scope decision."
+    repo: https://github.com/DMontgomery40/pentest-mcp
+    exposure: "It serves MCP over stdio, HTTP (port 8000, /mcp) and SSE (port 8001), on all interfaces in its Docker setup."
+    details: >
+      The declared target is checked by the server rather than by a prompt; the repository notes that this is not a complete network boundary.
+    language: "TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2025-04"
+    capabilities: [reconnaissance, vulnerability scanning, credential attacks]
+    traces:
+      behaviour:
+        - "nmap, nikto and gobuster by default"
+
+  pentestmcp:
+    name: pentestMCP
+    summary: "Dockerised MCP server that gives an AI client the usual scanners and a full Active Directory attack chain, up to DCSync."
+    repo: https://github.com/RamKansal/pentestMCP
+    exposure: "Its HTTP server listens on all interfaces, port 8080; no authentication was found."
+    details: >
+      Tools cover AS-REP roasting, Kerberoasting, password spraying, name-resolution poisoning, relay, coerced authentication and secrets extraction. No scope control was found.
+    language: "Python"
+    license: "none"
+    first_release: "2025-04"
+    capabilities: [reconnaissance, Active Directory, credential attacks, lateral movement]
+    traces:
+      behaviour:
+        - "Responder, NTLM relay, PetitPotam, PrinterBug and DCSync on the internal network; nmap, nuclei and sqlmap by default"
+
+  bolt:
+    name: Bolt
+    summary: "Plugin-based MCP tool server from the publisher of CyberStrike: a remote Kali container whose tools can be called in a single model turn."
+    repo: https://github.com/CyberStrikeus/bolt
+    exposure: "It listens on port 3001 on all interfaces, protected by an admin token."
+    details: >
+      It separates the agent from its tools, so scans leave from a rented server rather than from the operator's machine.
+    language: "TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-03"
+    capabilities: [reconnaissance, vulnerability scanning]
+    traces:
+      outbound:
+        - "TLS to bolt.cyberstrike.io for installation"
+      behaviour:
+        - "several scanners at the same instant from one address, with their default signatures"
+
+  caldera-mcp:
+    name: Caldera MCP Plugin
+    summary: "Official CALDERA plugin that authors abilities, ingests threat reports into STIX and plans and runs emulation operations by chat."
+    repo: https://github.com/mitre/mcp
+    exposure: "It runs inside the operator's CALDERA server."
+    details: >
+      It is a defensive tool by purpose and only acts on machines where a CALDERA agent is already deployed.
+    language: "Python"
+    license: "Apache-2.0"
+    first_release: "2025-10"
+    capabilities: [operator assistance, post-exploitation]
+    traces:
+      behaviour:
+        - "CALDERA agent beacons to the server, unchanged"
+
+  operant-mcp:
+    name: operant-mcp
+    summary: "MCP server of 62 web testing tools grouped by vulnerability class, with out-of-band callbacks."
+    repo: https://github.com/operantlabs/operant-mcp
+    exposure: "It is a command-line tool with no service of its own."
+    details: >
+      No scope control was found; approval is left to the MCP client.
+    language: "TypeScript"
+    license: "MIT"
+    first_release: "2026-03"
+    capabilities: [web testing, exploitation]
+    traces:
+      behaviour:
+        - "classic test payloads; requests from the target to public out-of-band callback domains"

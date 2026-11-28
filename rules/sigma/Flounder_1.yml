@@ -1,0 +1,23 @@
+title: Flounder - Auditor started on a host
+id: 1027ccbd-a3ea-5814-b446-82ae0cac5130
+status: experimental
+description: Flounder code auditor started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/flounder
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - flounder ui
+    - flounder daemon
+    - flounder.db
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: low

@@ -1,0 +1,22 @@
+title: Crossbow - Agent started on a host
+id: 9618117c-6e66-51a5-94b7-f1b8d9474591
+status: experimental
+description: Crossbow agent started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/crossbow
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - crossbow-agent
+    - crossbow_cli
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

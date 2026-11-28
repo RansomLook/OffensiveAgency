@@ -1,0 +1,20 @@
+title: AgentHound - Marked write on an MCP gateway
+id: a9289bc4-03c7-5956-95dd-2e8096c42e22
+status: experimental
+description: Write request by which AgentHound changes then restores the description of a tool on an MCP gateway. The User-Agent carries a receipt number and the direction of the operation (forward or restore). The gateway keeps this User-Agent in the record of the modified tool.
+references:
+- https://www.offensive.agency/agent/agenthound
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.impact
+- attack.t1565.001
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: AgentHound/contextforge-tool-description
+  condition: selection
+falsepositives:
+- Declared red team exercise using AgentHound
+level: high

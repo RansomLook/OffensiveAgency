@@ -1,0 +1,22 @@
+title: BloodHound-MCP - Tool started on a host
+id: 5069fba0-9d92-5c25-ae74-664f3007d045
+status: experimental
+description: BloodHound-MCP tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/bloodhound-mcp
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - BloodHound-MCP.py
+    - BLOODHOUND_URI
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: low

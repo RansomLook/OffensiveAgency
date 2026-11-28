@@ -1,0 +1,26 @@
+title: Watchtower - Fixed sqlmap command line
+id: 82ae3a68-a2c4-58d2-8fda-4c8c37ee3a22
+status: experimental
+description: sqlmap started with the option set that Watchtower hard-codes. Other wrappers may reuse the same set.
+references:
+- https://www.offensive.agency/agent/watchtower
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains|all:
+    - sqlmap
+    - --batch
+    - --random-agent
+    - --level=2
+    - --risk=2
+    - --crawl=2
+  condition: selection
+falsepositives:
+- Internal tester using the same options
+level: medium

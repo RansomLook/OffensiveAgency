@@ -1,0 +1,25 @@
+title: Deep Eye - Payload markers in URLs
+id: 5e2f2274-394b-580d-bf88-c6b1099022d9
+status: experimental
+description: Hard-coded markers that Deep Eye modules place in URL parameters. They remain when the User-Agent has been changed.
+references:
+- https://www.offensive.agency/agent/deep-eye
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+    - deep-eye-crlf
+    - rfi-probe-deepeye
+    - deepeye_sxss_
+    - Set-Cookie:deepeye=1
+    - Set-Cookie%3Adeepeye%3D1
+  condition: selection
+falsepositives:
+- Planned security audit using Deep Eye (rule out with the audit calendar)
+level: high

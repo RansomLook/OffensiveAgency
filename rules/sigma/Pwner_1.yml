@@ -1,0 +1,23 @@
+title: pwner - Tool started on a host
+id: 0873a4a9-08ca-59bf-8339-827c4697b7fd
+status: experimental
+description: pwner tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/pwner
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - pwner doctor
+    - pwner --auto-consent
+    - pwner/tools
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

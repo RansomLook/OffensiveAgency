@@ -1,0 +1,23 @@
+title: Claude-BugHunter - Tool started on a host
+id: 1c556a36-dcbd-54b7-8cdc-4c82ef0b85c6
+status: experimental
+description: Claude-BugHunter tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/claude-bughunter
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - claude-bughunter
+    - engine/engine.py --scope
+    - cbh scope
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium

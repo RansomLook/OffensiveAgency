@@ -1,0 +1,26 @@
+title: Netwala - Truncated device profile User-Agent in web logs
+id: 53244639-e94d-5081-be3b-6d92c2e1cebe
+status: experimental
+description: Incomplete User-Agent that Netwala sets when an isolated context is created with a device profile. No real browser sends these strings. Other tools may truncate the same way.
+references:
+- https://www.offensive.agency/agent/netwala
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_apple:
+    cs-user-agent|startswith: Mozilla/5.0 (iP
+    cs-user-agent|endswith: AppleWebKit/605.1.15
+  selection_android:
+    cs-user-agent|startswith: 'Mozilla/5.0 (Linux; Android 13; '
+    cs-user-agent|endswith: ) AppleWebKit/537.36
+  selection_bureau:
+    cs-user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+  condition: 1 of selection_*
+falsepositives:
+- In-house scripts truncating the User-Agent the same way
+level: medium

@@ -1,0 +1,22 @@
+title: Caldera MCP Plugin - Tool started on a host
+id: 6fb2a7c6-6aa5-570f-a49b-a7e06af1921b
+status: experimental
+description: Caldera MCP Plugin tool started on an internal workstation or server.
+references:
+- https://www.offensive.agency/agent/caldera-mcp
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - caldera
+    - plugins/mcp
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: low

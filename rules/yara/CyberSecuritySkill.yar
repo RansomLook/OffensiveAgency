@@ -1,0 +1,13 @@
+rule OA_CyberSecuritySkill_outil
+{
+    meta:
+        author = "RansomLook Team"
+        date = "2026-11-28"
+        description = "Sources of Claude Code CyberSecurity Skills"
+        reference = "https://www.offensive.agency/agents"
+    strings:
+        $a1 = "SecurityRecon/1.0" ascii
+        $a2 = "Claude-Code-CyberSecurity-Skill" ascii
+    condition:
+        any of them
+}

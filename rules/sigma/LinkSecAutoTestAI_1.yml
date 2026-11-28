@@ -1,0 +1,24 @@
+title: LinkSec AutoTest AI - Platform started on a host
+id: 6de52b5f-e032-5961-a120-0e2610c5d071
+status: experimental
+description: Containers, service or install directory of LinkSec AutoTest AI on an internal server or workstation.
+references:
+- https://www.offensive.agency/agent/linksec-autotest-ai
+author: RansomLook Team
+date: 2026-11-28
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - linksec-backend
+    - linksec-frontend
+    - linksec-test
+    - /opt/linksec
+  condition: selection
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+level: medium
