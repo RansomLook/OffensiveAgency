@@ -217,7 +217,11 @@ def host(ip: str) -> str:
 
 @app.route("/clusters")
 def clusters_index() -> str:
-    return render_template("clusters.html", s=_summary())
+    s = _summary()
+    counts = (s or {}).get("clusters") or {}
+    # most hosts first, as on the statistics page; the YAML order is only the order of writing
+    order = sorted(load_clusters().items(), key=lambda kv: (-counts.get(kv[0], 0), kv[1]["name"].lower()))
+    return render_template("clusters.html", s=s, ordered=order)
 
 
 @app.route("/cluster/<slug>")
