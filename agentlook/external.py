@@ -88,8 +88,13 @@ def load_queries() -> dict[str, list[dict[str, Any]]]:
         with path.open(encoding="utf-8") as f:
             tools = (yaml.safe_load(f) or {}).get("tools") or {}
         for slug, specs in tools.items():
+            seen: dict[str, int] = {}
             for spec in specs:
-                out.setdefault(slug, []).append({**spec, "source": name, "file": f'{spec["family"]}{_suffix(name)}'})
+                # a tool may have several queries of one family: each needs its own file, or the
+                # second would read as already done and its title_re would apply to the first's rows
+                n = seen[spec["family"]] = seen.get(spec["family"], 0) + 1
+                stem = spec["family"] if n == 1 else f'{spec["family"]}-{n}'
+                out.setdefault(slug, []).append({**spec, "source": name, "file": f"{stem}{_suffix(name)}"})
     return out
 
 
