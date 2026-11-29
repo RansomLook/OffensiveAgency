@@ -1644,3 +1644,23 @@ tools:
     traces:
       behaviour:
         - "classic test payloads; requests from the target to public out-of-band callback domains"
+
+  villager:
+    name: Villager
+    summary: "Task-tree intrusion orchestrator by the Chinese company Cyberspike, published only as PyPI packages. Abandoned in September 2025."
+    exposure: "Its API listens on all interfaces, port 37695, with no authentication; no instance was seen in ONYPHE data on 29 November 2026."
+    details: >
+      Villager has no public source repository: it ships as the PyPI packages villager and kali-driver, built from a private forge. A task is given as a goal and a success criterion; a planner splits it into sub-tasks, an executor told not to refuse runs them, and a checker compares each result with the criterion, with three attempts per sub-task.
+
+      The public package is only the orchestrator. The services that run the commands (ports 25989, 1611 and 8080 on the operator's host) are not published; the kali-driver package starts Kali containers reached over SSH as root on a random port. The package also ships, in clear text, two model API keys and proxy credentials. Its README announces a successor named Hive, not published as of 29 November 2026.
+    language: "Python"
+    license: "MIT (package metadata)"
+    first_release: "2025-07"
+    capabilities: [reconnaissance, vulnerability scanning, exploitation, browser automation, refusal bypass]
+    traces:
+      outbound:
+        - "HTTPS from the operator's host to api.deepseek.com; container image pulled from gitlab.cyberspike.top:5050"
+      behaviour:
+        - "nuclei then Metasploit modules from one address, each step retried up to three times"
+      host:
+        - "process villager serve; files named <32 hex characters>.mermaid in the working directory; containers started with /usr/sbin/sshd -D from the image .../al-1s/kali-image:main"

@@ -2630,3 +2630,22 @@ graphs:
       title: "Walkthrough: an SSRF test"
       w: 1172
       h: 435
+  villager:
+  - name: Villager
+    figures:
+    - file: Villager_1.svg
+      title: "Overall architecture: from user to target"
+      w: 2236
+      h: 395
+    - file: Villager_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1835
+      h: 576
+    - file: Villager_3.svg
+      title: Execution, data and outbound flows
+      w: 1136
+      h: 572
+    - file: Villager_4.svg
+      title: "Walkthrough: an intrusion task"
+      w: 1737
+      h: 655
