@@ -408,7 +408,7 @@ tools:
     repo: https://github.com/FrancescoStabile/numasec
     exposure: "A terminal tool; its local server is started on demand only."
     details: >
-      numasec is a terminal agent of the OpenCode family turned to security workflows: local tools, sub-agents, runbooks, evidence and replay.
+      numasec is a terminal agent of the OpenCode family turned to security workflows: local tools, sub-agents, runbooks, evidence and replay. Without a declared scope, every target is allowed.
 
       Its application probe carries its name.
     language: "TypeScript"
@@ -425,7 +425,7 @@ tools:
     repo: https://github.com/SudoHopeX/KaliGPT
     exposure: "A terminal assistant; nothing is served on the network."
     details: >
-      KaliGPT guides its user and runs Kali tools, on ChatGPT, Gemini, Ollama or OpenRouter. It helps more than it attacks on its own.
+      KaliGPT guides its user and runs Kali tools, on ChatGPT, Gemini, Ollama or OpenRouter. It helps more than it attacks on its own, but the commands the model proposes run without confirmation.
 
       Its web request helper has a telling default User-Agent.
     language: "Python"
@@ -459,7 +459,7 @@ tools:
     repo: https://github.com/SHAdd0WTAka/Zen-Ai-Pentest
     exposure: "No console of its own was found online."
     details: >
-      Zen-AI-Pentest bundles an API, task queues, dashboards and specialised agents. Development stopped in August 2026.
+      Zen-AI-Pentest bundles an API, task queues, dashboards and specialised agents. Development stopped in August 2026. Its target validators refuse internal addresses to protect the operator; they do not limit public targets.
 
       Its requests name the tool.
     language: "Python, TypeScript"
@@ -529,7 +529,7 @@ tools:
     repo: https://github.com/pensarai/apex
     exposure: "A terminal tool; the hosted console is a separate commercial product."
     details: >
-      Apex explores a web application, reasons and reports vulnerabilities, with or without the source code, under a scope guard.
+      Apex explores a web application, reasons and reports vulnerabilities, with or without the source code. Its scope guard applies only when targets are declared, and its pentest command runs without human approval; only the interactive operator mode asks by default.
 
       Its direct requests are signed. For its browser it removes that signature on purpose, to keep the Chromium User-Agent and avoid bot detection.
     language: "TypeScript"
@@ -651,7 +651,7 @@ tools:
     repo: https://github.com/01NGVI-QINGYI/ARIA-X
     exposure: "Its console listens on 127.0.0.1:8787 by default; no instance was found online."
     details: >
-      ARIA-X is a month-old rewrite that takes the dual graph and planner of ARTEX, the blackboard of Cairn and the specialist delegation of PentAGI, with a scope allow-list and an approval gate.
+      ARIA-X is a month-old rewrite that takes the dual graph and planner of ARTEX, the blackboard of Cairn and the specialist delegation of PentAGI, with a scope allow-list enforced in code. Its approval gate exists but is set to automatic by default.
 
       Its requests name the tool.
     language: "Python"
@@ -706,7 +706,7 @@ tools:
     repo: https://github.com/zakirkun/guardian-cli
     exposure: "A command-line tool; nothing is served on the network."
     details: >
-      Guardian runs YAML workflows that chain reconnaissance and web testing tools; a model picks the next step and reads the output. A scope validator is called by the workflow. It ends with an HTML report.
+      Guardian runs YAML workflows that chain reconnaissance and web testing tools; a model picks the next step and reads the output. A scope validator checks the starting target against a blocklist; an allow-list applies only when a scope file is supplied. Each tool asks for confirmation unless --yes is passed. It ends with an HTML report.
     language: "Python"
     license: "MIT"
     capabilities: [reconnaissance, web testing, reporting]
@@ -756,7 +756,7 @@ tools:
     repo: https://github.com/bugbasesecurity/pentest-copilot
     exposure: "Every port is bound to the loopback address by the compose files. The pages seen online belong to the vendor's hosted edition, not to this open-source version."
     details: >
-      Pentest Copilot connects to a Kali machine over SSH, runs tools, reads the results and iterates; a browser agent handles login flows and forms. It is published by a bug bounty vendor that also sells a hosted edition.
+      Pentest Copilot connects to a Kali machine over SSH, runs tools, reads the results and iterates; a browser agent handles login flows and forms. Tools run without consent by default; consent is an option. It is published by a bug bounty vendor that also sells a hosted edition.
     language: "TypeScript"
     license: "MIT"
     capabilities: [reconnaissance, web testing, exploitation, headless browser]
@@ -786,7 +786,7 @@ tools:
     repo: https://github.com/westonbrown/Cyber-AutoAgent
     exposure: "A terminal interface; its observability stack publishes port 3000."
     details: >
-      Cyber-AutoAgent is a single agent that picks its tools as it goes and keeps a memory of the assessment. Its author archived the repository at the end of 2025; the code remains available.
+      Cyber-AutoAgent is a single agent that picks its tools as it goes and keeps a memory of the assessment. Tools run without confirmation unless the operator passes --confirmations. Its author archived the repository at the end of 2025; the code remains available.
     language: "Python, TypeScript"
     license: "MIT"
     capabilities: [reconnaissance, web testing, exploitation]
@@ -800,7 +800,7 @@ tools:
     repo: https://github.com/yhy0/CHYing-agent
     exposure: "A dashboard titled \"CHYing Agent Dashboard\"; none was seen online in November 2026."
     details: >
-      CHYing-agent was written for an automated-attack contest held by a Chinese cloud provider and ranked well in two editions. Its author publishes the code, the knowledge base and the cost of a run, which was low.
+      CHYing-agent was written for an automated-attack contest held by a Chinese cloud provider and ranked well in two editions. Its Claude sessions run with permission checks bypassed. Its author publishes the code, the knowledge base and the cost of a run, which was low.
     language: "Python"
     license: "MIT"
     capabilities: [reconnaissance, web testing, exploitation, Active Directory]
@@ -856,7 +856,7 @@ tools:
     repo: https://github.com/kpolley/redai
     exposure: "A terminal tool; nothing is served on the network."
     details: >
-      RedAI separates discovery from validation: candidate findings come from the source code, then validator agents work inside a running instance of the application to confirm them. The environment is a plugin: a Chrome browser or an iOS simulator.
+      RedAI separates discovery from validation: candidate findings come from the source code, then validator agents work inside a running instance of the application to confirm them. The environment is a plugin: a Chrome browser or an iOS simulator. Its Codex agents run with full access, open network and no approval.
     language: "TypeScript"
     license: "MIT"
     capabilities: [source code audit, vulnerability verification, headless browser]
@@ -886,7 +886,7 @@ tools:
     repo: https://github.com/hexian2001/H-Pentest
     exposure: "A web console on ports 8000 and 5173; none was seen online in November 2026."
     details: >
-      H-Pentest came out of a Chinese automated-attack contest. It has had no commit since the end of 2025.
+      H-Pentest came out of a Chinese automated-attack contest. Its API has no authentication and listens on all interfaces; the scope file it accepts is never read. It has had no commit since the end of 2025.
     language: "Python, Vue"
     license: "none"
     capabilities: [reconnaissance, web testing]
@@ -918,7 +918,7 @@ tools:
     repo: https://github.com/MythicAgents/sage
     exposure: "No interface of its own: it installs into a Mythic server."
     details: >
-      Sage reads a live Mythic operation (callbacks, tasks, credentials, files) and a BloodHound graph, then proposes each next step as a Mythic task. In supervised mode it runs one action at a time, only after the operator accepts it. It never touches a target itself: the traffic is that of the Mythic implants.
+      Sage reads a live Mythic operation (callbacks, tasks, credentials, files) and a BloodHound graph, then proposes each next step as a Mythic task. In supervised mode it runs one action at a time, only after the operator accepts it; an experimental auto mode pursues an objective without per-action approval. It never touches a target itself: the traffic is that of the Mythic implants.
     language: "Python"
     license: "GPL-3.0"
     capabilities: [command and control, Active Directory, operator assistance]
@@ -960,7 +960,7 @@ tools:
     repo: https://github.com/straylabs-ai/deadend-cli
     exposure: "A command-line tool; nothing is served on the network."
     details: >
-      Deadend CLI drives a Playwright browser and sandboxed Python against web applications. Its team has stopped releasing the open version while it prepares a commercial one.
+      Deadend CLI drives a Playwright browser and sandboxed Python against web applications. Its default execution mode, named yolo, runs without supervision. Its team has stopped releasing the open version while it prepares a commercial one.
     language: "Python"
     license: "AGPL-3.0"
     capabilities: [web testing, headless browser]
@@ -988,7 +988,7 @@ tools:
     repo: https://github.com/dreadnode/ares
     exposure: "A command-line tool; nothing is served on the network."
     details: >
-      Ares has a red mode, where seven agents coordinated by a model chain Active Directory attack tools up to domain replication abuse and forged tickets, and a blue mode that investigates logs with detection templates for those same techniques. It carries no signature of its own.
+      Ares has a red mode, where seven agents coordinated by a model chain Active Directory attack tools up to domain replication abuse and forged tickets, and a blue mode that investigates logs with detection templates for those same techniques. Scope is checked in code, but only for single IPv4 targets and only when an operation lists them. It carries no signature of its own.
     language: "Rust"
     license: "MIT"
     capabilities: [Active Directory, credential attacks, lateral movement]

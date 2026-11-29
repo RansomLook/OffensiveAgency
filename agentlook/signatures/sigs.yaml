@@ -1048,9 +1048,9 @@ tools:
     repo: https://github.com/lintsinghua/DeepAudit
     default_port: 3000
     details: >
-      DeepAudit audits source code, not live targets. An orchestrator hands a project (uploaded, or imported from GitHub, GitLab or Gitea) to a reconnaissance agent, an analysis agent and a verification agent; the last one writes a proof-of-concept script for each finding and runs it in a Docker sandbox, retrying until it works or is discarded. Its authors credit it with 49 CVE identifiers and 6 GitHub advisories in open-source projects.
+      DeepAudit audits source code; it does not scan live targets, but its verification agent can send HTTP requests with test payloads to any URL it is given. An orchestrator hands a project (uploaded, or imported from GitHub, GitLab or Gitea) to a reconnaissance agent, an analysis agent and a verification agent; the last one writes a proof-of-concept script for each finding and runs it in a Docker sandbox, retrying until it works or is discarded. Its authors credit it with 49 CVE identifiers and 6 GitHub advisories in open-source projects.
 
-      It is listed here because it automates the path from a code base to a working exploit, and because its console is found online in numbers: a React page titled "DeepAudit" behind nginx on port 3000, with a FastAPI back end on port 8000. What an exposed console holds is the imported source code, the model API keys and the findings with their exploit scripts. It sends nothing of its own to third-party hosts beyond the repositories it clones and the model provider.
+      It is listed here because it automates the path from a code base to a working exploit, and because its console is found online in numbers: a React page titled "DeepAudit" behind nginx on port 3000, with a FastAPI back end on port 8000. What an exposed console holds is the imported source code, the model API keys and the findings with their exploit scripts. Beyond the repositories it clones and the model provider, its only traffic comes from the verification agent: two tools reopen the sandbox network and send curl requests to a URL chosen by the model, with no restriction on the address.
 
       A host is confirmed when both the title and the icon of the project are seen. A match says that the console is exposed, not what it is used for.
     language: "Python, TypeScript"
@@ -1058,7 +1058,7 @@ tools:
     capabilities: [source code audit, vulnerability research, exploit generation, sandboxed verification, reporting]
     traces:
       behaviour:
-        - "clones of the audited repositories from the host that runs it; no scanning of live targets"
+        - "clones of the audited repositories from the host that runs it; no scanning of live targets, but verification requests sent with curl from the sandbox to a URL chosen by the model"
       host:
         - "containers of the project behind nginx on port 3000 and FastAPI on port 8000, PostgreSQL and Redis beside them, a Docker sandbox for the proof-of-concept scripts"
     indicators:
@@ -1098,7 +1098,7 @@ tools:
     details: >
       Viper is a command-and-control platform: payloads, listeners, meterpreter sessions, routes and more than a hundred post-exploitation modules. A built-in AI agent drives it in plain language, and an MCP server opens it to an external AI client. Nothing here could be checked in code, since only the documentation is public.
 
-      Its web console listens on HTTPS port 60000. The vendor documents how to hide it from scanners, so the hosts listed are a floor. The page title alone ("VIPER") is a common word and is only kept on that port; the two console icons are counted as one family. The image ships with one self-signed certificate, which also finds consoles that were renamed or moved to another port. Consoles hidden with the vendor's script answer 401 behind a regenerated certificate of a fixed shape; on the default port they are listed as probable.
+      Its web console listens on HTTPS port 60000. The vendor documents how to hide it from scanners, so the hosts listed are a floor. The page title alone ("VIPER") is a common word and is only kept on that port; the two console icons are counted as one family. The image ships with one self-signed certificate, which also finds consoles that were renamed or moved to another port. Consoles hidden with the vendor's script answer 401 behind a regenerated certificate of a fixed shape, with the Basic realm "root" that the script writes; they are listed as probable, on the default port by the certificate pattern, and on any port when the certificate pattern comes with the exact headers of that 401 answer. One such deployment, at a single Hong Kong host, answers on 244 addresses on port 8080: count deployments, not addresses.
 
       A match says that the console is exposed, not what it is used for.
     language: "closed (documentation only)"
@@ -1121,6 +1121,10 @@ tools:
       # console hidden with the vendor's own script: HTTP basic auth (401) and a regenerated self-signed certificate whose fields all carry
       # the same 8 hex characters. Kept on the default port only: elsewhere the pattern also matches VPN servers. Probable, never confirmed alone.
       - {family: cert, name: cert_masked_60000, query: 'tcp.dest:60000 -regexp:cert.subject.cn,[0-9a-f]{8} -regexp:cert.subject.o,[0-9a-f]{8} -regexp:cert.issuer.o,[0-9a-f]{8}', title_in: ["401 Authorization Required"], port: 60000}
+      # same hidden console on any port: the 8-hex certificate name plus the exact header set of the console's 401 answer
+      # (nginx with Basic realm "root", the value written by the vendor's script). The header set rules out the VPN servers
+      # that share the certificate pattern. One deployment at a Hong Kong host answers on 244 addresses (port 8080). Probable only.
+      - {family: cert, name: cert_masked_401, query: 'http.header.data.md5:3efd6893b539ca71889dec8f2a798189 -regexp:cert.subject.cn,[0-9a-f]{8}', title_in: ["401 Authorization Required"]}
 
   vulnclaw:
     name: VulnClaw

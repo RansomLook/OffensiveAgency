@@ -169,10 +169,10 @@ graphs:
     - file: FORANG_1.svg
       title: 'Overall architecture: from user to target'
       w: 2350
-      h: 810
+      h: 804
     - file: FORANG_2.svg
       title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
-      w: 1671
+      w: 1666
       h: 1890
     - file: FORANG_3.svg
       title: Execution, data and outbound flows
@@ -186,8 +186,8 @@ graphs:
     figures:
     - file: YueLuo_1.svg
       title: 'Overall architecture: from user to target'
-      w: 3056
-      h: 526
+      w: 3041
+      h: 531
     - file: YueLuo_2.svg
       title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
       w: 2873
@@ -198,7 +198,7 @@ graphs:
       h: 1061
     - file: YueLuo_4.svg
       title: 'Walkthrough: from the web to the domain'
-      w: 1769
+      w: 1757
       h: 982
   - name: Elenxa
     figures:
@@ -759,7 +759,7 @@ graphs:
     - file: DeepAudit_2.svg
       title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
       w: 996
-      h: 1023
+      h: 1101
     - file: DeepAudit_3.svg
       title: Execution, data and outbound flows
       w: 1399
@@ -1291,7 +1291,7 @@ graphs:
     - file: Apex_2.svg
       title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
       w: 1686
-      h: 2553
+      h: 2576
     - file: Apex_3.svg
       title: Execution, data and outbound flows
       w: 1340
@@ -1747,7 +1747,7 @@ graphs:
     - file: Sage_2.svg
       title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
       w: 1406
-      h: 1406
+      h: 1416
     - file: Sage_3.svg
       title: Execution, data and outbound flows
       w: 1286
