@@ -1098,7 +1098,7 @@ tools:
     details: >
       Viper is a command-and-control platform: payloads, listeners, meterpreter sessions, routes and more than a hundred post-exploitation modules. A built-in AI agent drives it in plain language, and an MCP server opens it to an external AI client. Nothing here could be checked in code, since only the documentation is public.
 
-      Its web console listens on HTTPS port 60000. The vendor documents how to hide it from scanners, so the hosts listed are a floor. The page title alone ("VIPER") is a common word and is only kept on that port; the two console icons are counted as one family. The image ships with one self-signed certificate, which also finds consoles that were renamed or moved to another port.
+      Its web console listens on HTTPS port 60000. The vendor documents how to hide it from scanners, so the hosts listed are a floor. The page title alone ("VIPER") is a common word and is only kept on that port; the two console icons are counted as one family. The image ships with one self-signed certificate, which also finds consoles that were renamed or moved to another port. Consoles hidden with the vendor's script answer 401 behind a regenerated certificate of a fixed shape; on the default port they are listed as probable.
 
       A match says that the console is exposed, not what it is used for.
     language: "closed (documentation only)"
@@ -1118,6 +1118,9 @@ tools:
       - {family: favicon, name: favicon_b, query: 'favicon.data.md5:fc623329e7a8dc2f2beeedf270ad9289'}
       # self-signed certificate shipped with the image: also finds renamed consoles and consoles moved to another port
       - {family: cert, name: cert_image, query: 'cert.fingerprint.sha256:4de3278507c89d2242a12c20b74878e3f84970c463a924771f156a3da7d7b5a1'}
+      # console hidden with the vendor's own script: HTTP basic auth (401) and a regenerated self-signed certificate whose fields all carry
+      # the same 8 hex characters. Kept on the default port only: elsewhere the pattern also matches VPN servers. Probable, never confirmed alone.
+      - {family: cert, name: cert_masked_60000, query: 'tcp.dest:60000 -regexp:cert.subject.cn,[0-9a-f]{8} -regexp:cert.subject.o,[0-9a-f]{8} -regexp:cert.issuer.o,[0-9a-f]{8}', title_in: ["401 Authorization Required"], port: 60000}
 
   vulnclaw:
     name: VulnClaw
