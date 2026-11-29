@@ -28,7 +28,7 @@
 {% macro filters(scope, total, export_tool='') %}
 <form class="filters card" method="get">
   <input class="input" type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="IP, domain, hoster or ASN">
-  <input class="input" type="text" name="country" value="{{ request.args.get('country', '') }}" placeholder="Country (US)" size="12" maxlength="2">
+  <input class="input" type="text" name="country" value="{{ request.args.get('country', '') }}" placeholder="Country (FR,DE)" size="12" maxlength="40">
   <select class="input" name="level">
     <option value="">Any level</option>
     <option value="confirmed" {{ 'selected' if request.args.get('level') == 'confirmed' }}>Confirmed</option>

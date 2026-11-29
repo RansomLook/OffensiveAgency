@@ -1,5 +1,9 @@
 // Column sorting, chart hover and copy buttons. Served as a file so pages need no inline script.
 (function () {
+  // ── narrow screens: bring the current menu entry into view ──
+  var nav = document.querySelector(".topbar nav"), cur = nav && nav.querySelector("a.active");
+  if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - cur.offsetWidth) / 2;
+
   // ── sortable tables ──
   function cellVal(tr, i) { var td = tr.children[i]; return td ? td.textContent.trim() : ""; }
   function cmp(a, b) {

@@ -996,7 +996,7 @@ tools:
 
       What reaches a target: a small HTTP and TLS probe, replayed requests, and above all the shell commands the assistant asks the tool to run and keep as evidence. A documented hands-free mode re-runs the engagement on a timer, with several sessions sharing the work. Scope is checked by the tools that touch a target, but an engagement with no scope line allows every target.
 
-      Its MCP endpoint, web dashboard and API share port 9400, bound to the loopback address by default; off loopback they require a token and a password, but the dashboard still serves its page title and icon. It is tracked on that title, those icons and the name of its proxy certificate authority. No instance had been seen online when tracking started (27 November 2026, six days after its first release): an empty list here means none was found, not that none exists.
+      Its MCP endpoint, web dashboard and API share port 9400, bound to the loopback address by default; off loopback they require a token and a password, but the dashboard still serves its page title and icon. It is tracked on that title, those icons and the name of its proxy certificate authority. No instance had been seen online when tracking started (27 November 2026, six days after its first release); the first exposed dashboard was seen on 28 November 2026. An empty list here means none was found, not that none exists.
     language: "Go, TypeScript"
     license: "AGPL-3.0"
     first_release: "2026-11"

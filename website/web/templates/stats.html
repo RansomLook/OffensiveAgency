@@ -8,7 +8,7 @@
   <h2>IPs seen per day, per agent</h2>
   {% set names = {} %}{% for slug, t in tools.items() %}{% set _ = names.update({slug: t.name}) %}{% endfor %}
   {{ lines(s.days, s.series, names) }}
-  <p class="muted">An IP is scanned about once a week, so a daily point is a sample and not the whole population.</p>
+  <p class="muted">An IP is scanned about once a week, so a daily point is a sample and not the whole population. The most recent days may still be incomplete: read the right end of the curve with care.</p>
 </div>
 <div class="grid-2">
   <div class="card"><h2>Active IPs per agent</h2>
@@ -24,7 +24,7 @@
   <div class="card"><h2>C2 frameworks on the same IP</h2>{{ bars(s.c2) }}</div>
   <div class="card"><h2>Clusters</h2>
     {% set rows = [] %}{% for slug, n in s.clusters.items() %}{% set _ = rows.append((clusters[slug].name, n)) %}{% endfor %}
-    {{ bars(rows) }}</div>
+    {{ bars(rows | sort(attribute=1, reverse=true)) }}</div>
 </div>
 {% endif %}
 {% endblock %}

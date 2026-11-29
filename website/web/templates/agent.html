@@ -5,7 +5,7 @@
 {% set st = s.tools[slug] if s and tracked else {} %}
 <div class="detail-head">
   <h1><i class="dot" style="background:{{ color(slug) }};width:14px;height:14px;border-radius:5px"></i>{{ tool.name }}{% if not tracked %} <span class="pill">not seen online</span>{% endif %}</h1>
-  <div class="actions">{% if tracked %}<a class="btn btn-sm" href="{{ url_for('graph_page', center='agent:' ~ slug) }}">Explore relations</a>{% endif %}
+  <div class="actions">{% if tracked and st and st.total %}<a class="btn btn-sm" href="{{ url_for('graph_page', center='agent:' ~ slug) }}">Explore relations</a>{% endif %}
   {% if tool.repo %}<a class="btn btn-sm" href="{{ tool.repo }}" rel="noopener nofollow">Source repository</a>{% endif %}</div>
 </div>
 <p class="lede">{{ tool.summary }}</p>

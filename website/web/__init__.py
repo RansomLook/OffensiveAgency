@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import io
 import ipaddress
+import re
 import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
@@ -132,11 +133,13 @@ def _valid_ip(ip: str) -> str:
 
 
 def _filter(hosts: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    country, q = request.args.get("country", "").upper(), request.args.get("q", "").strip().lower()
+    # several countries may be given, comma or space separated, as in the graph filters
+    countries = {c for c in re.split(r"[\s,]+", request.args.get("country", "").upper()) if c}
+    q = request.args.get("q", "").strip().lower()
     level, kind = request.args.get("level", ""), request.args.get("kind", "")
     out = []
     for h in hosts:
-        if country and h["country"] != country:
+        if countries and h["country"] not in countries:
             continue
         if level and level not in h["tools"].values():
             continue
