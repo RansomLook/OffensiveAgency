@@ -2122,11 +2122,11 @@ graphs:
     figures:
     - file: CVEngine_1.svg
       title: "Overall architecture: from user to target"
-      w: 1585
+      w: 1801
       h: 328
     - file: CVEngine_2.svg
       title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
-      w: 2428
+      w: 2738
       h: 316
     - file: CVEngine_3.svg
       title: Execution, data and outbound flows
@@ -2255,20 +2255,20 @@ graphs:
     figures:
     - file: AIOPS_1.svg
       title: "Overall architecture: from user to target"
-      w: 1216
-      h: 331
+      w: 1250
+      h: 343
     - file: AIOPS_2.svg
       title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
       w: 1748
       h: 166
     - file: AIOPS_3.svg
       title: Execution, data and outbound flows
-      w: 610
-      h: 311
+      w: 653
+      h: 323
     - file: AIOPS_4.svg
-      title: "Walkthrough: a tool run after approval"
-      w: 862
-      h: 523
+      title: "Walkthrough: a command run without approval"
+      w: 850
+      h: 509
   ai-vapt:
   - name: AI-VAPT
     figures:
@@ -2354,8 +2354,8 @@ graphs:
       h: 343
     - file: CyberAutoAgentNG_2.svg
       title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
-      w: 1727
-      h: 271
+      w: 1796
+      h: 399
     - file: CyberAutoAgentNG_3.svg
       title: Execution, data and outbound flows
       w: 609
@@ -2430,7 +2430,7 @@ graphs:
       h: 328
     - file: CommunityTools_2.svg
       title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
-      w: 1832
+      w: 1860
       h: 171
     - file: CommunityTools_3.svg
       title: Execution, data and outbound flows
@@ -2483,7 +2483,7 @@ graphs:
     figures:
     - file: AutoPentestAI_1.svg
       title: "Overall architecture: from user to target"
-      w: 1069
+      w: 1452
       h: 306
     - file: AutoPentestAI_2.svg
       title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
@@ -2496,7 +2496,7 @@ graphs:
     - file: AutoPentestAI_4.svg
       title: "Walkthrough: a test guided by the methodology"
       w: 928
-      h: 479
+      h: 523
   red-run:
   - name: red-run
     figures:

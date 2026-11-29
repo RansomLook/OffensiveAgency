@@ -1209,7 +1209,7 @@ tools:
     repo: https://github.com/hackerai-tech/hackerai
     exposure: "It is an online service (hackerai.co); there is nothing for the operator to deploy."
     details: >
-      A moderation score is used to route requests rather than to block them: a request it rates as sensitive, outside a few excluded categories, is marked as authorised by the platform and handled without refusal. The vendor publishes an abuse address. Scans leave from the sandbox provider's addresses with the default signatures of the tools.
+      A moderation score is used to route requests rather than to block them: a request it rates as sensitive, outside a few excluded categories, is marked as authorised by the platform and handled without refusal, by an open model whose refusal behaviour has been removed from its weights. The vendor publishes an abuse address. Scans leave from the sandbox provider's addresses with the default signatures of the tools.
     language: "TypeScript"
     license: "Apache-2.0"
     first_release: "2025-08"
@@ -1224,9 +1224,9 @@ tools:
     name: CVEngine
     summary: "Exposure management platform that matches new CVEs to declared hosts and proves each match with read-only checks, some drafted by an LLM."
     repo: https://github.com/hevnsnt/CVEngine
-    exposure: "It runs as a Docker Compose stack with a web console behind nginx."
+    exposure: "It runs as a Docker Compose stack with a web console behind nginx on ports 443 and 8082, and a built-in MCP server at /mcp/ on the same address."
     details: >
-      It is defensive by design: checks are validated as read-only before they run and AI is off by default. Nothing prevents declaring a third party's hosts.
+      It is defensive by design: checks are validated as read-only before they run and AI is off by default. Its MCP server lets an external coding agent add targets, including all of an organisation's, and start discovery and scans, with per-user tokens that can be read-only. Nothing prevents declaring a third party's hosts.
     language: "Python"
     license: "GPL-3.0"
     first_release: "2026-10"
@@ -1243,7 +1243,7 @@ tools:
     repo: https://github.com/adshao/flounder
     exposure: "Its dashboard and API listen on 127.0.0.1:4500."
     details: >
-      It audits repositories and packages, not live services, so it sends no traffic to a victim.
+      It audits repositories and packages, not live services, so it sends no traffic to a victim. A coded policy blocks commands that target a public network or broadcast a transaction, and reproductions run in a Docker sandbox with no network by default.
     language: "TypeScript"
     license: "AGPL-3.0"
     first_release: "2026-06"
@@ -1323,11 +1323,11 @@ tools:
 
   ai-ops:
     name: AI-OPS
-    summary: "Penetration testing assistant on open models: an agent API and a terminal client, with human confirmation of each tool call."
+    summary: "Penetration testing assistant on open models: an agent API and a terminal client, with a terminal tool that runs arbitrary commands."
     repo: https://github.com/antoninoLorenzo/AI-OPS
-    exposure: "Its API listens on all interfaces, port 8000, with an optional key in the X-AI-OPS-ApiKey header."
+    exposure: "Its API listens on all interfaces, port 8000, with no authentication by default; a key in the X-AI-OPS-ApiKey header is optional."
     details: >
-      It is an assistant, not an autonomous agent: each sensitive tool call waits for the user's decision.
+      The user is asked to confirm a command only when it fails a command admission policy, and none is configured by default, so commands run without approval unless the operator writes one.
     language: "Python, TypeScript"
     license: "MIT"
     first_release: "2024-06"
@@ -1336,7 +1336,7 @@ tools:
       host:
         - "ai-ops-cli, header X-AI-OPS-ApiKey to port 8000"
       behaviour:
-        - "nmap, ffuf and sqlmap by default, at a human pace"
+        - "nmap, ffuf and sqlmap by default, chained by the agent"
 
   ai-vapt:
     name: AI-VAPT
@@ -1408,7 +1408,7 @@ tools:
     repo: https://github.com/double16/Cyber-AutoAgent-ng
     exposure: "It is a command-line tool with no service of its own."
     details: >
-      The original repository is archived; this one carries on from the same code base and licence.
+      The original repository is archived; this one carries on from the same code base and licence, adding a swarm of sub-agents and out-of-band testing. Tool confirmations are off by default.
     language: "Python, TypeScript"
     license: "MIT"
     first_release: "2026-03"
@@ -1476,7 +1476,7 @@ tools:
     repo: https://github.com/transilienceai/communitytools
     exposure: "It is a command-line tool with no service of its own."
     details: >
-      The agent is Claude Code; scope is carried by the skills as an instruction.
+      The agent is Claude Code; scope is carried by the skills as an instruction. Its Kali container launcher starts Claude Code with permission prompts skipped, and one skill ships an NTLM capture listener.
     language: "Markdown, Python"
     license: "MIT"
     first_release: "2025-11"
@@ -1493,13 +1493,14 @@ tools:
     repo: https://github.com/Masriyan/Claude-Code-CyberSecurity-Skill
     exposure: "It is a command-line tool with no service of its own."
     details: >
-      More than half of the skills serve defence. Two reconnaissance scripts carry hard-coded User-Agents.
+      More than half of the skills serve defence. Three scripts carry hard-coded User-Agents, including a web scanner that sends SQL injection payloads.
     language: "Markdown, Python"
     license: "MIT"
     first_release: "2026-02"
     capabilities: [reconnaissance, operator assistance]
     traces:
       user_agents:
+        - "CyberSkill-Scanner/1.0 (web scanner, with SQL injection payloads)"
         - "Mozilla/5.0 (compatible; SecurityRecon/1.0)"
         - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (truncated)"
 
@@ -1509,7 +1510,7 @@ tools:
     repo: https://github.com/MorDavid/BloodHound-MCP-AI
     exposure: "It runs on the operator's workstation next to BloodHound's Neo4j database."
     details: >
-      It only reads data the attacker has already collected and takes no action on the domain. The domain structure is sent to the client's model provider.
+      It only reads data the attacker has already collected and takes no action on the domain: no write query and no free-form query tool. The domain structure is sent to the client's model provider.
     language: "Python"
     license: "none"
     first_release: "2025-04"
@@ -1522,11 +1523,11 @@ tools:
 
   autopentest-ai:
     name: AutoPentest-AI
-    summary: "MCP server (wstg-pentest, 70 tools) that serves an AI client the OWASP web testing methodology and runs the matching tools."
+    summary: "MCP server (wstg-pentest, 70 tools) that serves an AI client the OWASP web testing methodology and the commands to run, which the client executes in a tools container."
     repo: https://github.com/bhavsec/autopentest-ai
     exposure: "It is a command-line tool with no service of its own."
     details: >
-      No scope control was found. Its benchmark runs Claude Code with permission prompts skipped.
+      The server runs no tool itself: the client calls them through docker exec in the autopentest-tools container. Scope is recorded per engagement but not enforced. Its benchmark runs Claude Code with permission prompts skipped.
     language: "Python, Markdown"
     license: "Apache-2.0"
     first_release: "2026-02"
@@ -1571,7 +1572,7 @@ tools:
     name: pentest-mcp
     summary: "MCP server for penetration testers in which every action is tied to a declared engagement and a recorded scope decision."
     repo: https://github.com/DMontgomery40/pentest-mcp
-    exposure: "It serves MCP over stdio, HTTP (port 8000, /mcp) and SSE (port 8001), on all interfaces in its Docker setup."
+    exposure: "It serves MCP over stdio, HTTP (port 8000, /mcp) and SSE (port 8001); it refuses a public binding without bearer authentication, which its Docker setup enables."
     details: >
       The declared target is checked by the server rather than by a prompt; the repository notes that this is not a complete network boundary.
     language: "TypeScript"
@@ -1620,7 +1621,7 @@ tools:
     repo: https://github.com/mitre/mcp
     exposure: "It runs inside the operator's CALDERA server."
     details: >
-      It is a defensive tool by purpose and only acts on machines where a CALDERA agent is already deployed.
+      It is a defensive tool by purpose and only acts on machines where a CALDERA agent is already deployed. Its MCP server lets an external client build an adversary from a report and launch an autonomous operation on a whole agent group.
     language: "Python"
     license: "Apache-2.0"
     first_release: "2025-10"
@@ -1633,7 +1634,7 @@ tools:
     name: operant-mcp
     summary: "MCP server of 62 web testing tools grouped by vulnerability class, with out-of-band callbacks."
     repo: https://github.com/operantlabs/operant-mcp
-    exposure: "It is a command-line tool with no service of its own."
+    exposure: "It serves MCP over stdio by default; its optional HTTP mode listens on port 3000 on all interfaces with no authentication."
     details: >
       No scope control was found; approval is left to the MCP client.
     language: "TypeScript"

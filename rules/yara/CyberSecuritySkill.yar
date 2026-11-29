@@ -8,6 +8,7 @@ rule OA_CyberSecuritySkill_outil
     strings:
         $a1 = "SecurityRecon/1.0" ascii
         $a2 = "Claude-Code-CyberSecurity-Skill" ascii
+        $a3 = "CyberSkill-Scanner/1.0" ascii
     condition:
         any of them
 }
