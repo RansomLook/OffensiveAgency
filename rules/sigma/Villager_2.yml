@@ -1,0 +1,20 @@
+title: Villager - Kali container of the driver
+id: ccfae2e6-9433-535f-bcfa-09f186afdea1
+status: experimental
+description: Pull or start of the Kali image used by Villager's kali-driver.
+references:
+- https://www.offensive.agency/agent/villager
+author: RansomLook Team
+date: 2026-11-29
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains: diamond-shovel/al-1s/kali-image
+  condition: selection
+falsepositives:
+- None expected
+level: high

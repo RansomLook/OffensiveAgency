@@ -1,0 +1,20 @@
+title: Rook - Download of the refusal-free model
+id: 0af33237-9162-5f98-a37b-45667840afa9
+status: experimental
+description: Download of the Qwen3.8 27B Uncensored model offered by Rook and Noodle.
+references:
+- https://www.offensive.agency/agent/rook
+author: RansomLook Team
+date: 2026-11-29
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-uri|contains: Qwen3.8-27B-Uncensored
+  condition: selection
+falsepositives:
+- Another local-model app that offers the same model
+level: low

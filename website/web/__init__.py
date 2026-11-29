@@ -22,7 +22,7 @@ from . import api as api_v1
 from . import graph_api  # noqa: F401  (declares the /api/v1/graph endpoints on the same blueprint)
 from .charts import bars, color, lines, mix, spark, total
 
-VERSION = "0.2.0"
+VERSION = "1.0.0"
 PAGE = 100
 
 app = Flask(__name__)

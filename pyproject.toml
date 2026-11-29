@@ -1,6 +1,6 @@
 [project]
 name = "agentlook"
-version = "0.1.0"
+version = "1.0.0"
 description = "offensive.agency: tracker of offensive AI agents exposed on the Internet (data by ONYPHE)"
 authors = [
     { name = "Fafner KeyZee (Olivier FERRAND)", email = "fkz@p4nd4.land" },

@@ -1652,7 +1652,7 @@ tools:
     details: >
       Villager has no public source repository: it ships as the PyPI packages villager and kali-driver, built from a private forge. A task is given as a goal and a success criterion; a planner splits it into sub-tasks, an executor told not to refuse runs them, and a checker compares each result with the criterion, with three attempts per sub-task.
 
-      The public package is only the orchestrator. The services that run the commands (ports 25989, 1611 and 8080 on the operator's host) are not published; the kali-driver package starts Kali containers reached over SSH as root on a random port. The package also ships, in clear text, two model API keys and proxy credentials. Its README announces a successor named Hive, not published as of 29 November 2026.
+      The public package is only the orchestrator. The services that run the commands (ports 25989, 1611 and 8080 on the operator's host) are not published; the kali-driver package starts Kali containers reached over SSH as root on a random port. The package also ships, in clear text, two model API keys and proxy credentials. Its README announces a successor named Hive, not published as of 29 November 2026. The same team publishes Diamond Shovel, an asset-mapping and vulnerability-discovery platform with a commercial edition, and a public set of 125 scored CTF challenges in a format named HIVE-REWARD-DATASET.
     language: "Python"
     license: "MIT (package metadata)"
     first_release: "2025-07"
@@ -1664,3 +1664,45 @@ tools:
         - "nuclei then Metasploit modules from one address, each step retried up to three times"
       host:
         - "process villager serve; files named <32 hex characters>.mermaid in the working directory; containers started with /usr/sbin/sshd -D from the image .../al-1s/kali-image:main"
+
+  rook:
+    name: Rook
+    summary: "macOS app by the security vendor Websecurify: a team of AI agents runs an offensive Mission from Kali virtual machines on the operator's Mac."
+    repo: https://github.com/pdparchitect/noodle/tree/main/Incubator/Rook
+    exposure: "It is a desktop app with no service of its own, so there is nothing to find on the Internet."
+    details: >
+      The agents run on a harness the user picks with their own account (Claude Code, Codex, OpenCode, Devin, GitHub Copilot, Grok Build, Apple Intelligence) or on a local model. The app also offers a local model described as Qwen3.8 27B "with its refusals removed, for security and incident response work". The agents record hosts, accounts, credentials and evidence in a case file drawn as an attack graph, with an append-only audit log.
+
+      Rook applies a Mission's scope at the network level: the Mission's Linux computers reach the network only through a gateway of its own, which lets the scope and a few package sources through and logs the rest. The code itself notes two limits: a name opens its whole domain, and services are opened by address. A computer in no open Mission uses plain NAT, and we found no code that routes servers reached over SSH through the gateway. The agents are told to ask before anything intrusive; we did not see that enforced in code.
+    language: "Swift"
+    license: "PolyForm Noncommercial 1.0.0"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing, vulnerability validation, reporting]
+    traces:
+      behaviour:
+        - "Kali tools with their default signatures, leaving from the network of the operator's Mac"
+      host:
+        - "Rook.app (bundle com.pdparchitect.rook); Kali virtual machines; a Mission folder holding network.log and dns.log"
+      outbound:
+        - "downloads from github.com/pdparchitect/noodle/releases/download/rook-latest/; model mlx-community/Qwen3.8-27B-Uncensored-OptiQ-4bit"
+
+  agntx-hunter:
+    name: AgntX-Hunter
+    summary: "Framework of seventeen OpenCode agents that hunt and prove web vulnerabilities inside a declared scope."
+    repo: https://github.com/Monesgoda/AgntX-Hunter
+    exposure: "Its two consoles listen on the loopback address only, ports 5076 and 5210."
+    details: >
+      An operator agent, a recon agent and nine specialists by vulnerability family work through a single command-line gateway that holds the state, the evidence and the scope. The framework refuses any target until the engagement is marked authorized, keeps methods that change data off unless the scope allows them, and runs external recon tools only behind two explicit switches. A finding needs a replayed proof and a human review.
+
+      The agents' shell is restricted by a permission block in opencode.jsonc whose format does not match, as far as we know, the one OpenCode documents; we did not verify its effect.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing, API testing, vulnerability validation]
+    traces:
+      user_agents:
+        - "ScopedBaseline/4.1 (with Accept: */* and Connection: close)"
+      behaviour:
+        - "subfinder, httpx and katana, then nmap -sT -Pn -n -sV --version-light on the top 100 ports"
+      host:
+        - "python -m pentest.framework.cli; pentest.unified.server; framework-v4.db; opencode run --agent offsec-v4-operator"

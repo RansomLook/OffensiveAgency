@@ -1,0 +1,21 @@
+title: Rook - App started on a macOS workstation
+id: 5ea904c1-79a8-5363-b5e8-3b58169c74b0
+status: experimental
+description: Rook (Websecurify) agent-driven intrusion app started on a macOS workstation.
+references:
+- https://www.offensive.agency/agent/rook
+author: RansomLook Team
+date: 2026-11-29
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  product: macos
+  category: process_creation
+detection:
+  selection:
+    Image|endswith: /Rook.app/Contents/MacOS/Rook
+  condition: selection
+falsepositives:
+- Authorised penetration-testing team (to be declared)
+level: medium

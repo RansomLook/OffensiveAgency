@@ -2649,3 +2649,41 @@ graphs:
       title: "Walkthrough: an intrusion task"
       w: 1737
       h: 655
+  rook:
+  - name: Rook
+    figures:
+    - file: Rook_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1770
+      h: 492
+    - file: Rook_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1200
+      h: 608
+    - file: Rook_3.svg
+      title: Execution, data and outbound flows
+      w: 1066
+      h: 462
+    - file: Rook_4.svg
+      title: "Walkthrough: a Mission"
+      w: 1328
+      h: 611
+  agntx-hunter:
+  - name: AgntX-Hunter
+    figures:
+    - file: AgntXHunter_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1094
+      h: 540
+    - file: AgntXHunter_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1129
+      h: 686
+    - file: AgntXHunter_3.svg
+      title: Execution, data and outbound flows
+      w: 924
+      h: 360
+    - file: AgntXHunter_4.svg
+      title: "Walkthrough: a validated finding"
+      w: 1224
+      h: 567

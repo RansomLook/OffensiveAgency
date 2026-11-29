@@ -1,0 +1,20 @@
+title: AgntX-Hunter - User-Agent ScopedBaseline
+id: 14456990-5925-5100-a798-ff4b0ef1732c
+status: experimental
+description: Probe of the AgntX-Hunter (BP5) framework in web logs.
+references:
+- https://www.offensive.agency/agent/agntx-hunter
+author: RansomLook Team
+date: 2026-11-29
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: ScopedBaseline/
+  condition: selection
+falsepositives:
+- None expected
+level: high

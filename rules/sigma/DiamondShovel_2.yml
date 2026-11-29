@@ -1,0 +1,20 @@
+title: Diamond Shovel - Access to the vendor's infrastructure
+id: d5a45c66-1d9e-5da4-be19-10ef4fba2a41
+status: experimental
+description: Download of the install script or images from the vendor of Diamond Shovel and Villager.
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-11-29
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-host|endswith: .cyberspike.top
+  condition: selection
+falsepositives:
+- None expected
+level: high
