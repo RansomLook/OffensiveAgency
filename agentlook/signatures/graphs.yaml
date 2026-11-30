@@ -2687,3 +2687,22 @@ graphs:
       title: "Walkthrough: a validated finding"
       w: 1224
       h: 567
+  redstrike-ai:
+  - name: RedStrike AI
+    figures:
+    - file: RedStrikeAI_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1358
+      h: 392
+    - file: RedStrikeAI_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1498
+      h: 370
+    - file: RedStrikeAI_3.svg
+      title: Execution, data and outbound flows
+      w: 832
+      h: 376
+    - file: RedStrikeAI_4.svg
+      title: "Walkthrough: from a declared scope to the report"
+      w: 1431
+      h: 731

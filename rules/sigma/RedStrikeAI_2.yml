@@ -1,0 +1,31 @@
+title: RedStrike AI - Framework started on a host
+id: cddab16b-0603-5ed0-a103-93caf1ea5921
+status: experimental
+description: RedStrike AI framework started on an internal workstation or server, as an autonomous run or with its control plane.
+references:
+- https://www.offensive.agency/agent/redstrike-ai
+author: RansomLook Team
+date: 2026-11-30
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection_control:
+    CommandLine|contains|all:
+    - console_control.py
+    - --enable-control
+  selection_engine:
+    CommandLine|contains|all:
+    - runtime/roe.md
+    - --append-system-prompt-file
+  selection_cli:
+    CommandLine|contains|all:
+    - redstrike
+    - --autonomous
+  condition: 1 of selection_*
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+- Authorized penetration testing team
+level: high

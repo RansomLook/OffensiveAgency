@@ -1706,3 +1706,26 @@ tools:
         - "subfinder, httpx and katana, then nmap -sT -Pn -n -sV --version-light on the top 100 ports"
       host:
         - "python -m pentest.framework.cli; pentest.unified.server; framework-v4.db; opencode run --agent offsec-v4-operator"
+
+  redstrike-ai:
+    name: RedStrike AI
+    summary: "Claude Code framework of 98 offensive agents, one per vulnerability family, each paired with a reviewer agent, from web testing to post-exploitation."
+    repo: https://github.com/0xnookie/redstrike-ai
+    exposure: "Its read-only console is bound to the loopback address, port 8787. The control plane, port 8788, binds all interfaces inside its container, which publishes it to the host loopback only. No instance was seen in ONYPHE data on 30 November 2026."
+    details: >
+      Recon agents feed 98 agents by vulnerability family, and seven red-team agents orchestrate them: bug bounty, CTF, CVE intelligence, exploit generation, attack chains. Every finding is re-judged on its evidence by a reviewer agent in a fresh context, sometimes by a second model. The skills reach Active Directory, SCCM, persistence, credential access, cloud, containers, mobile, simulated phishing, and the synthesis of an exploit from an advisory and its patch when no public proof exists.
+
+      Its guardrails are enforced in code: the declared scope fills the Claude Code network sandbox allowlist, a hook denies out-of-scope commands, exploitation tools such as sqlmap, hydra or Metasploit always wait for the operator's approval, and requests that change data need an approval grant. The authorization itself is declared by the operator, and there is no sandbox on native Windows. Reading the code, we noted that the control plane checks the Host header and its token on its API routes only: an instance published by mistake would serve its engagement data, including findings, to anyone. The README announces an MIT licence, but the repository holds no licence file.
+    language: "Python, TypeScript"
+    license: "none (MIT announced, no licence file)"
+    first_release: "2026-10"
+    capabilities: [reconnaissance, web testing, API testing, exploitation, post-exploitation, privilege escalation, persistence, credential attacks, Active Directory, cloud, phishing, vulnerability validation, reporting]
+    traces:
+      user_agents:
+        - "redstrike-rs_http/1, on probes sent by its own HTTP client when the agent sets no other User-Agent"
+      behaviour:
+        - "OSINT, host and content discovery, then Kali tools (nuclei, httpx, katana, ffuf, sqlmap) under a global rate cap; a finding is replayed by a reviewer agent"
+      host:
+        - "redstrike run <id> --autonomous; scripts/console_control.py --enable-control; claude launched with --append-system-prompt-file .../runtime/roe.md; folder engagements/<id>/runtime/"
+      outbound:
+        - "redstrike-notifier/1 to an operator webhook; redstrike-cve/1 to cisa.gov and first.org; redstrike-program-intel/1"
