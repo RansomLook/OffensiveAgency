@@ -1173,3 +1173,94 @@ tools:
       - {family: title, name: title_workbench, query: 'html.title.raw:"Muteki — Agent 安全工作台"', title_in: ["Muteki — Agent 安全工作台"]}
       - {family: favicon, name: favicon_command_deck, query: 'favicon.data.md5:4baa12ee1d886601a66e470367ef859a'}
       - {family: favicon, name: favicon_workbench, query: 'favicon.data.md5:2af4fffbfde3f90ada033d31d73db54e'}
+
+  strikeagent-atkbrain:
+    name: StrikeAgent AtkBrain-Flash
+    summary: "Agent platform that runs penetration test campaigns on imported target lists, driven by an attack graph, up to a shell on the server."
+    repo: https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash
+    default_port: 2334
+    strong: [favicon]
+    details: >
+      A master agent reads an attack graph and proposes the plan, a servant agent runs a full round with up to four workers per campaign, and up to five campaigns run in parallel. Each finding is checked a second time and scored, and lessons are reused in later rounds. The agents run on the Pi coding-agent runtime with an online model (OpenAI or Anthropic compatible, DeepSeek by default), and drive scanning tools such as nmap, nuclei and gobuster. The open edition is presented for CTF use; the team announces a closed "Pro" edition for real targets.
+
+      The code refuses government, education, military and academic domains, but does not check targets given as IP addresses, and adds internal hosts found through a verified SSRF to the scope. A WAF bypass method is built in. The console is served over HTTPS on port 2334 with a random entry path, the API on port 2333; the container runs privileged on the host network, with an admin/admin account on first start. All consoles seen in November 2026 serve the same icon, mostly from Alibaba Cloud and Tencent Cloud addresses.
+    language: "Python, TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-09"
+    capabilities: [reconnaissance, web testing, exploitation, WAF evasion, lateral movement, vulnerability validation, reporting]
+    traces:
+      user_agents:
+        - "StrikeAgent-AtkBrain-Flash-identity/1 on its identification probe; triage requests use a Chrome 122 curl fingerprint"
+      behaviour:
+        - "spiral scanning of imported targets, then payloads, then a second verification of each finding"
+      host:
+        - "python -m atkbrain.main or atkbrain.panel; pi --mode rpc with atkbrain-tools; image strikeagent-atkbrain-flash:console"
+      ports:
+        - "2334 (HTTPS console), 2333 (API)"
+    indicators:
+      - {family: favicon, name: icon, query: 'favicon.data.md5:e013d6a12f6a25ee1a41e100676ff393'}
+      - {family: title, name: title_console, query: 'html.title.raw:"StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台"', title_in: ["StrikeAgent_AtkBrain-Flash · 红队 AI 渗透平台"]}
+
+  aiscan-n:
+    name: AiScan-N
+    summary: "Closed-source AI pentest assistant with a web console and an MCP server: network scanning, web testing, brute force, mobile app analysis and remote host control."
+    repo: https://github.com/SecNN/AiScan-N
+    default_port: 20000
+    details: >
+      AiScan-N is distributed as compiled binaries only; no source code is published. A chat agent drives fscan, nmap, sqlmap and dirsearch, queries Internet mapping engines, and controls hosts over SSH or through a terminal agent it deploys. Built-in MCP servers reach SSH, Burp, IDA, Android and iOS, and its own MCP server lets another AI client drive it. It works with any OpenAI-compatible or local model, and calls the vendor API at api.secnn.com.
+
+      It sends no User-Agent of its own: requests carry common browser strings or those of the tools it runs. The web console listens on port 20000 behind a password and the MCP server on port 10000. Older binaries, removed from the repository in August 2026, were read without running them; the behaviour of version 3 is known from its documentation only.
+    language: "Python (Nuitka)"
+    license: "proprietary"
+    first_release: "2025-10"
+    capabilities: [reconnaissance, web testing, credential attacks, mobile, lateral movement, reporting]
+    traces:
+      outbound:
+        - "api.secnn.com and license.secnn.com"
+      host:
+        - "AiScan-N and AiScan-N-Server binaries; --mcp-token option"
+      ports:
+        - "20000 (web console), 10000 (MCP server)"
+    indicators:
+      - {family: title, name: title, query: 'html.title.raw:"登录 · AiScan-N Web"', title_in: ["登录 · AiScan-N Web"]}
+
+  agenticpentest:
+    name: AgenticPentest
+    summary: "Red team workbench where a leader agent and eleven specialists test web, API, Active Directory, cloud and mobile targets, with a C2 servers module and disposable proxy exits."
+    repo: https://github.com/AaronCaiii/AgenticPentest
+    default_port: 8765
+    details: >
+      A leader agent plans and dispatches work to eleven specialist agents (recon, web, WeChat mini-programs, hosts and directory, code, validation, evidence, API, business logic, cloud, mobile). Exploit drafts written by the model are reviewed and run by hand; the automatic action chain is disabled in the published edition. The whole workbench, about a hundred tools, can be driven by an external AI client over MCP. It is distributed mainly as a Docker image, updated almost daily.
+
+      Its C2 servers module opens SSH sessions to the operator's servers, starts reverse-connection listeners (nc, ncat, socat, Responder), and includes a webshell client compatible with Behinder 3 and Godzilla. A proxy pool switches exit as soon as a response looks like a WAF block and can create exits at fifteen cloud providers. By default the console listens on the loopback address only and allows internal ranges only; the administrator can open the scope to the whole Internet.
+    language: "JavaScript"
+    license: "MIT"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing, API testing, Active Directory, cloud, mobile, command and control, WAF evasion, reporting]
+    traces:
+      user_agents:
+        - "AgenticPentest/<version> on its built-in web checks"
+      headers:
+        - "Origin: https://agentic-check-a.invalid and agentic-check-b.invalid on its CORS check"
+      host:
+        - "commands holding __AP_OS__ and __AP_PORTS__ markers on servers it controls over SSH; cloud exits named apt-proxy and apt-tunnel"
+      ports:
+        - "8765 (console)"
+    indicators:
+      - {family: title, name: title, query: 'html.title.raw:"AgenticPentest · 团队作战工作台"', title_in: ["AgenticPentest · 团队作战工作台"]}
+
+  chufeng-agent-core:
+    name: Chufeng Agent Core
+    summary: "Self-hosted security agent workspace (楚锋 Agent Core) known only from its exposed consoles; no public source code."
+    strong: [favicon]
+    details: >
+      Its sign-in page presents it as a local workspace for CTF, digital forensics and authorised penetration testing. No source code, documentation or report was found on 1 December 2026, so everything here comes from what its servers answer. One host also serves the same page under the name SecForge Agent Core.
+
+      The consoles seen in November 2026 run on a few Tencent Cloud servers, on ports 8765, 8080 and 8443, next to contest platforms and deliberately vulnerable services, which suggests a training environment. All of them serve the same icon.
+    traces:
+      ports:
+        - "8765, 8080, 8443 (observed)"
+    indicators:
+      - {family: title, name: title, query: 'html.title.raw:"登录 · 楚锋 Agent Core"', title_in: ["登录 · 楚锋 Agent Core"]}
+      - {family: title, name: title_secforge, query: 'html.title.raw:"登录 · SecForge Agent Core"', title_in: ["登录 · SecForge Agent Core"]}
+      - {family: favicon, name: icon, query: 'favicon.data.md5:e950708bd28c548ca2ed251cb9780175'}

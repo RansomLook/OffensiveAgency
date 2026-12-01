@@ -1,0 +1,30 @@
+title: ARTEX MCP - ARTEX instance driven by the MCP server
+id: 6334cb85-68af-5614-a054-c5ae426393d1
+status: experimental
+description: Commands sent by the ARTEX MCP server to the machine hosting ARTEX (SQL queries, engine warm-up, calls to the local API).
+references:
+- https://www.offensive.agency/agent/artex-mcp
+author: RansomLook Team
+date: 2026-12-01
+tags:
+- attack.command-and-control
+- attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_sql:
+    CommandLine|contains: psql -U artex -d artex -t -c
+  selection_warmup:
+    CommandLine|contains|all:
+    - docker exec
+    - artex
+    - kill -3 1
+  selection_api:
+    CommandLine|contains|all:
+    - 127.0.0.1:8787/api/
+    - __HTTP__%{http_code}
+  condition: 1 of selection_*
+falsepositives:
+- Administrator of a declared ARTEX instance
+level: high

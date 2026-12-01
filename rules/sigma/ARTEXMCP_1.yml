@@ -1,0 +1,29 @@
+title: ARTEX MCP - MCP server installed on a workstation
+id: 447bda80-d7ae-5ee8-ae6a-e96e71a836e1
+status: experimental
+description: Installation or launch of the MCP server that drives an ARTEX instance from a coding assistant.
+references:
+- https://www.offensive.agency/agent/artex-mcp
+author: RansomLook Team
+date: 2026-12-01
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection_repo:
+    CommandLine|contains: rudraverma/artex-mcp
+  selection_add:
+    CommandLine|contains|all:
+    - mcp add
+    - artex-mcp
+  selection_bin:
+    Image|endswith:
+    - /artex-mcp
+    - \artex-mcp.exe
+  condition: 1 of selection_*
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+- Authorized penetration testing team
+level: high

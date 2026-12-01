@@ -2706,3 +2706,154 @@ graphs:
       title: "Walkthrough: from a declared scope to the report"
       w: 1431
       h: 731
+  strikeagent-atkbrain:
+  - name: StrikeAgent AtkBrain-Flash
+    figures:
+    - file: StrikeAgentAtkBrain_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1626
+      h: 397
+    - file: StrikeAgentAtkBrain_2.svg
+      title: "Artificial intelligence: agents, models, tools, guardrails"
+      w: 1463
+      h: 292
+    - file: StrikeAgentAtkBrain_3.svg
+      title: Execution, data and outbound flows
+      w: 1279
+      h: 409
+    - file: StrikeAgentAtkBrain_4.svg
+      title: "Run: from a target list to the report"
+      w: 1254
+      h: 641
+  aiscan-n:
+  - name: AiScan-N
+    figures:
+    - file: AiScanN_1.svg
+      title: "Overall architecture: from user to target"
+      w: 909
+      h: 514
+    - file: AiScanN_2.svg
+      title: "Artificial intelligence: models, tools, MCP, guardrails"
+      w: 896
+      h: 443
+    - file: AiScanN_3.svg
+      title: Execution, data and outbound flows
+      w: 886
+      h: 637
+    - file: AiScanN_4.svg
+      title: "Run: from a prompt to the report"
+      w: 1151
+      h: 655
+  agenticpentest:
+  - name: AgenticPentest
+    figures:
+    - file: AgenticPentest_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1183
+      h: 436
+    - file: AgenticPentest_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1630
+      h: 479
+    - file: AgenticPentest_3.svg
+      title: Execution, data and outbound flows
+      w: 1231
+      h: 386
+    - file: AgenticPentest_4.svg
+      title: "Run: from a declared asset to the report"
+      w: 1580
+      h: 655
+  hunterx:
+  - name: HunterX
+    figures:
+    - file: HunterX_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1154
+      h: 387
+    - file: HunterX_2.svg
+      title: "Artificial intelligence: agents, models, tools, guardrails"
+      w: 1021
+      h: 341
+    - file: HunterX_3.svg
+      title: Execution, data and outbound flows
+      w: 707
+      h: 500
+    - file: HunterX_4.svg
+      title: "Run: from a declared target to the report"
+      w: 1374
+      h: 687
+  insomnia-mcp:
+  - name: Insomnia MCP
+    figures:
+    - file: InsomniaMCP_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1507
+      h: 248
+    - file: InsomniaMCP_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 1600
+      h: 466
+    - file: InsomniaMCP_3.svg
+      title: Execution, data and outbound flows
+      w: 1054
+      h: 241
+    - file: InsomniaMCP_4.svg
+      title: "Run: from the free key to the internal network"
+      w: 1278
+      h: 747
+  artex-mcp:
+  - name: ARTEX MCP
+    figures:
+    - file: ARTEXMCP_1.svg
+      title: "Overall architecture: from user to target"
+      w: 1617
+      h: 223
+    - file: ARTEXMCP_2.svg
+      title: "Artificial intelligence: agents, models, tools, MCP, guardrails"
+      w: 890
+      h: 696
+    - file: ARTEXMCP_3.svg
+      title: Execution, data and outbound flows
+      w: 1093
+      h: 458
+    - file: ARTEXMCP_4.svg
+      title: "Run: from a one-sentence objective to the finding"
+      w: 1548
+      h: 661
+  chufeng-agent-core:
+  - name: Chufeng Agent Core
+    figures:
+    - file: ChufengAgentCore_1.svg
+      title: "What can be seen: the console"
+      w: 1078
+      h: 91
+    - file: ChufengAgentCore_2.svg
+      title: The observed hosts
+      w: 774
+      h: 489
+  pentestllm:
+  - name: PentestLLM
+    figures:
+    - file: PentestLLM_1.svg
+      title: "Overall architecture: from the agent to the abliterated model"
+      w: 1200
+      h: 354
+    - file: PentestLLM_2.svg
+      title: One gateway, five brands
+      w: 755
+      h: 479
+    - file: PentestLLM_3.svg
+      title: Target masking by Redact Bridge
+      w: 1086
+      h: 465
+  oathbreaker:
+  - name: Oathbreaker
+    figures:
+    - file: Oathbreaker_1.svg
+      title: Overall architecture
+      w: 1321
+      h: 339
+    - file: Oathbreaker_2.svg
+      title: The second model
+      w: 850
+      h: 435

@@ -1,0 +1,29 @@
+title: HunterX - Framework launched on a host
+id: a8cbfefb-afd0-57f0-96ef-64e05b6cf7c2
+status: experimental
+description: HunterX framework launched on an internal workstation or server, as a mission or as an API.
+references:
+- https://www.offensive.agency/agent/hunterx
+author: RansomLook Team
+date: 2026-12-01
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection_api:
+    CommandLine|contains: hunterx.api.app:create_app
+  selection_hunt:
+    CommandLine|contains|all:
+    - hunterx
+    - ' hunt '
+  selection_mission:
+    CommandLine|contains|all:
+    - hunterx
+    - mission start
+  condition: 1 of selection_*
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+- Authorized penetration testing team
+level: high

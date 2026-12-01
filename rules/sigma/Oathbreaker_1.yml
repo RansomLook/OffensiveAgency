@@ -1,0 +1,20 @@
+title: Oathbreaker - Abliterated models (proxy)
+id: befbd5a8-a516-5aba-9822-b52877497522
+status: experimental
+description: Access from the organisation to the Oathbreaker service, which sells abliterated models to AI agents.
+references:
+- https://www.offensive.agency/agent/oathbreaker
+author: RansomLook Team
+date: 2026-12-01
+tags:
+- attack.resource-development
+- attack.t1588
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-host|endswith: oathbreaker.ai
+  condition: selection
+falsepositives:
+- None expected
+level: medium

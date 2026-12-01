@@ -1,0 +1,36 @@
+title: Insomnia MCP - Bridge or suite launched on a host
+id: db118a9e-6d85-5b07-8e4f-1d026387ea17
+status: experimental
+description: Insomnia MCP client bridge, local MCP server published on the Internet, agent team or C2 of the Insomnia suite launched on an internal host.
+references:
+- https://www.offensive.agency/agent/insomnia-mcp
+author: RansomLook Team
+date: 2026-12-01
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection_bridge:
+    CommandLine|contains: '@insom-ai/mcp-server'
+  selection_expose:
+    CommandLine|contains|all:
+    - insomnia
+    - mcp
+    - expose
+  selection_agent:
+    CommandLine|contains|all:
+    - insomnia
+    - --agent
+    - --team-size
+  selection_c2:
+    CommandLine|contains|all:
+    - insomnia
+    - c2
+    - listen
+  condition: 1 of selection_*
+falsepositives:
+- Authorized penetration testing team
+- Security researcher evaluating the tool (to be declared)
+level: high

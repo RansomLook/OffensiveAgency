@@ -1,0 +1,28 @@
+title: AiScan-N - Tool launched on a host
+id: fb0f9d64-3a06-51d1-b00f-bed5ec876052
+status: experimental
+description: 'AiScan-N (SecNN) binary launched on an internal workstation or server: client, tool server, or console with MCP server.'
+references:
+- https://www.offensive.agency/agent/aiscan-n
+author: RansomLook Team
+date: 2026-12-01
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|contains: AiScan-N
+  selection_cli:
+    CommandLine|contains|all:
+    - AiScan-N
+    - --mcp-token
+  selection_pe:
+    Company: SecNN
+    Product: AiScan-N
+  condition: 1 of selection_*
+falsepositives:
+- Security researcher evaluating the tool (to be declared)
+- Authorized penetration testing team
+level: high

@@ -1,0 +1,22 @@
+title: HunterX - Crawler and fingerprint User-Agent
+id: e8f11dab-f75c-575e-87e4-1aee9a0452c1
+status: experimental
+description: Crawling and technology fingerprinting by the HunterX framework in web logs.
+references:
+- https://www.offensive.agency/agent/hunterx
+author: RansomLook Team
+date: 2026-12-01
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - hunterx-crawler/
+    - hunterx-fingerprint/
+  condition: selection
+falsepositives:
+- None expected
+level: high

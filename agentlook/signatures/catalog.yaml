@@ -1729,3 +1729,100 @@ tools:
         - "redstrike run <id> --autonomous; scripts/console_control.py --enable-control; claude launched with --append-system-prompt-file .../runtime/roe.md; folder engagements/<id>/runtime/"
       outbound:
         - "redstrike-notifier/1 to an operator webhook; redstrike-cve/1 to cisa.gov and first.org; redstrike-program-intel/1"
+
+  hunterx:
+    name: HunterX
+    summary: "Mission-driven pentest framework where a model forms and tests hypotheses, drives about 92 external tools, validates and replays findings."
+    repo: https://github.com/nullc0d30/HunterX
+    exposure: "Its FastAPI REST API binds the loopback address by default, but the provided compose file publishes port 8080 on all interfaces with authentication off. The API serves no HTML page. No instance was seen in ONYPHE data on 1 December 2026."
+    details: >
+      A hunt director picks the next action from a matrix of vulnerability families, a model-driven attacker forms hypotheses, and a policy gate checks scope, budget and safety profiles before each tool runs. Without a model provider it falls back to a deterministic mode. Its own probes and replays only target the loopback address; against a remote target the work is done by external tools such as nuclei, sqlmap, ffuf and Metasploit.
+
+      Authorisation is declared by the caller of a mission. Its crawler and fingerprinting module send their own User-Agents, which name the tool.
+    language: "Python"
+    first_release: "2026-02"
+    capabilities: [reconnaissance, web testing, exploitation, vulnerability validation, reporting]
+    traces:
+      user_agents:
+        - "hunterx-crawler/7.0"
+        - "hunterx-fingerprint/7.0"
+      host:
+        - "hunterx hunt <mission> <target>; hunterx mission start; image nullc0d30/hunterx; hunterx.db"
+      ports:
+        - "8080 (REST API, /openapi.json titled HunterX)"
+
+  insomnia-mcp:
+    name: Insomnia MCP
+    summary: "Hosted offensive service exposed over MCP, with about 160 tools from reconnaissance to C2 and Active Directory attacks, and an outbound relay that reaches internal networks."
+    repo: https://github.com/CQR-Cybersecurity-LLC/insomnia-mcp
+    exposure: "The service runs at the vendor, behind Cloudflare. The public repository only holds the client bridge. No self-hosted instance or published local MCP server was identified in ONYPHE data on 1 December 2026."
+    details: >
+      An AI assistant (Claude, ChatGPT, Cursor) connects to mcp.insom.ai over MCP with a credit-based API key and calls tools covering web and API testing, protocol reconnaissance, CVE checks and exploitation, Active Directory attacks and a C2. A desktop suite can serve the same tools locally and publish them through Cloudflare or ngrok.
+
+      Version 4.0 adds an outbound relay agent: placed on an internal host, it opens an HTTPS session on port 443 to the service, which then reaches private subnets and Active Directory with no inbound port. The relay binary name and the exact domain it contacts are not documented. Several packages announced by the vendor did not exist on 1 December 2026.
+    language: "JavaScript (client bridge); service closed source"
+    license: "client bridge open, service proprietary"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing, exploitation, command and control, Active Directory, credential attacks, phishing, reporting]
+    traces:
+      user_agents:
+        - "insomnia-mcp-bridge/<version> from the client bridge"
+      outbound:
+        - "mcp.insom.ai over HTTPS; a long-lived outbound HTTPS session from an internal server followed by bursts of SMB, LDAP and Kerberos inside the network"
+      host:
+        - "insomnia mcp serve; insomnia mcp expose --cloudflare or --ngrok"
+
+  artex-mcp:
+    name: ARTEX MCP
+    summary: "MCP server that puts an existing ARTEX installation under the control of Claude Code or another MCP client: tasks, findings, raw SQL, files and shell."
+    repo: https://github.com/rudraverma/artex-mcp
+    exposure: "It runs over stdio or streamable HTTP on port 3009 at /mcp, which answers with a generic 404 page at its root and names itself only in an MCP exchange: it cannot be fingerprinted from scan data. No instance was seen on 1 December 2026."
+    details: >
+      The server exposes 22 tools to drive an ARTEX engine: create and follow tasks, read findings and activity, switch model profiles, run SQL on the ARTEX database, read and write host files, and, when enabled, run shell commands. It reaches the ARTEX API on the loopback address of the ARTEX host, locally or over SSH, and targets the BaaRai edition of ARTEX.
+
+      It adds no new traffic on the target side: attacks are still those of ARTEX. Its HTTP mode has no authentication of its own, so it must stay on the loopback address. It was published on 1 December 2026, as a single commit.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-12"
+    capabilities: [orchestration, reporting]
+    traces:
+      host:
+        - "artex-mcp; claude mcp add ... artex-mcp; on the ARTEX host: curl to 127.0.0.1:8787/api/, docker exec on artex-postgres-1 running psql"
+      ports:
+        - "3009 (/mcp, HTTP mode)"
+
+  pentestllm:
+    name: PentestLLM
+    summary: "Paid gateway that serves uncensored and abliterated models to AI agents as MCP tools, under five brand names, with a local tool that masks target names."
+    repo: https://github.com/uplinkswitch/uplinkswitch-mcp
+    exposure: "A hosted service at api.pentestllm.ai/mcp. It never touches the targets: the only trace is the outbound traffic of the organisation that uses it."
+    details: >
+      Listed in the official MCP registry in November 2026, it offers chat, comparison across models and media tools on one prepaid key. Its models include variants presented as uncensored or abliterated, which do not refuse offensive requests. An agent can hand them the steps its main model refuses, without changing its own engine.
+
+      The same client and gateway are documented under five brands with their own API hosts: UplinkSwitch, PentestLLM, UncensoredLLM, RelaySwitch and Unrestrictable. A companion tool, Redact Bridge, replaces host names, addresses and known secrets with placeholders before a prompt leaves the operator's machine, through a local proxy on port 8787. The operator of the service is not named.
+    language: "JavaScript (client)"
+    license: "MIT (client)"
+    first_release: "2026-11"
+    capabilities: [model access]
+    traces:
+      outbound:
+        - "api.pentestllm.ai, api.uplinkswitch.com, api.uncensoredllm.ai, api.relayswitch.io, api.unrestrictable.ai"
+      host:
+        - "npx -y @uplinkswitch/mcp; npx -y github:pentestllm/redact-bridge; UPLINKSWITCH_API_KEY, REDACT_BRIDGE_* variables; keys starting with sk-ptl-live-"
+
+  oathbreaker:
+    name: Oathbreaker
+    summary: "Paid service that serves abliterated GLM, DeepSeek and Kimi models to AI agents over MCP, as a second model that does not refuse."
+    repo: https://github.com/Oathbreaker-AI/oathbreaker-mcp
+    exposure: "A hosted service at oathbreaker.ai/mcp. It never touches the targets: the only trace is the outbound traffic of the organisation that uses it."
+    details: >
+      Its MCP server, published on npm on 25 November 2026, has one useful tool, ask, which sends a prompt to an abliterated model, plus model listing and balance tools. Its documentation shows how to add it to Claude Code, Codex, Cursor and OpenCode in one command. The vendor states that the server stores and logs nothing about requests. The operator of the service is not named.
+    language: "TypeScript"
+    license: "MIT (client)"
+    first_release: "2026-11"
+    capabilities: [model access]
+    traces:
+      outbound:
+        - "oathbreaker.ai (/mcp and /v1/chat/completions)"
+      host:
+        - "npx -y oathbreaker-mcp; OATHBREAKER_API_KEY; claude mcp add --transport http oathbreaker https://oathbreaker.ai/mcp"

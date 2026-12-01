@@ -1,0 +1,23 @@
+title: Insomnia MCP - Connection to the hosted service
+id: d87f0f2b-6d5b-5cab-ac3e-e70fdfa72e95
+status: experimental
+description: Connection of an internal workstation or server to the Insomnia offensive MCP service, through the client bridge, a configured assistant or the outbound relay.
+references:
+- https://www.offensive.agency/agent/insomnia-mcp
+author: RansomLook Team
+date: 2026-12-01
+tags:
+- attack.command-and-control
+- attack.t1572
+- attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection_host:
+    cs-host|endswith: mcp.insom.ai
+  selection_ua:
+    c-useragent|startswith: insomnia-mcp-bridge/
+  condition: 1 of selection_*
+falsepositives:
+- Authorised penetration testing team using the service (to be declared)
+level: high
