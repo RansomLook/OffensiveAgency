@@ -1,0 +1,25 @@
+title: rat - Fixed markers in received requests
+id: 6da7897d-0251-506f-b843-8d8c64a82df2
+status: experimental
+description: Checks of the rat agent (former name aipentest) in web logs, recognised by the fixed markers of its CRLF, open redirect and DOM XSS tests.
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+    - X-Aipentest-CRLF
+    - .aipentest.example
+    - __AIPENTEST_DOMXSS__
+  condition: selection
+falsepositives:
+- Declared penetration test with rat
+level: high

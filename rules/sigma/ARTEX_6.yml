@@ -1,0 +1,23 @@
+title: ARTEX - Working files reported by Sophos in the temporary folder
+id: 6685c24b-9f05-54ba-b926-e4b4fb1fa16f
+status: experimental
+description: Temporary files of ARTEX reported by Sophos X-Ops, named i<intent number>[variant]_<purpose>.<extension> (for example i12345_b2.ps1) or starting with artx, in particular in C:\Windows\Temp. Reported indicator, absent from the public code reviewed.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_artx:
+    TargetFilename|startswith: C:\Windows\Temp\artx
+  selection_intent:
+    TargetFilename|re: (?i)\\Windows\\Temp\\i\d{3,6}[a-z0-9]{0,3}_[a-z0-9_]+\.(ps1|bat|cmd|vbs|exe|txt)$
+  condition: 1 of selection_*
+falsepositives:
+- Temporary file names of installers that happen to follow the same pattern
+level: medium

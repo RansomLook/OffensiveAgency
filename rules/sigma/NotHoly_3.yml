@@ -1,0 +1,22 @@
+title: NotHoly - CLI configuration written on a workstation
+id: 8a9fc74d-98ba-54bd-8a44-b55f3b12ae2f
+status: experimental
+description: Creation of the NotHoly CLI configuration file in a user profile.
+references:
+- https://www.offensive.agency/agent/notholy
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.resource-development
+- attack.t1588
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains:
+    - /.notholy/
+    - \.notholy\
+  condition: selection
+falsepositives:
+- None expected
+level: medium

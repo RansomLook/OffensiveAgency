@@ -1,0 +1,36 @@
+title: shx - Arsenal tools on Windows
+id: a3bd4372-54bd-5241-b20a-ff90cfffefa7
+status: experimental
+description: Delivery and execution of shx arsenal tools on a Windows host (files shx-<session>-<tool>.exe in the temporary folder, outputs shx-<tool>.out, end marker __SHX_E_).
+references:
+- https://www.offensive.agency/agent/shx
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.discovery
+- attack.t1082
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_marker:
+    CommandLine|contains: __SHX_E_
+  selection_paths:
+    CommandLine|contains:
+    - \Temp\shx-
+    - \shx-winpeas
+    - \shx-seatbelt
+    - \shx-sharpup
+    - \shx-powerup
+    - \shx-sherlock
+  selection_certutil:
+    Image|endswith: \certutil.exe
+    CommandLine|contains|all:
+    - -urlcache
+    - :8899/
+  condition: 1 of selection_*
+falsepositives:
+- Declared penetration test using shx
+level: high

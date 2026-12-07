@@ -1,0 +1,24 @@
+title: Rapid Dragon - Application started on a workstation
+id: c1f25ae1-439f-5117-97c6-30454a81aa29
+status: experimental
+description: Start of Rapid Dragon or of a tool it manages from its ~/.rapiddragon folder on an internal workstation.
+references:
+- https://www.offensive.agency/agent/rapid-dragon
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection_app:
+    Image|contains: Rapid Dragon
+  selection_tools:
+    Image|contains:
+    - /.rapiddragon/tools/
+    - \.rapiddragon\tools\
+  condition: 1 of selection_*
+falsepositives:
+- Declared internal offensive security team
+level: medium

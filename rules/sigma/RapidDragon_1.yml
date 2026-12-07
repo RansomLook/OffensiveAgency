@@ -1,0 +1,24 @@
+title: Rapid Dragon - Test markers in web logs
+id: 473cccd2-6803-5839-b042-26087e626c8f
+status: experimental
+description: Fixed values sent by the reconnaissance and confirmation modules of Rapid Dragon, which otherwise presents itself with a browser User-Agent.
+references:
+- https://www.offensive.agency/agent/rapid-dragon
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+    - rapiddragon_test_value
+    - wk_baseline_value
+    - wk_probe=
+    - wk-redirect-oob.example
+  condition: selection
+falsepositives:
+- Declared penetration test with Rapid Dragon
+level: high

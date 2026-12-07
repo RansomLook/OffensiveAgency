@@ -1,0 +1,32 @@
+title: NotHoly - CLI or client connected to the service
+id: 3e8da698-7c5d-51c4-8cd1-bdbaded861c5
+status: experimental
+description: Installation or start of the notholy CLI, or coding assistant redirected to the NotHoly API (ANTHROPIC_BASE_URL, MCP client).
+references:
+- https://www.offensive.agency/agent/notholy
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.resource-development
+- attack.t1588
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith:
+    - /notholy
+    - \notholy.exe
+  selection_install:
+    CommandLine|contains:
+    - notholy.com/install.sh
+    - notholy.com/install.ps1
+  selection_api:
+    CommandLine|contains: api.notholy.com
+  selection_mcp:
+    CommandLine|contains|all:
+    - mcp add
+    - notholy
+  condition: 1 of selection_*
+falsepositives:
+- Security researcher evaluating the service (to be declared)
+level: high

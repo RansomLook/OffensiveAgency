@@ -75,6 +75,7 @@ tools:
     coverage:
       - {date: "2026-11-27", note: "Added the stylesheets of the published builds, the Portuguese and Russian titles and the HTTP Basic realm named ARTEX: consoles behind a password and re-skinned builds are now listed."}
       - {date: "2026-11-28", note: "Added the self-signed certificate named after the tool (listed as probable when alone), a second English description and the icons of two derivatives."}
+      - {date: "2026-12-07", note: "Added the Server headers named after the tool (artex-c2, artex-oast, artex-drop and others): small servers written for an operation, listed as probable when alone."}
     details: >
       ARTEX is an autonomous penetration testing platform: a Go backend and a Next.js console. A planner hands the work to three workers that run nuclei, sqlmap, ffuf, bbot and a headless browser, on Claude, OpenAI, any compatible gateway or a local model.
 
@@ -87,7 +88,7 @@ tools:
     capabilities: [web reconnaissance, vulnerability scanning, exploitation, headless browser, interception proxy]
     traces:
       user_agents:
-        - "artex-enrich/1.0  (asset enrichment probe; antifox-enrich/1.0, elenxa-enrich/1.0, kestrel-enrich/1.0 in those builds)"
+        - "artex-enrich/1.0  (asset enrichment probe; antifox-enrich/1.0, elenxa-enrich/1.0, kestrel-enrich/1.0 in those builds; scopeweaver-enrich/1.0 in ScopeWeaver since 2026-11-29; xz-enrich/1.0 in the XZ copy)"
         - "ARTEX-Assessment/1.0, optionally followed by (engagement=<reference>): since November 2026, only for tasks whose operator opted in, and only towards the origins listed for that task"
         - "since 2026-11-12 the enrichment probe of this repository no longer sends artex-enrich/1.0; the operator can set any User-Agent for the target traffic (ARTEX_TARGET_USER_AGENT)"
         - "norma/0.4  (page fetcher of the agent SDK, shared by every derivative)"
@@ -151,6 +152,16 @@ tools:
       - {family: favicon, name: fav_artexld_png, query: 'favicon.data.md5:f64996d874478133cb25dc87ec6c62dc'}
       - {family: favicon, name: fav_baize_ico, query: 'favicon.data.md5:8361165611380dd0198d08ea8c3b9ba3'}
       - {family: favicon, name: fav_baize_png, query: 'favicon.data.md5:e924f548d55faf856e44629370459351'}
+      - {family: favicon, name: fav_artexld_ico2, query: 'favicon.data.md5:379f48e48f903b4846e24f5acb2ab645'}
+      - {family: favicon, name: fav_artexld_png2, query: 'favicon.data.md5:602d85eccfa01af46931ff17264a5995'}
+      - {family: favicon, name: fav_baize_ico2, query: 'favicon.data.md5:2a1c322653595e8e89b8de65b4fdc986'}
+      - {family: favicon, name: fav_baize_png2, query: 'favicon.data.md5:b8425c6ec1423363b11a8482cc31794c'}
+      - {family: favicon, name: fav_vulnhunter_ico, query: 'favicon.data.md5:16fddddce9dbeb3065b58444a5cee3fa'}
+      - {family: favicon, name: fav_vulnhunter_png, query: 'favicon.data.md5:7971d4a9e55a3d98a06186bc5457e943'}
+      - {family: favicon, name: fav_wujin_ico, query: 'favicon.data.md5:e90761588c2b3d5be558ce6d07fb6e79'}
+      - {family: favicon, name: fav_xz_ico, query: 'favicon.data.md5:c90122568cafe14e0db056e3f031a306'}
+      - {family: favicon, name: fav_xz_png, query: 'favicon.data.md5:a3932860d6a822e385f4e3badc94610f'}
+      - {family: favicon, name: fav_artexmini_svg, query: 'favicon.data.md5:932e8e9c3d46261020b8cc5c9752a60a'}
       # Maintained line (RuoJi6): a console with HTTP Basic authentication answers 401 with the header
       # "X-Artex-Auth: basic" and never serves its page, so it has neither title nor favicon (see clusters.yaml)
       - {family: header, name: hdr_artex_auth, query: 'app.data.text:"X-Artex-Auth" http.code:401'}
@@ -178,6 +189,14 @@ tools:
       # Both from the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by Florian Roth.
       - {family: header, name: hdr_basic_realm_charset, query: 'app.data.text:"Basic realm=\"ARTEX\", charset=\"UTF-8\"" http.code:401'}
       - {family: header, name: hdr_basic_realm, query: 'app.data.text:"Basic realm=\"ARTEX\"" http.code:401'}
+      # Small servers that announce themselves with a Server header named after the tool: artex-c2, artex-oast,
+      # artex-oob, artex-drop, artex-capture, ARTEX-Replay-Portal, most of them Python http.server. They are not in
+      # the ARTEX code we read: the agent or its operator writes them for one operation (callbacks, payload drops,
+      # exfiltration). 42 addresses on 2026-12-07 over a month, 22 not listed by the other families. Such a server
+      # may run on a host the operator compromised, and Artex is also a company name: probable on its own, in the
+      # header family so that it never confirms a host together with the Basic realm. Added on 2026-12-07.
+      - {family: header, name: hdr_server_ops, query: '-wildcard:http.header.server,artex-*'}
+      - {family: header, name: hdr_server_ops_py, query: '-wildcard:http.header.server,artex*python*'}
       # Self-signed certificate named after the tool (subject and issuer organisation). Seen on
       # 2026-11-27 on 57 addresses for ARTEX: 27 with the console title, 11 with the Basic realm,
       # 19 with nothing else (among them an RDP service and a company authority). Alone it lists a
@@ -792,6 +811,8 @@ tools:
     first_release: "2026-10"
     capabilities: [reconnaissance, web testing, exploitation, headless browser, interception proxy]
     traces:
+      user_agents:
+        - "VulneratorAI, the exact value, on every request of the stack (Kali tools, browser, Caido replays) since 2026-12-01; earlier versions send the default User-Agents of their tools"
       behaviour:
         - "default signatures of Kali tools and a Playwright browser, traffic relayed by an interception proxy, a regular observe-decide-act rhythm"
       host:

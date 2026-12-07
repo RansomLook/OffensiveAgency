@@ -1,0 +1,20 @@
+title: noruma - Outbound User-Agent noruma (proxy)
+id: dd433bc3-d479-5eef-bf44-2ba26dd630ac
+status: experimental
+description: Outbound requests of a noruma agent or gateway (page reads, calls to ChatGPT with a subscription token, quota reads).
+references:
+- https://www.offensive.agency/agent/noruma
+author: RansomLook Team
+date: 2026-12-07
+tags:
+- attack.resource-development
+- attack.t1588.007
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent|startswith: noruma/
+  condition: selection
+falsepositives:
+- Developer evaluating the SDK (to be declared)
+level: medium

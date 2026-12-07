@@ -1,0 +1,26 @@
+title: shx - Arsenal tools started from /tmp/.shx-
+id: 285fddc3-b4ee-5504-ae45-f66ed483ecd9
+status: experimental
+description: Commands run by shx in a reverse shell on Linux, recognisable by the __SHX_ markers and by the /tmp/.shx-<session>-<tool> paths of its privilege escalation arsenal.
+references:
+- https://www.offensive.agency/agent/shx
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.discovery
+- attack.t1082
+- attack.privilege-escalation
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - /tmp/.shx-
+    - __SHX_B_
+    - __SHX_E_
+    - __SHX_PROBE__
+  condition: selection
+falsepositives:
+- Declared penetration test using shx
+level: high

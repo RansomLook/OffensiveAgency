@@ -1,0 +1,22 @@
+title: Rapid Dragon - Tool present on our network (proxy)
+id: d29c7f72-c2da-52df-9ed5-87bee093da16
+status: experimental
+description: Calls from Rapid Dragon to GitHub, crt.sh, Wayback or NVD from the organisation (tool installation, passive research).
+references:
+- https://www.offensive.agency/agent/rapid-dragon
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent|startswith:
+    - Rapid Dragon
+    - rapiddragon
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: medium

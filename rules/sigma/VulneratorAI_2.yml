@@ -1,0 +1,20 @@
+title: Vulnerator AI - Fixed User-Agent VulneratorAI
+id: 9367af12-43e1-5c87-a026-62c0f7cc0912
+status: experimental
+description: Requests of Vulnerator AI in web or proxy logs. Since 2026-12-01, every tool of the stack and its browser announce themselves with the fixed User-Agent VulneratorAI.
+references:
+- https://www.offensive.agency/agent/vulnerator-ai
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: VulneratorAI
+  condition: selection
+falsepositives:
+- Declared penetration test with Vulnerator AI
+level: high

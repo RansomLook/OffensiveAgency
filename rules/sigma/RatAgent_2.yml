@@ -1,0 +1,27 @@
+title: rat - Tools started with rat's settings
+id: 03cab699-bfa4-5c57-a74e-5c3d7bb40868
+status: experimental
+description: nuclei started with the combination of options set by rat, on an internal workstation or server.
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+    - /nuclei
+    - \nuclei.exe
+    CommandLine|contains|all:
+    - -exclude-tags dos,intrusive,fuzzing
+    - -no-interactsh
+    - -disable-redirects
+    - -rate-limit 50
+  condition: selection
+falsepositives:
+- Penetration test team using nuclei with the same options
+level: medium

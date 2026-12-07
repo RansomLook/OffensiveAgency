@@ -1,0 +1,20 @@
+title: NotHoly - Abliterated models (proxy)
+id: a7f1f1a2-ef5c-512a-82af-0adcb41d0208
+status: experimental
+description: Access from the organisation to the NotHoly service, which sells abliterated models for offensive security and plugs them into AI agents.
+references:
+- https://www.offensive.agency/agent/notholy
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.resource-development
+- attack.t1588
+logsource:
+  category: proxy
+detection:
+  selection:
+    cs-host|endswith: notholy.com
+  condition: selection
+falsepositives:
+- None expected
+level: medium

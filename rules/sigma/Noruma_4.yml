@@ -1,0 +1,28 @@
+title: noruma - OAuth account pool written on a workstation
+id: 2a8bd678-cc05-56cf-ad3a-ed5f19877812
+status: experimental
+description: Creation of the noruma account pool files (OAuth token database, gateway token, configuration) in a user profile.
+references:
+- https://www.offensive.agency/agent/noruma
+author: RansomLook Team
+date: 2026-12-07
+tags:
+- attack.credential-access
+- attack.t1528
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains:
+    - /.noruma/
+    - \.noruma\
+  selection_names:
+    TargetFilename|endswith:
+    - auth.db
+    - auth-gateway.token
+    - gateway.toml
+    - clients.json
+  condition: selection and selection_names
+falsepositives:
+- Developer evaluating the SDK (to be declared)
+level: high

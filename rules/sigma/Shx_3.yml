@@ -1,0 +1,21 @@
+title: shx - Files dropped under /tmp/.shx-
+id: 8c39f6aa-8564-599e-a1e2-42f1cbfdeee5
+status: experimental
+description: Creation of files /tmp/.shx-<session>-<tool>, .out or .done by the shx arsenal on a compromised Linux host.
+references:
+- https://www.offensive.agency/agent/shx
+author: RansomLook Team
+date: 2026-12-06
+tags:
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|startswith: /tmp/.shx-
+  condition: selection
+falsepositives:
+- Declared penetration test using shx
+level: high

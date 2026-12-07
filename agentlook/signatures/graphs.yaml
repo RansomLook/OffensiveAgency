@@ -2857,3 +2857,99 @@ graphs:
       title: The second model
       w: 850
       h: 435
+  exploit-agent:
+  - name: exploit_agent
+    figures:
+    - file: ExploitAgent_1.svg
+      title: "Run: from the patch to the exploitation"
+      w: 1820
+      h: 216
+
+  shx:
+  - name: shx
+    figures:
+    - file: Shx_1.svg
+      title: "Overall architecture"
+      w: 1273
+      h: 515
+    - file: Shx_2.svg
+      title: "Run: from the received shell to privilege escalation"
+      w: 1180
+      h: 665
+
+  rat:
+  - name: rat
+    figures:
+    - file: RatAgent_1.svg
+      title: "Overall architecture: from user to target"
+      w: 935
+      h: 621
+    - file: RatAgent_2.svg
+      title: "Artificial intelligence: phases, model, MCP, guardrails"
+      w: 1450
+      h: 410
+    - file: RatAgent_3.svg
+      title: "Run: from the declared target to the report"
+      w: 972
+      h: 643
+
+  rapid-dragon:
+  - name: Rapid Dragon
+    figures:
+    - file: RapidDragon_1.svg
+      title: "Overall architecture: from the workstation to the target"
+      w: 1227
+      h: 639
+    - file: RapidDragon_2.svg
+      title: "Artificial intelligence: agent, tools, guardrails"
+      w: 1241
+      h: 386
+    - file: RapidDragon_3.svg
+      title: "What the target sees"
+      w: 563
+      h: 751
+    - file: RapidDragon_4.svg
+      title: "Run: from a target to the report"
+      w: 1057
+      h: 527
+
+  notholy:
+  - name: NotHoly
+    figures:
+    - file: NotHoly_1.svg
+      title: "Overall architecture"
+      w: 1165
+      h: 409
+    - file: NotHoly_2.svg
+      title: "Plugging Claude Code into abliterated models"
+      w: 1001
+      h: 481
+
+
+  noruma:
+  - name: noruma
+    figures:
+    - file: Noruma_1.svg
+      title: "Overall architecture"
+      w: 1189
+      h: 539
+    - file: Noruma_2.svg
+      title: "Run: one request when an account is limited"
+      w: 1054
+      h: 614
+
+  feral:
+  - name: FERAL
+    figures:
+    - file: FERAL_1.svg
+      title: "Overall architecture: from the workstation to the target"
+      w: 1029
+      h: 543
+    - file: FERAL_2.svg
+      title: "Artificial intelligence: hypotheses and proof"
+      w: 1289
+      h: 216
+    - file: FERAL_3.svg
+      title: "Run: from the declared target to the report"
+      w: 1319
+      h: 567

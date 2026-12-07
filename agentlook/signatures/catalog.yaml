@@ -1826,3 +1826,126 @@ tools:
         - "oathbreaker.ai (/mcp and /v1/chat/completions)"
       host:
         - "npx -y oathbreaker-mcp; OATHBREAKER_API_KEY; claude mcp add --transport http oathbreaker https://oathbreaker.ai/mcp"
+
+  exploit-agent:
+    name: exploit_agent
+    summary: "Private multi-agent framework that turns web application patches into exploits and runs them without a person in the loop, described by Google GTIG on 16 November 2026."
+    exposure: "No public code, no console and no published network indicator. It is known only from one report about an exposed staging server."
+    details: >
+      Google's Threat Intelligence Group found it on an exposed staging server. It compares the code of popular web software before and after a patch is announced, works out the flaw, drafts an exploit and runs it, with several frontier and local models. The same server held scripts for internal reconnaissance, brute forcing, installing web shells and removing other attackers' web shells, and data taken from victims. GTIG says its telemetry suggests interest in French websites in media, entertainment and education. The comments in its environment file are in Russian. It is not attributed to any group.
+    language: "unknown"
+    license: "private"
+    first_release: "2026-11"
+    capabilities: [vulnerability research, exploitation, web shells]
+    traces:
+      behaviour:
+        - "exploitation of a web application hours or days after its patch, then shells started by the web service, scripts written into web folders and unknown PHP files deleted"
+      host:
+        - "environment file holding model API keys under two Russian comment lines published by GTIG (operator side only)"
+
+  shx:
+    name: shx
+    summary: "Reverse-shell handler shared between a human and an AI agent over MCP, which delivers privilege escalation tools to the compromised host."
+    repo: https://github.com/Ghxstsec/shx
+    exposure: "Its web console listens on the loopback address by default. The listeners and the file server it opens on all interfaces are generic ports, with nothing a passive scan can name."
+    details: >
+      shx catches reverse shells, upgrades them to a full terminal and lets an operator and an agent such as Claude Code, Cursor or OpenCode drive the same session through sixteen MCP tools, with a lock so only one types at a time. It syncs fifteen privilege escalation tools from public repositories (LinPEAS, pspy, winPEAS, Seatbelt and others), serves them from a short-lived file server on port 8899 and runs them on the target in the background, then summarises the findings for the agent. Destructive commands need a human approval. Sessions are recorded.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-12"
+    capabilities: [post-exploitation, privilege escalation, reverse shells]
+    traces:
+      behaviour:
+        - "in-band markers __SHX_PROBE__, __SHX_B_ and __SHX_E_ in clear-text shell traffic"
+        - "a compromised host downloading a privilege escalation tool from port 8899 under a random 14-character path"
+      host:
+        - "files /tmp/.shx-<session>-<tool> with .out and .done companions on the compromised host; ~/.shx and the shx daemon on the operator side"
+      ports:
+        - "7777 (web console, loopback), 8899 (file server)"
+
+  rat:
+    name: rat
+    summary: "Autonomous web application testing agent in Go, driven by a language model, usable from the command line or as an MCP server."
+    repo: https://github.com/cntunglam/rat
+    exposure: "No console and no listening service: it runs on the operator's machine or inside a coding agent."
+    details: >
+      rat runs a discover, approve, execute, verify and report cycle against one declared web application. The model plans and sorts; the checks themselves (injections, cross-site scripting, JWT forgery, access control between two accounts) are coded and verified deterministically before a finding is reported. Its guardrails are strict for this kind of tool: exact scope, request budget, refusal of production targets, and human approval of any scope widening when an agent drives it over MCP. It sends the default User-Agent of Go or of headless Chrome.
+    language: "Go"
+    license: "MIT"
+    first_release: "2026-12"
+    capabilities: [web testing, exploitation, vulnerability validation, reporting]
+    traces:
+      behaviour:
+        - "fixed markers from its former name in check requests: header X-Aipentest-CRLF, host names ending in .aipentest.example, the string __AIPENTEST_DOMXSS__"
+        - "the same resource requested under two accounts in a row; Go-http-client or headless Chrome User-Agents"
+
+  rapid-dragon:
+    name: Rapid Dragon
+    summary: "Desktop application that maps a web target and confirms seventeen classes of vulnerabilities with an AI agent, while posing as a browser."
+    repo: https://github.com/joshkar/rapid-dragon
+    exposure: "A desktop application whose local server listens on the loopback address: nothing is exposed on the Internet."
+    details: >
+      Rapid Dragon is an Electron application with a local Node.js server. It gathers subdomains, ports, URLs and scripts from passive sources and its own probes, then an agent driven by a model through OpenRouter (DeepSeek by default) picks the next module to confirm cross-site scripting, SQL injection, SSRF, XXE, JWT and other flaws, within request and token budgets. It sends a current Chrome User-Agent on purpose, disables TLS checks, and backs off when the target answers 429 or 503 in its stealth mode. It installs and updates its own seventeen tools.
+    language: "JavaScript"
+    license: "PolyForm Noncommercial"
+    first_release: "2026-12"
+    capabilities: [reconnaissance, web testing, vulnerability validation, reporting]
+    traces:
+      behaviour:
+        - "hard-coded test values in its checks: rapiddragon_test_value, wk_probe=, Origin https://wk-attacker.example, wk-redirect-oob.example"
+        - "DNS lookup of wk-wildcard-probe-zzq9x7 under the target domain"
+      outbound:
+        - "User-Agents Rapid Dragon/3.0, Rapid Dragon-Installer/3.0 and rapiddragon toward GitHub and NVD only (tool installer, CVE lookups)"
+
+  notholy:
+    name: NotHoly
+    summary: "Paid service that sells abliterated models for offensive security through OpenAI- and Anthropic-compatible APIs and a hosted MCP server."
+    repo: https://github.com/notholylabs/notholy-cookbook
+    exposure: "A hosted service at api.notholy.com. It never touches the targets except through its port scanning tool: the main trace is the outbound traffic of the organisation that uses it."
+    details: >
+      NotHoly offers models that do not refuse offensive tasks behind an OpenAI-compatible endpoint and an Anthropic-compatible one, so Claude Code, ARTEX or any LangChain or LiteLLM agent can use it by changing a base URL. A hosted MCP server adds an offensive knowledge base, CVE lookups, web fetching, dark web searches and an active port scanning tool. The vendor also ships a terminal agent built on Codex CLI and a VS Code extension. Its GitHub organisation was created in November 2026; its source of models is not published.
+    language: "Python, JavaScript (examples)"
+    license: "MIT (examples)"
+    first_release: "2026-11"
+    capabilities: [model access, reconnaissance]
+    traces:
+      outbound:
+        - "api.notholy.com (/v1, Messages API, /mcp)"
+      host:
+        - "NOTHOLY_API_KEY (keys starting with nh_); ANTHROPIC_BASE_URL set to https://api.notholy.com; notholy command; .notholy folder"
+
+  noruma:
+    name: noruma
+    summary: "Rust agent SDK with a gateway that pools Claude Code and ChatGPT subscriptions, switches account when one is limited or blocked, and poses as Claude Code."
+    repo: https://github.com/bitbytelabio/noruma
+    exposure: "No web console: the gateway listens on the loopback address (port 4000)."
+    details: >
+      noruma is published as the base of a "RedTeam Platform" that is not public. Its agent SDK is a Rust port of Norma, the SDK of the author of ARTEX: an observed relation, not an attribution. The gateway keeps a pool of OAuth accounts and moves a request to the next account on a rate limit, a payment error or an organisation policy block (the account is then set aside for seven days), never on a content refusal from the model. Toward Anthropic it reproduces the requests of Claude Code; toward ChatGPT and toward websites it names itself. The repository also carries an anti-detection browser. No offensive tool is in the published code.
+    language: "Rust"
+    license: "Apache-2.0"
+    first_release: "2026-12"
+    capabilities: [agent framework, account pooling, web browsing]
+    traces:
+      behaviour:
+        - "User-Agent noruma/0.1 when its agent reads a web page"
+      outbound:
+        - "User-Agent noruma/<version> with the header originator: codex_cli_rs toward chatgpt.com"
+        - "requests to api.anthropic.com that copy the Claude Code client (claude-cli/<version> (external, cli))"
+      host:
+        - "~/.noruma/auth.db (OAuth tokens of every pooled account); gateway on 127.0.0.1:4000, path /v1/credentials/check"
+
+  feral:
+    name: FERAL
+    summary: "Rust harness that verifies web and API exploits: it discovers on the target, then proves each flaw by replaying it in a disposable Docker copy of the application."
+    repo: https://github.com/godly-raam/FERAL
+    exposure: "A dashboard on the loopback address (port 8081); none seen on the Internet."
+    details: >
+      FERAL is driven by a model (Anthropic or OpenAI-compatible) or by a deterministic planner. It imports or discovers routes, lets the model propose hypotheses per route, parameter and class (access control between accounts, authentication bypass, SSRF, command execution), runs its adapters (HTTP, nuclei, semgrep, Burp, MCP) and confirms each finding by replaying it in a fresh container of the application. Its guardrails: declared scope, per-host rate, DELETE and PURGE blocked. The target sees the discovery, not the proof, which makes it hard to detect.
+    language: "Rust"
+    license: "Apache-2.0"
+    first_release: "2026-12"
+    capabilities: [web testing, vulnerability validation, reporting]
+    traces:
+      behaviour:
+        - "no User-Agent header on its own requests (Rust reqwest client)"
+        - "accounts registered with the default address feral-<role>-<32 hex>@example.test"
