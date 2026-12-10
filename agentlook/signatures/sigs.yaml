@@ -47,7 +47,10 @@
 #   references:
 #     - {title: "Write-up", url: "https://example.org/analysis"}
 
-device_tag: 'app.device:"offensive agent"'
+# Honeypots excluded at the source (2026-12-10): about 95 % of the "offensive agent" documents are
+# ONYPHE-tagged decoys (22,955 left of 362,502 over a month), which pushed every day past the
+# 10,000-document Search API ceiling and truncated real hosts. Only 6 ARTEX documents a month carry the tag.
+device_tag: 'app.device:"offensive agent" !tag:honeypot'
 
 tools:
   artex:
