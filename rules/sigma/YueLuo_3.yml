@@ -1,0 +1,22 @@
+title: YUELuo - baseline DNS resolutions of subdomain_probe and ssrf_probe
+id: d49a3a8f-5aef-5c26-b481-f9451b712bea
+status: experimental
+description: 'Names resolved by two YUELuo tools: wildcard probe wcprobe-<number>.<domain> (agent/tools_dns.go:133) and baseline domain yc-ssrf-baseline.invalid.<number> injected into a parameter the server fetches (agent/tools_ssrf.go:187).'
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-10
+tags:
+- attack.reconnaissance
+- attack.t1590.002
+logsource:
+  category: dns
+detection:
+  selection_wildcard:
+    query|re: ^wcprobe-[0-9]{1,6}\.
+  selection_ssrf:
+    query|startswith: yc-ssrf-baseline.invalid
+  condition: 1 of selection_*
+falsepositives:
+- Unknown
+level: high

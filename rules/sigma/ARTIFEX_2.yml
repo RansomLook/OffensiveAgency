@@ -1,0 +1,29 @@
+title: ARTIFEX - Tool started on a host
+id: eec99de6-7195-50d8-aee5-44618eab135d
+status: experimental
+description: Start of the ARTIFEX server, its egress proxy or its stealth browser on an internal server or workstation.
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-12-10
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_bin:
+    Image|endswith:
+    - /artifex
+    - /artifex-egress
+  selection_engine:
+    CommandLine|contains: browser_engine/engine.py
+  selection_sandbox:
+    CommandLine|contains|all:
+    - podman
+    - artifex.sandbox=1
+  condition: 1 of selection_*
+falsepositives:
+- Declared internal offensive security team
+level: high

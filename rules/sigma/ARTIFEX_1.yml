@@ -1,0 +1,22 @@
+title: ARTIFEX - Own User-Agents in web server logs
+id: 53f39dae-73d5-542b-8435-f9495d27c642
+status: experimental
+description: Requests carrying a User-Agent specific to ARTIFEX (enrichment probe or sandbox egress proxy).
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-12-10
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - artifex-enrich/
+    - artifex-sandbox-egress
+  condition: selection
+falsepositives:
+- Planned security audit using ARTIFEX
+level: high

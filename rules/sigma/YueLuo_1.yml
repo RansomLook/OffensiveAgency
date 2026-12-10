@@ -3,7 +3,7 @@ id: 3007f00d-52a8-5f75-b57f-ba940a6cd730
 status: experimental
 description: Requests carrying a User-Agent specific to YUELuo.
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/artex
 author: RansomLook Team
 date: 2026-11-24
 tags:

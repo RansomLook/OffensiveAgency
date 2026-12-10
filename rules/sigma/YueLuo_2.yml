@@ -1,0 +1,24 @@
+title: YUELuo - Kerberos AS-REQ without pre-authentication and without options (asrep_roast)
+id: 4fae5105-2d6f-5ccc-80a8-e566dc931b8d
+status: experimental
+description: TGT request with null KDC options and no pre-authentication, sent by the asrep_roast tool of YUELuo (agent/tools_kerberos.go:143-161). A Windows client requests at least forwardable, renewable and canonicalize (0x40810010). The KDC logs event 4768 as a success for an account without pre-authentication, and as a failure (code 0x6) for a non-existent account.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-10
+tags:
+- attack.credential-access
+- attack.t1558.004
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4768
+    TicketOptions: '0x0'
+  filter_machine:
+    TargetUserName|endswith: $
+  condition: selection and not filter_machine
+falsepositives:
+- Non-Windows Kerberos clients configured without options (check in your environment before use)
+level: high

@@ -109,10 +109,36 @@ clusters:
       bypass at the entry point, progression inside the internal network and Windows
       domain attacks. The console title reads "月落 — 自主渗透测试控制台". Its
       reconnaissance tools send the User-Agent "YCode-recon/0.3", and one WAF bypass
-      attempt adds a header named X-YC-Junk.
+      attempt adds a header named X-YC-Junk. Its tools also leave fixed baseline values
+      (the password "Yc-NotAReal-Pass-000" with a user "ycbk" followed by four digits,
+      "yc-waf-clean-probe", "yc-ssrf-baseline.invalid", DNS lookups of "wcprobe-<number>"),
+      and its SMB tool authenticates with the hard-coded workstation name YCODE, which
+      Windows records in events 4624, 4625 and 4776. Its hand-written NetBIOS and Kerberos
+      requests are malformed and probably fail, but they are still sent. An install with the
+      bundled script hides the title and favicon behind HTTP Basic authentication
+      (realm "ARTEX"), so the visible consoles understate the real number.
     match:
       - {title_contains: "月落 —"}
       - {favicon_md5: "c416658c5ae3079994527189bc6e3810"}
+
+  artifex:
+    name: ARTIFEX
+    tool: artex
+    repo: https://github.com/sebastianmkk/ARTIFEX
+    first_seen: "2026-11-11"
+    summary: >
+      Derivative of ARTEX that went through ScopeWeaver (version 2.3.4 when reviewed).
+      It adds a per-task Podman sandbox with bounded egress, a registry of held machines
+      with SSH SOCKS pivoting (off by default), tools that attack exposed AI assistants,
+      vector databases and model APIs, and a stealth browser. The logical scope check
+      is removed, and the Docker install publishes the console on 8787 and an
+      unauthenticated recording proxy on 8788 on all interfaces. The console title
+      reads "ARTIFEX — Autonomous Penetration Testing Console" and it has its own
+      favicon. Its enrichment probe sends the User-Agent "artifex-enrich/1.0" to
+      targets, and its sandbox egress proxy "artifex-sandbox-egress".
+    match:
+      - {title_contains: "ARTIFEX —"}
+      - {favicon_md5: "9db7a3e7b68721c849ebd0bdabd4b043"}
 
   artex-ruoji6-basic:
     name: ARTEX maintained line (RuoJi6), Basic authentication

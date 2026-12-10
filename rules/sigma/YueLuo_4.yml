@@ -1,0 +1,22 @@
+title: YUELuo - waf_probe and ssrf_probe baseline values in URIs
+id: 08555b3e-4ca7-57d8-9ddf-57cae390d145
+status: experimental
+description: 'Fixed values that two YUELuo tools put in the tested parameter to set a baseline: yc-waf-clean-probe (agent/tools_waf.go:352) and yc-ssrf-baseline.invalid (agent/tools_ssrf.go:187).'
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-10
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains:
+    - yc-waf-clean-probe
+    - yc-ssrf-baseline.invalid
+  condition: selection
+falsepositives:
+- Unknown
+level: high

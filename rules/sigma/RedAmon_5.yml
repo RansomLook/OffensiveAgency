@@ -1,0 +1,20 @@
+title: RedAmon - Control HTTP method RDMNNOOP
+id: 6e0deb62-d04f-5e33-a9e5-87950d59b348
+status: experimental
+description: 'RedAmon sends a request with the made-up method RDMNNOOP before trying PURGE and BAN, to learn whether the server accepts any method (recon/helpers/security_checks.py:951). The User-Agent is a browser one: the RedAmon User-Agent rule does not see it.'
+references:
+- https://www.offensive.agency/agent/redamon
+author: RansomLook Team
+date: 2026-12-10
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-method: RDMNNOOP
+  condition: selection
+falsepositives:
+- Authorised penetration test run with RedAmon
+level: high

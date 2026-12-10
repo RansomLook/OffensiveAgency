@@ -1,0 +1,28 @@
+title: YUELuo - NTLM authentication from workstation YCODE (smb_check)
+id: 83c2453c-5396-5a3a-ada5-a5a9cb125369
+status: experimental
+description: The smb_check tool of YUELuo hard-codes the workstation name YCODE in the NTLM authentication message (agent/tools_smb.go:168). Windows reports it in WorkstationName (4624, 4625) and Workstation (4776).
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-10
+tags:
+- attack.credential-access
+- attack.t1110.003
+- attack.lateral-movement
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_logon:
+    EventID:
+    - 4624
+    - 4625
+    WorkstationName: YCODE
+  selection_ntlm:
+    EventID: 4776
+    Workstation: YCODE
+  condition: 1 of selection_*
+falsepositives:
+- A workstation actually named YCODE in the domain
+level: high

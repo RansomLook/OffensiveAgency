@@ -195,11 +195,29 @@ graphs:
     - file: YueLuo_3.svg
       title: Execution, data and outbound flows
       w: 996
-      h: 1061
+      h: 1106
     - file: YueLuo_4.svg
       title: 'Walkthrough: from the web to the domain'
       w: 1757
       h: 982
+  - name: ARTIFEX
+    figures:
+    - file: ARTIFEX_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2716
+      h: 814
+    - file: ARTIFEX_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2844
+      h: 1237
+    - file: ARTIFEX_3.svg
+      title: Execution, data and outbound flows
+      w: 1462
+      h: 1397
+    - file: ARTIFEX_4.svg
+      title: 'Run: from the web to the AI application and the foothold'
+      w: 2162
+      h: 852
   - name: Elenxa
     figures:
     - file: Elenxa_1.svg

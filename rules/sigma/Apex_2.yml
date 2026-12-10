@@ -1,0 +1,20 @@
+title: Apex - PensarBot User-Agent received by a web server
+id: 8b09201c-c354-5392-bed0-f38aec9bb147
+status: experimental
+description: Page fetch by Apex's get_page tool, which announces itself as "Mozilla/5.0 (compatible; PensarBot/1.0; +https://pensar.dev)" (src/core/tools/backends/local.ts:83-84). Complements the pensar-apex rule.
+references:
+- https://www.offensive.agency/agent/apex
+author: RansomLook Team
+date: 2026-12-10
+tags:
+- attack.reconnaissance
+- attack.t1594
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: PensarBot/
+  condition: selection
+falsepositives:
+- Legitimate Pensar service (pensar.dev) allowed to read our sites
+level: medium

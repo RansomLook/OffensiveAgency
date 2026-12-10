@@ -233,6 +233,8 @@ tools:
         - "RAPTOR Security Scanner (Authorized Testing)  (web module)"
       host:
         - "files raptor.py, raptor_agentic.py, raptor_fuzzing.py, raptor_codeql.py"
+      markers:
+        - "since 2026-12-02, probe values are random per run with a run-specific prefix: the fixed probe strings published earlier are stale"
 
   agentic-bug-hunter:
     name: Agentic Bug Hunter
@@ -295,6 +297,8 @@ tools:
         - "X-Bug-Bounty: <platform>-<handle> when configured"
       markers:
         - "URL r.pentestai.xyz/static/<identifier>.js injected in tested parameters (redirect probe)"
+        - "canary values in request bodies and headers: passwords Ptai-1234!Aa, Ptai-Reset-1234!, Ptai-Canary-9!, address ptai-canary@ptai-host-canary.example, host ptai-host-canary.example in Host or X-Forwarded-Host (since 2026-12-10)"
+        - "hidden request with ?token=PTAISMUG<hex> inside a chunked body (request smuggling probe)"
       host:
         - "file ~/.pentest-ai/install_id, containers pentest-ai and pentest-ai-serve"
 
@@ -418,6 +422,8 @@ tools:
     traces:
       user_agents:
         - "numasec-appsec-probe/1.2"
+      markers:
+        - "<script>numasec-xss</script> in requests, probe account numasec-probe@example.invalid"
 
   kaligpt:
     name: KaliGPT
@@ -505,6 +511,8 @@ tools:
     traces:
       host:
         - "binaries cyber-scan, cyber-audit and cyber-harness, directory ~/.cyber/, service mode on port 8765"
+      markers:
+        - "internal curl client faking Chrome 133 on Linux (User-Agent and Sec-Ch-Ua) with Go TLS and Accept-Encoding: gzip only"
 
   vibe-pentest:
     name: Vibe Pentest
@@ -539,6 +547,8 @@ tools:
     traces:
       user_agents:
         - "pensar-apex  (direct requests; not sent by its browser)"
+      markers:
+        - "User-Agent Mozilla/5.0 (compatible; PensarBot/1.0; +https://pensar.dev) when fetching pages"
 
   custom-ai-agent:
     name: Custom AI Agent (burp-ai-agent)
@@ -733,6 +743,8 @@ tools:
         - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/3.2 (API Fuzzer)"
         - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/3.2 (Subdomain Recon)"
         - "Mozilla/5.0 ReconAgent/1.0"
+      markers:
+        - "soft-404 control path /zzz-nonsense-<number>"
 
   clearwing:
     name: Clearwing

@@ -146,6 +146,8 @@ tools:
       - {family: title, name: title_wsartex, query: 'html.title.text:"WSARTEX"', title_in: [WSARTEX]}
       # 月落 (YUELuo), a derivative with its own favicon; its title ends like the original one (see clusters.yaml)
       - {family: favicon, name: fav_yueluo, query: 'favicon.data.md5:c416658c5ae3079994527189bc6e3810'}
+      # ARTIFEX (sebastianmkk/ARTIFEX), derivative that went through ScopeWeaver; its title says ARTIFEX, not ARTEX (see clusters.yaml)
+      - {family: favicon, name: fav_artifex, query: 'favicon.data.md5:9db7a3e7b68721c849ebd0bdabd4b043'}
       # artex-ld (steveopen1) and BaiZe (Aqr325), two derivatives of the maintained line with their own icons.
       # On 2026-11-28: artex-ld icon on 14 addresses, all with the ARTEX title; BaiZe icons on none yet.
       - {family: favicon, name: fav_artexld_ico, query: 'favicon.data.md5:363498969bef4a60fcef67861260f5b0'}
@@ -370,6 +372,8 @@ tools:
       markers:
         - "<rdmn + 10 hex>.redamon-poc.invalid in X-Forwarded-Host, X-Host, X-Original-Host or Forwarded: host=  (cache poisoning test)"
         - "query parameter rdmncb=  (cache buster)"
+        - "made-up HTTP method RDMNNOOP sent with a browser User-Agent, before PURGE and BAN"
+        - "parameter rdmnwafprobe= (WAF probe)"
       headers:
         - "X-Redamon-Ctx  (normally removed before the target, present only on a leak)"
       dns:
@@ -446,6 +450,7 @@ tools:
         - "HTTP method CSPROBE"
         - "mam<10 hex>.poison.test in X-Forwarded-Host, X-Forwarded-Server, X-Host, X-Original-Host, X-HTTP-Host-Override or Forwarded: host=  (never in Host)"
         - "uploads named cs_<canary>.php, .svg, .phtml, .jsp, .aspx... and double extensions such as cs_<canary>.php.jpg"
+        - "User-Agents such as CyberStrike/1.0 or CyberStrike-Assessment seen in tests were chosen by the model, not written in the code"
       dns:
         - "<24 hex>.<operator domain> answered by a self-hosted callback server"
       host:
@@ -737,6 +742,10 @@ tools:
         - "DNS or HTTP callbacks to a host name whose first label starts with neurosploit"
       host:
         - "directory .neurosploit/ (c2/audit.jsonl), binary neurosploit"
+      markers:
+        - "watermark NEUROSPLOIT<kind><12 hex> in payloads, kept in the evasion mode"
+        - "soft-404 control path /nrsplt_baseline_404_check_9x7 and CORS probe Origin: https://evil.neurosploit.test"
+        - "evasion mode (NEUROSPLOIT_EVASION=1, since 2026-12-05): no X-NeuroSploit-Scan header, Chrome 125 User-Agent"
     indicators:
       - {family: title, name: title, query: 'html.title.text:"NeuroSploit"', ctiurl: false}
       - {family: favicon, name: favicon, query: 'favicon.data.md5:f8fb482e183c10bb03aaf940dde7b18c'}
@@ -794,6 +803,8 @@ tools:
         - "the same request replayed with encoding variants right after a WAF block"
       host:
         - "directory ~/.airecon/, image airecon-sandbox, ports 32445, 9222 and 48080"
+      markers:
+        - "airecon-cache-<8 hex>.invalid in X-Forwarded-Host or X-Host (cache poisoning probe), redirect target airecon-verify.example"
     indicators:
       - {family: title, name: searxng_name, query: 'html.title.text:"AIRecon Search"', title_in: ["AIRecon Search"]}
 
@@ -818,6 +829,8 @@ tools:
       host:
         - "images vulnerator-ai-kali, vulnerator-ai-web, vulnerator-ai-mcp, nousresearch/hermes-agent and caido/caido; ports 9100, 8642, 9119 and 9120"
         - "header X-Artifact-Token on the artifact server of the Kali container"
+      markers:
+        - "the VulneratorAI User-Agent is fixed only for wrapped tools; commands written by the model may carry it in another form"
     indicators:
       - {family: title, name: title, query: 'html.title.text:"Vulnerator Console"', title_in: ["Vulnerator Console"]}
       - {family: favicon, name: logo, query: 'favicon.data.md5:f27e45fa2a7d35d46111f1ca15f27c43'}
@@ -1059,6 +1072,8 @@ tools:
         - "one account authenticating from one source to SMB, WinRM, LDAP and RDP on many hosts within minutes"
       outbound:
         - "User-Agent pentestcode/<version> towards model providers and web search"
+      markers:
+        - "probe tokens pctstcmd and <pctsttag>, template probe 7919*6841"
     indicators:
       - {family: title, name: title, query: 'html.title.raw:"PentestCode"', title_in: ["PentestCode"]}
 
