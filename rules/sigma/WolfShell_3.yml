@@ -1,0 +1,32 @@
+title: WolfShell - Default webshell written from a command line
+id: df4734ee-8b9d-53b6-b15a-5229d4839294
+status: experimental
+description: Command line that writes the default WolfShell webshell, as the README gives it for code execution or SQL injection (README-EN.md:103-131); default AES key ca63457538b9b1e0, or a wolf.aspx file written with echo, Set-Content or certutil.
+references:
+- https://www.offensive.agency/agent/wolfshell
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_cle:
+    CommandLine|contains: ca63457538b9b1e0
+  selection_fichier:
+    CommandLine|contains:
+    - '> wolf.aspx'
+    - '>> wolf.aspx'
+    - \wolf.aspx
+    - -Path 'wolf.aspx'
+  selection_ecriture:
+    CommandLine|contains:
+    - 'echo '
+    - Set-Content
+    - certutil
+  condition: selection_cle or (selection_fichier and selection_ecriture)
+falsepositives:
+- None known
+level: critical

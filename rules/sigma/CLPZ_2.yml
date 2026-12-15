@@ -1,0 +1,35 @@
+title: CLPZ - Fixed values of clpzcode probes in URIs
+id: e913b40d-1210-552e-9312-b1d5ae15c089
+status: experimental
+description: Fixed values that clpzcode tools put in the URL of their probes - cache poisoning (cachebust=clpztest1, clpzcloak=, CachePoisoningTool.ts:298-309), prototype pollution (clpzPP9x, PrototypePollutionTool.ts:63-65), OAuth tests (clpzPlainChallenge123456789, state=test_state_xyz, state=state_pkce_, redirect_uri attacker.com/callback, OAuthTool.ts:107-270), SSRF prefix bypass (%40evil.example.com, SSRFTool.ts:171) and the example reflection marker of the system prompt (clpzXX7k, cyberRiskInstruction.ts:115). The probes go out with the User-Agent curl/<version>.
+references:
+- https://www.offensive.agency/agent/clpz
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_clpz:
+    cs-uri-query|contains:
+    - cachebust=clpztest1
+    - clpzcloak=
+    - clpzPP9x
+    - clpzPlainChallenge123456789
+    - clpzXX7k
+  selection_oauth:
+    cs-uri-query|contains:
+    - state=test_state_xyz
+    - state=state_pkce_
+    - redirect_uri=https%3A%2F%2Fattacker.com%2Fcallback
+  selection_ssrf:
+    cs-uri-query|contains: '%40evil.example.com'
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using clpzcode
+- Another testing tool reusing the generic values of selection_oauth or selection_ssrf
+level: high

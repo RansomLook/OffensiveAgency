@@ -1,0 +1,20 @@
+title: ARIA-X - Soft-404 probe in web logs
+id: ea8ff910-524c-5747-8cb1-4ad59fe61d60
+status: experimental
+description: Request for the baseline path that the ARIA-X discovery probe asks for to spot disguised 404 pages (aria-x-soft404- followed by 8 hexadecimal characters). The path is sent even when the User-Agent is changed.
+references:
+- https://www.offensive.agency/agent/aria-x
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.reconnaissance
+- attack.t1595.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-stem|contains: /aria-x-soft404-
+  condition: selection
+falsepositives:
+- Planned security audit using ARIA-X
+level: high

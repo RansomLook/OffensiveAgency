@@ -1,0 +1,24 @@
+title: CLPZ - User-Agents of the Brazilian campaign kit
+id: 4d2b0e6a-2a55-5dc1-8e7d-43f4f295a8d2
+status: experimental
+description: User-Agents by which the kit named CLPZ labels its stages (CLPZ-PROF/1.0, CLPZ-ESC2/1.0, CLPZ-IDOR/1.0, CLPZ-<target>-WEB/2.0, clpz-diag/1, clpz-limpeza/1.0, clpz-estado/1.0, clpz-<target>/1.0), reported by ThreatDefence in an intrusion against a Brazilian public body (October to December 2026). These strings are not in the public clpzcode code; the link between the kit and the public tool is not proven.
+references:
+- https://www.offensive.agency/agent/clpz
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1078
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - CLPZ-
+    - clpz-
+  condition: selection
+falsepositives:
+- None known
+level: high

@@ -1,0 +1,25 @@
+title: Bug Bounty Platform - Service or binary started on a Linux server
+id: 3571eccc-e7c6-5252-a634-cb3d65b690a8
+status: experimental
+description: Released Linux binary, or the server install of deploy/install.sh (service bounty, code in /opt/bounty/src, Python environment in /srv/bounty/venv).
+references:
+- https://www.offensive.agency/agent/bug-bounty-platform
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_img:
+    Image|endswith: /BugBountyPlatform
+  selection_srv:
+    CommandLine|contains:
+    - /opt/bounty/src/main.py
+    - /opt/bounty/src/cli.py
+  condition: 1 of selection_*
+falsepositives:
+- Internal researcher allowed to use the tool
+level: high

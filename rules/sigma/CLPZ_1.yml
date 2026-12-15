@@ -1,0 +1,23 @@
+title: CLPZ - User-Agents of the public clpzcode tool in web logs
+id: 12d60912-b4e2-5a78-9bdb-16c42b537bb5
+status: experimental
+description: Requests carrying a User-Agent sent by clpzcode (offensive fork of OpenClaude published by the GitHub account clpzbug) - the WebFetch page reader, which cites github.com/clpzbug/clpzcode (src/utils/http.ts:57-63), and the SpiderTool crawler in normal mode, a fake Chrome 120 without “(KHTML, like Gecko)” (src/tools/SpiderTool/SpiderTool.ts:146-148). The frozen version claude-code/99.0.0 alone does not point to clpzcode, it comes from OpenClaude and all its derivatives.
+references:
+- https://www.offensive.agency/agent/clpz
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.t1594
+logsource:
+  category: webserver
+detection:
+  selection_webfetch:
+    cs-user-agent|contains: github.com/clpzbug/clpzcode
+  selection_spider:
+    cs-user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using clpzcode
+level: high

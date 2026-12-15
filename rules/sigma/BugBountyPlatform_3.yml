@@ -1,0 +1,20 @@
+title: Bug Bounty Platform - Tool running from our network (proxy)
+id: 74ba982a-f71c-58c2-bd4b-ea149c078cbd
+status: experimental
+description: Outbound request carrying the User-Agent BugBountyPlatform/, towards a target or towards the tool's reconnaissance sources (crt.sh, web.archive.org, services.nvd.nist.gov). The tool runs on an internal host.
+references:
+- https://www.offensive.agency/agent/bug-bounty-platform
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent|startswith: BugBountyPlatform/
+  condition: selection
+falsepositives:
+- Internal researcher allowed to use the tool
+level: high

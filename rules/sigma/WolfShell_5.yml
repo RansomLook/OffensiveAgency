@@ -1,0 +1,29 @@
+title: WolfShell - Webshell code in a PowerShell script block
+id: 1cb810a5-fd00-5ae9-8abb-6a32f81fb812
+status: experimental
+description: PowerShell script block log (4104) containing the default WolfShell key, the listening address of its backdoor or its encrypted assembly loading (shell/wolf.ps1, README-EN.md:108-116).
+references:
+- https://www.offensive.agency/agent/wolfshell
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.execution
+- attack.t1059.001
+- attack.persistence
+- attack.t1505.003
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection_cle:
+    ScriptBlockText|contains:
+    - ca63457538b9b1e0
+    - http://+:8080/wolfshell/
+  selection_chargement:
+    ScriptBlockText|contains|all:
+    - RijndaelManaged
+    - CreateInstance("K")
+  condition: 1 of selection_*
+falsepositives:
+- None known
+level: high

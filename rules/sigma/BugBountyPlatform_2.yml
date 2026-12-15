@@ -1,0 +1,20 @@
+title: Bug Bounty Platform - Escalation probe bb_probe=1
+id: b04d0a32-309c-556c-9a3b-ae084158c2e7
+status: experimental
+description: Parameter bb_probe=1 added by the tool to the URL of a finding during escalation (src/orchestrator.py:791). The targeted URL is where the tool believes it found a flaw.
+references:
+- https://www.offensive.agency/agent/bug-bounty-platform
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains: bb_probe=1
+  condition: selection
+falsepositives:
+- None known
+level: high

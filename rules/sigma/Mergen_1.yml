@@ -1,0 +1,24 @@
+title: Mergen - Own User-Agents in web logs
+id: 4b05057f-0603-5248-8ee9-40c275d576c1
+status: experimental
+description: Requests received with a User-Agent specific to Mergen, a rebrand of CyberStrike. Exact “mergen” is the webfetch tool retrying after an anti-bot challenge (tool/webfetch.ts:68-72); “mergen-poc-replay” is the replay of an exported exploitation proof, by the operator or by the mergen verify command (session/poc.ts:115, :172), a sign of a flaw the attacker has already confirmed.
+references:
+- https://www.offensive.agency/agent/mergen
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent:
+    - mergen
+    - mergen-poc-replay
+  condition: selection
+falsepositives:
+- Planned security audit using Mergen (rule out with the audit calendar)
+level: high

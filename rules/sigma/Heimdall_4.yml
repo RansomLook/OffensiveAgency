@@ -1,0 +1,20 @@
+title: Heimdall - User-Agent heimdall-chisel in proxy logs
+id: 43b55464-617e-5976-b994-3000f1605687
+status: experimental
+description: Heimdall image build on our network (scripts/install/install-chisel.sh:35); curl -A heimdall-chisel downloads chisel from GitHub. Only visible behind a proxy that decrypts HTTPS.
+references:
+- https://www.offensive.agency/agent/heimdall
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent: heimdall-chisel
+  condition: selection
+falsepositives:
+- Authorized internal CTF lab
+level: medium

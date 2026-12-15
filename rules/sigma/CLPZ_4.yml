@@ -1,0 +1,32 @@
+title: CLPZ - URI markers of the Brazilian campaign kit
+id: 464c8ea6-9812-57cc-8644-ac5ca9a58e3e
+status: experimental
+description: Request markers of the kit named CLPZ according to ThreatDefence - the clpzhost= parameter of its login automation, /clpz- paths (/clpz-probe probes and routes planted in an API gateway such as clpz-r1046-ws, clpz-mtls, clpz-waf-probe), the __clpz_missing_ and __clpz_negative_ names of a file inclusion calibration. An unexplained /clpz- route calls for a review of the gateway admin logs and of its live configuration.
+references:
+- https://www.offensive.agency/agent/clpz
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.initial-access
+- attack.t1190
+- attack.persistence
+- attack.exfiltration
+- attack.t1041
+logsource:
+  category: webserver
+detection:
+  selection_query:
+    cs-uri-query|contains: clpzhost=
+  selection_stem:
+    cs-uri-stem|contains:
+    - /clpz-
+    - __clpz_missing_
+    - __clpz_negative_
+  selection_query_lfi:
+    cs-uri-query|contains:
+    - __clpz_missing_
+    - __clpz_negative_
+  condition: 1 of selection_*
+falsepositives:
+- None known
+level: high

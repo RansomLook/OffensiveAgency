@@ -671,6 +671,8 @@ tools:
     traces:
       user_agents:
         - "ARIA-X/<version> (authorized security research)"
+      paths:
+        - "/aria-x-soft404-<8 hex characters>  (soft-404 baseline of its endpoint discovery, since 2026-12-07; sent even when the User-Agent is changed)"
 
   lazyown:
     name: LazyOwn
@@ -691,6 +693,8 @@ tools:
         - "X-LazyOwn-Token (browser extension to its own server)"
       host:
         - "scripts lazyown.py, lazyc2.py and skills/lazyown_mcp.py; dashboard titled \"LazyOwn Command and Control Center\""
+        - "since December 12, 2026: blocks between <!-- LAZYOWN-PACK:BEGIN name --> and <!-- LAZYOWN-PACK:END name --> in AGENTS.md or CLAUDE.md, backups named *.lazyown.bak (prompt packs written into AI coding assistants)"
+        - "since December 13, 2026: the lazyartex add-on clones markmini1234/ARTEX-Ultra into external/.exploit/artex-ultra, builds it and serves an ARTEX console on 127.0.0.1:8787"
 
   claude-red:
     name: claude-red
@@ -1925,6 +1929,7 @@ tools:
         - "api.notholy.com (/v1, Messages API, /mcp)"
       host:
         - "NOTHOLY_API_KEY (keys starting with nh_); ANTHROPIC_BASE_URL set to https://api.notholy.com; notholy command; .notholy folder"
+        - "~/.notholy/credentials, read by the Bulletdev copy of ARTEX, which uses NotHoly (model notholy-pulse) by default since 10 December 2026"
 
   noruma:
     name: noruma
@@ -1961,3 +1966,79 @@ tools:
       behaviour:
         - "no User-Agent header on its own requests (Rust reqwest client)"
         - "accounts registered with the default address feral-<role>-<32 hex>@example.test"
+
+  clpz:
+    name: CLPZ (clpzcode)
+    summary: "Fork of OpenClaude (itself built from Claude Code) that adds 33 offensive tools, approved without asking, from web reconnaissance to code execution and Active Directory takeover."
+    repo: https://github.com/clpzbug/clpzcode
+    exposure: "No web console; nothing seen on the Internet."
+    details: >
+      clpzcode was published in one block on 5 June 2026 and has not changed since. It drives xAI, OpenAI, Gemini or Ollama models; its system prompt lists banks and payment processors among common targets. Its probes carry fixed values (clpztest1, clpzPP9x, clpzPlainChallenge123456789) and its page reader names the repository in its User-Agent.
+
+      ThreatDefence describes a seven-week intrusion against a Brazilian public body (October to December 2026) by a kit that names itself CLPZ. None of the kit's strings is in the public code: the link between the kit and clpzcode rests on the name only and is not proven.
+    language: "TypeScript"
+    license: "MIT"
+    first_release: "2026-06"
+    capabilities: [web testing, exploitation, Active Directory, privilege escalation, cloud metadata]
+    traces:
+      user_agents:
+        - "Claude-User (claude-code/99.0.0; +https://github.com/clpzbug/clpzcode)  (page reader)"
+        - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36  (crawler, no KHTML)"
+      markers:
+        - "cachebust=clpztest1, clpzcloak=, GET body clpzfatget=clpztest1 (cache poisoning)"
+        - "clpzPP9x (prototype pollution), code_challenge=clpzPlainChallenge123456789 (OAuth PKCE)"
+        - "campaign kit (ThreatDefence): User-Agents CLPZ-PROF/1.0, clpz-diag/1; clpzhost=; /clpz-probe; X-CLPZ-R142; multipart boundary clpzdecla...; __clpz_negative_"
+      host:
+        - "~/.clpzcode, .clpzcode-profile.json; Active Directory results under ~/Targets/<domain>/"
+
+  mergen:
+    name: Mergen
+    summary: "CyberStrike 1.1.16 renamed in September 2026, with an autonomous campaign mode, an optional scope firewall and replayable exploitation proofs."
+    repo: https://github.com/TiaMEOWS/mergen
+    default_port: 4096
+    exposure: "Console on port 4096, titled Mergen, with the CyberStrike SVG favicon; none seen on the Internet on 12 December 2026."
+    details: >
+      Mergen takes CyberStrike as it was on 20 September 2026, before the markers of CyberStrike 2.0 (CSPROBE method, poison.test hosts, cs_ uploads): rules written for those markers do not see it. It adds no offensive capability; its additions are a one-command campaign with three depths, a scope file the operator can switch off, an audit of MCP servers, a Docker sandbox for its shell and the replay of exported proofs.
+
+      Its own strings name it: the exact User-Agent mergen when it retries after an anti-bot challenge, and mergen-poc-replay when a proof is replayed, which means the flaw was already confirmed.
+    language: "TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-09"
+    capabilities: [web testing, exploitation, Active Directory, cloud, post-exploitation]
+    traces:
+      user_agents:
+        - "mergen  (exact value, replayed when the target answers cf-mitigated: challenge)"
+        - "mergen-poc-replay  (replay of an exported proof)"
+      markers:
+        - "{{ 7919191|add:6841 }} and <tag/data-p=m<10 hex>> probes, shared with CyberStrike"
+      outbound:
+        - "User-Agent mergen/<channel>/<version>/<client> towards models.dev; mergen/<version> on model calls"
+        - "HTTP-Referer: https://mergen.dev/ and X-Title: mergen towards OpenRouter-style gateways"
+      host:
+        - "~/.mergen/bin/mergen; .mergen/scope.json, .mergen/firewall-audit.jsonl, .mergen/findings/<session>/poc/; containers mergen-sbx-*"
+
+  wolfshell:
+    name: WolfShell
+    summary: "Chinese .NET webshell manager in the Behinder line, whose model rewrites the webshell to evade antivirus and whose MCP server drives it in natural language."
+    repo: https://github.com/0x7556/wolfshell
+    exposure: "Nothing of its own to expose: the client is a Windows application whose API stays on 127.0.0.1:7556, and the webshells only answer an encrypted request with a cookie. One deployment kit was seen online in December 2026, next to an AdaptixC2 server."
+    details: >
+      The webshell is a few lines of ASPX or ASHX: if the request carries a cookie, it decrypts the raw body with AES (the key doubles as IV) and loads it as a .NET assembly, instantiating class K. Every function is sent by the client: CMD and PowerShell, file management, web.config and ViewState keys, browser and IIS credential theft, EfsPotato and BadPotato, domain user creation, SmbExec, WmiExec, AtExec, in-memory Ladon, Suo5 tunnelling, Cobalt Strike or Metasploit shellcode, and webshells chained deeper into the network. A memory variant registers itself through a VirtualPathProvider; a direct backdoor listens on http://+:8080/wolfshell/.
+
+      The AI side has two parts. "AI Anti-Virus Bypass" has the model rewrite the webshell to evade signatures: 30 variants are published, more than 346 are kept for subscribers. An MCP server (WolfShellMCP.exe, wmcp.py) lets an assistant run commands, upload files or escalate with Potato exploits on a webshell from a single sentence.
+
+      The default key ca63457538b9b1e0 comes from the default password WolfShell. The command-line client wshell.exe, the one the MCP server calls, sends POST requests with Content-Type application/octet-stream, an empty Cookie ID= and the User-Agent Mozilla/5.0 (Windows NT 11; rv:107.0) Gecko/20100101 Firefox/107.0), a Windows version that does not exist with a stray closing parenthesis.
+    language: "C#, Go"
+    license: "MIT"
+    first_release: "2025-09"
+    capabilities: [webshell, post-exploitation, credential access, lateral movement, defense evasion, MCP]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (Windows NT 11; rv:107.0) Gecko/20100101 Firefox/107.0)  (wshell.exe, with Cookie: ID= and Content-Type: application/octet-stream)"
+      paths:
+        - "wolf.aspx, wolf.ashx, wolf.asmx, mem.aspx, w2_variant_<n>.aspx, w2_variant_<n>.ashx, mem_variant_<n>.aspx"
+        - "/wolfshell/ on port 8080 (HttpListener backdoor)"
+      markers:
+        - "default AES key ca63457538b9b1e0 in the dropped page, a command line or a PowerShell script block"
+      host:
+        - "AIbyssWolf.exe (Themida, original name Pontus.exe), wshell.exe, WolfShellMCP.exe, wmcp.exe, wolfnc.exe; WOLFSHELL_API=http://127.0.0.1:7556"

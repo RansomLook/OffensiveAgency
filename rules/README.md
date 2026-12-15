@@ -5,15 +5,17 @@ with the agent descriptions: each rule points to the page of its agent on offens
 
 | Directory | Content |
 |---|---|
-| `suricata/offensive-agency.rules` | 360 Suricata rules (sid 9410001 to 9410360, private range; a rule keeps its number once published) |
-| `sigma/` | 304 Sigma rules, one file per rule |
-| `yara/` | 167 YARA rules in 160 files, for the files and images of the tools |
+| `suricata/offensive-agency.rules` | 430 Suricata rules (sid 9410001 to 9410431, private range; a rule keeps its number once published) |
+| `sigma/` | 334 Sigma rules, one file per rule |
+| `yara/` | 182 YARA rules in 165 files, for the files and images of the tools |
 
 Author: RansomLook Team.
 
 ## What they are worth
 
-- They were written from the published source of each tool, not from observed attacks. Whoever
+- They were written from the published source of each tool, not from observed attacks. The only
+  exception is the CLPZ campaign kit, whose rules come from the strings ThreatDefence reported from
+  one intrusion; they are not in the public clpzcode code. Whoever
   runs a tool can change a User-Agent in one line, and several tools imitate a browser on purpose.
   A rule that stays silent proves nothing.
 - The Suricata rules were replayed on synthetic traffic with Suricata 8: every rule that can be

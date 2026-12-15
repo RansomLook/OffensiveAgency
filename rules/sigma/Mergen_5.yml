@@ -1,0 +1,31 @@
+title: Mergen - Engagement files written on a host
+id: 25ea16de-c260-566c-8956-a4aae4c58209
+status: experimental
+description: Files Mergen writes during an attack - scope .mergen/scope.json (scope/campaign.ts:73-76), scope firewall log .mergen/firewall-audit.jsonl (scope/index.ts:72), proof scripts .mergen/findings/<session>/poc/ (tool/export-poc.ts:69), MCP Guard fingerprints mcp-guard-baseline.json and web interface installed under the mergen data directory (mcp/guard.ts:232-233, server/server.ts:590-591). The proof scripts name the target and the flaw.
+references:
+- https://www.offensive.agency/agent/mergen
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.execution
+- attack.t1059
+- attack.collection
+logsource:
+  category: file_event
+detection:
+  selection_engagement:
+    TargetFilename|contains:
+    - /.mergen/firewall-audit.jsonl
+    - \.mergen\firewall-audit.jsonl
+    - /.mergen/scope.json
+    - \.mergen\scope.json
+    - /.mergen/findings/
+    - \.mergen\findings\
+  selection_data:
+    TargetFilename|contains:
+    - /share/mergen/mcp-guard-baseline.json
+    - /share/mergen/web/index.html
+  condition: 1 of selection_*
+falsepositives:
+- Declared internal offensive security team
+level: medium

@@ -1,0 +1,33 @@
+title: WolfShell - Direct backdoor wolf.exe or wolf.ps1
+id: cb35a32e-eef0-5310-a73c-da8d6066d556
+status: experimental
+description: Compilation or start of the WolfShell HttpListener backdoor (README-EN.md:133-146, shell/wolf.cs, shell/wolf.ps1), which listens on http://+:8080/wolfshell/; the compiled sample in the repository (HackTest.exe) has the original name wolf.exe.
+references:
+- https://www.offensive.agency/agent/wolfshell
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.persistence
+- attack.t1505.003
+- attack.execution
+- attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_compilation:
+    Image|endswith: \csc.exe
+    CommandLine|contains|all:
+    - /out:wolf.exe
+    - wolf.cs
+  selection_ps1:
+    CommandLine|contains: wolf.ps1
+  selection_binaire:
+  - Image|endswith: \wolf.exe
+  - OriginalFileName: wolf.exe
+  selection_listener:
+    CommandLine|contains: http://+:8080/wolfshell/
+  condition: 1 of selection_*
+falsepositives:
+- Legitimate program named wolf.exe
+level: high

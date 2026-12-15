@@ -1,0 +1,46 @@
+title: CLPZ - clpzcode launched on a Linux host
+id: 66da02a5-e4a4-5d82-b810-31eb92258fee
+status: experimental
+description: clpzcode or its tools launched on a server or a workstation - command-line interface (bin/clpzcode, dist/cli.mjs, package @clpz/clpzcode), privilege escalation enumeration by PrivEscTool through bash -c (PrivEscTool.ts:119-120, 169-170, 315-316), Python crawler written to the temporary directory (SpiderTool.ts:210-217), Active Directory tools writing their results under ~/Targets/<domain>/ (ADReconTool.ts:84-122, ADAttackTool.ts:74-123).
+references:
+- https://www.offensive.agency/agent/clpz
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.execution
+- attack.t1059.004
+- attack.discovery
+- attack.t1083
+- attack.credential-access
+- attack.t1558.003
+- attack.t1003.006
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_cli:
+    CommandLine|contains:
+    - clpzcode/dist/cli.mjs
+    - '@clpz/clpzcode'
+    - bin/clpzcode
+  selection_privesc:
+    CommandLine|contains:
+    - find / -perm -4000 -o -perm -2000 2>/dev/null | sort
+    - echo "=== /etc/crontab ===" && cat /etc/crontab
+    - echo "=== showmount ==="
+  selection_spider:
+    Image|endswith: /python3
+    CommandLine|re: /spider-[0-9]{13}\.py
+  selection_ad_path:
+    CommandLine|contains: /Targets/
+  selection_ad_file:
+    CommandLine|contains:
+    - kerbrute-users.txt
+    - asrep-hashes.txt
+    - kerberoast-hashes.txt
+    - dcsync-hashes
+    - adcs-cert
+  condition: selection_cli or selection_privesc or selection_spider or (selection_ad_path and selection_ad_file)
+falsepositives:
+- Planned security audit using clpzcode
+level: high

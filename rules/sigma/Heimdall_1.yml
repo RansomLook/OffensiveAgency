@@ -1,0 +1,25 @@
+title: Heimdall - Chisel download from the chisel-drop directory
+id: 527c8816-cafb-5951-b3fa-534793a34288
+status: experimental
+description: A host downloads chisel_linux_amd64, chisel_linux_386, chisel_linux_arm64 or chisel_windows_amd64.exe, the names of the copies the Heimdall agent serves from /opt/heimdall/proxy/chisel-drop with python3 -m http.server 8000 before building a reverse SOCKS tunnel (resources/workspaces/types/all/_en/CLAUDE.md:145-148). Official chisel releases carry a version number.
+references:
+- https://www.offensive.agency/agent/heimdall
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.command-and-control
+- attack.t1105
+- attack.t1572
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-uri|endswith:
+    - /chisel_linux_amd64
+    - /chisel_linux_386
+    - /chisel_linux_arm64
+    - /chisel_windows_amd64.exe
+  condition: selection
+falsepositives:
+- Administrator who distributes chisel internally under these names
+level: high

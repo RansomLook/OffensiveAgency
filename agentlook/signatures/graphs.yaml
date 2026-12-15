@@ -2971,3 +2971,83 @@ graphs:
       title: "Run: from the declared target to the report"
       w: 1319
       h: 567
+
+  clpz:
+  - name: CLPZ (clpzcode)
+    figures:
+    - file: CLPZ_1.svg
+      title: "Overall architecture: from the workstation to the target"
+      w: 1563
+      h: 504
+    - file: CLPZ_2.svg
+      title: "Artificial intelligence: priorities and escalation"
+      w: 1646
+      h: 341
+    - file: CLPZ_3.svg
+      title: "Run: from the declared target to the domain"
+      w: 1226
+      h: 611
+
+  mergen:
+  - name: Mergen
+    figures:
+    - file: Mergen_1.svg
+      title: "Overall architecture: from the workstation to the target"
+      w: 1755
+      h: 509
+    - file: Mergen_2.svg
+      title: "Artificial intelligence: autonomous campaign"
+      w: 1384
+      h: 341
+    - file: Mergen_3.svg
+      title: "Run: from the command to the replay of proofs"
+      w: 1098
+      h: 643
+
+  bug-bounty-platform:
+  - name: Bug Bounty Platform
+    figures:
+    - file: BugBountyPlatform_1.svg
+      title: "Overall architecture: from the workstation to the target"
+      w: 1767
+      h: 675
+    - file: BugBountyPlatform_2.svg
+      title: "Artificial intelligence: from hypothesis to evidence"
+      w: 1526
+      h: 261
+    - file: BugBountyPlatform_3.svg
+      title: "Sequence: from scope entry to report"
+      w: 1307
+      h: 657
+
+  heimdall:
+  - name: Heimdall
+    figures:
+    - file: Heimdall_1.svg
+      title: "Overall architecture: from the console to the target"
+      w: 2188
+      h: 400
+    - file: Heimdall_2.svg
+      title: "Artificial intelligence: attempt, observation, retry"
+      w: 1292
+      h: 395
+    - file: Heimdall_3.svg
+      title: "Sequence: from the address to the internal network"
+      w: 1232
+      h: 657
+
+  wolfshell:
+  - name: WolfShell
+    figures:
+    - file: WolfShell_1.svg
+      title: "Overall architecture: from the operator's workstation to the IIS server"
+      w: 1661
+      h: 381
+    - file: WolfShell_2.svg
+      title: "Artificial intelligence: rewrite, then drive"
+      w: 1041
+      h: 284
+    - file: WolfShell_3.svg
+      title: "Sequence: from the vulnerability to the internal network"
+      w: 1369
+      h: 599

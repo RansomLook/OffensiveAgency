@@ -1,0 +1,29 @@
+title: Heimdall - Agent installed on a Linux host
+id: 9aa4673f-458a-5259-9c4b-8064c0be14a3
+status: experimental
+description: The Heimdall agent image or commands run on one of our hosts (compose.yaml:4 and :17, README.md:107-112); image ghcr.io/qiantangcredit/heimdall, commands heimdall-submit, heimdall-challenge, heimdall-ocr, heimdall-cve, taps heimdall-http-tap and heimdall-llm-tap.
+references:
+- https://www.offensive.agency/agent/heimdall
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_image:
+    CommandLine|contains: ghcr.io/qiantangcredit/heimdall
+  selection_commandes:
+    Image|endswith:
+    - /heimdall-submit
+    - /heimdall-challenge
+    - /heimdall-ocr
+    - /heimdall-cve
+    - /heimdall-http-tap
+    - /heimdall-llm-tap
+  condition: 1 of selection_*
+falsepositives:
+- Authorized internal CTF lab
+level: medium

@@ -1,0 +1,27 @@
+title: Mergen - Tool installed or running on an internal host (outbound proxy)
+id: d4efc2fc-2f77-5a9a-890f-b960dbb85133
+status: experimental
+description: Internal host running Mergen - User-Agent mergen/ towards models.dev and model providers (provider/models.ts:144-147, session/llm.ts:222), installation or update from the TiaMEOWS/mergen repository (installation/index.ts:135, :255 ; install:193-206). Needs a TLS-decrypting proxy for the User-Agent field; the HTTP-Referer header (value https://mergen.dev/) is not the standard Referer and does not appear in the usual proxy fields (see Suricata rule 9925912).
+references:
+- https://www.offensive.agency/agent/mergen
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.command-and-control
+- attack.t1105
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection_ua:
+    c-useragent|startswith: mergen/
+  selection_repo:
+    c-uri|contains:
+    - raw.githubusercontent.com/TiaMEOWS/mergen/
+    - api.github.com/repos/TiaMEOWS/mergen/
+    - github.com/TiaMEOWS/mergen/releases/download/
+  condition: 1 of selection_*
+falsepositives:
+- Repository viewed by a threat intelligence analyst (check the source host and whether model calls follow)
+level: medium

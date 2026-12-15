@@ -1,0 +1,32 @@
+title: WolfShell - Creation of a WolfShell webshell under its default name
+id: 23f7612e-f048-55c9-aa99-8e19015c7506
+status: experimental
+description: Creation under an IIS directory of a file with a name published by WolfShell (shell/wolf.aspx, shell/wolf.ashx, shell/mem.aspx, variants w2_variant_N and mem_variant_N).
+references:
+- https://www.offensive.agency/agent/wolfshell
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_dossier:
+    TargetFilename|contains:
+    - \inetpub\
+    - \Temporary ASP.NET Files\
+  selection_nom:
+  - TargetFilename|endswith:
+    - \wolf.aspx
+    - \wolf.ashx
+    - \wolf.asmx
+    - \mem.aspx
+  - TargetFilename|contains:
+    - \w2_variant_
+    - \mem_variant_
+  condition: selection_dossier and selection_nom
+falsepositives:
+- Legitimate page named wolf.aspx or mem.aspx
+level: high

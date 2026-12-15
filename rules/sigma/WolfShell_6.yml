@@ -1,0 +1,30 @@
+title: WolfShell - Client or MCP server started on a Windows host
+id: a8117603-56a6-5680-92cd-885efb840048
+status: experimental
+description: Start of the WolfShell operator tools (repository root); graphical client AIbyssWolf.exe (original name Pontus.exe, protected by Themida), command-line client wshell.exe, MCP servers WolfShellMCP.exe and wmcp.exe, wolfnc.exe.
+references:
+- https://www.offensive.agency/agent/wolfshell
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_nom:
+    Image|endswith:
+    - \AIbyssWolf.exe
+    - \wshell.exe
+    - \WolfShellMCP.exe
+    - \wmcp.exe
+    - \wolfnc.exe
+  selection_origine:
+    OriginalFileName: Pontus.exe
+  selection_mcp:
+    CommandLine|contains: WOLFSHELL_API
+  condition: 1 of selection_*
+falsepositives:
+- Authorized red team exercise
+level: high

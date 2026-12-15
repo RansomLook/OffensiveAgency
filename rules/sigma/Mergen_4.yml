@@ -1,0 +1,39 @@
+title: Mergen - Offensive commands or sandbox launched on a host
+id: 9afb9206-cde1-51c1-85b4-ee201aed7568
+status: experimental
+description: Launch of the Mergen commands that aim at a target (campaign, hackbrowser, verify, ingest ; cli/cmd/campaign.ts:42, cli/cmd/verify.ts:18), of the binary installed in ~/.mergen/bin (install:75), or of a container of its Docker sandbox named mergen-sbx-<pid>-<base36> (tool/sandbox.ts:33-35, :53-77).
+references:
+- https://www.offensive.agency/agent/mergen
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.execution
+- attack.t1059
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection_bin:
+    CommandLine|contains:
+    - /.mergen/bin/mergen
+    - \.mergen\bin\mergen
+  selection_cmd_img:
+    Image|endswith:
+    - /mergen
+    - \mergen.exe
+  selection_cmd_args:
+    CommandLine|contains:
+    - ' campaign '
+    - ' hackbrowser '
+    - ' verify'
+    - ' ingest '
+  selection_sandbox:
+    CommandLine|contains|all:
+    - docker
+    - --name mergen-sbx-
+    - --cap-drop ALL
+  condition: selection_bin or (selection_cmd_img and selection_cmd_args) or selection_sandbox
+falsepositives:
+- Unrelated software named mergen (check the path and the arguments)
+level: high

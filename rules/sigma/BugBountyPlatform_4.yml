@@ -1,0 +1,24 @@
+title: Bug Bounty Platform - Binary started on a Windows host
+id: e97eb5c6-577b-57b1-8f87-a17589ba6af4
+status: experimental
+description: Start of the released Windows binary (BugBountyPlatform.exe, PyInstaller, signed by a self-signed Bug Bounty Platform certificate). The version fields of the binary carry these values (packaging/version.txt).
+references:
+- https://www.offensive.agency/agent/bug-bounty-platform
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: \BugBountyPlatform.exe
+  selection_pe:
+  - OriginalFileName: BugBountyPlatform.exe
+  - Product: Bug Bounty Platform
+  condition: 1 of selection_*
+falsepositives:
+- Internal researcher allowed to use the tool
+level: high

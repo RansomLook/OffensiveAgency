@@ -1,0 +1,29 @@
+title: CLPZ - clpzcode downloaded or used from an internal host (outbound proxy)
+id: caea1a4c-912a-51e1-8e80-7dce8439829c
+status: experimental
+description: An internal host downloads the clpzcode repository or npm package (github.com/clpzbug/clpzcode, @clpz/clpzcode), or sends requests with the tool's WebFetch User-Agent (src/utils/http.ts:57-63). On a server, this points to an intruder installing the agent to move on from inside.
+references:
+- https://www.offensive.agency/agent/clpz
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.resource-development
+- attack.t1588.002
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: proxy
+detection:
+  selection_download:
+    c-uri|contains:
+    - github.com/clpzbug/clpzcode
+    - codeload.github.com/clpzbug/clpzcode
+    - /@clpz/clpzcode
+    - /@clpz%2fclpzcode
+    - /@clpz%2Fclpzcode
+  selection_ua:
+    c-useragent|contains: github.com/clpzbug/clpzcode
+  condition: 1 of selection_*
+falsepositives:
+- Tool watch or analysis by the security team
+level: medium

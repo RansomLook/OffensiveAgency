@@ -1,0 +1,24 @@
+title: Mergen - inject_probe probes in URIs (SSTI 7919191|add:6841, XSS data-p)
+id: 77ac88ea-2a52-5721-b9fe-c15563315cba
+status: experimental
+description: Fixed probes of the Mergen inject_probe tool, inherited from CyberStrike (also sent by CyberStrike) - Django SSTI {{ 7919191|add:6841 }} (tool/inject-probe.ts:169-177) and tags <tag/data-p=m followed by 10 hex characters> (tool/inject-probe.ts:411-413, :1124-1131). The 7919*6841 probe, shared with PentestCode, is already covered by Suricata rule 9926022.
+references:
+- https://www.offensive.agency/agent/mergen
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_ssti:
+    cs-uri-query|re: (?i)7919191(\||%7C)add(:|%3A)6841
+  selection_xss:
+    cs-uri-query|re: (?i)(/|%2F|\+|%20)data-p(=|%3D)m[0-9a-f]{10}(>|%3E)
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using Mergen or CyberStrike
+level: high

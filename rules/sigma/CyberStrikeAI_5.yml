@@ -1,0 +1,20 @@
+title: CyberStrikeAI - Requests from the HTTP tools of the Sycun line in web logs
+id: bcc5f339-9fac-589a-8f17-8304b22d4e7f
+status: experimental
+description: Exact User-Agent CyberStrikeAI/1.0 set by default by the HTTP request MCP tools of CyberStrikeAI (Sycun line, since 2026-12-09) when the agent provides none.
+references:
+- https://www.offensive.agency/agent/cyberstrikeai
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: CyberStrikeAI/1.0
+  condition: selection
+falsepositives:
+- Planned security audit using CyberStrikeAI
+level: high

@@ -1,0 +1,20 @@
+title: ALKAID (artex-ld) - Asset icon collection in web logs
+id: ff3fcfac-889a-5ed7-85aa-67cca1abb6f9
+status: experimental
+description: Requests for the home page then /favicon.ico carrying the User-Agent of the icon collection of ALKAID, an ARTEX derivative published as artex-ld (since 2026-12-07).
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-12
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: ALKAID-AssetIcon/
+  condition: selection
+falsepositives:
+- Planned security audit using ALKAID
+level: high

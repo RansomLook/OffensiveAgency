@@ -1,0 +1,20 @@
+title: WolfShell - User-Agent of the wshell.exe client in web logs
+id: 4723db2d-4d8f-5841-b63e-a23b963d7098
+status: experimental
+description: Incoming requests with the User-Agent hard-coded in wshell.exe, the WolfShell command-line client called by its MCP server (function main.wshell); the Windows version (NT 11) does not exist and the value ends with a stray parenthesis.
+references:
+- https://www.offensive.agency/agent/wolfshell
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: Mozilla/5.0 (Windows NT 11; rv:107.0) Gecko/20100101 Firefox/107.0)
+  condition: selection
+falsepositives:
+- None known
+level: high

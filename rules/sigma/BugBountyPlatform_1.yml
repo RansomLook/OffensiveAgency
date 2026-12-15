@@ -1,0 +1,20 @@
+title: Bug Bounty Platform - Agent User-Agent in web logs
+id: abca2b68-3a62-5045-bcae-3f1de1d79899
+status: experimental
+description: Requests carrying the User-Agent BugBountyPlatform/1.0 (authorized research; contact owner), hard-coded in the tool's HTTP client (src/security/netguard.py:239) and not configurable without changing the code. Every request of the agent carries it, reconnaissance and approved active requests alike.
+references:
+- https://www.offensive.agency/agent/bug-bounty-platform
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: BugBountyPlatform/
+  condition: selection
+falsepositives:
+- Bug bounty program or authorised audit whose researcher uses this tool
+level: medium

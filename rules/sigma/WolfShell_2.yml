@@ -1,0 +1,29 @@
+title: WolfShell - Call to a WolfShell webshell by its default name
+id: b5611a83-3c76-5068-831d-a1c0a469d6a9
+status: experimental
+description: POST requests to the file names published by WolfShell (shell/wolf.aspx, shell/wolf.ashx, shell/mem.aspx, AI-generated variants w2_variant_N and mem_variant_N) in IIS logs.
+references:
+- https://www.offensive.agency/agent/wolfshell
+author: RansomLook Team
+date: 2026-12-14
+tags:
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection_methode:
+    cs-method: POST
+  selection_nom:
+  - cs-uri-stem|endswith:
+    - /wolf.aspx
+    - /wolf.ashx
+    - /wolf.asmx
+    - /mem.aspx
+  - cs-uri-stem|contains:
+    - /w2_variant_
+    - /mem_variant_
+  condition: selection_methode and selection_nom
+falsepositives:
+- Legitimate page named wolf.aspx or mem.aspx
+level: high
