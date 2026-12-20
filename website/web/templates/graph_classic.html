@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Relationship graph · offensive.agency{% endblock %}
+{% block description %}Relation graph of exposed offensive AI agents, classic view: path search between two entities and comparison of two dates.{% endblock %}
 {% block content %}
 <h1>Relationship graph <span class="pill">classic view</span></h1>
 <p class="note"><span>This is the earlier view of the graph, kept for the path search and the comparison of two dates. <a href="{{ url_for('graph_page', **request.args) }}">Open the current view</a>.</span></p>

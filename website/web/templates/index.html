@@ -18,14 +18,14 @@
     {% if s.active7 %}
     <div class="card-head"><h2>Active hosts, 7-day window</h2><span>{{ s.days7 | length }} days</span></div>
     {% if s.active7 != s.active7_onyphe %}
-    {{ lines(s.days7, {'all': s.active7, 'onyphe': s.active7_onyphe}, {'all': 'All sources', 'onyphe': 'Seen by ONYPHE'}, fill=true, height=230, accent='all') }}
+    {{ lines(s.days7, {'all': s.active7, 'onyphe': s.active7_onyphe}, {'all': 'All sources', 'onyphe': 'Seen by ONYPHE'}, fill=true, height=230, accent='all', label='Active hosts, 7-day window, all sources and ONYPHE') }}
     {% else %}
-    {{ lines(s.days7, {'all': s.active7}, {'all': 'Active hosts'}, fill=true, height=230) }}
+    {{ lines(s.days7, {'all': s.active7}, {'all': 'Active hosts'}, fill=true, height=230, label='Active hosts, 7-day window') }}
     {% endif %}
     <p class="muted">Distinct IPs seen during the seven days ending on each day. An IP is scanned about once a week, so a single day only shows the part visited that day. The day in progress is left out.</p>
     {% else %}
     <div class="card-head"><h2>Agent instances seen per day</h2><span>{{ s.days | length }} days</span></div>
-    {{ lines(s.days, {'all': sum_series(s.series)}, {'all': 'Instances seen'}, fill=true, height=230) }}
+    {{ lines(s.days, {'all': sum_series(s.series)}, {'all': 'Instances seen'}, fill=true, height=230, label='Agent instances seen per day') }}
     {% endif %}
   </div>
 </section>
@@ -39,7 +39,7 @@
 <div class="card">
   <div class="card-head"><h2>Active IPs by agent</h2><span>an IP running two agents counts twice</span></div>
   {% set share = [] %}{% for slug, t in s.tools.items() %}{% set _ = share.append((slug, t.name, t.active, url_for('agent', slug=slug))) %}{% endfor %}
-  {{ mix(share | sort(attribute=2, reverse=true)) }}
+  {{ mix(share | sort(attribute=2, reverse=true), top=6, more=url_for('agents')) }}
 </div>
 {% if s.kinds.get('cdn', 0) %}
 <div class="note"><span><strong>{{ s.kinds.get('cdn', 0) }} listed IPs are shared CDN fronts</strong> and {{ s.domains_cdn }} domains sit behind a CDN. Such an IP alone in your logs proves nothing: match on the domain.</span></div>

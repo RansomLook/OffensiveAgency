@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_rules.html" import rule_list %}
 {% block title %}Detection rules · offensive.agency{% endblock %}
+{% block description %}Suricata, Sigma and YARA rules for {{ rows | length }} offensive AI agents, listed by agent, with how they were tested and what they are worth. CC BY 4.0.{% endblock %}
 {% block content %}
 <h1>Detection rules</h1>
 <p class="lede">Rules to spot the agents of this tracker in your own logs and on your own network. Each rule points to the page of its agent, where the same rules are listed.</p>

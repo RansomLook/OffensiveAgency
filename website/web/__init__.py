@@ -119,7 +119,7 @@ def security_txt() -> Response:
 def inject() -> dict[str, Any]:
     up = ping()
     return {"version": VERSION, "cache_up": up, "tools": tools(), "clusters": load_clusters(), "kinds": load_networks()["kinds"],
-            "social_url": str(get_config("generic", "social_url", quiet=True) or ""), "rules_archive": rules_mod.ARCHIVE,
+            "social_url": str(get_config("generic", "social_url", quiet=True) or ""), "rules_archive": rules_mod.ARCHIVE, "site": api_v1.SITE,
             "ref_day": (store.summary() or {}).get("ref_day") if up else None}
 
 

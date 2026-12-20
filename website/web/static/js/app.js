@@ -11,13 +11,21 @@
     if (a !== "" && b !== "" && !isNaN(na) && !isNaN(nb) && /^\d/.test(a) && /^\d/.test(b)) return na - nb;
     return a.localeCompare(b, "en", { numeric: true });
   }
+  // Each header gets a real button, so sorting works from the keyboard and screen readers hear the order (aria-sort).
   document.querySelectorAll("table.sortable thead th").forEach(function (th, i) {
     th.classList.add("sort");
+    if (th.textContent.trim()) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "th-sort";
+      while (th.firstChild) btn.appendChild(th.firstChild);
+      th.appendChild(btn);
+    }
     th.addEventListener("click", function () {
       var table = th.closest("table"), tbody = table.tBodies[0], rows = Array.prototype.slice.call(tbody.rows);
       var dir = th.dataset.dir === "asc" ? -1 : 1;
-      table.querySelectorAll("th.sorted").forEach(function (o) { o.classList.remove("sorted"); });
+      table.querySelectorAll("th.sorted").forEach(function (o) { o.classList.remove("sorted"); o.removeAttribute("aria-sort"); });
       th.dataset.dir = dir === 1 ? "asc" : "desc"; th.classList.add("sorted");
+      th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
       rows.sort(function (r1, r2) { return dir * cmp(cellVal(r1, i), cellVal(r2, i)); });
       rows.forEach(function (r) { tbody.appendChild(r); });
     });

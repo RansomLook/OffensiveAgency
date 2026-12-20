@@ -41,6 +41,9 @@ body {
 }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Keyboard focus: a visible ring on everything that can be tabbed to. Mouse clicks do not show it (focus-visible). */
+a:focus-visible, button:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.topbar nav a:focus-visible { outline-offset: -2px; } /* the menu scrolls sideways and would clip an outer ring */
 h1 { font-size: 1.7rem; margin: 0 0 1rem; letter-spacing: -.025em; font-weight: 750; }
 h2 { font-size: .78rem; margin: 0 0 .9rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
 h2.section { margin: 2rem 0 .8rem; }
@@ -163,6 +166,7 @@ th.sort::after { content: "↕"; opacity: .3; margin-left: .4rem; }
 th.sort.sorted { color: var(--text); }
 th.sort.sorted[data-dir="asc"]::after { content: "↑"; opacity: 1; color: var(--cream); }
 th.sort.sorted[data-dir="desc"]::after { content: "↓"; opacity: 1; color: var(--cream); }
+.th-sort { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 .seen { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--mono); font-size: .84em; white-space: nowrap; }
 .seen::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--surface-3); }
 .seen-hot::before { background: var(--ok); box-shadow: 0 0 6px rgba(12,163,12,.8); }

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Map · offensive.agency{% endblock %}
+{% block description %}World map of the hosters of IPs running exposed offensive AI agents, day by day, filtered by agent, detection level, network type or cluster.{% endblock %}
 {% block content %}
 <h1>Where the agents are hosted</h1>
 <p class="muted">Country of the hoster of every IP running an exposed agent, since {{ s.days[0] if s else '' }}. Each day shows the hosts seen during the seven days ending on it. Pick a day, play the history, or count over a period.</p>
@@ -15,7 +16,7 @@
       <option value="">Any level</option><option value="confirmed">Confirmed</option><option value="probable">Probable</option>
     </select>
     <select class="input" name="kind" aria-label="Network type">
-      <option value="">Any network</option><option value="hosting">Hosting</option>
+      <option value="">Any network</option>
       {% for k, v in kinds.items() %}<option value="{{ k }}">{{ v.label }}</option>{% endfor %}
     </select>
     <select class="input" name="cluster" aria-label="Cluster">

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_hosts.html" import host_table with context %}
 {% block title %}{{ c.name }} · offensive.agency{% endblock %}
+{% block description %}{{ c.name }}: {{ c.summary | default('cluster of exposed offensive AI agent hosts', true) | truncate(150) }} A cluster is not an attribution.{% endblock %}
 {% block content %}
 <h1>{{ c.name }}</h1>
 <div class="card">

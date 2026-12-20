@@ -27,18 +27,18 @@
 
 {% macro filters(scope, total, export_tool='') %}
 <form class="filters card" method="get">
-  <input class="input" type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="IP, domain, hoster or ASN">
-  <input class="input" type="text" name="country" value="{{ request.args.get('country', '') }}" placeholder="Country (FR,DE)" size="12" maxlength="40">
-  <select class="input" name="level">
+  <input class="input" type="search" name="q" aria-label="Search by IP, domain, hoster or ASN" value="{{ request.args.get('q', '') }}" placeholder="IP, domain, hoster or ASN">
+  <input class="input" type="text" name="country" aria-label="Country codes, comma separated" value="{{ request.args.get('country', '') }}" placeholder="Country (FR,DE)" size="12" maxlength="40">
+  <select class="input" name="level" aria-label="Detection level">
     <option value="">Any level</option>
     <option value="confirmed" {{ 'selected' if request.args.get('level') == 'confirmed' }}>Confirmed</option>
     <option value="probable" {{ 'selected' if request.args.get('level') == 'probable' }}>Probable</option>
   </select>
-  <select class="input" name="scope">
+  <select class="input" name="scope" aria-label="Time range">
     <option value="active" {{ 'selected' if scope != 'all' }}>Active (last 7 days)</option>
     <option value="all" {{ 'selected' if scope == 'all' }}>All history</option>
   </select>
-  <select class="input" name="kind">
+  <select class="input" name="kind" aria-label="Network type">
     <option value="">Any network</option>
     {% for k, v in kinds.items() %}<option value="{{ k }}" {{ 'selected' if request.args.get('kind') == k }}>{{ v.label }}</option>{% endfor %}
   </select>
@@ -46,6 +46,7 @@
   <label class="check"><input type="checkbox" name="multi" value="1" {{ 'checked' if request.args.get('multi') }}> several agents</label>
   <label class="check"><input type="checkbox" name="c2" value="1" {{ 'checked' if request.args.get('c2') }}> with a C2</label>
   <button class="btn btn-primary" type="submit">Filter</button>
+  {% if request.args %}<a class="btn btn-sm" href="{{ request.path }}">Reset</a>{% endif %}
   <span class="muted mono-val">{{ total | n }} hosts</span>
   <span class="inline-right">
     {% set a = request.args.to_dict() %}{% if export_tool %}{% set _ = a.update({'tool': export_tool}) %}{% endif %}

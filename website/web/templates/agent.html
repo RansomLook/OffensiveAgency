@@ -2,6 +2,7 @@
 {% from "_hosts.html" import host_table, filters, pager with context %}
 {% from "_rules.html" import rule_list %}
 {% block title %}{{ tool.name }} · offensive.agency{% endblock %}
+{% block description %}{{ tool.name }}: {{ tool.summary | default('offensive AI agent', true) | truncate(150) }} {{ 'Exposed instances, how it is detected, detection rules.' if tracked else 'Review of its published source, traces it leaves, detection rules.' }}{% endblock %}
 {% block content %}
 {% set st = s.tools[slug] if s and tracked else {} %}
 {% set research = profile.category == 'vulnerability-research' %}
@@ -123,7 +124,7 @@
 </div>
 <div class="card">
   <h2>IPs seen per day</h2>
-  {{ lines(s.days, {slug: s.series[slug]}, {slug: tool.name}, fill=true) }}
+  {{ lines(s.days, {slug: s.series[slug]}, {slug: tool.name}, fill=true, label=tool.name ~ ': IPs seen per day') }}
 </div>
 <div class="grid-3">
   <div class="card"><h2>Countries</h2>{{ bars(st.countries) }}</div>

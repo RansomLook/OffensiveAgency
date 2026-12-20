@@ -53,12 +53,17 @@ def bars(rows: list[Any], colors: dict[str, str] | None = None) -> Markup:
     return Markup("".join(out))
 
 
-def mix(rows: list[tuple[str, str, int, str]]) -> Markup:
-    """One segmented bar of shares. rows = (slug, name, count, link), largest first."""
+def mix(rows: list[tuple[str, str, int, str]], top: int = 0, more: str = "") -> Markup:
+    """One segmented bar of shares. rows = (slug, name, count, link), largest first.
+
+    With ``top``, the agents past the first ``top`` are merged into one "Other agents" entry linking to ``more``."""
     rows = [r for r in rows if r[2]]
     whole = sum(r[2] for r in rows)
     if not whole:
         return Markup('<p class="muted">No data.</p>')
+    if top and len(rows) > top + 1:
+        rest = rows[top:]
+        rows = rows[:top] + [("", f"Other agents ({len(rest)})", sum(r[2] for r in rest), more)]
     out = ['<div class="mix" role="img" aria-label="Share of active IPs per agent">']
     for slug, name, count, _ in rows:
         out.append(f'<span style="flex:{count} 1 0;background:{color(slug)}" title="{escape(name)}: {count} ({100 * count / whole:.1f}%)"></span>')
@@ -83,7 +88,7 @@ def spark(values: list[int], stroke: str = ACCENT, w: int = 220, h: int = 44) ->
 
 
 def lines(days: list[str], series: dict[str, list[int]], names: dict[str, str], top: int = 8,
-          fill: bool = False, height: int = 260, accent: str = "") -> Markup:
+          fill: bool = False, height: int = 260, accent: str = "", label: str = "IPs seen per day") -> Markup:
     """Line chart of IPs seen per day. One series may be drawn as an area (``fill``)."""
     keep = sorted((s for s in series if any(series[s])), key=lambda s: -max(series[s]))[:top]
     if not days or not keep:
@@ -101,7 +106,7 @@ def lines(days: list[str], series: dict[str, list[int]], names: dict[str, str], 
     payload = {"days": days, "left": left, "right": w - pad, "top": pad, "bottom": h - bottom, "width": w,
                "series": [{"name": names.get(s, s), "color": ACCENT if s == accent else color(s) if s in TOOL_COLORS or len(keep) > 1 else ACCENT,
                            "values": series[s]} for s in keep]}
-    out = [f'<div class="chart-wrap"><svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="IPs seen per day" '
+    out = [f'<div class="chart-wrap"><svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}" '
            f'data-payload="{escape(json.dumps(payload, ensure_ascii=False))}">']
     for frac in (0, 0.25, 0.5, 0.75, 1):
         v = round(peak * frac)
