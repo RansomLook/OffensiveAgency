@@ -1,0 +1,28 @@
+title: loop - loop servers and engine started on a node
+id: 911b3265-f42d-53c8-bb45-771c15d1b1dd
+status: experimental
+description: Container commands of loop (deploy/20-graphd.yaml:28, deploy/25-fetchd.yaml:34, deploy/26-scand.yaml:34, deploy/27-reconsd.yaml:34, deploy/29-searchd.yaml:30, deploy/31-sysreptord.yaml:30, deploy/40-engine.yaml:15), visible to the EDR or Falco on Kubernetes nodes.
+references:
+- https://www.offensive.agency/agent/loop
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.execution
+- attack.t1059.006
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - -m loopkit.graphd
+    - -m loopkit.fetchd
+    - -m loopkit.scand
+    - -m loopkit.reconsd
+    - -m loopkit.engine
+    - -m loopkit.searchd
+    - -m loopkit.sysreptord
+  condition: selection
+falsepositives:
+- Authorised assessment using loop
+level: high

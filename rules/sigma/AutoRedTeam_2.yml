@@ -1,0 +1,22 @@
+title: AutoRedTeam - AutoRedTeam User-Agent outbound from an internal host
+id: 92a06d97-6159-52a8-90ee-4fd52f5613b1
+status: experimental
+description: AutoRedTeam queries the NVD API with the User-Agent AutoRedTeam/1.0 (core/cve_lookup.py:39) and visits its targets with AutoRedTeam/2.0 BrowserAgent (core/browser_tool.py:113). Seen in the outbound proxy, either one points to the tool installed on an internal host. Exact values, distinct from those of AutoRedTeam-Orchestrator (AutoRedTeam/3.0).
+references:
+- https://www.offensive.agency/agent/autoredteam
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.reconnaissance
+- attack.t1596
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent:
+    - AutoRedTeam/1.0
+    - AutoRedTeam/2.0 BrowserAgent
+  condition: selection
+falsepositives:
+- Authorised red team exercise using AutoRedTeam
+level: high

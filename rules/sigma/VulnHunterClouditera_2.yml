@@ -1,0 +1,22 @@
+title: VulnHunter Clouditera - Platform files on a Linux server
+id: 47dd9f74-b9ba-5c1b-b203-2e6efc73e4a8
+status: experimental
+description: Creation of the VulnHunter master key (DATA_DIR/.secrets/vulnhunter-master.key, deploy/install.sh:233) or of the engine log in a task workspace (out/.youngflow/logs/youngflow.service.jsonl, worker-assets/scan-mode.sh:113).
+references:
+- https://www.offensive.agency/agent/vulnhunter-clouditera
+author: RansomLook Team
+date: 2026-12-16
+tags:
+- attack.reconnaissance
+- attack.t1592
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+  - TargetFilename|endswith: /.secrets/vulnhunter-master.key
+  - TargetFilename|endswith: /.youngflow/logs/youngflow.service.jsonl
+  condition: selection
+falsepositives:
+- Declared internal code audit using VulnHunter
+level: medium

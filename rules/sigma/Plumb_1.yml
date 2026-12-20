@@ -1,0 +1,23 @@
+title: Plumb - Tool started on a host
+id: f4d074dc-3172-5bb0-a659-8a14482d1957
+status: experimental
+description: Start of Plumb, a chain of agents that hunts flaws in closed-source products, or of its console.
+references:
+- https://www.offensive.agency/agent/plumb
+author: RansomLook Team
+date: 2026-12-18
+tags:
+- attack.resource-development
+- attack.t1587.004
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - plumb.cli.main
+    - plumb.api.app
+    - /opt/plumb-lab
+  condition: selection
+falsepositives:
+- Declared internal vulnerability research team
+level: medium

@@ -1,0 +1,24 @@
+title: ARTEXCopies - BaiZe files installed on a Linux host
+id: a18d8bcc-4006-5247-a3a9-02f3a8617604
+status: experimental
+description: Files written by the BaiZe online installer - unit /etc/systemd/system/baize.service (install-online.sh:212) and default install directory /opt/baize (install-online.sh:26), which BAIZE_DIR can change.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.persistence
+- attack.t1543.002
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_unit:
+    TargetFilename: /etc/systemd/system/baize.service
+  selection_dir:
+    TargetFilename|startswith: /opt/baize/
+  condition: 1 of selection_*
+falsepositives:
+- Authorised and announced assessment using BaiZe
+- Another software named BaiZe installed under /opt/baize
+level: medium

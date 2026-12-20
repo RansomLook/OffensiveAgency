@@ -5,9 +5,9 @@ with the agent descriptions: each rule points to the page of its agent on offens
 
 | Directory | Content |
 |---|---|
-| `suricata/offensive-agency.rules` | 430 Suricata rules (sid 9410001 to 9410431, private range; a rule keeps its number once published) |
-| `sigma/` | 334 Sigma rules, one file per rule |
-| `yara/` | 182 YARA rules in 165 files, for the files and images of the tools |
+| `suricata/offensive-agency.rules` | 502 Suricata rules (sid 9410001 to 9410503, private range; a rule keeps its number once published) |
+| `sigma/` | 381 Sigma rules, one file per rule |
+| `yara/` | 204 YARA rules in 176 files, for the files and images of the tools |
 
 Author: RansomLook Team.
 

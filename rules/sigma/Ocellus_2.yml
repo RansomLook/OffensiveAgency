@@ -1,0 +1,30 @@
+title: Ocellus - Secret harvesting by the SSH probe
+id: 09d1f86a-99ae-56d8-8e35-0680f23df53b
+status: experimental
+description: Ocellus's SSH probe sends its scripts on the standard input of /bin/sh -s. It filters each process environment with a fixed grep pattern, always the fallback pattern because of key-name normalisation (apps/server/internal/prober/probe_ssh.go:233-236, apps/server/internal/rule/probe.go:428, :434, :442-443, :862), and lists application directories with a find with fixed options (apps/server/internal/prober/probe_ssh.go:511).
+references:
+- https://www.offensive.agency/agent/ocellus
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.credential-access
+- attack.t1552.001
+- attack.discovery
+- attack.t1083
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_grep:
+    Image|endswith: /grep
+    CommandLine|contains: (PASS|SECRET|KEY|TOKEN|DSN|URL|HOST|USER|DB|REDIS|MONGO|MYSQL|PG|OSS|AWS|COS|MINIO)=
+  selection_find:
+    Image|endswith: /find
+    CommandLine|contains|all:
+    - -maxdepth 3
+    - __pycache__
+    - -size -262145c
+  condition: 1 of selection_*
+falsepositives:
+- Ocellus probe run for a declared audit
+level: high

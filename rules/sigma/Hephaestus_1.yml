@@ -1,0 +1,31 @@
+title: Hephaestus - GSocket persistence on a Linux server
+id: 3832cd6d-355c-5047-8195-f32d4b22add4
+status: experimental
+description: After dropping a web shell, the Hephaestus operation installs GSocket to keep access (Oasis Security report of 2026-05-28). The GSocket documentation shows gs-netcat started as a daemon (-D), disguised as rsyslogd or -bash, from /etc/rc.local or ~/.profile, with the secret in GSOCKET_ARGS.
+references:
+- https://www.offensive.agency/agent/hephaestus
+author: RansomLook Team
+date: 2026-12-16
+tags:
+- attack.persistence
+- attack.command-and-control
+- attack.t1572
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_bin:
+    Image|endswith:
+    - /gs-netcat
+    - /gsocket
+    - /gs-sftp
+    - /gs-mount
+  selection_cmd:
+    CommandLine|contains:
+    - gsocket.io/install.sh
+    - gsocket.io/deploy
+    - GSOCKET_ARGS=
+  condition: 1 of selection_*
+falsepositives:
+- Administrator using GSocket for legitimate remote access
+level: high

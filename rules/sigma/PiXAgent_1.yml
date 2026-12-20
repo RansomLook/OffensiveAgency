@@ -1,0 +1,38 @@
+title: PiX - Tools started from the PiX toolbox tree
+id: b0e42b52-2bd1-54b4-9d8a-a8b54e1d303c
+status: experimental
+description: The PiX toolbox stores its executables under 01_AssetScan, 02_Exploit, 03_Intranet and 04_Misc (nmap.exe, masscan.exe, sqlmap.py, nxc.exe, secretsdump.py, certipy.exe, bloodhound-ce-python.exe, pypykatz.exe, ligolo-ng proxy.exe, chisel.exe, kubectl.exe; extension/toolbox-data.ts:198-690). Through a pivot, commands go through proxychains_win32_x64.exe with a proxychains_chain_<ports>.conf file written in the extension folder (extension/cli-runner.ts:214-221, extension/pivot-router.ts:122-127).
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.execution
+- attack.discovery
+- attack.t1046
+- attack.credential-access
+- attack.t1003.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|contains:
+    - \01_AssetScan\
+    - \02_Exploit\
+    - \03_Intranet\
+    - \04_Misc\
+  selection_cmdline:
+    CommandLine|contains:
+    - \01_AssetScan\
+    - \02_Exploit\
+    - \03_Intranet\
+  selection_proxychains:
+    CommandLine|contains|all:
+    - proxychains_chain_
+    - \extensions\pix\.cache\
+  condition: 1 of selection_*
+falsepositives:
+- Authorised red team exercise using PiX
+- Another toolbox reusing these folder names
+level: high

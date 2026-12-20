@@ -1,0 +1,26 @@
+title: ARTEX Ultra - Agent bubblewrap sandbox
+id: 2d94ed66-f0da-550e-9181-93a9d1e54ceb
+status: experimental
+description: bubblewrap launched with the exact arguments of the ARTEX Ultra sandbox (security/sandbox/run_linux.go:75-76), used when ARTEX_TOOL_SANDBOX=sandbox. Every Bash command of the agent then goes through this process.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-15
+tags:
+- attack.execution
+- attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith: /bwrap
+    CommandLine|contains|all:
+    - --die-with-parent
+    - --unshare-all
+    - --clearenv
+    - --size 268435456
+  condition: selection
+falsepositives:
+- Another tool confining its subprocesses with exactly these options and a 256 MiB tmpfs
+level: medium

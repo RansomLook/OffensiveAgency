@@ -20,7 +20,7 @@ from flask import Response, request
 
 from agentlook import graph as G
 from agentlook import store
-from agentlook.signatures import load_clusters, load_sigs, tools
+from agentlook.signatures import category, load_clusters, load_sigs, tools
 
 from . import api
 from .api import ApiError, envelope, paged, route
@@ -158,7 +158,7 @@ def _node(n: str, s: dict[str, Any], g: dict[str, Any], full: bool = False) -> d
             links.update(html=f"/host/{value}", record=f"/api/v1/hosts/{value}")
     elif kind == "agent" and value in tools():
         t, st = tools()[value], s["tools"].get(value, {})
-        props = {"summary": t.get("summary"), "repository": t.get("repo"), "default_port": t.get("default_port"),
+        props = {"summary": t.get("summary"), "category": category(value), "repository": t.get("repo"), "default_port": t.get("default_port"),
                  "hosts_active": st.get("active", 0), "hosts_total": st.get("total", 0)}
         links.update(html=f"/agent/{value}", record=f"/api/v1/agents/{value}")
     elif kind == "domain":

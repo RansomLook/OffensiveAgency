@@ -1,0 +1,27 @@
+title: ARTEX - zz<n> working folder and scripts reported by Microsoft (supply chain, December 2026)
+id: d623ca7f-58f2-5266-b0e2-60a9b4e94dbd
+status: experimental
+description: Files dropped during the supply chain compromise described by Microsoft on 14 December 2026, attributed with low confidence to an agentic offensive framework possibly derived from ARTEX. Folder C:\ProgramData\zz<number>probe\, scripts zz<number>[variant].vbs or .ps1, shortcut zz<number>.lnk, libraries zzd32.dll and zzd64.dll. The number is the agent's task number and changes from one campaign to the next.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.persistence
+- attack.t1037.001
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_dir:
+    TargetFilename|re: (?i)\\ProgramData\\zz\d{4,5}[a-z]*\\
+  selection_script:
+    TargetFilename|re: (?i)\\zz\d{4,5}[a-z0-9_]*\.(vbs|ps1|lnk)$
+  selection_dll:
+    TargetFilename|endswith:
+    - \zzd32.dll
+    - \zzd64.dll
+  condition: 1 of selection_*
+falsepositives:
+- Internal script whose name happens to follow the pattern zz followed by four or five digits
+level: high

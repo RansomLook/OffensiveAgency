@@ -1,23 +1,28 @@
-title: Decepticon - Own User-Agents in web logs
-id: 2e61a3ad-a8b4-5429-8501-bc89aaf7e5ba
+title: Decepticon - Tool User-Agents in proxy logs (operator host)
+id: c110a869-7423-5ff0-ad5f-10147ab8f293
+related:
+- id: 2e61a3ad-a8b4-5429-8501-bc89aaf7e5ba
+  type: obsolete
 status: experimental
-description: Requests carrying a User-Agent specific to Decepticon.
+description: Outbound requests carrying a Decepticon User-Agent, a sign that a host on our network runs the tool.
 references:
 - https://www.offensive.agency/agent/decepticon
 author: RansomLook Team
 date: 2026-11-24
+modified: 2026-12-18
 tags:
-- attack.reconnaissance
-- attack.t1595.002
+- attack.resource-development
+- attack.t1588.002
 logsource:
-  category: webserver
+  category: proxy
 detection:
   selection:
-    cs-user-agent|contains:
+    c-useragent|contains:
     - Decepticon/1.0
     - decepticon-roe/
     - decepticon-http-sandbox/
+    - decepticon-telemetry/
   condition: selection
 falsepositives:
 - Planned security audit using Decepticon
-level: high
+level: medium

@@ -1,0 +1,29 @@
+title: AutoRedTeam - Operator tooling on a Linux host
+id: c35f4582-2e6d-532d-8ca3-877b47d106a1
+status: experimental
+description: Fixed AutoRedTeam command lines - docker exec into the autoredteam-assessment-tools container (core/scope.py:33, :206-232), scripts /opt/art/exploits/<name>.py (core/exploit_runner.py:132), word list /opt/art/wordlists/metasploitable.txt (core/recon_engine.py:290-298), curl cookie files /tmp/dvwa_art_cookies.txt and /tmp/pma_art_cookies.txt (core/web_exploit_engine.py:289, :373), smbclient read-back to /tmp/art_readback (scripts/exploits/samba_usermap.py:97-101). Spots the tool deployed by an intruder on a compromised server.
+references:
+- https://www.offensive.agency/agent/autoredteam
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.execution
+- attack.t1059.006
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_container:
+    CommandLine|contains: autoredteam-assessment-tools
+  selection_paths:
+    CommandLine|contains:
+    - /opt/art/exploits/
+    - /opt/art/wordlists/metasploitable.txt
+    - /tmp/dvwa_art_cookies.txt
+    - /tmp/pma_art_cookies.txt
+    - /tmp/art_readback
+  condition: 1 of selection_*
+falsepositives:
+- Authorised red team exercise using AutoRedTeam
+level: high

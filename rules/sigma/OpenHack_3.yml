@@ -1,0 +1,31 @@
+title: OpenHack - Pentest engine started on a host (ph4 containers or modules)
+id: e48a4737-060e-5f37-ac15-54828ab29d4f
+status: experimental
+description: Start of the OpenHack pentest engine. The dashboard creates a runner container that receives the Docker socket, then one agent container and one proxy per run; the engine can also be started on its own in Python.
+references:
+- https://www.offensive.agency/agent/openhack
+author: RansomLook Team
+date: 2026-12-18
+tags:
+- attack.resource-development
+- attack.t1588.002
+- attack.discovery
+logsource:
+  category: process_creation
+detection:
+  selection_docker:
+    CommandLine|contains:
+    - openhack.pentest=1
+    - ph4.job=
+    - openhack-pentest-runner
+    - openhack-pentest-agent
+    - openhack-pentest-proxy
+  selection_module:
+    CommandLine|contains:
+    - ph4.pentest
+    - ph4.service.server
+    - ph4.service.runner
+  condition: 1 of selection_*
+falsepositives:
+- Declared internal offensive security team
+level: medium

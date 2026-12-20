@@ -1,0 +1,28 @@
+title: PHALANX - Tools started by the framework on a Linux host
+id: 37476b3d-e443-5aa4-b099-ce1615591910
+status: experimental
+description: Fixed PHALANX command lines - sqlmap with --output-dir=/tmp/phalanx_sqlmap (phalanx_tools.py:924), generation of a Sliver implant saved to /tmp/phalanx_implant (phalanx_tools.py:1137), REPL python3 phalanx.py --tui (run.sh:938).
+references:
+- https://www.offensive.agency/agent/phalanx
+author: RansomLook Team
+date: 2026-12-16
+tags:
+- attack.execution
+- attack.t1059.006
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_sqlmap:
+    CommandLine|contains: --output-dir=/tmp/phalanx_sqlmap
+  selection_implant:
+    CommandLine|contains: /tmp/phalanx_implant
+  selection_repl:
+    CommandLine|contains:
+    - --tui
+    - --agentic
+    - --warroom
+  condition: 1 of selection_*
+falsepositives:
+- Authorised red team exercise using PHALANX
+level: high

@@ -1,0 +1,20 @@
+title: ARTEX - Numbered zz<n> path in an outbound request (reported by Microsoft and Eye Security)
+id: 4b09021b-ec55-5779-b977-9d70cd8f5576
+status: experimental
+description: Requests to paths named after the agent's task number, /zz<number>[suffix]/ (collection paths of the supply chain compromise described by Microsoft on 14 December 2026, for example /zz9911b/c.php) or zzartx<number> files (Eye Security). The number changes from one campaign to the next.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.command-and-control
+- attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-uri|re: (?i)/zz(artx\d{0,6}|\d{4,5})[a-z0-9_]{0,12}([/.?]|$)
+  condition: selection
+falsepositives:
+- Application path starting with zz followed by four or five digits
+level: medium

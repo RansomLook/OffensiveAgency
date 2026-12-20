@@ -1,0 +1,30 @@
+title: PHALANX - WordPress plugin enumeration with a truncated User-Agent
+id: 1e86bd4c-a221-5272-a7ad-4a2c694b542f
+status: experimental
+description: The PHALANX WordPress scanner sends a Windows User-Agent cut after AppleWebKit/537.36 (phalanx_extra.py:1209), reads wp-login.php and readme.html, then the readme.txt of six common plugins (phalanx_extra.py:1224-1238). The same truncated User-Agent is used by AIRecon and PentestAgent.
+references:
+- https://www.offensive.agency/agent/phalanx
+author: RansomLook Team
+date: 2026-12-16
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+  selection_uri:
+  - cs-uri-stem|endswith:
+    - /wp-content/plugins/elementor/readme.txt
+    - /wp-content/plugins/woocommerce/readme.txt
+    - /wp-content/plugins/wordfence/readme.txt
+    - /wp-content/plugins/akismet/readme.txt
+    - /wp-content/plugins/yoast/readme.txt
+    - /wp-content/plugins/contact-form-7/readme.txt
+    - /wp-login.php
+    - /readme.html
+  condition: selection_ua and selection_uri
+falsepositives:
+- Another tool using the same truncated User-Agent (AIRecon, PentestAgent)
+level: medium

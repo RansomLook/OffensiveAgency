@@ -22,7 +22,7 @@ from flask import Blueprint, Response, jsonify, request
 
 from agentlook import stats as stats_mod
 from agentlook import store
-from agentlook.signatures import catalog, load_clusters, load_networks, load_sigs, profile, tools
+from agentlook.signatures import CATEGORIES, catalog, category, load_clusters, load_networks, load_sigs, profile, tools
 
 API_VERSION = "1.0.0"
 SITE = "https://www.offensive.agency"
@@ -81,6 +81,8 @@ PARAMS: dict[str, tuple[str, str, str]] = {
     "from": ("date", "First day of the period (YYYY-MM-DD). Default: first day of the history.", "2026-11-01"),
     "to": ("date", "Last day of the period. Default: most recent day.", "2026-11-22"),
     "tracked": ("boolean", "1 = only the agents tracked online, 0 = only those reviewed but not seen online.", "1"),
+    "category": ("attack|vulnerability-research", "attack = agents that work against running systems over the network; "
+                 "vulnerability-research = agents that find and prove flaws in software their operator holds.", "vulnerability-research"),
     "include_cdn": ("boolean", "1 = keep shared CDN fronts in the feed. They are left out by default: blocking one blocks thousands of unrelated sites.", "1"),
 }
 HOST_FILTERS = ("scope", "agent", "level", "country", "asn", "org", "kind", "cluster", "c2", "c2_name", "multi", "has_domain",
@@ -611,7 +613,7 @@ def api_domain(name: str) -> Response:
 def _agent_out(slug: str, s: dict[str, Any], full: bool = False) -> dict[str, Any]:
     tracked = slug in tools()
     t, st = (tools() if tracked else catalog())[slug], s["tools"].get(slug, {})
-    out = {"slug": slug, "name": t["name"], "tracked": tracked, "summary": t.get("summary"), "repository": t.get("repo"),
+    out = {"slug": slug, "name": t["name"], "tracked": tracked, "category": category(slug), "summary": t.get("summary"), "repository": t.get("repo"),
            "default_port": t.get("default_port"),
            "hosts_active": st.get("active", 0), "hosts_confirmed": st.get("confirmed", 0), "hosts_new": st.get("new", 0),
            "hosts_total": st.get("total", 0),
@@ -632,14 +634,17 @@ def _agent_out(slug: str, s: dict[str, Any], full: bool = False) -> dict[str, An
     return out
 
 
-@route("/agents", "The agents: those tracked online with their counters, then those reviewed but not seen online.", "Agents", ("tracked",),
+@route("/agents", "The agents: those tracked online with their counters, then those reviewed but not seen online.", "Agents", ("tracked", "category"),
        example="/api/v1/agents?tracked=1")
 def api_agents() -> Response:
     s = _summary()
     want = _bool("tracked")
+    cat = _choice("category", tuple(CATEGORIES), "") if request.args.get("category") else None
     rows = sorted((_agent_out(a, s) for a in tools()), key=lambda a: -a["hosts_active"]) if want is not False else []
     if want is not True:
         rows += [_agent_out(a, s) for a in catalog()]
+    if cat:
+        rows = [r for r in rows if r["category"] == cat]
     return envelope(s, rows, total=len(rows))
 
 

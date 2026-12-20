@@ -1,0 +1,25 @@
+title: AutoRedTeam - Marker files written on a targeted server
+id: e41989ae-1abe-50b0-848c-73a4d4315d1f
+status: experimental
+description: Files left on the target - /tmp/art_out (Samba module, scripts/exploits/samba_usermap.py:121), /var/www/proftpd_proof.txt (copy of /etc/passwd by ProFTPD mod_copy, scripts/exploits/proftpd_modcopy.py:56, :81), art_test.txt in the WebDAV directory (core/web_exploit_engine.py:161-166).
+references:
+- https://www.offensive.agency/agent/autoredteam
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.initial_access
+- attack.t1190
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_tmp:
+    TargetFilename: /tmp/art_out
+  selection_web:
+    TargetFilename|endswith:
+    - /proftpd_proof.txt
+    - /art_test.txt
+  condition: 1 of selection_*
+falsepositives:
+- None expected
+level: high

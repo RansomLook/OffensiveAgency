@@ -16,7 +16,7 @@ from agentlook import store
 from agentlook.db import ping
 from agentlook.default.config import get_config
 from agentlook.signatures import load_clusters, load_networks, load_sigs, tools
-from agentlook.signatures import TRACE_LABELS, catalog, load_graphs, profile
+from agentlook.signatures import CATEGORIES, TRACE_LABELS, catalog, category, load_graphs, profile
 
 from . import api as api_v1
 from . import graph_api  # noqa: F401  (declares the /api/v1/graph endpoints on the same blueprint)
@@ -38,7 +38,7 @@ def _fresh(day: str, ref: str | None) -> str:
     return "hot" if age <= 1 else "warm" if age < stats_mod.ACTIVE_DAYS else "cold"
 
 
-app.jinja_env.globals.update(fresh=_fresh)
+app.jinja_env.globals.update(fresh=_fresh, category=category, categories=CATEGORIES)
 app.jinja_env.filters["n"] = lambda v: f"{v:,}" if isinstance(v, int) else v
 
 
@@ -192,7 +192,13 @@ def agents() -> str:
     last = (s.get("days") or [""])[-1] if s else ""
     since = (date.fromisoformat(last) - timedelta(days=7)).isoformat() if last else "9999"
     widened = {k: c[-1] for k in order if (c := profile(k).get("coverage")) and c[-1]["date"] >= since}
-    return render_template("agents.html", s=s, catalog=catalog(), seen=seen, quiet=[k for k in order if k not in seen], widened=widened)
+    # Vulnerability research agents reviewed from their source get their own section; those with a console
+    # online stay with the tracked agents and are only named there.
+    research = {k: t for k, t in catalog().items() if category(k) == "vulnerability-research"}
+    reviewed = {k: t for k, t in catalog().items() if k not in research}
+    research_tracked = sorted((k for k in tools() if category(k) == "vulnerability-research"), key=lambda k: tools()[k]["name"].lower())
+    return render_template("agents.html", s=s, catalog=reviewed, research=research, research_tracked=research_tracked, seen=seen,
+                           quiet=[k for k in order if k not in seen], widened=widened)
 
 
 @app.route("/agent/<slug>")

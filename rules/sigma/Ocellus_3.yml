@@ -1,0 +1,27 @@
+title: Ocellus - User-Agent of the survey, the agents or the Expkit rules
+id: 2a8c8310-c0ac-5cb0-813f-e9c4b2e225a9
+status: experimental
+description: Ocellus nodes survey every web port with the User-Agent Ocellus-Survey/1.0 (apps/server/internal/scanner/probe.go:573, :604); the agents' WebFetch tool sends ocellus-web-fetch/1.0 (apps/server/runtime/internal/editor/web/web.go:74); four Expkit rules send Ocellus-Okexpkit/CVE-<id> and the PAN-OS rule X-OKE-<16 hex> (deploy/expkit/rules/panos-cve-2024-3400/main.py:68, :118).
+references:
+- https://www.offensive.agency/agent/ocellus
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_start:
+    cs-user-agent|startswith:
+    - Ocellus-Survey/
+    - Ocellus-Okexpkit/
+    - X-OKE-
+  selection_fetch:
+    cs-user-agent|contains: ocellus-web-fetch/
+  condition: 1 of selection_*
+falsepositives:
+- Declared audit run with Ocellus
+level: high

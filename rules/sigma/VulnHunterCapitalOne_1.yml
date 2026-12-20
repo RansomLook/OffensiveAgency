@@ -1,0 +1,28 @@
+title: VulnHunter Capital One - Skills or batch scanner started on a host
+id: 267c9270-d31d-5206-88b1-84e8fc0fb278
+status: experimental
+description: Start of the VulnHunter skills in a coding agent, of its headless runner, or of its batch scanner over a list of repositories.
+references:
+- https://www.offensive.agency/agent/vulnhunter-capitalone
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.resource-development
+- attack.t1587.004
+logsource:
+  category: process_creation
+detection:
+  selection_skill:
+    CommandLine|contains:
+    - /skills/vulnhunt
+    - \skills\vulnhunt
+    - local_harness.batch.run
+    - local_harness.benchmark.run
+  selection_runner:
+    CommandLine|contains|all:
+    - ' -m agent '
+    - --mode=
+  condition: 1 of selection_*
+falsepositives:
+- Declared internal code audit
+level: medium

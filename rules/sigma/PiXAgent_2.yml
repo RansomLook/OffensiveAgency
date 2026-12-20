@@ -1,0 +1,30 @@
+title: PiX - PiX services and launchers on a Windows host
+id: 3f4f4e6b-c70d-52ef-948b-5464ebdfa9b7
+status: experimental
+description: Start of the PiX dashboard (port 30142), the model synchroniser and the service scripts by PiX-Web.cmd, PiX-Stop.cmd or the desktop client (PiX-Web.cmd:34-64, app/main.js:149-161).
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_scripts:
+    Image|endswith: \node.exe
+    CommandLine|contains:
+    - \scripts\matrix-server.mjs
+    - \scripts\stop-pix.mjs
+    - \scripts\pix-doctor.mjs
+  selection_sync:
+    Image|endswith: \node.exe
+    CommandLine|contains|all:
+    - \scripts\models-sync.mjs
+    - --watch
+  condition: 1 of selection_*
+falsepositives:
+- Authorised red team exercise using PiX
+level: high

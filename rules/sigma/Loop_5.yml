@@ -1,0 +1,20 @@
+title: loop - loop agent requests to a web server (User-Agent loopkit-fetchd)
+id: 4ddbcce7-5d41-5ea9-b7ec-3586006dd61e
+status: experimental
+description: loop's fetch_url and http_request tools send the User-Agent loopkit-fetchd/1.0 by default (app/loopkit/fetchd.py:49, :82). These are the requests written by the model - checks, proofs, exploitation.
+references:
+- https://www.offensive.agency/agent/loop
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: loopkit-fetchd/
+  condition: selection
+falsepositives:
+- Authorised and announced assessment using loop
+level: high

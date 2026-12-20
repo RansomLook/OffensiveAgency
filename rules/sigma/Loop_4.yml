@@ -1,0 +1,41 @@
+title: loop - Offensive tools started by loop's tool servers
+id: 63c41965-2d2c-5bbc-b452-14651708bb99
+status: experimental
+description: nuclei, ffuf, katana, httpx, subfinder and nmap started by reconsd or scand (app/loopkit/reconsd.py:83-94, app/loopkit/scand.py:126-130), or recognised by their fixed options - nuclei with -jsonl -silent -no-color -disable-update-check and -exclude-tags dos always present (reconsd.py:218-233), ffuf with a list from /opt/wordlists/ and -json -s -noninteractive (reconsd.py:57-61, :291).
+references:
+- https://www.offensive.agency/agent/loop
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_parent:
+    ParentCommandLine|contains:
+    - loopkit.reconsd
+    - loopkit.scand
+    Image|endswith:
+    - /nuclei
+    - /ffuf
+    - /katana
+    - /httpx
+    - /subfinder
+    - /nmap
+  selection_nuclei:
+    Image|endswith: /nuclei
+    CommandLine|contains|all:
+    - -jsonl -silent -no-color -disable-update-check
+    - -exclude-tags dos
+  selection_ffuf:
+    Image|endswith: /ffuf
+    CommandLine|contains|all:
+    - -w /opt/wordlists/
+    - -json -s -noninteractive
+  condition: 1 of selection_*
+falsepositives:
+- Authorised assessment using loop
+- In-house script calling nuclei or ffuf with the same options (selection_nuclei, selection_ffuf)
+level: high

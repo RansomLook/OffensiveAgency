@@ -1,0 +1,24 @@
+title: DesRedTeam - Console or agent commands on a Windows host
+id: d6cf38f1-2433-535e-9992-a7b43e5bb3ab
+status: experimental
+description: On Windows, DesRedTeam writes each cmd command of the agent to %TEMP%\cs_exec_bats\cs_<nanoseconds>.bat, then runs it (internal/security/executor.go:58-79). The console binary is named desredteam.exe and starts with --http when the DesShell C2 is connected (init.py:8).
+references:
+- https://www.offensive.agency/agent/cyberstrikeai
+author: RansomLook Team
+date: 2026-12-16
+tags:
+- attack.execution
+- attack.t1059.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_bat:
+    Image|endswith: \cmd.exe
+    CommandLine|contains: \cs_exec_bats\cs_
+  selection_console:
+    Image|endswith: \desredteam.exe
+  condition: 1 of selection_*
+falsepositives:
+- Authorised red team exercise using DesRedTeam
+level: high

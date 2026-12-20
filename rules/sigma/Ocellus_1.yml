@@ -1,0 +1,32 @@
+title: Ocellus - Installation or start of a scan node
+id: 81b4aee1-a667-54f8-b903-6de1b782e65f
+status: experimental
+description: The documented command downloads the install script, served without authentication (curl -fsSL <console>/api/v1/nodes/install.sh | sh), which downloads the binary with the token passed on curl's standard input (curl -sSL -K - … /api/v1/nodes/release?os=<os>&arch=<arch>) then runs ./ocellus-node -d; the restarted daemon carries --gateway and --port-concurrency (README.md:244-245, apps/server/internal/node/install.sh:30-32, :50, apps/server/cmd/ocellus-node/main.go:70-76).
+references:
+- https://www.offensive.agency/agent/ocellus
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.command-and-control
+- attack.t1105
+- attack.t1090
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_script:
+    CommandLine|contains: /api/v1/nodes/install.sh
+  selection_release:
+    CommandLine|contains|all:
+    - ' -K -'
+    - /api/v1/nodes/release?os=
+  selection_image:
+    Image|endswith: /ocellus-node
+  selection_args:
+    CommandLine|contains|all:
+    - --gateway
+    - --port-concurrency
+  condition: 1 of selection_*
+falsepositives:
+- Ocellus node installed for a declared audit
+level: high

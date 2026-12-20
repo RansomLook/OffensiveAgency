@@ -1,0 +1,28 @@
+title: ARTEX - artex-jepa sidecar started on a host of the organisation
+id: 6b69e3d0-356a-598f-be2e-6b1aa84ae9a1
+status: experimental
+description: ARTEX's artex-jepa sidecar (predictive model, since 2026-12-15) runs in a container started with python -m jepa_service.serve; its weights are downloaded by python -m jepa_service.fetch_weights (Dockerfile.jepa:38, docker-compose.jepa.yml:122). The images are named ghcr.io/baarai/artex-jepa or artex-jepa:local (docker-compose.jepa.yml:41). A match points to ARTEX installed on a machine of the organisation.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_image:
+    CommandLine|contains:
+    - ghcr.io/baarai/artex-jepa
+    - artex-jepa:local
+    - docker-compose.jepa.yml
+  selection_module:
+    CommandLine|contains:
+    - jepa_service.serve
+    - jepa_service.fetch_weights
+  condition: 1 of selection_*
+falsepositives:
+- Authorised and announced assessment using ARTEX
+level: high

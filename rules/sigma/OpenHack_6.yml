@@ -1,0 +1,23 @@
+title: OpenHack - Telemetry and test mailbox domain lookups
+id: 3e8f8fcf-bd57-5ff7-8254-53c774cdc9d7
+status: experimental
+description: Lookup from our network of OpenHack's telemetry domain (tool installed or updated) or of its test mailbox domain (one of our services writes to an address supplied by the tool).
+references:
+- https://www.offensive.agency/agent/openhack
+author: RansomLook Team
+date: 2026-12-18
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: dns
+detection:
+  selection:
+    query|endswith:
+    - telemetry.openhack.com
+    - inbox.openhack.com
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+- Declared pentest run with OpenHack
+level: medium

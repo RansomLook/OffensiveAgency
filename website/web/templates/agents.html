@@ -8,6 +8,7 @@
   {% set t = tools[slug] %}{% set st = s.tools[slug] %}
   <a class="agent-card" href="{{ url_for('agent', slug=slug) }}" style="--c:{{ color(slug) }}">
     <h3><i class="dot" style="background:{{ color(slug) }}"></i>{{ t.name }}</h3>
+    {% if category(slug) == 'vulnerability-research' %}<span class="pill pill-research">vulnerability research</span>{% endif %}
     <p>{{ t.summary }}</p>
     <div class="agent-big"><b>{{ st.active | default(0) | n }}</b><span>active IPs</span></div>
     {{ spark(s.series[slug] if slug in s.series else [], color(slug)) }}
@@ -29,7 +30,25 @@
   {% set t = tools[slug] %}{% set st = s.tools[slug] if s and slug in s.tools else {} %}
   <a class="agent-card agent-quiet" href="{{ url_for('agent', slug=slug) }}">
     <h3><i class="dot"></i>{{ t.name }}</h3>
+    {% if category(slug) == 'vulnerability-research' %}<span class="pill pill-research">vulnerability research</span>{% endif %}
     <p class="muted">{% if st.total %}{{ st.total | n }} IP{{ 's' if st.total != 1 }} in all history{% else %}never seen{% endif %}{% if t.default_port %} · port {{ t.default_port }}{% endif %}</p>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% if research %}
+<h2 class="section" id="research">Vulnerability research</h2>
+<p class="lede">{{ research | length }} agents reviewed from their source code do not attack networks. They find and prove flaws in software
+their operator holds: source code, or a closed product installed in a lab. Nothing reaches your systems until a flaw they found
+is used against you, so a network signature for the agent itself sees nothing. The defence is vulnerability watch, an inventory
+of what you expose, and patching.{% if research_tracked %} {% for k in research_tracked %}<a href="{{ url_for('agent', slug=k) }}">{{ tools[k].name }}</a>{{ ', ' if loop.revindex > 2 else (' and ' if loop.revindex == 2) }}{% endfor %}
+belong{{ 's' if research_tracked | length == 1 }} to this family too; {{ 'its console is' if research_tracked | length == 1 else 'their consoles are' }} tracked online, above.{% endif %}</p>
+<div class="agents">
+  {% for slug, t in research.items() %}
+  <a class="agent-card agent-quiet" href="{{ url_for('agent', slug=slug) }}">
+    <h3><i class="dot"></i>{{ t.name }}</h3>
+    <p>{{ t.summary }}</p>
+    {% if t.exposure %}<p class="muted">{{ t.exposure }}</p>{% endif %}
   </a>
   {% endfor %}
 </div>

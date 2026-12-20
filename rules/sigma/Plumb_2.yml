@@ -1,0 +1,20 @@
+title: Plumb - Documentation reader in web server logs
+id: 13f33878-4d74-598a-bee3-47fc3ceb35b5
+status: experimental
+description: Our public pages read by the documentation reader of Plumb's agents, a sign that a product documented on our sites is being studied.
+references:
+- https://www.offensive.agency/agent/plumb
+author: RansomLook Team
+date: 2026-12-18
+tags:
+- attack.reconnaissance
+- attack.t1593
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: Plumb documentation reader/
+  condition: selection
+falsepositives:
+- Declared vulnerability research on one of our products
+level: low

@@ -1,0 +1,24 @@
+title: OpenHack - Mapping, probes or proof file in web server logs
+id: 09e8420f-5c6e-55c1-bf79-d1dca86add36
+status: experimental
+description: Requests from OpenHack's mapping stage (User-Agent and calibration paths) or a request for a ph4-proof proof file.
+references:
+- https://www.offensive.agency/agent/openhack
+author: RansomLook Team
+date: 2026-12-18
+tags:
+- attack.reconnaissance
+- attack.t1595.003
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent: Mozilla/5.0 (compatible; security-assessment)
+  selection_probe:
+    cs-uri-stem|re: /ph4-([0-9a-f]{10}|[0-9a-f]{8}/[0-9a-f]{8})$
+  selection_proof:
+    cs-uri-stem|contains: ph4-proof-
+  condition: 1 of selection_*
+falsepositives:
+- Declared pentest run with OpenHack
+level: high

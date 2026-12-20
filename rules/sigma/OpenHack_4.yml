@@ -1,0 +1,20 @@
+title: OpenHack - ph4-proof proof file created on a server
+id: 2df1181e-d52f-54f9-92c9-fe099be69c9a
+status: experimental
+description: Creation of a ph4-proof-<random>.txt file, the name OpenHack agents give to the file that demonstrates a file-write or upload flaw.
+references:
+- https://www.offensive.agency/agent/openhack
+author: RansomLook Team
+date: 2026-12-18
+tags:
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: ph4-proof-
+  condition: selection
+falsepositives:
+- Declared pentest run with OpenHack
+level: high

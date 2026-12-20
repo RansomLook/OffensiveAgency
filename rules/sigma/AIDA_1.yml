@@ -20,11 +20,17 @@ detection:
     - vasco0x4/aida-backend
     - vasco0x4/aida-frontend
     - vasco0x4/aida-pentest
+    - vasco0x4/aida-agent
+    - vasco0x4/aida-runner
   selection_exec:
     CommandLine|contains|all:
     - docker
     - exec
     - aida-pentest
+  selection_agent_v12:
+    CommandLine|contains|all:
+    - docker
+    - aida-agent-
   condition: 1 of selection_*
 falsepositives:
 - Planned security audit using AIDA (rule out with the audit calendar)

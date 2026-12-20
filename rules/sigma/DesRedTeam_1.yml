@@ -1,0 +1,20 @@
+title: DesRedTeam - Web shell control (User-Agent DesRedTeam-WebShell)
+id: ef934ce3-ddea-54cf-ae84-2efa6f4d5658
+status: experimental
+description: Request to one of our web servers carrying the fixed User-Agent of the DesRedTeam web shell manager (internal/handler/webshell.go:780, webshell_probe.go:93). The tool is driving a web shell dropped on this server, or checking that it answers.
+references:
+- https://www.offensive.agency/agent/cyberstrikeai
+author: RansomLook Team
+date: 2026-12-16
+tags:
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: DesRedTeam-WebShell/
+  condition: selection
+falsepositives:
+- Authorised red team exercise using DesRedTeam
+level: high

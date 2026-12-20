@@ -1,0 +1,20 @@
+title: loop - loop agent outbound from a server or cluster of the organisation
+id: 2e685499-1099-5fce-9053-0b37602db323
+status: experimental
+description: Outbound request with the User-Agent loopkit-fetchd/1.0 (app/loopkit/fetchd.py:49) - loop installed on a machine or cluster of the organisation and used against external targets. HTTPS - visible only if the proxy decrypts or logs the header.
+references:
+- https://www.offensive.agency/agent/loop
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.resource-development
+- attack.t1583
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent|startswith: loopkit-fetchd/
+  condition: selection
+falsepositives:
+- Authorised and announced assessment run from the organisation's network
+level: high

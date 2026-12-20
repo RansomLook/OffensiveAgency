@@ -87,6 +87,19 @@ TRACE_LABELS = {"user_agents": "User-Agent", "markers": "Markers in requests", "
                 "outbound": "Outbound traffic of a machine that runs it"}
 
 
+# How an agent reaches its victims. "attack", the default, works against running systems over the network and can
+# leave traces in their logs. "vulnerability-research" finds and proves flaws in software its operator holds (source
+# code, or a product installed in a lab): nothing reaches the victim until a flaw it found is used.
+CATEGORIES = {"attack": "Attack", "vulnerability-research": "Vulnerability research"}
+
+
+def category(slug: str) -> str:
+    """Category of a tool, tracked or not; a missing or unknown value is "attack"."""
+    t = tools().get(slug) or catalog().get(slug) or {}
+    c = str(t.get("category") or "attack")
+    return c if c in CATEGORIES else "attack"
+
+
 @lru_cache(maxsize=None)
 def catalog() -> dict[str, Any]:
     """Agents that were reviewed but are not tracked online (no indicators)."""
@@ -101,6 +114,8 @@ def profile(slug: str) -> dict[str, Any]:
     """Optional description of a tool, tracked or not, normalised: missing keys are left out."""
     t = tools().get(slug) or catalog()[slug]
     out: dict[str, Any] = {}
+    if category(slug) != "attack":
+        out["category"] = category(slug)
     if t.get("details"):
         out["details"] = [p.strip() for p in str(t["details"]).split("\n") if p.strip()]
     for k in ("exposure", "language", "license", "first_release"):

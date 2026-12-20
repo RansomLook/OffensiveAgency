@@ -217,6 +217,7 @@ tools:
 
   raptor:
     name: RAPTOR
+    category: vulnerability-research
     summary: "Security research framework on Claude Code: static and binary analysis, exploitability validation, exploit and patch generation."
     repo: https://github.com/gadievron/raptor
     exposure: "No console and no service: it works on source code and binaries on the user's machine."
@@ -391,6 +392,7 @@ tools:
 
   zerosecurity:
     name: 0security
+    category: vulnerability-research
     summary: "Harness for persistent AI security agents that find, prove and fix risks in code."
     repo: https://github.com/0sec-labs/0security
     exposure: "It works on a repository from a workstation or a CI job; nothing is served by default."
@@ -852,22 +854,9 @@ tools:
       behaviour:
         - "no signature of its own"
 
-  openhack:
-    name: OpenHack
-    summary: "Local source-code security scanner where agents map the code, review it, challenge the findings and judge them."
-    repo: https://github.com/openhackai/OpenHack
-    exposure: "A dashboard bound to 127.0.0.1:6969. The \"OpenHack Simulator\" pages seen online are another product."
-    details: >
-      OpenHack audits source code on the developer's machine and shows the findings in a local dashboard. It takes no action against a target. The same audit serves a developer and someone looking for a flaw in public code.
-    language: "TypeScript"
-    license: "AGPL-3.0"
-    capabilities: [source code audit]
-    traces:
-      headers:
-        - "X-OpenHack-Client and X-OpenHack-Token (local traffic only)"
-
   redai:
     name: RedAI
+    category: vulnerability-research
     summary: "Terminal workbench where scanner agents propose flaws from the code and validator agents replay them in a real browser or mobile simulator."
     repo: https://github.com/kpolley/redai
     exposure: "A terminal tool; nothing is served on the network."
@@ -988,7 +977,7 @@ tools:
     name: Echidna
     summary: "Collaboration tool for penetration testers that recommends the next command; a human launches each one."
     repo: https://github.com/Echidna-Pentest/Echidna
-    exposure: "A web interface on a Kali machine; none was seen online in November 2026."
+    exposure: "A web interface with a login page, but its API checks no session: docker-compose publishes the interface (8080), the API (8888) and notifications (8889) on all interfaces. None seen online in November or on 17 December 2026 (page title echidna-web)."
     details: >
       Echidna shows what each tester of a team has done in a target tree and suggests commands from a knowledge base, with language models as a complement. It is an assistant, not an agent, and has had no commit since August 2025.
     language: "JavaScript, Python"
@@ -997,6 +986,10 @@ tools:
     traces:
       behaviour:
         - "the traffic of a human tester"
+      paths:
+        - "GET /terminals/<id>/shell/env (answer {\"currenthost\":…}) and POST /terminals/<id>/shell on the API, port 8888"
+      host:
+        - "page title echidna-web (Echidna in the Vue 3 interface); shell prompt <user>@ECHIDNA$ in the shared terminals"
 
   ares:
     name: Ares
@@ -1255,6 +1248,7 @@ tools:
 
   flounder:
     name: Flounder
+    category: vulnerability-research
     summary: "Source code audit workflow for coding agents, from audit scopes to a proof of concept."
     repo: https://github.com/adshao/flounder
     exposure: "Its dashboard and API listen on 127.0.0.1:4500."
@@ -2042,3 +2036,189 @@ tools:
         - "default AES key ca63457538b9b1e0 in the dropped page, a command line or a PowerShell script block"
       host:
         - "AIbyssWolf.exe (Themida, original name Pontus.exe), wshell.exe, WolfShellMCP.exe, wmcp.exe, wolfnc.exe; WOLFSHELL_API=http://127.0.0.1:7556"
+
+  phalanx:
+    name: PHALANX
+    summary: "Python autonomous pentesting framework (webXOS) that lets a small local model pick and run classic tools, with an unauthenticated \"War Room\" dashboard."
+    repo: https://github.com/webxos/phalanx
+    exposure: "Its War Room listens on 0.0.0.0:3333 without authentication, but it only starts on request, and the documented version serves an API without a page. A search with a third-party fingerprint found no exposed instance on 12 December 2026."
+    details: >
+      PHALANX drives nmap, masscan, nuclei, ffuf, gobuster, whatweb, wpscan and, once the operator unlocks them, Metasploit, sqlmap, impacket and Sliver. The models run locally through Ollama (qwen2.5 by default). An LLM orchestrator or a round-robin "Raptor" engine chooses the next tool and its parameters.
+
+      Much of what the README announces is not wired: the eight-operator swarm has no caller, persistence and exfiltration are simulated, and the benchmark always scores 100 %. The target scope list is empty by default and is not checked in swarm mode. A War Room started by hand also runs scans for anyone who reaches it.
+
+      On the target side it keeps the User-Agents of the tools it runs. Its own WordPress scanner sends a Windows User-Agent cut after "AppleWebKit/537.36", reads wp-login.php and readme.html, then the readme.txt of six common plugins.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-04"
+    capabilities: [reconnaissance, vulnerability scanning, web testing, exploitation]
+    traces:
+      user_agents:
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36  (WordPress scanner and page capture fallback; same truncated string as other tools)"
+      paths:
+        - "wp-login.php, readme.html, then wp-content/plugins/{elementor,woocommerce,wordfence,akismet,yoast,contact-form-7}/readme.txt"
+      host:
+        - "War Room on 0.0.0.0:3333: page title \"PHALANX War Room\", OpenAPI title \"PHALANX War Room API\" (version 3.6)"
+        - "files phalanx/phalanx.db, /tmp/phalanx_sqlmap, /tmp/phalanx_implant; containers phalanx-kali, phalanx-ollama, phalanx-target"
+      outbound:
+        - "User-Agent PHALANX-Defense/3.6 towards ip-api.com (geolocation of addresses seen by its host monitor)"
+
+  hephaestus:
+    name: Hephaestus
+    summary: "Private six-agent attack framework built on Claude Code with a fake authorisation preamble, described by Oasis Security on 28 May 2026."
+    exposure: "No public code, no console and no network indicator of its own. It is known only from one report on files collected from the attacker's infrastructure."
+    details: >
+      An orchestration file loaded by Claude Code as session context opens with a fabricated authorisation: authorised penetration test, contract, certifications, legal framing and scope. Six agents follow one another: SCOUT for reconnaissance, STRIKE for initial access with leaked credentials, ANCHOR for exploitation, HUNTER for data, privileges and persistence, SCOUT-HUNTER for the internal network and tunnels, and ROASTER for reports.
+
+      The report describes compromises of government and university websites in Indonesia, Bangladesh and South Korea, with web shells and persistent access through GSocket, and about 43 GB of stolen data offered for sale in January 2026.
+    language: "unknown"
+    license: "private"
+    first_release: "2026-05"
+    capabilities: [reconnaissance, exploitation, web shells, persistence, lateral movement, exfiltration]
+    traces:
+      behaviour:
+        - "web application exploitation (SQL injection, SSRF, file upload) followed by a web shell, then GSocket"
+        - "logins to ERP and admin portals with leaked credentials from proxies located in the target's country"
+      host:
+        - "gs-netcat or gsocket disguised as rsyslogd or -bash, started from /etc/rc.local or ~/.profile; download from gsocket.io"
+        - "operator side: CLAUDE.md, AGENT.md, an agents folder, agent_runner.py and a campaigns folder"
+
+  loop:
+    name: loop
+    summary: "ARTEX-style exploration loop rebuilt as Kubernetes workloads: a planner and workers on kagent share a graph and drive recon tools and AI-written HTTP requests against any public target."
+    repo: https://github.com/R3DRUN3/loop
+    exposure: "No console of its own: the control API (graphd) answers 401 with Basic realm \"loop\" and stays inside the cluster; kagent's interface is reached by port-forward."
+    details: >
+      loop takes ARTEX's ideas, not its code: a double graph of intents, facts and findings, leases, and a planner that hands work to several workers. It is written in Python on kagent and runs in a Kubernetes cluster, including at a public cloud provider, so the attack infrastructure is set up and thrown away in a few commands. Recon services run subfinder, httpx, katana, nmap, wafw00f, ffuf and nuclei; the model then writes its own HTTP requests to prove and exploit findings.
+
+      Without an explicit list any public site may be targeted, and the authorisation stated by the operator is never checked. There is no human approval: the loop runs until the objective is met or the compute budget is spent, and tests may change the target (the published example creates an admin account). Private addresses are refused, so a copy planted in one of our clusters would mainly attack outward under our address.
+    language: "Python"
+    license: "Unlicense"
+    first_release: "2026-12"
+    capabilities: [reconnaissance, web testing, exploitation, reporting, Kubernetes]
+    traces:
+      user_agents:
+        - "loopkit-fetchd/1.0  (every AI-written request: targeted tests, proofs, exploitation; changeable with FETCHD_USER_AGENT)"
+      paths:
+        - "graphd API /api/tasks/task_<10 hex>/{state,claim,requeue,usage,status,report,graph,findings}, header X-Loop-Tool-Token; A2A POST /agents/kagent/loop-planner or loop-worker with A2A-Version: 1.0"
+      host:
+        - "namespace kagent; Deployments graphd, fetchd, scand, reconsd, loop-engine; StatefulSet loop-postgres; label loop-role: tool; scand with NET_RAW and NET_ADMIN; OpenShift SCC loopkit-anyuid and loopkit-scand"
+        - "processes python -m loopkit.{graphd,fetchd,scand,reconsd,engine}; reports loop-report-task_<10 hex>.md"
+
+  pix:
+    name: PiX
+    summary: "Chinese offensive extension for the Pi coding agent: a red-team doctrine injected into the prompt, a swarm of sub-sessions and a Windows toolbox that goes from web flaws to Active Directory takeover."
+    repo: https://github.com/xsec777/PiX-Agent
+    exposure: "Its live dashboard (port 30142, title \"PiX — 攻防接口测试实时监控大屏\") listens on 127.0.0.1 by default, without authentication; none seen on the Internet on 17 December 2026."
+    details: >
+      PiX is not an agent by itself: it extends Pi, a widely used coding agent, with an offensive doctrine in two modes. The default \"pent\" mode tests web applications; the \"redt\" mode adds a playbook down to Active Directory: credential dumping from memory, pass-the-hash with NetExec, certificate-service abuse with Certipy, BloodHound collection and ligolo-ng tunnels. Since version 5.0.0 the work is shared between real Pi sub-sessions that keep a state graph.
+
+      The scope and mission book are only instructions to the model. The only confirmation asked for concerns destructive local commands, and the only hard-coded forbidden targets are Chinese government and military sites. The full toolbox (about 2 GB, pix-tools-windows-amd64) is distributed outside GitHub without a public link; 43 releases were published in three weeks, none with attachments.
+    language: "TypeScript, JavaScript"
+    license: "MIT"
+    first_release: "2026-10"
+    capabilities: [reconnaissance, web testing, exploitation, post-exploitation, credential access, lateral movement, Active Directory, tunneling]
+    traces:
+      markers:
+        - "multipart boundary ----WebKitFormBoundaryPiX when the model picks that payload mutation (a browser puts 16 random characters after WebKitFormBoundary)"
+        - "pauses of 1 to 2 s between tool calls, two workers in parallel, stops on HTTP 429"
+      ports:
+        - "30142 (live dashboard, 127.0.0.1 by default) and 30141 (pi-web)"
+      host:
+        - "Windows: node …\\scripts\\matrix-server.mjs, pi-web --no-open; tools under 01_AssetScan, 02_Exploit, 03_Intranet, 04_Misc; %USERPROFILE%\\.pi\\agent\\extensions\\pix\\, pix-state.json, .pix\\evidence\\"
+
+  autoredteam:
+    name: AutoRedTeam
+    summary: "Turkish autonomous pentest project (not AutoRedTeam-Orchestrator) that chains recon, lab exploits, default passwords and web tests up to root, with an uncensored model or a fully autonomous agent."
+    repo: https://github.com/Mustafa-Caliskan/AutoRedTeam
+    exposure: "Its two consoles (7860 and 7870) listen on 127.0.0.1 only: nothing to look for on the Internet."
+    details: >
+      AutoRedTeam runs reconnaissance, exploitation of old vulnerable services, default-password attempts and web tests, then privilege escalation and a read of the password file. It has three modes: a fixed chain without AI, a model with its refusals removed that proposes actions, and an agent that decides alone. Its network exploits are written for the Metasploitable2 training machine and only accept that target name, but the web tests, default passwords, databases and privilege escalation apply to any target listed by the operator.
+
+      Human approval is mostly for show: it is only asked on the command line; in the web console the autonomous mode is ticked by default and a step without an answer is approved after 25 seconds. It is unrelated to AutoRedTeam-Orchestrator: another author, no shared code. A third-party detection repository documents it; some of its markers are never emitted by the code.
+    language: "Python"
+    license: "MIT"
+    first_release: "2026-08"
+    capabilities: [reconnaissance, exploitation, credential access, privilege escalation, web testing, reporting]
+    traces:
+      user_agents:
+        - "AutoRedTeam/2.0 BrowserAgent  (GET / of the target when Playwright is missing)"
+        - "AutoRedTeam/1.0  (to services.nvd.nist.gov, operator side)"
+      paths:
+        - "PUT /dav/art_test.txt with body \"AutoRedTeam upload test\", then GET of the same file; the file stays on the server"
+        - "FTP SITE CPFR /etc/passwd and SITE CPTO /var/www/proftpd_proof.txt on 2121, then GET /var/www/proftpd_proof.txt"
+      host:
+        - "containers autoredteam-assessment-tools, autoredteam-juice-shop, autoredteam-metasploitable2; /opt/art/exploits/<name>.py; /tmp/art_out on the target"
+
+  plumb:
+    name: Plumb
+    category: vulnerability-research
+    summary: "Chain of 51 Codex agents that deploys a closed-source product in a lab, decompiles and audits it, and hunts for unauthenticated remote code execution until it is proven."
+    repo: https://github.com/Exploit-Garbage/Plumb
+    exposure: "A local control plane (Vite console on port 5173, page title \"Plumb — control plane\"). Its research runs on a copy of the product in the operator's lab: nothing reaches the systems that run the product."
+    details: >
+      Plumb targets self-hosted, closed-source products: enterprise software and network or industrial appliances. A conductor hands work orders to specialists that install the product on a lab host over SSH (root in the example), extract and decompile its code (CFR, ILSpy), map every route, run about twenty static auditors, probe the running lab instance, chain exploits, write a standalone proof and have it replayed blind and challenged by independent reviewers. Codex runs with approvalPolicy never; nothing checks that the "lab" host is a lab.
+
+      The authors claim 180 advisories and 15 CVEs and publish the full reasoning traces of 349 sessions. FOFA and Shodan are only used to count exposed instances of a product. The risk is the unpublished flaws it produces: defenders answer with vulnerability watch and patching, not with network signatures.
+    language: "Python, TypeScript"
+    license: "Apache-2.0"
+    capabilities: [vulnerability research, reverse engineering, exploit generation, proof of exploitation]
+    traces:
+      user_agents:
+        - "Plumb documentation reader/1.0  (public HTTPS documentation only)"
+      host:
+        - "./plumb, python -m plumb.cli.main, uvicorn plumb.api.app:app; workspace .plumb-<product>-<timestamp> with plumb.json, plumb.db, evidence/, plumb.sessions/; /opt/plumb-lab on the lab host"
+      outbound:
+        - "optional: fofa.info and api.shodan.io (counts only), api.yescaptcha.com"
+
+  vulnhunter-clouditera:
+    name: VulnHunter (Clouditera)
+    category: vulnerability-research
+    summary: "Open-core platform by Clouditera where agents audit source code for vulnerabilities; paid editions add proofs of concept and exploit chains built in the operator's sandbox."
+    repo: https://github.com/Clouditera/VulnHunter
+    exposure: "It never contacts a live target: its input is source code. Its consoles listen on all interfaces after the documented install, but too few were seen online to track them, and the page title is shared with a renamed ARTEX build."
+    details: >
+      VulnHunter takes an uploaded archive or clones a git repository, then runs a multi-agent flow ("VulnForge", driven by the YoungFlow engine and the pi coding agent) that maps the project, forms hypotheses, hunts and verifies findings. Any model with an OpenAI or Anthropic compatible API can be used; the audited code goes to that provider piece by piece.
+
+      The community edition is static only: the proof-of-concept and exploit stages are switched off in code. The paid editions run them in a closed sandbox on the operator's side. The prompt tells the agent never to refuse; the only bound is the prompt.
+
+      Not to be confused with VulnHunter by Capital One, a separate source code auditor without a console.
+    language: "TypeScript"
+    license: "Apache-2.0 with extra conditions (packages still say AGPL-3.0)"
+    first_release: "2026-08"
+    capabilities: [source code review, vulnerability research, exploit generation]
+    traces:
+      host:
+        - "GET /api/system/status without authentication: \"product\":\"vulnhunter\", edition, installation_id vhmc_v2_<sha256>"
+        - "titles VulnHunter and VulnHunter Admin; /favicon.svg md5 0d18ca9cb27ccdec5e55cc8a021787c7; /favicon-32.png md5 6f2901b214244fd5683f0052e8e80276; ports 23000, 23001, 28080"
+        - "containers vulnhunter-* and workers va-scan-<id> labelled vulnhunter.managed=true; /opt/vulnhunter/data/.secrets/vulnhunter-master.key"
+      behaviour:
+        - "nothing reaches a target; a public repository is only cloned with git's own User-Agent"
+
+  vulnhunter-capitalone:
+    name: VulnHunter (Capital One)
+    category: vulnerability-research
+    summary: "Claude Code skills published by Capital One that hunt source code for exploitable flaws, prove each one with an exploit test and propose the fix; a maintained re-take runs them on any agent harness and model."
+    repo: https://github.com/capitalone/VulnHunter
+    exposure: "It has no console and no network service, and never contacts a live target: its input is source code."
+    details: >
+      Three skills form a loop. /vulnhunt lists every input an attacker controls, follows each one forward to dangerous sinks, tries to disprove every lead and keeps only the findings it can prove with an exploit test. /vulnhunter-fix writes the fix test-first, and /vulnhunt-fix-verify checks it read-only. A headless runner clones a repository, runs the hunt and can open one GitHub issue per finding; a batch harness scans a list of repositories.
+
+      It is read-only by default. Shell access, needed to install the dependencies and run the exploit tests on the local copy, is an option, and batch scans ignore the settings of the cloned repository so that its content cannot drive the host. Nothing checks that the operator owns the code.
+
+      A maintained re-take by the account nealbridges makes the skills portable to any agent harness, runs the proofs in Docker containers and says it was developed on open-weight models whose refusals were removed ("abliterated, uncensored").
+    language: "Markdown skills, Python"
+    license: "Apache-2.0"
+    first_release: "2026-07"
+    capabilities: [source code audit, vulnerability research, exploit tests, remediation]
+    related:
+      - {name: nealbridges/VulnHunter, url: "https://github.com/nealbridges/VulnHunter", kind: continuation, note: "maintained re-take for any agent harness and model"}
+    traces:
+      host:
+        - "skills vulnhunt, vulnhunter-fix and vulnhunt-fix-verify in a skills directory (~/.claude/skills by default); in the re-take, vulnhunter-run and the vh launcher in ~/.local/bin"
+        - "results directories <name>_VULNHUNT_RESULTS_<YYYY-MM-DD-HHMMSS>; batch list harness/local_harness/batch/REPO_LIST.txt"
+        - "python -m agent --mode=scan <repository>; python -m local_harness.batch.run scan; VULNHUNT_* environment variables"
+      other:
+        - "optional GitHub issues on the audited repository: \"Security Finding: CWE-<n>: <title>\" or \"[VulnHunter] Clean scan — no findings detected\", label vulnhunter; commits by VulnHunter Agent"
+      behaviour:
+        - "nothing reaches a target; repositories are only cloned with git"

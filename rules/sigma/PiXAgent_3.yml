@@ -1,0 +1,31 @@
+title: PiX - Agent working files on a Windows host
+id: effc8610-3466-58ea-8911-ca24cd332846
+status: experimental
+description: Files written by the PiX extension in the user profile (~/.pi/agent/extensions/pix/, scripts/install.mjs:28-29) and in the working directory - graph state pix-state.json, snapshot pix-live-matrix.json, evidence, traces and archives under .pix, snapshots pix-snapshots/board-*.md (extension/state.ts:292-310, extension/live-matrix.ts:128-129, extension/artifacts.ts:66, extension/hooks/session.ts:109-114).
+references:
+- https://www.offensive.agency/agents
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.collection
+- attack.t1074.001
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_state:
+    TargetFilename|endswith:
+    - \pix-state.json
+    - \pix-live-matrix.json
+    - \.pix\workspace-assets.json
+  selection_dirs:
+    TargetFilename|contains:
+    - \.pix\traces\
+    - \.pix\evidence\
+    - \.pix\artifacts\art_
+    - \pix-snapshots\board-
+    - \.pi\agent\extensions\pix\
+  condition: 1 of selection_*
+falsepositives:
+- Authorised red team exercise using PiX
+level: medium

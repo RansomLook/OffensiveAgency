@@ -1,0 +1,20 @@
+title: DesRedTeam - Line A scan (User-Agent opensrc-a-scan)
+id: 11e07775-5c03-5c23-bab3-6d4d183ebbdb
+status: experimental
+description: Requests to our web servers carrying the User-Agent of the DesRedTeam "line A" scan (tools/opensrc/a_scan.py:55) - web fingerprint, then probing of a list of common paths (/admin, /login, /api…).
+references:
+- https://www.offensive.agency/agent/cyberstrikeai
+author: RansomLook Team
+date: 2026-12-16
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|endswith: opensrc-a-scan
+  condition: selection
+falsepositives:
+- None known
+level: medium

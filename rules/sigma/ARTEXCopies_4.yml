@@ -1,0 +1,31 @@
+title: ARTEXCopies - BaiZe installed by its online installer
+id: 24c2fe6a-6dc5-5406-aac1-851deb711d73
+status: experimental
+description: The online installer of BaiZe, a copy of ARTEX, is downloaded from raw.githubusercontent.com/Aqr325/BaiZe (install-online.sh:4), starts a PostgreSQL container named baize-postgres (install-online.sh:163-168) and enables the baize.service service (install-online.sh:244), which runs /opt/baize/start.sh -addr (install-online.sh:234). A match points to BaiZe installed on a server of the organisation.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_download:
+    CommandLine|contains: Aqr325/BaiZe
+  selection_postgres:
+    CommandLine|contains|all:
+    - docker
+    - --name baize-postgres
+  selection_service:
+    CommandLine|contains|all:
+    - systemctl
+    - baize.service
+  selection_start:
+    CommandLine|contains: /opt/baize/start.sh
+  condition: 1 of selection_*
+falsepositives:
+- Authorised and announced assessment using BaiZe
+level: high

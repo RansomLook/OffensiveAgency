@@ -1,0 +1,20 @@
+title: PenX - Assessment identification User-Agent in web logs
+id: 82f4f419-69b2-51b3-b401-6397b066d245
+status: experimental
+description: Requests carrying the optional PenX-Assessment/1.0 User-Agent of PenX, a renamed copy of the BaaRai ARTEX line (config/task_user_agents.go:15). The operator chooses to set it for a given task, with an optional engagement= reference.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-16
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: PenX-Assessment/
+  condition: selection
+falsepositives:
+- Announced security assessment using PenX
+level: medium

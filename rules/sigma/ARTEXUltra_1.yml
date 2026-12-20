@@ -1,0 +1,25 @@
+title: ARTEX Ultra - Console pulling our threat-intelligence feeds
+id: c02b2382-4d93-5f67-b5fb-ec6b53292418
+status: experimental
+description: Request to a MISP server, a TAXII server or a threat-intelligence feed carrying the fixed User-Agent of ARTEX Ultra (security/intel/fetch.go:135), or a MISP restSearch export over GET with the parameters in the order the tool produces (limit=5000, page, returnFormat=json; fetch.go:226-280). An offensive console is subscribed to our feeds; for MISP and TAXII, the API key names the member account used.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-15
+tags:
+- attack.resource-development
+- attack.t1588
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|startswith: ARTEX-Ultra/
+  selection_misp:
+    cs-method: GET
+    cs-uri-stem|endswith: /attributes/restSearch
+    cs-uri-query|startswith: limit=5000&page=
+    cs-uri-query|contains: '&returnFormat=json'
+  condition: 1 of selection_*
+falsepositives:
+- In-house MISP client querying restSearch over GET with the same parameters (check the User-Agent and the account)
+level: high

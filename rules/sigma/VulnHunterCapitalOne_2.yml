@@ -1,0 +1,26 @@
+title: VulnHunter Capital One - Skills installed or results directory created
+id: 7db16356-b528-561c-aee8-ce7cf1859f17
+status: experimental
+description: Copy of the VulnHunter skills into the skills directory of a coding agent, or creation of an audit results directory.
+references:
+- https://www.offensive.agency/agent/vulnhunter-capitalone
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.resource-development
+- attack.t1587.004
+logsource:
+  category: file_event
+detection:
+  selection_results:
+    TargetFilename|contains: _VULNHUNT_RESULTS_
+  selection_skills:
+    TargetFilename|endswith:
+    - /vulnhunt/SKILL.md
+    - \vulnhunt\SKILL.md
+    - /vulnhunter-run/SKILL.md
+    - \vulnhunter-run\SKILL.md
+  condition: 1 of selection_*
+falsepositives:
+- Declared internal code audit
+level: low

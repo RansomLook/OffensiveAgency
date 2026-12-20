@@ -1,0 +1,25 @@
+title: AutoRedTeam - Samba usermap command writing /tmp/art_out on a server
+id: 60a9ea98-4052-5bd2-a66c-0a884ad3d8a7
+status: experimental
+description: AutoRedTeam's Samba module makes the server run a command started with nohup whose output goes to /tmp/art_out (scripts/exploits/samba_usermap.py:121). A match on a server means successful code execution.
+references:
+- https://www.offensive.agency/agent/autoredteam
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.initial_access
+- attack.t1190
+- attack.execution
+- attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains|all:
+    - 'nohup '
+    - '> /tmp/art_out'
+  condition: selection
+falsepositives:
+- None expected
+level: critical

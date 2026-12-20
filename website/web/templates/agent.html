@@ -3,8 +3,15 @@
 {% block title %}{{ tool.name }} · offensive.agency{% endblock %}
 {% block content %}
 {% set st = s.tools[slug] if s and tracked else {} %}
+{% set research = profile.category == 'vulnerability-research' %}
+{% macro trace_list() %}
+    {% for k, values in profile.traces.items() %}
+    <h3>{{ trace_labels.get(k, k | replace('_', ' ') | capitalize) }}</h3>
+    {% for v in values %}<code class="query trace">{{ v }}</code>{% endfor %}
+    {% endfor %}
+{% endmacro %}
 <div class="detail-head">
-  <h1><i class="dot" style="background:{{ color(slug) }};width:14px;height:14px;border-radius:5px"></i>{{ tool.name }}{% if not tracked %} <span class="pill">not seen online</span>{% endif %}</h1>
+  <h1><i class="dot" style="background:{{ color(slug) }};width:14px;height:14px;border-radius:5px"></i>{{ tool.name }}{% if research %} <span class="pill pill-research">vulnerability research</span>{% endif %}{% if not tracked %} <span class="pill">not seen online</span>{% endif %}</h1>
   <div class="actions">{% if tracked and st and st.total %}<a class="btn btn-sm" href="{{ url_for('graph_page', center='agent:' ~ slug) }}">Explore relations</a>{% endif %}
   {% if tool.repo %}<a class="btn btn-sm" href="{{ tool.repo }}" rel="noopener nofollow">Source repository</a>{% endif %}</div>
 </div>
@@ -14,7 +21,7 @@
 {% endif %}
 {% set variants = [] %}{% for k, c in clusters.items() if c.tool == slug %}{% set _ = variants.append((k, c.name)) %}{% endfor %}
 {% if profile or variants %}
-<div class="{{ 'grid-2' if profile.traces else '' }}">
+<div class="{{ 'grid-2' if profile.traces or research else '' }}">
   <div class="card profile">
     <h2>About {{ tool.name }}</h2>
     {% for p in profile.details or [] %}<p>{{ p }}</p>{% endfor %}
@@ -45,17 +52,32 @@
     {% endif %}
     {% endif %}
   </div>
-  {% if profile.traces %}
+  {% if research %}
+  <div class="card profile todo">
+    <h2>What to do</h2>
+    <p>{{ tool.name }} does not attack networks: it finds and proves flaws in software its operator holds. Nothing reaches your systems until a flaw it found is used against you, so a network signature for the agent itself sees nothing.</p>
+    <ul class="todo-list">
+      <li>Follow the advisories for the products you run, from vendors and from independent researchers. Agents like this one shorten the time between a release and a working exploit.</li>
+      <li>Keep an inventory of the products and versions you expose, so that an advisory leads to your hosts within hours.</li>
+      <li>Patch or shield first what faces the Internet: administration consoles, VPN and remote access appliances, file transfer servers.</li>
+      <li>If you publish software, expect it to be audited this way. Run the same kind of review before a release, and publish a contact for reports (security.txt).</li>
+    </ul>
+  </div>
+  {% elif profile.traces %}
   <div class="card profile">
     <h2>How to spot it in your own logs</h2>
     <p class="muted">Read from the published source, not observed in an attack. Whoever runs the tool can change them, so a missing trace proves nothing.</p>
-    {% for k, values in profile.traces.items() %}
-    <h3>{{ trace_labels.get(k, k | replace('_', ' ') | capitalize) }}</h3>
-    {% for v in values %}<code class="query trace">{{ v }}</code>{% endfor %}
-    {% endfor %}
+    {{ trace_list() }}
   </div>
   {% endif %}
 </div>
+{% if research and profile.traces %}
+<div class="card profile">
+  <h2>Traces it can leave</h2>
+  <p class="muted">Read from the published source. They show a machine that runs the tool, or the public sites it reads; they are not an attack on you. Whoever runs the tool can change them, so a missing trace proves nothing.</p>
+  {{ trace_list() }}
+</div>
+{% endif %}
 {% endif %}
 {% if graphs %}
 <div class="card howitworks">

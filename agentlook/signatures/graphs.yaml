@@ -38,6 +38,20 @@ graphs:
       title: Walkthrough of a task
       w: 2058
       h: 1034
+  - name: ARTEX Ultra
+    figures:
+    - file: ARTEXUltra_1.svg
+      title: 'Overall architecture: from the operator to the target'
+      w: 1718
+      h: 344
+    - file: ARTEXUltra_2.svg
+      title: 'Artificial intelligence: the guard in front of every tool call'
+      w: 2077
+      h: 516
+    - file: ARTEXUltra_3.svg
+      title: 'Walkthrough: a task meets a decoy'
+      w: 1284
+      h: 657
   - name: ARTEX, maintained line (RuoJi6)
     figures:
     - file: ARTEXRuoJi6_1.svg
@@ -273,6 +287,20 @@ graphs:
       title: Walkthrough of an operation (Deep mode)
       w: 2552
       h: 973
+  - name: DesRedTeam
+    figures:
+    - file: DesRedTeam_1.svg
+      title: 'Overall architecture: from the operator to the target'
+      w: 1367
+      h: 829
+    - file: DesRedTeam_2.svg
+      title: 'Artificial intelligence: what the prompt imposes'
+      w: 934
+      h: 511
+    - file: DesRedTeam_3.svg
+      title: 'Walkthrough: from an organisation to a web shell'
+      w: 1502
+      h: 611
   pentagi:
   - name: PentAGI
     figures:
@@ -1665,20 +1693,20 @@ graphs:
     figures:
     - file: OpenHack_1.svg
       title: 'Overall architecture: from user to target'
-      w: 2324
-      h: 671
+      w: 2500
+      h: 1211
     - file: OpenHack_2.svg
       title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
-      w: 1627
-      h: 1035
+      w: 2283
+      h: 1381
     - file: OpenHack_3.svg
       title: Execution, data and outbound flows
-      w: 1196
-      h: 358
+      w: 2874
+      h: 1059
     - file: OpenHack_4.svg
-      title: Audit walkthrough
-      w: 1780
-      h: 814
+      title: Walkthrough of a pentest
+      w: 3145
+      h: 1904
   redai:
   - name: RedAI
     figures:
@@ -3051,3 +3079,142 @@ graphs:
       title: "Sequence: from the vulnerability to the internal network"
       w: 1369
       h: 599
+  phalanx:
+  - name: PHALANX
+    figures:
+    - file: PHALANX_1.svg
+      title: 'Overall architecture: from the operator to the target'
+      w: 1274
+      h: 538
+    - file: PHALANX_2.svg
+      title: 'Artificial intelligence: who picks the tool'
+      w: 902
+      h: 261
+    - file: PHALANX_3.svg
+      title: 'Walkthrough: a mission as a swarm'
+      w: 1018
+      h: 569
+  hephaestus:
+  - name: Hephaestus
+    figures:
+    - file: Hephaestus_1.svg
+      title: 'Walkthrough: from the target to the report'
+      w: 1883
+      h: 353
+
+  loop:
+  - name: loop
+    figures:
+    - file: Loop_1.svg
+      title: 'Overall architecture: from the operator to the target'
+      w: 2128
+      h: 738
+    - file: Loop_2.svg
+      title: 'Artificial intelligence: the ARTEX loop as Kubernetes objects'
+      w: 2070
+      h: 540
+    - file: Loop_3.svg
+      title: 'Walkthrough: one task in the cluster'
+      w: 2434
+      h: 834
+
+  pix:
+  - name: PiX
+    figures:
+    - file: PiXAgent_1.svg
+      title: 'Overall architecture: from the operator to the target'
+      w: 2235
+      h: 767
+    - file: PiXAgent_2.svg
+      title: 'Artificial intelligence: injected doctrine, swarm and locks'
+      w: 2114
+      h: 889
+    - file: PiXAgent_3.svg
+      title: 'Walkthrough: a redt mission, from the web to the domain'
+      w: 1975
+      h: 707
+
+  ocellus:
+  - name: Ocellus
+    figures:
+    - file: Ocellus_1.svg
+      title: 'Overall architecture: from the operator to the target'
+      w: 2317
+      h: 710
+    - file: Ocellus_2.svg
+      title: 'Artificial intelligence: seven roles and a scope that grows by itself'
+      w: 2198
+      h: 520
+    - file: Ocellus_3.svg
+      title: 'Walkthrough: a node planted in our network, from survey to pivot'
+      w: 1905
+      h: 899
+
+  autoredteam:
+  - name: AutoRedTeam
+    figures:
+    - file: AutoRedTeam_1.svg
+      title: 'Overall architecture: from the operator to the target'
+      w: 2183
+      h: 1010
+    - file: AutoRedTeam_2.svg
+      title: 'Artificial intelligence: who picks the module'
+      w: 2349
+      h: 461
+    - file: AutoRedTeam_3.svg
+      title: 'Walkthrough: an assessment from the 7870 console'
+      w: 1405
+      h: 894
+  plumb:
+  - name: Plumb
+    figures:
+    - file: Plumb_1.svg
+      title: 'Overall architecture: from user to target'
+      w: 2185
+      h: 581
+    - file: Plumb_2.svg
+      title: 'Artificial intelligence: agents, models, tools, MCP, guardrails'
+      w: 2351
+      h: 1029
+    - file: Plumb_3.svg
+      title: Execution, data and outbound flows
+      w: 1783
+      h: 1009
+    - file: Plumb_4.svg
+      title: Walkthrough of a research run
+      w: 2797
+      h: 1628
+  vulnhunter-clouditera:
+  - name: VulnHunter (Clouditera)
+    figures:
+    - file: VulnHunterClouditera_1.svg
+      title: 'Overall architecture: from source code to report'
+      w: 1610
+      h: 466
+    - file: VulnHunterClouditera_2.svg
+      title: 'Artificial intelligence: the « decide » loop'
+      w: 840
+      h: 520
+    - file: VulnHunterClouditera_3.svg
+      title: 'Walkthrough: an audit task'
+      w: 1453
+      h: 523
+  vulnhunter-capitalone:
+  - name: VulnHunter (Capital One)
+    figures:
+    - file: VulnHunterCapitalOne_1.svg
+      title: 'Overall architecture: from source code to report'
+      w: 2119
+      h: 982
+    - file: VulnHunterCapitalOne_2.svg
+      title: 'Artificial intelligence: agents, models, tools, guardrails'
+      w: 2552
+      h: 1324
+    - file: VulnHunterCapitalOne_3.svg
+      title: Execution, data and outbound flows
+      w: 1773
+      h: 705
+    - file: VulnHunterCapitalOne_4.svg
+      title: Walkthrough of a hunt
+      w: 2575
+      h: 1970

@@ -1,0 +1,26 @@
+title: AutoRedTeam - WebDAV marker file, ProFTPD check or BrowserAgent User-Agent in web logs
+id: 2c0650af-8f27-5e58-a280-89a99a166227
+status: experimental
+description: AutoRedTeam uploads art_test.txt with PUT then reads it back (core/web_exploit_engine.py:157-184), requests /var/www/proftpd_proof.txt after a ProFTPD mod_copy (scripts/exploits/proftpd_modcopy.py:65-67, :81) and, in llm mode without Playwright, visits the target with the User-Agent AutoRedTeam/2.0 BrowserAgent (core/browser_tool.py:113).
+references:
+- https://www.offensive.agency/agent/autoredteam
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.initial_access
+- attack.t1190
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_upload:
+    cs-uri-stem|endswith: /art_test.txt
+  selection_proftpd:
+    cs-uri-stem|endswith: /proftpd_proof.txt
+  selection_ua:
+    cs-user-agent: AutoRedTeam/2.0 BrowserAgent
+  condition: 1 of selection_*
+falsepositives:
+- None expected outside an authorised exercise
+level: high

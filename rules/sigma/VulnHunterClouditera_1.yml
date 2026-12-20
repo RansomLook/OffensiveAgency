@@ -1,0 +1,22 @@
+title: VulnHunter Clouditera - Audit engine started on a Linux server
+id: 80760af4-8746-5fdb-8c3f-8c8fb70c66b5
+status: experimental
+description: The VulnHunter worker starts the YoungFlow engine (/usr/local/bin/youngflow) on the VulnForge audit flow (deploy/dockerfiles/worker.Dockerfile:46, :123; worker-assets/scan-mode.sh). Visible if the EDR sees container processes. The platform sends the audited code to the model provider.
+references:
+- https://www.offensive.agency/agent/vulnhunter-clouditera
+author: RansomLook Team
+date: 2026-12-16
+tags:
+- attack.reconnaissance
+- attack.t1592
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith: /youngflow
+    CommandLine|contains: /flows/vulnforge/
+  condition: selection
+falsepositives:
+- Declared internal code audit using VulnHunter
+level: medium

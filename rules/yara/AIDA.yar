@@ -13,6 +13,8 @@ rule OA_AIDA_plateforme
         $a5 = "aida_sk_" ascii
         $a6 = "assessments using AIDA (AI-Driven Security Assessment)" ascii
         $a7 = "aida-host-agent" ascii
+        $a8 = "aida_runner" ascii
+        $a9 = "aida-agent-claude" ascii
     condition:
         filesize < 2MB and 2 of them
 }

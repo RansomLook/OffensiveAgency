@@ -1,0 +1,28 @@
+title: Ocellus - Scan node talking to its console through the proxy
+id: e99fae89-ae1c-5e70-a93f-a14f7825488a
+status: experimental
+description: An ocellus-node sends its requests to the console with the User-Agent ocellus-node/<version> on the /api/v1/nodes/ routes (claim every 25 s, heartbeat every 15 s) and opens a WebSocket tunnel on /api/v1/nodes/tunnel (apps/server/internal/nodeexec/client.go:73-78, :146-194, apps/server/internal/nodeapi/nodeapi.go:21, :35-37).
+references:
+- https://www.offensive.agency/agent/ocellus
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.command-and-control
+- attack.t1572
+- attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection_ua:
+    c-useragent|startswith: ocellus-node/
+  selection_uri:
+    c-uri|contains:
+    - /api/v1/nodes/install.sh
+    - /api/v1/nodes/release?os=
+    - /api/v1/nodes/claim
+    - /api/v1/nodes/heartbeat
+    - /api/v1/nodes/tunnel
+  condition: 1 of selection_*
+falsepositives:
+- Node installed for a declared audit
+level: high

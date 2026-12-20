@@ -1,0 +1,21 @@
+title: ARTEX - zz<n> scripts started from a command line, reported by Microsoft (supply chain, December 2026)
+id: 3ec4bee3-b979-5e74-a7b1-b894f62195e9
+status: experimental
+description: Scripts from the supply chain compromise described by Microsoft on 14 December 2026, named zz<task number>[suffix].vbs, .ps1 or .lnk, or started from C:\ProgramData\zz<number>. The number is the agent's task number and changes from one campaign to the next. Reported indicators, not in the public code reviewed.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.execution
+- attack.t1059.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|re: (?i)\\zz\d{4,5}[a-z0-9_]*\.(vbs|ps1|lnk)\b|\\ProgramData\\zz\d{4,5}
+  condition: selection
+falsepositives:
+- Internal script whose name happens to follow the pattern zz followed by four or five digits
+level: high

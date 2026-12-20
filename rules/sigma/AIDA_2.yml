@@ -23,6 +23,11 @@ detection:
     - .aida
   selection_mcp:
     CommandLine|contains: .aida/mcp-config.json
+  selection_v12:
+    CommandLine|contains:
+    - aida_runner.py
+    - aida-claude
+    - aida-agent-init
   condition: 1 of selection_*
 falsepositives:
 - Planned security audit using AIDA

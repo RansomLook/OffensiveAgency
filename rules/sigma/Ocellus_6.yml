@@ -1,0 +1,31 @@
+title: Ocellus - Multi-region inventory of an AWS account by the cloud key probe
+id: afcb911a-57c5-5bb0-9a18-1b778271be83
+status: experimental
+description: After sts:GetCallerIdentity, Ocellus's AWS probe calls ec2:DescribeRegions then, region by region, ec2:DescribeVpcs, ec2:DescribeInstances and rds:DescribeDBInstances, and finally route53:ListHostedZones. These calls are signed by hand and sent with Go's default User-Agent (apps/server/internal/prober/probe_cloud.go:486-530, :548-700).
+references:
+- https://www.offensive.agency/agent/ocellus
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.discovery
+- attack.t1580
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource:
+    - ec2.amazonaws.com
+    - rds.amazonaws.com
+    - route53.amazonaws.com
+    eventName:
+    - DescribeRegions
+    - DescribeVpcs
+    - DescribeInstances
+    - DescribeDBInstances
+    - ListHostedZones
+    userAgent|startswith: Go-http-client/
+  condition: selection
+falsepositives:
+- In-house Go tools that sign their calls without an SDK
+level: medium

@@ -8,6 +8,7 @@ rule OA_Echidna_outil
     strings:
         $a1 = "Echidna-Pentest" ascii
         $a2 = "Penetration Test Assist" ascii
+        $a3 = "@ECHIDNA$" ascii
     condition:
         filesize < 1MB and any of them
 }

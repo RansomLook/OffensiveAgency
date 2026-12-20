@@ -1,0 +1,25 @@
+title: Ocellus - Files of a scan node
+id: 8b0dd129-152c-5ce9-a4d2-e37823ac236d
+status: experimental
+description: The install script drops ocellus-node, ocellus-node.pid and ocellus-node.log in the launch directory, with temporary files ocellus-node.XXXXXX; the node writes its identifier to ~/.config/ocellus-node/instance-id and its updates to .ocellus-node.update-* (apps/server/internal/node/install.sh:27-50, apps/server/cmd/ocellus-node/main.go:46-48, apps/server/internal/nodeexec/instance.go:15-49, apps/server/internal/nodeexec/update.go:68).
+references:
+- https://www.offensive.agency/agent/ocellus
+author: RansomLook Team
+date: 2026-12-17
+tags:
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_instance:
+    TargetFilename|endswith: /.config/ocellus-node/instance-id
+  selection_cwd:
+    TargetFilename|contains:
+    - /ocellus-node.
+    - /.ocellus-node.update-
+  condition: 1 of selection_*
+falsepositives:
+- Node installed for a declared audit
+level: high

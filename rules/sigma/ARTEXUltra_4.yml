@@ -1,0 +1,26 @@
+title: ARTEX Ultra - Encryption and signing keys created by the server
+id: 39ff0707-4aa5-557d-ba42-2bde7b07252c
+status: experimental
+description: Creation of the ARTEX Ultra key files in its data directory (server/manager.go:403-417) - secrets/secret.key (AES-256-GCM key for feed tokens and search keys), release-signing.key and release-signing.next.key (Ed25519). The ARTEX Ultra server has started on this host.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-15
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_secret:
+    TargetFilename|endswith: /secrets/secret.key
+    Image|endswith: /artex
+  selection_release:
+    TargetFilename|endswith:
+    - /release-signing.key
+    - /release-signing.next.key
+  condition: 1 of selection_*
+falsepositives:
+- None known outside a declared installation
+level: high

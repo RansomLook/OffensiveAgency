@@ -18,6 +18,7 @@ and never presented as ONYPHE data.
 - Clusters of hosts sharing a deployment detail (for example a modified build)
 - Relationship graph: agents, IPs, domains, ASNs, certificates and co-hosted C2 linked by typed, dated and sourced relations, explorable from any agent, host or cluster page
 - Agents that expose nothing are described too: a catalogue of tools reviewed from their source code, with how to recognise them in your own logs
+- Vulnerability research agents, which find and prove flaws in software their operator holds instead of attacking networks, are marked as such, with what to do about them
 - For each agent: its forks, continuations and derivatives, and the dates its fingerprints were widened
 - Statistics page and world map of the hosting countries, day by day, precomputed
 - Public API (`/api/v1`, described in OpenAPI) with filters, bulk lookup of your own IPs and networks, and what changed since a day
@@ -189,6 +190,15 @@ can recognise. A block there takes `name`, `summary`, `repo`, the description ke
 `exposure` (one sentence: why the agent is not tracked). It has no `indicators`. These agents get a
 page and appear under "Reviewed, not seen online" and in `/api/v1/agents` with `tracked: false`.
 To start tracking one, move its block under `tools:` in `sigs.yaml` and give it indicators.
+
+### Category
+
+A block in `sigs.yaml` or `catalog.yaml` may set `category: vulnerability-research` for an agent that finds and
+proves flaws in software its operator holds (source code, or a product installed in a lab) instead of working
+against running systems. Without the key, an agent is in the `attack` category. A vulnerability research agent
+gets a badge and a "What to do" block on its page, where its traces move under "Traces it can leave". Reviewed
+ones are listed in their own "Vulnerability research" section of the Agents page; tracked ones stay with the
+tracked agents. `/api/v1/agents` gives the `category` of every agent and filters on it (`?category=`).
 
 ## Adding a cluster
 

@@ -12,6 +12,7 @@ rule OA_FERAL_outil
         $a4 = "github.com/godly-raam/feral" ascii nocase
         $a5 = "HARNESS_LLM_API_KEY" ascii
         $a6 = "<title>Harness ledger</title>" ascii
+        $a8 = "<title>FERAL // FLOW</title>" ascii
         $a7 = "feral-{}-{nonce}@example.test" ascii
         $b1 = "harness_core" ascii
         $b2 = "harness_verify" ascii
