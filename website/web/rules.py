@@ -65,7 +65,8 @@ def load() -> dict[str, Any]:
         except yaml.YAMLError:
             continue
         refs = " ".join(str(r) for r in d.get("references") or [])
-        put(refs, "sigma", {"title": str(d.get("title") or f.stem), "level": str(d.get("level") or ""), "file": f.name, "text": text})
+        put(refs, "sigma", {"title": str(d.get("title") or f.stem), "level": str(d.get("level") or ""), "file": f.name, "text": text,
+                            "logsource": d.get("logsource") or {}, "fields": sorted(_fields(d.get("detection") or {}))})
         out["counts"]["sigma"] += 1
     for f in sorted((base / "yara").glob("*.yar")):
         text = f.read_text(encoding="utf-8")
@@ -73,6 +74,45 @@ def load() -> dict[str, Any]:
         put(text, "yara", {"title": f.stem, "rules": names, "file": f.name, "text": text})
         out["counts"]["yara"] += len(names)
     return out
+
+
+def _fields(detection: dict[str, Any]) -> set[str]:
+    """Field names a Sigma detection tests, without their modifiers."""
+    out: set[str] = set()
+
+    def walk(x: Any) -> None:
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k != "condition" and isinstance(k, str):
+                    if not isinstance(v, dict) and not (isinstance(v, list) and v and isinstance(v[0], dict)):
+                        out.add(k.split("|")[0])
+                    walk(v)
+        elif isinstance(x, list):
+            for i in x:
+                walk(i)
+    walk({k: v for k, v in detection.items() if k != "condition"})
+    return out
+
+
+def sigma_sources() -> list[dict[str, Any]]:
+    """Sigma rules per log source (category, or service when there is none), with the products and the fields they use."""
+    groups: dict[str, dict[str, Any]] = {}
+    data = load()
+    for bucket in [*data["agents"].values(), data["other"]]:
+        for r in bucket["sigma"]:
+            ls = r["logsource"]
+            key = str(ls.get("category") or ls.get("service") or ls.get("product") or "other")
+            g = groups.setdefault(key, {"source": key, "rules": 0, "products": set(), "fields": {}})
+            g["rules"] += 1
+            if ls.get("product"):
+                g["products"].add(str(ls["product"]))
+            for f in r["fields"]:
+                g["fields"][f] = g["fields"].get(f, 0) + 1
+    rows = sorted(groups.values(), key=lambda g: (-g["rules"], g["source"]))
+    for g in rows:
+        g["products"] = sorted(g["products"])
+        g["fields"] = [f for f, _ in sorted(g["fields"].items(), key=lambda kv: (-kv[1], kv[0]))]
+    return rows
 
 
 def for_agent(slug: str) -> dict[str, list[dict[str, Any]]]:

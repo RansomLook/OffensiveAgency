@@ -3,7 +3,7 @@
 {% block description %}World map of the hosters of IPs running exposed offensive AI agents, day by day, filtered by agent, detection level, network type or cluster.{% endblock %}
 {% block content %}
 <h1>Where the agents are hosted</h1>
-<p class="muted">Country of the hoster of every IP running an exposed agent, since {{ s.days[0] if s else '' }}. Each day shows the hosts seen during the seven days ending on it. Pick a day, play the history, or count over a period.</p>
+<p class="muted">Country of the hoster of every IP running an exposed agent, since {{ s.days[0] if s else '' }}. Each day shows the hosts seen during the seven days ending on it. Pick a day, play the history, count over a period, or compare two weeks.</p>
 {% if s %}
 <div id="map-app" data-api="{{ url_for('api_v1.api_map') }}" data-hosts="{{ url_for('index') }}" data-agents='{{ agent_list | tojson }}'>
   <form class="filters card map-filters" id="map-filters">
@@ -36,6 +36,7 @@
         <div class="seg" role="group" aria-label="Mode">
           <button type="button" class="seg-on" data-mode="day">7 days ending on</button>
           <button type="button" data-mode="period">Period</button>
+          <button type="button" data-mode="compare">Compare</button>
         </div>
         <div class="map-ctl" id="ctl-day">
           <button type="button" class="btn btn-sm" id="map-prev" aria-label="Previous day">◀</button>
@@ -46,6 +47,10 @@
         <div class="map-ctl" id="ctl-period" hidden>
           <label>from <input class="input" type="date" id="map-from" aria-label="First day"></label>
           <label>to <input class="input" type="date" id="map-to" aria-label="Last day"></label>
+        </div>
+        <div class="map-ctl" id="ctl-compare" hidden>
+          <label>7 days ending <input class="input" type="date" id="map-a" aria-label="Last day of the earlier seven days"></label>
+          <label>vs 7 days ending <input class="input" type="date" id="map-b" aria-label="Last day of the later seven days"></label>
         </div>
         <div class="map-head"><b id="map-total">–</b> <span id="map-sub"></span></div>
       </div>
@@ -61,9 +66,9 @@
       </div>
     </div>
     <div class="card map-side">
-      <div class="card-head"><h2>Top countries</h2><span id="map-count"></span></div>
+      <div class="card-head"><h2 id="map-side-title">Top countries</h2><span id="map-count"></span></div>
       <div class="bars" id="map-rank"></div>
-      <p class="muted map-foot">Click a country to list its hosts. A host counts on a day when one of the selected agents was seen on it during the seven days ending that day (an IP is scanned about once a week); an IP running two agents counts once.</p>
+      <p class="muted map-foot">Click a country to list its hosts. A host counts on a day when one of the selected agents was seen on it during the seven days ending that day (an IP is scanned about once a week); an IP running two agents counts once. Compare shows the change between two of these seven-day counts: red where a country has more IPs, blue where it has fewer.</p>
     </div>
   </div>
   <noscript><div class="banner banner-warn">The map needs JavaScript. The same numbers are in the <a href="{{ url_for('api_v1.api_map') }}">JSON</a>.</div></noscript>

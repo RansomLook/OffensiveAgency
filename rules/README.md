@@ -6,6 +6,7 @@ with the agent descriptions: each rule points to the page of its agent on offens
 The site serves them too: https://www.offensive.agency/rules lists them by agent and gives them in one zip,
 each agent page shows its own rules, `/agent/<slug>/suricata.rules` gives the Suricata rules of one agent
 and `/agent/<slug>/rules.zip` all the rules of one agent (Suricata, Sigma, YARA).
+https://www.offensive.agency/rules/guide tells how to load them into Suricata, a SIEM through Sigma, and YARA.
 
 | Directory | Content |
 |---|---|

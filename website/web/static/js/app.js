@@ -25,7 +25,8 @@
   }
 
   // ── sortable tables ──
-  function cellVal(tr, i) { var td = tr.children[i]; return td ? td.textContent.trim() : ""; }
+  // a cell may carry its sort value in data-sort (a curve, for instance)
+  function cellVal(tr, i) { var td = tr.children[i]; return td ? (td.dataset.sort !== undefined ? td.dataset.sort : td.textContent.trim()) : ""; }
   function cmp(a, b) {
     var na = parseFloat(a.replace(/[^\d.\-]/g, "")), nb = parseFloat(b.replace(/[^\d.\-]/g, ""));
     if (a !== "" && b !== "" && !isNaN(na) && !isNaN(nb) && /^\d/.test(a) && /^\d/.test(b)) return na - nb;

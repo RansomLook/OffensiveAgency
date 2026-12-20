@@ -6,6 +6,7 @@ import io
 import ipaddress
 import re
 import time
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
@@ -94,7 +95,7 @@ def robots() -> Response:
 @app.route("/sitemap.xml")
 def sitemap() -> Response:
     """The pages worth indexing: sections, one page per agent and per cluster. Host pages are left out."""
-    paths = [url_for(e) for e in ("index", "agents", "clusters_index", "stats", "world_map", "graph_page", "rules_page", "about", "api_docs")]
+    paths = [url_for(e) for e in ("index", "agents", "clusters_index", "stats", "world_map", "graph_page", "rules_page", "rules_guide", "about", "api_docs")]
     paths += [url_for("agent", slug=slug) for slug in sorted({**catalog(), **tools()})]
     paths += [url_for("cluster", slug=slug) for slug in sorted(load_clusters())]
     last = (_summary() or {}).get("ref_day")
@@ -213,7 +214,21 @@ def agents() -> str:
     reviewed = {k: t for k, t in catalog().items() if k not in research}
     research_tracked = sorted((k for k in tools() if category(k) == "vulnerability-research"), key=lambda k: tools()[k]["name"].lower())
     return render_template("agents.html", s=s, catalog=reviewed, research=research, research_tracked=research_tracked, seen=seen,
-                           quiet=[k for k in order if k not in seen], widened=widened)
+                           quiet=[k for k in order if k not in seen], widened=widened, trend={k: _trend(s, k) for k in seen})
+
+
+def _trend(s: dict[str, Any], slug: str) -> dict[str, Any] | None:
+    """Active IPs of one agent over the last seven complete days, against the seven days before.
+
+    Both counts use the window of the curves (complete days only), so they can differ a little from the
+    active figure of the card, which includes the day in progress. None until a collection has built the series."""
+    days, series = s.get("days7") or [], ((s.get("tools") or {}).get(slug) or {}).get("active7") or []
+    if len(series) != len(days) or len(series) < 8:
+        return None
+    now, before = series[-1], series[-8]
+    pct = round(100 * (now - before) / before) if before else None
+    return {"now": now, "before": before, "day": days[-1], "day_before": days[-8], "pct": pct,
+            "dir": "up" if now > before else "down" if now < before else "flat"}
 
 
 @app.route("/agent/<slug>")
@@ -272,7 +287,12 @@ def cluster(slug: str) -> str:
         abort(404)
     hosts = store.get_hosts(store.cluster_ips(slug)) if ping() else []
     hosts.sort(key=lambda h: h["last_seen"], reverse=True)
-    return render_template("cluster.html", slug=slug, c=load_clusters()[slug], rows=hosts)
+    s = _summary()
+    since = s.get("active_since", "9999")
+    return render_template("cluster.html", slug=slug, c=load_clusters()[slug], rows=hosts, s=s,
+                           active=sum(1 for h in hosts if h["last_seen"] >= since),
+                           countries=Counter(h["country"] or "??" for h in hosts).most_common(10),
+                           orgs=Counter(h["org"] or "unknown" for h in hosts).most_common(10))
 
 
 @app.route("/map")
@@ -313,6 +333,34 @@ def rules_page() -> str:
     rows = sorted(((slug, names[slug]["name"], bucket) for slug, bucket in data["agents"].items() if slug in names), key=lambda r: r[1].lower())
     return render_template("rules.html", rows=rows, other=data["other"], counts=data["counts"], total=rules_mod.total,
                            suricata_file=rules_mod.SURICATA, archive=rules_mod.ARCHIVE)
+
+
+# Where the events of each Sigma log source usually come from, for the guide. Sources not listed get no hint.
+SIGMA_WHERE = {
+    "process_creation": "EDR, Sysmon on Windows, auditd or Sysmon for Linux",
+    "webserver": "access logs of web servers, reverse proxies and load balancers",
+    "proxy": "web proxy or secure web gateway",
+    "file_event": "EDR, Sysmon, auditd",
+    "dns": "logs of your DNS resolvers",
+    "dns_query": "Sysmon (DNS queries of a process)",
+    "network_connection": "EDR, Sysmon, auditd",
+    "security": "Windows Security event log",
+    "system": "Windows System event log",
+    "ps_script": "PowerShell script block logging",
+    "audit": "Kubernetes API audit log",
+    "cloudtrail": "AWS CloudTrail",
+    "firewall": "firewall logs",
+    "conn": "Zeek conn.log",
+    "http": "Zeek http.log",
+}
+
+
+@app.route("/rules/guide")
+def rules_guide() -> str:
+    """How to load the rules into Suricata, a SIEM (through Sigma) and YARA, and how to use the IP feeds."""
+    data = rules_mod.load()
+    return render_template("rules_guide.html", counts=data["counts"], yara_files=sum(len(b["yara"]) for b in [*data["agents"].values(), data["other"]]),
+                           sources=rules_mod.sigma_sources(), where=SIGMA_WHERE, suricata_file=rules_mod.SURICATA, archive=rules_mod.ARCHIVE)
 
 
 @app.route("/rules/<path:name>")

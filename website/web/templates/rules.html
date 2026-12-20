@@ -18,6 +18,7 @@
     <li><a href="{{ url_for('rules_file', name=archive) }}">All the rules in one zip</a> (Suricata, Sigma, YARA and the README).</li>
     <li><a href="{{ url_for('rules_file', name=suricata_file) }}">The Suricata rules in one file</a>; each agent page also gives its own.</li>
     <li><a href="{{ url_for('rules_file', name='README.md') }}">README</a>: numbering, licence, language.</li>
+    <li><a href="{{ url_for('rules_guide') }}">Using the rules</a>: loading them into Suricata, a SIEM through Sigma, and YARA.</li>
   </ul>
   <p class="muted">Suricata signature identifiers run from 9410001 and a published rule keeps its number. They do not overlap the
   <a href="{{ url_for('api_docs') }}">IP feed</a> (<code>/api/v1/feeds/suricata.rules</code>, from 9400000), which alerts on traffic towards the listed hosts.

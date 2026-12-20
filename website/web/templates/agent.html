@@ -91,7 +91,7 @@
   <h2>Detection rules</h2>
   <p class="muted">Written from the published source of {{ tool.name }} or from indicators published by security vendors, not from attacks we observed.
   A rule recognises the tool, not an attacker, and whoever runs it can change what a rule looks for: a silent rule proves nothing.
-  Suricata rules replayed on synthetic traffic only, Sigma and YARA checked for syntax only. <a href="{{ url_for('rules_page') }}">All the rules and how they were tested</a>.</p>
+  Suricata rules replayed on synthetic traffic only, Sigma and YARA checked for syntax only. <a href="{{ url_for('rules_page') }}">All the rules and how they were tested</a>; <a href="{{ url_for('rules_guide') }}">how to load them</a>.</p>
   <div class="actions">
     <a class="btn btn-sm" href="{{ url_for('agent_rules_zip', slug=slug) }}">rules for {{ tool.name }} (zip)</a>
     {% if rules.suricata %}<a class="btn btn-sm" href="{{ url_for('agent_suricata', slug=slug) }}">suricata.rules for {{ tool.name }}</a>{% endif %}

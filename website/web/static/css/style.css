@@ -261,6 +261,7 @@ a.pill:hover { text-decoration: none; border-color: var(--line-2); color: var(--
 .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .7rem 0 .8rem; color: var(--text-2); font-size: .84rem; }
 .legend span { display: inline-flex; align-items: center; gap: .45rem; }
 .spark { display: block; width: 100%; height: 44px; }
+.cell-spark .spark { width: 140px; height: 28px; }
 .bars { display: grid; gap: .42rem; }
 .bar-row { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: .8rem; align-items: center; }
 .bar-label { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -278,12 +279,15 @@ a.pill:hover { text-decoration: none; border-color: var(--line-2); color: var(--
 .agent-card:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 18px 40px -22px var(--c, #000); }
 .agent-card h3 { margin: 0; font-size: 1.05rem; letter-spacing: -.01em; display: flex; align-items: center; gap: .5rem; }
 .agent-card p { color: var(--muted); font-size: .86rem; margin: 0; min-height: 2.6em; }
-.agent-big { display: flex; align-items: baseline; gap: .5rem; }
+.agent-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; }
 .agent-big b { font-size: 1.9rem; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.agent-big span { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+.agent-big span { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
 .agent-meta { display: flex; gap: 1.1rem; font-family: var(--mono); font-size: .74rem; color: var(--muted); margin-top: auto; padding-top: .5rem; border-top: 1px solid var(--line); }
 .agent-meta span { display: flex; flex-direction: column; }
 .agent-meta b { color: var(--text-2); font-weight: 600; font-size: .82rem; }
+.agent-meta b small { color: var(--muted); font-weight: 400; font-size: .72rem; }
+.agent-big .trend { margin-left: auto; color: var(--text-2); font-family: var(--mono); font-size: .78rem; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.agent-big .trend small { color: var(--muted); font-size: .7rem; }
 
 /* ── detail pages ── */
 .detail-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
@@ -331,9 +335,9 @@ a.pill:hover { text-decoration: none; border-color: var(--line-2); color: var(--
 .map-layout > .card { margin: 0 0 1.25rem; }
 @media (max-width: 1050px) { .map-layout { grid-template-columns: 1fr; } }
 .map-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-bottom: .8rem; }
-.map-ctl { display: inline-flex; align-items: center; gap: .4rem; color: var(--text-2); }
+.map-ctl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; color: var(--text-2); }
 .map-ctl[hidden] { display: none; }
-.map-ctl label { display: inline-flex; align-items: center; gap: .4rem; }
+.map-ctl label { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; }
 .map-ctl .input { padding: .32rem .55rem; font-family: var(--mono); font-size: .86rem; color-scheme: dark; }
 .map-head { margin-left: auto; color: var(--text-2); font-size: .9rem; text-align: right; }
 .map-head b { color: var(--text); font-size: 1.25rem; font-variant-numeric: tabular-nums; margin-right: .3rem; }
@@ -341,6 +345,8 @@ a.pill:hover { text-decoration: none; border-color: var(--line-2); color: var(--
 .seg button { padding: .34rem .8rem; background: transparent; border: 0; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
 .seg button:hover { color: var(--text); }
 .seg button.seg-on { color: #fff; background: linear-gradient(90deg, var(--brand-deep), var(--brand-deep-2)); }
+.seg button { white-space: nowrap; }
+@media (max-width: 480px) { .seg button { padding: .34rem .55rem; font-size: .86rem; } }
 .map-wrap { position: relative; }
 .world { display: block; width: 100%; height: auto; }
 .world path, .world circle { fill: #1d2029; stroke: var(--bg); stroke-width: .5; vector-effect: non-scaling-stroke; transition: fill .25s; }
@@ -357,7 +363,11 @@ a.pill:hover { text-decoration: none; border-color: var(--line-2); color: var(--
 .map-strip i { flex: 1 1 0; min-width: 2px; border-radius: 3px 3px 0 0; background: var(--surface-3); cursor: pointer; transition: background .15s; }
 .map-strip i:hover { background: var(--muted); }
 .map-strip i.now, .map-strip i.in { background: var(--brand); }
+.map-strip i.ref { background: var(--text-2); }
+.map-legend .ramp { gap: 2px; }
+.map-legend .ramp b { font-weight: 400; margin: 0 .35rem; }
 #map-slider { display: block; width: 100%; margin: .35rem 0 0; accent-color: var(--brand); }
+#map-slider[hidden] { display: none; }
 .map-ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: .25rem; color: var(--muted); font-size: .74rem; font-family: var(--mono); }
 .map-side a.bar-row { color: inherit; }
 .map-side a.bar-row:hover { text-decoration: none; }
@@ -521,3 +531,13 @@ details.rule summary { cursor: pointer; overflow-wrap: anywhere; }
 details.rule p { margin: .4rem 0 0; font-size: .85rem; }
 .rule-text { margin: .4rem 0 .2rem; padding: .6rem .75rem; max-height: 26rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
   font-family: var(--mono); font-size: .8rem; line-height: 1.45; background: rgba(0,0,0,.4); color: var(--text-2); border: 1px solid var(--line); border-radius: 8px; }
+
+/* rules guide */
+.guide-toc { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; padding: .8rem 1.2rem; }
+.guide h3 { margin: 1.3rem 0 .4rem; font-size: 1rem; }
+.guide .cmd { margin: .5rem 0 .9rem; padding: .7rem .85rem; overflow-x: auto; white-space: pre; font-family: var(--mono); font-size: .8rem; line-height: 1.5;
+  background: rgba(0,0,0,.4); color: var(--text); border: 1px solid var(--line); border-radius: 8px; }
+.guide .table-scroll { margin: .6rem 0 .4rem; }
+.guide-fields code { margin: 0 .15rem .2rem 0; display: inline-block; }
+.guide p code, .guide li code { overflow-wrap: anywhere; }
+

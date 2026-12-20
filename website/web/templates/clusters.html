@@ -3,15 +3,19 @@
 {% block description %}Clusters of hosts running exposed offensive AI agents that share a deployment detail, such as a rebuilt console. A cluster is not an attribution.{% endblock %}
 {% block content %}
 <h1>Clusters</h1>
-<p class="lede">A cluster groups hosts that share a deployment detail, such as a rebuilt console with its own title. It is not an attribution.</p>
+<p class="lede">A cluster groups hosts that share a deployment detail, such as a rebuilt console with its own title. It is not an attribution.
+Active counts the hosts seen in the last 7 days; the curve is the number of hosts seen over the seven days ending each day{% if s and s.days7 %}, from {{ s.days7[0] }} to {{ s.days7[-1] }}{% endif %}.</p>
+{% set act = (s.cluster_active if s else none) or {} %}{% set curves = (s.cluster_series if s else none) or {} %}
 <div class="table-scroll card">
 <table class="table sortable">
-  <thead><tr><th>Cluster</th><th>Hosts</th><th>Built on</th><th>First seen</th><th>What it is</th></tr></thead>
+  <thead><tr><th>Cluster</th><th>Active</th><th>Hosts</th><th>Seven-day hosts</th><th>Built on</th><th>First seen</th><th>What it is</th></tr></thead>
   <tbody>
   {% for slug, c in ordered %}
   <tr>
     <td><a href="{{ url_for('cluster', slug=slug) }}">{{ c.name }}</a></td>
+    <td class="num">{{ act[slug] | n if slug in act else '–' }}</td>
     <td class="num">{{ s.clusters[slug] if s and slug in s.clusters else 0 }}</td>
+    <td class="cell-spark" data-sort="{{ curves[slug][-1] if curves[slug] else '' }}"{% if curves[slug] %} title="{{ curves[slug][-1] | n }} host{{ 's' if curves[slug][-1] != 1 }} over the 7 days ending {{ s.days7[-1] }}, highest {{ curves[slug] | max | n }}"{% endif %}>{% if curves[slug] %}{{ spark(curves[slug], color(c.tool), 140, 28) }}{% else %}<span class="muted">–</span>{% endif %}</td>
     <td><a href="{{ url_for('agent', slug=c.tool) }}">{{ tools[c.tool].name }}</a></td>
     <td class="nowrap">{{ c.first_seen }}</td>
     <td>{{ c.summary | truncate(170) }}</td>

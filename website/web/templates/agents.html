@@ -3,7 +3,8 @@
 {% block description %}Offensive AI agents tracked on the Internet, with their active, confirmed and new IPs, and the agents reviewed from their source code. Detection rules for each.{% endblock %}
 {% block content %}
 <h1>Tracked agents</h1>
-<p class="lede">{{ tools | length }} offensive AI agents are fingerprinted, listed by IPs seen in the last 7 days. The curve of each card is the number of IPs seen per day over the tracked period.</p>
+<p class="lede">{{ tools | length }} offensive AI agents are fingerprinted, listed by IPs seen in the last 7 days. The curve of each card is the number of IPs seen per day over the tracked period.
+The arrow compares the IPs seen over the last seven complete days with the seven days before; the share beside the confirmed count is a share of the active IPs.</p>
 <div class="agents">
   {% for slug in seen %}
   {% set t = tools[slug] %}{% set st = s.tools[slug] %}
@@ -11,10 +12,18 @@
     <h3><i class="dot" style="background:{{ color(slug) }}"></i>{{ t.name }}</h3>
     {% if category(slug) == 'vulnerability-research' %}<span class="pill pill-research">vulnerability research</span>{% endif %}
     <p>{{ t.summary }}</p>
-    <div class="agent-big"><b>{{ st.active | default(0) | n }}</b><span>active IPs</span></div>
+    {% set tr = trend[slug] %}
+    <div class="agent-big"><b>{{ st.active | default(0) | n }}</b><span>active IPs</span>
+      {%- if tr %}
+      <span class="trend" title="{{ tr.now | n }} IPs over the 7 days ending {{ tr.day }}, {{ tr.before | n }} over the 7 days ending {{ tr.day_before }}">
+        {%- if tr.dir == 'flat' %}= no change{% else %}{{ '▲' if tr.dir == 'up' else '▼' }}
+        {%- if tr.before < 20 %} {{ '+' if tr.dir == 'up' else '−' }}{{ (tr.now - tr.before) | abs | n }} IP{{ 's' if (tr.now - tr.before) | abs != 1 }}
+        {%- else %} {{ '+' if tr.dir == 'up' else '−' }}{{ tr.pct | abs }}%{% endif %}{% endif %} <small>in a week</small></span>
+      {%- endif %}</div>
     {{ spark(s.series[slug] if slug in s.series else [], color(slug)) }}
     <div class="agent-meta">
-      <span><b>{{ st.confirmed | default(0) | n }}</b> confirmed</span>
+      {% set act = st.active | default(0) %}
+      <span{% if act %} title="{{ (100 * st.confirmed / act) | round | int }}% of the active IPs are confirmed"{% endif %}><b>{{ st.confirmed | default(0) | n }}{% if act %} <small>{{ (100 * st.confirmed / act) | round | int }}%</small>{% endif %}</b> confirmed</span>
       <span><b>{{ st.new | default(0) | n }}</b> new</span>
       <span><b>{{ st.total | default(0) | n }}</b> all time</span>
       {% if t.default_port %}<span>port <b>{{ t.default_port }}</b></span>{% endif %}

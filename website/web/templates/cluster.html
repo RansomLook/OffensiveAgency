@@ -9,12 +9,26 @@
   <dl class="kv">
     <dt>Agent</dt><dd><a href="{{ url_for('agent', slug=c.tool) }}">{{ tools[c.tool].name }}</a></dd>
     {% if c.repo %}<dt>Source</dt><dd><a href="{{ c.repo }}" rel="noopener nofollow">{{ c.repo }}</a></dd>{% endif %}
-    <dt>Hosts</dt><dd>{{ rows | length }}</dd>
+    <dt>Hosts</dt><dd>{{ rows | length }}, {{ active }} seen in the last 7 days</dd>
     <dt>First seen</dt><dd>{{ c.first_seen }}</dd>
     <dt>Matching rules</dt><dd>{% for m in c.match %}<code>{{ m.keys() | list | first }}: {{ m.values() | list | first }}</code> {% endfor %}</dd>
   </dl>
   <p class="muted">A cluster groups hosts that share a deployment detail. It is not an attribution.</p>
   <p><a class="btn btn-sm" href="{{ url_for('graph_page', center='cluster:' ~ slug) }}">Explore relations</a></p>
 </div>
+{% set curve = (s.cluster_series or {}).get(slug) if s else none %}
+{% if curve %}
+<div class="card">
+  <h2>Hosts seen over seven days</h2>
+  {{ lines(s.days7, {c.tool: curve}, {c.tool: 'Hosts'}, fill=true, height=220, label=c.name ~ ': hosts seen over the seven days ending each day') }}
+  <p class="muted">Each point counts the hosts of the cluster seen during the seven days ending that day: an IP is scanned about once a week. It counts the hosts in the cluster today, on the days they were seen running an agent.</p>
+</div>
+{% endif %}
+{% if rows %}
+<div class="grid-2">
+  <div class="card"><div class="card-head"><h2>Countries</h2><span>all {{ rows | length }} hosts</span></div>{{ bars(countries) }}</div>
+  <div class="card"><div class="card-head"><h2>Hosters</h2><span>all {{ rows | length }} hosts</span></div>{{ bars(orgs) }}</div>
+</div>
+{% endif %}
 {{ host_table(rows) }}
 {% endblock %}

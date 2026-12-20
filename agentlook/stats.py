@@ -47,6 +47,14 @@ def build() -> dict[str, Any]:
     active7 = [len(set().union(*seen[i - first:i + 1])) for i in range(first, last)]
     active7_onyphe = [len(set().union(*onyphe[i - first:i + 1])) for i in range(first, last)]
 
+    def window(day_sets: list[set[str]]) -> list[int]:
+        """Distinct IPs over the seven days ending on each complete day, aligned with days7."""
+        return [len(set().union(*day_sets[i - first:i + 1])) for i in range(first, last)]
+
+    # The same window per agent and per cluster, for the trend of the agent cards and the cluster curves.
+    tool_days = {s: [set(members.get(d, {}).get(s, ())) for d in days] for s in slugs}
+    cluster_ips = {c: set(store.cluster_ips(c)) for c in _cluster_slugs()}
+
     active_ips = store.members("hosts", since)
     hosts = store.get_hosts(active_ips)
     per_tool: dict[str, Any] = {}
@@ -61,6 +69,7 @@ def build() -> dict[str, Any]:
             "countries": Counter(h["country"] or "??" for h in act).most_common(10),
             "orgs": Counter(h["org"] or "unknown" for h in act).most_common(10),
             "ports": Counter(p for h in act for p in h["ports"].get(s, [])).most_common(10),
+            "active7": window(tool_days[s]),
         }
     pairs: Counter[str] = Counter()
     for h in hosts:
@@ -82,7 +91,9 @@ def build() -> dict[str, Any]:
         "kinds": dict(Counter(h.get("kind") or "hosting" for h in hosts)),
         "domains": len(store.get_domains(since)),
         "domains_cdn": sum(1 for d in store.get_domains(since) if d.get("behind_cdn")),
-        "clusters": {slug: len(store.cluster_ips(slug)) for slug in _cluster_slugs()},
+        "clusters": {slug: len(ips) for slug, ips in cluster_ips.items()},
+        "cluster_active": {slug: sum(1 for h in hosts if h["ip"] in ips) for slug, ips in cluster_ips.items()},
+        "cluster_series": {slug: window([day & ips for day in seen]) for slug, ips in cluster_ips.items()},
     }
     rt.set("summary", json.dumps(out, ensure_ascii=False))
     return out

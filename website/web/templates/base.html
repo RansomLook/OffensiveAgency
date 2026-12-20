@@ -40,7 +40,7 @@
     <a href="{{ url_for('world_map') }}" class="{{ 'active' if request.endpoint == 'world_map' }}">Map</a>
     <a href="{{ url_for('graph_page') }}" class="{{ 'active' if request.endpoint in ['graph_page', 'graph_classic'] }}">Graph</a>
     <a href="{{ url_for('clusters_index') }}" class="{{ 'active' if request.endpoint in ['clusters_index', 'cluster'] }}">Clusters</a>
-    <a href="{{ url_for('rules_page') }}" class="{{ 'active' if request.endpoint == 'rules_page' }}">Detection rules</a>
+    <a href="{{ url_for('rules_page') }}" class="{{ 'active' if request.endpoint in ['rules_page', 'rules_guide'] }}">Detection rules</a>
     <a href="{{ url_for('api_docs') }}" class="{{ 'active' if request.endpoint == 'api_docs' }}">API</a>
     <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a>
   </nav>

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Using the rules · offensive.agency{% endblock %}
+{% block description %}How to load the offensive.agency detection rules into Suricata, into a SIEM through Sigma, and into YARA, and how to use the IP feeds of exposed offensive AI agents.{% endblock %}
+{% block content %}
+<h1>Using the rules</h1>
+<p class="lede">How to load the <a href="{{ url_for('rules_page') }}">detection rules</a> into Suricata, into a SIEM through Sigma, and into YARA,
+and how to use the lists of IPs. The commands follow the documentation of each tool as of December 2026; adapt the paths to your installation
+and try them on a test system first.</p>
+<nav class="card guide-toc" aria-label="On this page">
+  <a href="#suricata">Suricata</a><a href="#sigma">Sigma</a><a href="#yara">YARA</a><a href="#feeds">IP lists</a><a href="#updates">Updates</a><a href="#triage">When a rule fires</a>
+</nav>
+
+<section class="card guide" id="suricata">
+  <h2>Suricata</h2>
+  <p>{{ counts.suricata | n }} rules in one file. They look at HTTP above all, and at DNS, TLS certificates, SSH and plain TCP. Their messages start with
+  <code>OFFENSIVE-AGENCY</code> and their signature identifiers run from 9410001; a published rule keeps its number, so an exclusion survives an update.</p>
+
+  <h3>With suricata-update</h3>
+  <p>suricata-update takes the address of a single rules file as a source and merges it with your other sources:</p>
+  <pre class="cmd">sudo suricata-update add-source --no-checksum offensive-agency {{ site }}/{{ 'rules/' ~ suricata_file }}
+sudo suricata-update
+sudo suricatasc -c reload-rules</pre>
+  <p><code>--no-checksum</code> because the site publishes no <code>.md5</code> file next to the rules. <code>suricatasc</code> needs the Unix socket of
+  Suricata; without it, restart Suricata or give suricata-update a <code>--reload-command</code>. For one agent only, use the address of its own file,
+  for instance <code>{{ site }}/agent/artex/suricata.rules</code>.</p>
+  <p>To silence a rule, put its signature identifier (or <code>re:</code> and a pattern of its message) in a <code>disable.conf</code> file and run
+  <code>suricata-update --disable-conf /etc/suricata/disable.conf</code>:</p>
+  <pre class="cmd"># disable.conf
+9410004
+re:OFFENSIVE-AGENCY Agent Zero</pre>
+
+  <h3>Without suricata-update</h3>
+  <p>Put <a href="{{ url_for('rules_file', name=suricata_file) }}">offensive-agency.rules</a> in the rule directory of Suricata
+  (<code>default-rule-path</code>), list it in <code>suricata.yaml</code>, test the configuration, then reload:</p>
+  <pre class="cmd">rule-files:
+  - suricata.rules
+  - offensive-agency.rules</pre>
+  <pre class="cmd">sudo suricata -T -c /etc/suricata/suricata.yaml</pre>
+
+  <h3>Before you rely on them</h3>
+  <ul>
+    <li><code>$HOME_NET</code> must cover the machines you protect: most rules match traffic sent to them, the others match traffic leaving
+    them, from an agent run inside your network or its console served from it.</li>
+    <li>The HTTP rules need clear traffic: place the sensor after the TLS termination (load balancer, reverse proxy), or use the logs of that
+    equipment with the Sigma rules below.</li>
+    <li>Rules on a TLS certificate only see TLS 1.2, where the certificate travels in clear.</li>
+    <li>To check them on a capture of your own, load this file alone with <code>-S</code> and read <code>fast.log</code> or <code>eve.json</code>
+    in the output directory:</li>
+  </ul>
+  <pre class="cmd">mkdir -p oa-test
+suricata -r capture.pcap -S offensive-agency.rules -l oa-test</pre>
+</section>
+
+<section class="card guide" id="sigma">
+  <h2>Sigma</h2>
+  <p>{{ counts.sigma | n }} rules, one file each, in the <code>sigma/</code> folder of the <a href="{{ url_for('rules_file', name=archive) }}">zip</a>.
+  Sigma is not run as is: <code>sigma-cli</code> converts each rule into a query for your SIEM. Only convert the rules whose log source you collect.</p>
+  <div class="table-scroll">
+  <table class="table">
+    <thead><tr><th>Log source</th><th>Rules</th><th>Products</th><th>Fields tested</th><th>Where these events usually are</th></tr></thead>
+    <tbody>
+    {% for g in sources %}
+    <tr><td><code>{{ g.source }}</code></td><td class="num">{{ g.rules }}</td><td>{{ g.products | join(', ') or 'any' }}</td>
+      <td class="guide-fields">{% for f in g.fields[:5] %}<code>{{ f }}</code> {% endfor %}{% if g.fields | length > 5 %}<span class="muted">+{{ g.fields | length - 5 }}</span>{% endif %}</td>
+      <td>{{ where.get(g.source, '') }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Convert</h3>
+  <p>Install sigma-cli and the backend of your SIEM; <code>sigma plugin list</code> shows the backends on offer, and after installation
+  <code>sigma list targets</code> and <code>sigma list pipelines</code> give the names to pass to <code>-t</code> and <code>-p</code>.
+  For Splunk and the Windows process rules, with Sysmon:</p>
+  <pre class="cmd">python3 -m pip install sigma-cli
+sigma plugin install splunk
+sigma list pipelines          # if sysmon is not listed: sigma plugin install sysmon
+unzip offensive-agency-rules.zip
+grep -l "category: process_creation" offensive-agency-rules/sigma/*.yml | xargs sigma convert -t splunk -p sysmon</pre>
+  <p><code>-f</code> chooses an output format of the backend (<code>sigma list formats splunk</code>), for instance a <code>savedsearches.conf</code>
+  for Splunk, and <code>-o</code> writes it to a file.</p>
+
+  <h3>Map the field names</h3>
+  <p>The rules use the field names of the Sigma taxonomy: <code>cs-user-agent</code>, <code>cs-uri-query</code>, <code>cs-uri-stem</code> for web
+  server logs, <code>c-useragent</code>, <code>c-uri</code>, <code>cs-host</code> for proxy logs. If your logs name them otherwise, a small
+  processing pipeline renames them at conversion. This one maps the web server fields to the names of the Splunk CIM Web data model;
+  put yours instead:</p>
+  <pre class="cmd"># web-fields.yml
+name: web server fields
+priority: 30
+transformations:
+  - id: web_fields
+    type: field_name_mapping
+    mapping:
+      cs-user-agent: http_user_agent
+      cs-uri-query: uri_query
+      cs-uri-stem: uri_path
+      cs-method: http_method
+    rule_conditions:
+      - type: logsource
+        category: webserver</pre>
+  <pre class="cmd">grep -l "category: webserver" offensive-agency-rules/sigma/*.yml | xargs sigma convert -t splunk -p web-fields.yml</pre>
+  <p>Each rule carries a <code>level</code> and nearly all a <code>falsepositives</code> entry: start with the <code>high</code> and
+  <code>critical</code> ones, and read the false positives before you turn a rule into an alert.</p>
+</section>
+
+<section class="card guide" id="yara">
+  <h2>YARA</h2>
+  <p>{{ counts.yara | n }} rules in {{ yara_files }} files, written for the files of the tools: source trees, packages, binaries, container images.
+  They import no module and every rule has its own name, so the whole folder loads at once, with YARA 4 or with YARA-X. Use them to find the
+  agents installed on your own machines, whoever installed them, or to check a download.</p>
+  <pre class="cmd"># YARA 4: several rule files, one target
+yara -r offensive-agency-rules/yara/*.yar /opt
+
+# YARA-X: a folder of rules
+yr scan --recursive offensive-agency-rules/yara/ /opt</pre>
+  <p>A container image is a stack of compressed layers that YARA does not open: export the file system of a container made from it, then scan that.</p>
+  <pre class="cmd">docker create --name oa-scan IMAGE
+mkdir oa-fs && docker export oa-scan | tar -x -C oa-fs
+yr scan --recursive offensive-agency-rules/yara/ oa-fs
+docker rm oa-scan</pre>
+</section>
+
+<section class="card guide" id="feeds">
+  <h2>IP lists</h2>
+  <p>The rules recognise a tool wherever it runs. The <a href="{{ url_for('api_docs') }}">feeds</a> list the IPs where the tracker sees an
+  agent console exposed, updated with each collection. CDN fronts are left out.</p>
+  <ul>
+    <li><a href="{{ url_for('api_v1.feed_ips', level='confirmed') }}"><code>/api/v1/feeds/ips.txt?level=confirmed</code></a>: one IP per line,
+    for a firewall that reads a list from an address (external dynamic list, threat feed). <code>agent=</code>, <code>country=</code> and the other
+    filters of the API narrow it.</li>
+    <li><a href="{{ url_for('api_v1.feed_suricata') }}"><code>/api/v1/feeds/suricata.rules</code></a>: one alert per agent on traffic towards its
+    listed IPs, signature identifiers from 9400000. It loads as a second suricata-update source, next to the rules above.</li>
+    <li><a href="{{ url_for('api_v1.feed_misp') }}"><code>misp.json</code></a>, <a href="{{ url_for('api_v1.feed_stix') }}"><code>stix.json</code></a>
+    and <a href="{{ url_for('api_v1.feed_atom') }}"><code>new.atom</code></a> for a threat intelligence platform or a feed reader.</li>
+  </ul>
+  <p>A listed IP runs an exposed agent console: that says what the host is, not that it attacked anyone. Alert on it first, and block after review.</p>
+</section>
+
+<section class="card guide" id="updates">
+  <h2>Updates</h2>
+  <p>Rules are added when an agent is added or reviewed again. Run suricata-update once a day; download the zip again and convert the new
+  Sigma rules; the <a href="{{ url_for('rules_page') }}">rules page</a> gives the current counts. A published Suricata rule keeps its number.</p>
+</section>
+
+<section class="card guide" id="triage">
+  <h2>When a rule fires</h2>
+  <ul>
+    <li>The message names the agent and links its page: what the tool does, the traces it leaves, the hosts where it is exposed.</li>
+    <li>Check your calendar of authorised tests first: most of these tools are also used by auditors, and the <code>falsepositives</code> entry of
+    each Sigma rule says so.</li>
+    <li>Look up the source address on the tracker, <code>{{ site }}/host/&lt;ip&gt;</code>: an IP listed there runs an exposed console of an agent.</li>
+    <li>A rule that stays silent proves nothing: whoever runs a tool can change a User-Agent in one line.</li>
+  </ul>
+  {% if social_url %}<p class="muted">A false positive, a variant a rule misses: tell us on <a rel="me noopener" href="{{ social_url }}">Mastodon</a>.</p>{% endif %}
+</section>
+{% endblock %}
