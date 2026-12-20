@@ -1,8 +1,28 @@
-// Column sorting, chart hover and copy buttons. Served as a file so pages need no inline script.
+// Menu button, column sorting, chart hover and copy buttons. Served as a file so pages need no inline script.
 (function () {
   // ── narrow screens: bring the current menu entry into view ──
   var nav = document.querySelector(".topbar nav"), cur = nav && nav.querySelector("a.active");
   if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft += cur.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - cur.offsetWidth) / 2;
+
+  // ── Menu button: shown only when the links do not fit on one line (without JavaScript the menu scrolls sideways) ──
+  var bar = document.querySelector(".topbar"), toggle = bar && bar.querySelector(".nav-toggle");
+  if (toggle && nav) {
+    var setOpen = function (on) { bar.classList.toggle("open", on); toggle.setAttribute("aria-expanded", on ? "true" : "false"); };
+    var fit = function () {
+      var open = bar.classList.contains("open");
+      bar.classList.remove("collapsed");
+      var over = nav.scrollWidth > nav.clientWidth + 1;
+      bar.classList.toggle("collapsed", over);
+      setOpen(over && open);
+    };
+    var pending = 0;
+    window.addEventListener("resize", function () { cancelAnimationFrame(pending); pending = requestAnimationFrame(fit); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
+    toggle.addEventListener("click", function () { setOpen(!bar.classList.contains("open")); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && bar.classList.contains("open")) { setOpen(false); toggle.focus(); } });
+    document.addEventListener("click", function (ev) { if (bar.classList.contains("open") && !bar.contains(ev.target)) setOpen(false); });
+  }
 
   // ── sortable tables ──
   function cellVal(tr, i) { var td = tr.children[i]; return td ? td.textContent.trim() : ""; }

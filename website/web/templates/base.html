@@ -29,7 +29,8 @@
     <img src="{{ url_for('static', filename='img/logo-96.png') }}" width="38" height="38" alt="">
     <span>offensive<em>.agency</em></span>
   </a>
-  <nav>
+  <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+  <nav id="site-nav" aria-label="Main">
     <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' }}">Latest hosts</a>
     <a href="{{ url_for('agents') }}" class="{{ 'active' if request.endpoint in ['agents', 'agent'] }}">Agents</a>
     <a href="{{ url_for('stats') }}" class="{{ 'active' if request.endpoint == 'stats' }}">Statistics</a>
