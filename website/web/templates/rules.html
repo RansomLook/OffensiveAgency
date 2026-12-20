@@ -35,8 +35,12 @@
   </ul>
 </div>
 </div>
+<div class="filters card" hidden data-filter-box>
+  <input class="input" type="search" data-filter="rules-table" placeholder="Filter agents by name" aria-label="Filter agents by name" size="28">
+  <span class="muted mono-val" data-filter-count="rules-table">{{ rows | length }} agents</span>
+</div>
 <div class="table-scroll card">
-<table class="table sortable">
+<table class="table sortable" id="rules-table">
   <thead><tr><th>Agent</th><th>Suricata</th><th>Sigma</th><th>YARA</th><th>Total</th><th>Files</th></tr></thead>
   <tbody>
   {% for slug, name, b in rows %}
@@ -46,7 +50,7 @@
     <td class="num">{{ b.sigma | length }}</td>
     <td class="num">{{ b.yara | map(attribute='rules') | map('length') | sum }}</td>
     <td class="num">{{ total(b) }}</td>
-    <td>{% if b.suricata %}<a href="{{ url_for('agent_suricata', slug=slug) }}">suricata.rules</a>{% endif %}</td>
+    <td><a href="{{ url_for('agent_rules_zip', slug=slug) }}">zip</a>{% if b.suricata %} · <a href="{{ url_for('agent_suricata', slug=slug) }}">suricata.rules</a>{% endif %}</td>
   </tr>
   {% endfor %}
   </tbody>

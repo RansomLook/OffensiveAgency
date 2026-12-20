@@ -44,7 +44,7 @@
     <a href="{{ url_for('api_docs') }}" class="{{ 'active' if request.endpoint == 'api_docs' }}">API</a>
     <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a>
   </nav>
-  {% if ref_day %}<span class="live" title="Day of the most recent observation"><i></i>data to {{ ref_day }}</span>{% endif %}
+  {% if ref_day %}<span class="live" title="Most recent observation: {{ ref_day }}.{% if collected %} Last collection: {{ collected }}; every page shows the figures of that collection.{% endif %}"><i></i>data to {{ ref_day }}{% if collected_short %}<span class="live-time"> · {{ collected_short }}</span>{% endif %}</span>{% endif %}
 </header>
 
 <main class="container">

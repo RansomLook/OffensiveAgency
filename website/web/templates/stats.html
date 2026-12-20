@@ -4,7 +4,7 @@
 {% block content %}
 <h1>Statistics</h1>
 {% if not s %}<p class="muted">No data yet.</p>{% else %}
-<p class="lede">Active window: {{ s.active_since }} to {{ s.ref_day }}. {{ s.active | n }} active IPs, {{ s.total | n }} in all history.</p>
+<p class="lede">Active window: {{ s.active_since }} to {{ s.ref_day }}. {{ s.active | n }} active IPs, {{ s.total | n }} in all history.{% if collected %} Figures of the collection of {{ collected }}, the same on every page.{% endif %}</p>
 <div class="card">
   <h2>IPs seen per day, per agent</h2>
   {% set names = {} %}{% for slug, t in tools.items() %}{% set _ = names.update({slug: t.name}) %}{% endfor %}

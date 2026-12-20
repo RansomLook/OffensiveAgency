@@ -58,7 +58,8 @@ paths = ["/", "/?scope=all&c2=1", "/?q=tencent&level=confirmed&page=2", "/stats"
 paths += [f"/agent/{slug}" for slug in s["tools"]]
 paths += ["/rules", "/rules/README.md", "/rules/suricata/offensive-agency.rules", "/rules/sigma/ARTEX_1.yml", "/rules/yara/ARTEX.yar",
           "/rules/offensive-agency-rules.zip", "/agent/artex/suricata.rules", "/agent/vulnhunter-capitalone", "/rules/../config/generic.json",
-          "/rules/sigma/nope.yml", "/rules/sigma", "/rules/..%2fREADME.md", "/agent/nope/suricata.rules"]
+          "/rules/sigma/nope.yml", "/rules/sigma", "/rules/..%2fREADME.md", "/agent/nope/suricata.rules",
+          "/agent/artex/rules.zip", "/agent/vulnhunter-capitalone/rules.zip", "/agent/nope/rules.zip"]
 for p in paths:
     r = c.get(p)
     print(r.status_code, len(r.data), p)

@@ -12,20 +12,24 @@
     {% for v in values %}<code class="query trace">{{ v }}</code>{% endfor %}
     {% endfor %}
 {% endmacro %}
+{% set variants = [] %}{% for k, c in clusters.items() if c.tool == slug %}{% set _ = variants.append((k, c.name)) %}{% endfor %}
 <div class="detail-head">
   <h1><i class="dot" style="background:{{ color(slug) }};width:14px;height:14px;border-radius:5px"></i>{{ tool.name }}{% if research %} <span class="pill pill-research">vulnerability research</span>{% endif %}{% if not tracked %} <span class="pill">not seen online</span>{% endif %}</h1>
-  <div class="actions">{% if tracked and st and st.total %}<a class="btn btn-sm" href="{{ url_for('graph_page', center='agent:' ~ slug) }}">Explore relations</a>{% endif %}
-  {% if rules %}<a class="btn btn-sm" href="#rules">Detection rules</a>{% endif %}
+  <div class="actions">{% if tracked and st and st.total %}<a class="btn btn-sm" href="#hosts">Hosts <span class="muted">{{ st.active | n }}</span></a>
+  <a class="btn btn-sm" href="{{ url_for('api_domains', tool=slug) }}" title="Domains serving {{ tool.name }}, last 7 days, as text">Domains</a>
+  <a class="btn btn-sm" href="{{ url_for('graph_page', center='agent:' ~ slug) }}">Explore relations</a>{% endif %}
+  {% if variants | length == 1 %}<a class="btn btn-sm" href="{{ url_for('cluster', slug=variants[0][0]) }}">Cluster: {{ variants[0][1] }}</a>
+  {% elif variants %}<a class="btn btn-sm" href="#about">Clusters <span class="muted">{{ variants | length }}</span></a>{% endif %}
+  {% if rules %}<a class="btn btn-sm" href="#rules">Detection rules <span class="muted">{{ rules_total }}</span></a>{% endif %}
   {% if tool.repo %}<a class="btn btn-sm" href="{{ tool.repo }}" rel="noopener nofollow">Source repository</a>{% endif %}</div>
 </div>
 <p class="lede">{{ tool.summary }}</p>
 {% if not tracked %}
 <div class="note"><span><strong>This agent is not tracked.</strong> {{ profile.exposure or 'It exposes nothing a passive scan can recognise.' }} The tracker therefore lists no host for it; this page describes it from its published source.</span></div>
 {% endif %}
-{% set variants = [] %}{% for k, c in clusters.items() if c.tool == slug %}{% set _ = variants.append((k, c.name)) %}{% endfor %}
 {% if profile or variants %}
 <div class="{{ 'grid-2' if profile.traces or research else '' }}">
-  <div class="card profile">
+  <div class="card profile" id="about">
     <h2>About {{ tool.name }}</h2>
     {% for p in profile.details or [] %}<p>{{ p }}</p>{% endfor %}
     <dl class="kv">
@@ -89,8 +93,9 @@
   A rule recognises the tool, not an attacker, and whoever runs it can change what a rule looks for: a silent rule proves nothing.
   Suricata rules replayed on synthetic traffic only, Sigma and YARA checked for syntax only. <a href="{{ url_for('rules_page') }}">All the rules and how they were tested</a>.</p>
   <div class="actions">
+    <a class="btn btn-sm" href="{{ url_for('agent_rules_zip', slug=slug) }}">rules for {{ tool.name }} (zip)</a>
     {% if rules.suricata %}<a class="btn btn-sm" href="{{ url_for('agent_suricata', slug=slug) }}">suricata.rules for {{ tool.name }}</a>{% endif %}
-    <a class="btn btn-sm" href="{{ url_for('rules_file', name=rules_archive) }}">all rules (zip)</a>
+    <a class="btn btn-sm" href="{{ url_for('rules_file', name=rules_archive) }}">rules of every agent (zip)</a>
   </div>
   {{ rule_list(rules) }}
 </div>
@@ -145,7 +150,7 @@
   <code class="query" title="family: {{ i.family }}">{{ i.query }}</code>
   {% endfor %}
 </div>
-<h2 class="section">Hosts</h2>
+<h2 class="section" id="hosts">Hosts</h2>
 {{ filters(scope, total, slug) }}
 {{ host_table(rows) }}
 {{ pager(page, pages) }}

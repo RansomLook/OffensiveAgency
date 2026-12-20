@@ -118,9 +118,22 @@ def security_txt() -> Response:
 @app.context_processor
 def inject() -> dict[str, Any]:
     up = ping()
+    ref_day = (store.summary() or {}).get("ref_day") if up else None
     return {"version": VERSION, "cache_up": up, "tools": tools(), "clusters": load_clusters(), "kinds": load_networks()["kinds"],
             "social_url": str(get_config("generic", "social_url", quiet=True) or ""), "rules_archive": rules_mod.ARCHIVE, "site": api_v1.SITE,
-            "ref_day": (store.summary() or {}).get("ref_day") if up else None}
+            "ref_day": ref_day, **_collected(ref_day)}
+
+
+def _collected(ref_day: str | None) -> dict[str, str]:
+    """Time of the last collection, so two pages read on the same day can be told apart when a collection ran in between.
+
+    ``collected`` is the full UTC time; ``collected_short`` drops the date when it is the day of the data."""
+    try:
+        t = datetime.fromisoformat(_data_stamp()).astimezone(timezone.utc)
+    except (TypeError, ValueError):
+        return {"collected": "", "collected_short": ""}
+    day, hm = t.strftime("%Y-%m-%d"), t.strftime("%H:%M")
+    return {"collected": f"{day} {hm} UTC", "collected_short": f"{hm} UTC" if day == ref_day else f"{day} {hm} UTC"}
 
 
 def _summary() -> dict[str, Any]:
@@ -207,12 +220,13 @@ def agents() -> str:
 def agent(slug: str) -> str:
     if slug in catalog():
         return render_template("agent.html", slug=slug, tool=catalog()[slug], tracked=False, profile=profile(slug),
-                               trace_labels=TRACE_LABELS, s=_summary(), graphs=load_graphs().get(slug, []), rules=rules_mod.for_agent(slug))
+                               trace_labels=TRACE_LABELS, s=_summary(), graphs=load_graphs().get(slug, []), rules=rules_mod.for_agent(slug),
+                               rules_total=rules_mod.total(rules_mod.for_agent(slug)))
     if slug not in tools():
         abort(404)
     return render_template("agent.html", slug=slug, tool=tools()[slug], device_tag=load_sigs()["device_tag"], profile=profile(slug),
                            tracked=True, trace_labels=TRACE_LABELS, graphs=load_graphs().get(slug, []), rules=rules_mod.for_agent(slug),
-                           **_listing(f"tool:{slug}"))
+                           rules_total=rules_mod.total(rules_mod.for_agent(slug)), **_listing(f"tool:{slug}"))
 
 
 @app.route("/agent/<slug>/suricata.rules")
@@ -222,6 +236,16 @@ def agent_suricata(slug: str) -> Response:
     if body is None:
         abort(404)
     return Response(body, mimetype="text/plain")
+
+
+@app.route("/agent/<slug>/rules.zip")
+def agent_rules_zip(slug: str) -> Response:
+    """Every rule of one agent (Suricata, Sigma, YARA) and the README, in one zip."""
+    body = rules_mod.agent_archive(slug) if slug in catalog() or slug in tools() else None
+    if body is None:
+        abort(404)
+    return Response(body, mimetype="application/zip",
+                    headers={"Content-Disposition": f"attachment; filename=offensive-agency-rules-{slug}.zip"})
 
 
 @app.route("/host/<ip>")

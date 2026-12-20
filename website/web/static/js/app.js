@@ -51,6 +51,22 @@
     });
   });
 
+  // ── filter a table by the text of its rows (the box stays hidden without JavaScript) ──
+  document.querySelectorAll("input[data-filter]").forEach(function (input) {
+    var id = input.dataset.filter, table = document.getElementById(id), count = document.querySelector('[data-filter-count="' + id + '"]');
+    var box = input.closest("[data-filter-box]");
+    if (!table) return;
+    if (box) box.hidden = false;
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase(), n = 0;
+      Array.prototype.forEach.call(table.tBodies[0].rows, function (tr) {
+        var show = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+        tr.hidden = !show; if (show) n++;
+      });
+      if (count) count.textContent = n + (n === 1 ? " agent" : " agents");
+    });
+  });
+
   // ── chart hover: crosshair and tooltip ──
   document.querySelectorAll("svg.chart[data-payload]").forEach(function (svg) {
     var p = JSON.parse(svg.dataset.payload), wrap = svg.parentNode, tip = wrap.querySelector(".tip"), cross = svg.querySelector(".cross");

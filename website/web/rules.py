@@ -93,6 +93,26 @@ def suricata_of(slug: str) -> str | None:
     return head + "\n".join(r["text"] for r in rows) + "\n"
 
 
+@lru_cache(maxsize=256)
+def agent_archive(slug: str) -> bytes | None:
+    """The Suricata, Sigma and YARA rules of one agent and the README, in one zip."""
+    bucket = for_agent(slug)
+    if not total(bucket):
+        return None
+    top, buf = f"offensive-agency-rules-{slug}/", io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        sur = suricata_of(slug)
+        if sur:
+            z.writestr(top + f"suricata/{slug}.rules", sur)
+        for kind in ("sigma", "yara"):
+            for r in bucket.get(kind, []):
+                z.writestr(top + f"{kind}/{r['file']}", r["text"])
+        readme = rules_dir() / "README.md"
+        if readme.is_file():
+            z.write(readme, top + "README.md")
+    return buf.getvalue()
+
+
 @lru_cache(maxsize=1)
 def archive() -> bytes:
     """Every rule file and the README in one zip, built once per worker."""

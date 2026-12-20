@@ -4,7 +4,8 @@ Rules to spot the agents of this tracker in your own logs and on your own networ
 with the agent descriptions: each rule points to the page of its agent on offensive.agency.
 
 The site serves them too: https://www.offensive.agency/rules lists them by agent and gives them in one zip,
-each agent page shows its own rules, and `/agent/<slug>/suricata.rules` gives the Suricata rules of one agent.
+each agent page shows its own rules, `/agent/<slug>/suricata.rules` gives the Suricata rules of one agent
+and `/agent/<slug>/rules.zip` all the rules of one agent (Suricata, Sigma, YARA).
 
 | Directory | Content |
 |---|---|
