@@ -3,6 +3,9 @@
 Rules to spot the agents of this tracker in your own logs and on your own network. They come
 with the agent descriptions: each rule points to the page of its agent on offensive.agency.
 
+The site serves them too: https://www.offensive.agency/rules lists them by agent and gives them in one zip,
+each agent page shows its own rules, and `/agent/<slug>/suricata.rules` gives the Suricata rules of one agent.
+
 | Directory | Content |
 |---|---|
 | `suricata/offensive-agency.rules` | 502 Suricata rules (sid 9410001 to 9410503, private range; a rule keeps its number once published) |

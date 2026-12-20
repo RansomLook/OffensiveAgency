@@ -1,4 +1,4 @@
-rule OA_BruteForceAI_outil
+rule OA_BruteForceAI_tool
 {
     meta:
         author = "RansomLook Team"

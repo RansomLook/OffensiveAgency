@@ -1,4 +1,4 @@
-rule OA_MetasploitMCP_outil
+rule OA_MetasploitMCP_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_AgentHound_outil
+rule OA_AgentHound_tool
 {
     meta:
         author = "RansomLook Team"

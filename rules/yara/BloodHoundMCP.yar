@@ -1,4 +1,4 @@
-rule OA_BloodHoundMCP_outil
+rule OA_BloodHoundMCP_tool
 {
     meta:
         author = "RansomLook Team"

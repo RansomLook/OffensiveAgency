@@ -1,4 +1,4 @@
-rule OA_CTFAgent_outil
+rule OA_CTFAgent_tool
 {
     meta:
         author = "RansomLook Team"

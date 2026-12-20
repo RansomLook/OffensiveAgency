@@ -1,4 +1,4 @@
-rule OA_VulnHunterClouditera_outil
+rule OA_VulnHunterClouditera_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_CLPZ_clpzcode_sondes
+rule OA_CLPZ_clpzcode_probes
 {
     meta:
         author = "RansomLook Team"
@@ -20,7 +20,7 @@ rule OA_CLPZ_clpzcode_sondes
         2 of them
 }
 
-rule OA_CLPZ_clpzcode_consigne_offensive
+rule OA_CLPZ_clpzcode_offensive_instructions
 {
     meta:
         author = "RansomLook Team"
@@ -38,7 +38,7 @@ rule OA_CLPZ_clpzcode_consigne_offensive
         3 of them
 }
 
-rule OA_CLPZ_kit_campagne
+rule OA_CLPZ_campaign_kit
 {
     meta:
         author = "RansomLook Team"

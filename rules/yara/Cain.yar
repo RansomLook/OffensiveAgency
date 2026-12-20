@@ -1,4 +1,4 @@
-rule OA_Cain_outil
+rule OA_Cain_tool
 {
     meta:
         author = "RansomLook Team"

@@ -17,7 +17,7 @@ rule OA_BugBountyPlatform_sources
         filesize < 2MB and (any of ($s*) or 2 of ($w*))
 }
 
-rule OA_BugBountyPlatform_binaire
+rule OA_BugBountyPlatform_binary
 {
     meta:
         author = "RansomLook Team"
@@ -37,7 +37,7 @@ rule OA_BugBountyPlatform_binaire
         (uint16(0) == 0x5A4D or uint32(0) == 0x464C457F) and $pyi and all of ($m*) and (1 of ($f*) or all of ($v*))
 }
 
-rule OA_BugBountyPlatform_donnees
+rule OA_BugBountyPlatform_data
 {
     meta:
         author = "RansomLook Team"

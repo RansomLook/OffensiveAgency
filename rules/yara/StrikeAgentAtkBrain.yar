@@ -1,4 +1,4 @@
-rule OA_StrikeAgentAtkBrain_outil
+rule OA_StrikeAgentAtkBrain_tool
 {
     meta:
         author = "RansomLook Team"

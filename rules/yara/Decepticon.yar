@@ -1,4 +1,4 @@
-rule OA_Decepticon_outil
+rule OA_Decepticon_tool
 {
     meta:
         author = "RansomLook Team"

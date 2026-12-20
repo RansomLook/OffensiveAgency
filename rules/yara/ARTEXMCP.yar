@@ -1,4 +1,4 @@
-rule OA_ARTEXMCP_outil
+rule OA_ARTEXMCP_tool
 {
     meta:
         author = "RansomLook Team"

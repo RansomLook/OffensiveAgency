@@ -1,4 +1,4 @@
-rule OA_RapidDragon_outil
+rule OA_RapidDragon_tool
 {
     meta:
         author = "RansomLook Team"

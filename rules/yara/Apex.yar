@@ -1,4 +1,4 @@
-rule OA_Apex_outil
+rule OA_Apex_tool
 {
     meta:
         author = "RansomLook Team"

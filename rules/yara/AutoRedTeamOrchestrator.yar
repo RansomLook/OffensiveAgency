@@ -1,4 +1,4 @@
-rule OA_AutoRedTeamOrchestrator_outil
+rule OA_AutoRedTeamOrchestrator_tool
 {
     meta:
         author = "RansomLook Team"

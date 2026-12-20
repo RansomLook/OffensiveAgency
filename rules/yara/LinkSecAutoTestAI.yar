@@ -1,4 +1,4 @@
-rule OA_LinkSecAutoTestAI_outil
+rule OA_LinkSecAutoTestAI_tool
 {
     meta:
         author = "RansomLook Team"

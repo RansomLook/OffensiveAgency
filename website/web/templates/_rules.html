@@ -1,0 +1,15 @@
+{# The rules of one agent, or of the rules page's other group: one collapsed block per rule. #}
+{% macro rule_list(bucket) %}
+  {% if bucket.suricata %}
+  <h3>Suricata ({{ bucket.suricata | length }})</h3>
+  {% for r in bucket.suricata %}<details class="rule"><summary>{{ r.title }} <span class="muted">sid {{ r.sid }}</span></summary><pre class="rule-text">{{ r.text }}</pre></details>{% endfor %}
+  {% endif %}
+  {% if bucket.sigma %}
+  <h3>Sigma ({{ bucket.sigma | length }})</h3>
+  {% for r in bucket.sigma %}<details class="rule"><summary>{{ r.title }}{% if r.level %} <span class="pill">{{ r.level }}</span>{% endif %}</summary><p><a href="{{ url_for('rules_file', name='sigma/' ~ r.file) }}">sigma/{{ r.file }}</a></p><pre class="rule-text">{{ r.text }}</pre></details>{% endfor %}
+  {% endif %}
+  {% if bucket.yara %}
+  <h3>YARA ({{ bucket.yara | map(attribute='rules') | map('length') | sum }})</h3>
+  {% for r in bucket.yara %}<details class="rule"><summary>{{ r.rules | join(', ') }}</summary><p><a href="{{ url_for('rules_file', name='yara/' ~ r.file) }}">yara/{{ r.file }}</a></p><pre class="rule-text">{{ r.text }}</pre></details>{% endfor %}
+  {% endif %}
+{% endmacro %}

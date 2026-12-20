@@ -1,4 +1,4 @@
-rule OA_ARTEMIS_outil
+rule OA_ARTEMIS_tool
 {
     meta:
         author = "RansomLook Team"

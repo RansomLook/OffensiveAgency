@@ -1,4 +1,4 @@
-rule OA_CVEngine_outil
+rule OA_CVEngine_tool
 {
     meta:
         author = "RansomLook Team"

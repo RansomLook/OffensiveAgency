@@ -1,4 +1,4 @@
-rule OA_AiScanN_binaire_windows
+rule OA_AiScanN_windows_binary
 {
     meta:
         author = "RansomLook Team"
@@ -14,7 +14,7 @@ rule OA_AiScanN_binaire_windows
         uint16(0) == 0x5A4D and $n1 and 2 of ($v*)
 }
 
-rule OA_AiScanN_module_extrait
+rule OA_AiScanN_extracted_module
 {
     meta:
         author = "RansomLook Team"

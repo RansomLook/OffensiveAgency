@@ -1,4 +1,4 @@
-rule OA_BlacksmithAI_outil
+rule OA_BlacksmithAI_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_OperantMCP_outil
+rule OA_OperantMCP_tool
 {
     meta:
         author = "RansomLook Team"

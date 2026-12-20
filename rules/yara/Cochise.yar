@@ -1,4 +1,4 @@
-rule OA_Cochise_outil
+rule OA_Cochise_tool
 {
     meta:
         author = "RansomLook Team"

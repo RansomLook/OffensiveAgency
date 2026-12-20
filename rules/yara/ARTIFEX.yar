@@ -1,10 +1,10 @@
-rule OA_ARTIFEX_outil
+rule OA_ARTIFEX_tool
 {
     meta:
         author = "RansomLook Team"
         date = "2026-12-10"
         description = "ARTIFEX sources, binary or image"
-        reference = "https://www.offensive.agency/agents"
+        reference = "https://www.offensive.agency/agent/artex"
     strings:
         $m1 = "github.com/sebastianmkk/artifex" ascii
         $a1 = "artifex-enrich/1.0" ascii

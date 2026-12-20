@@ -1,4 +1,4 @@
-rule OA_AIRecon_outil
+rule OA_AIRecon_tool
 {
     meta:
         author = "RansomLook Team"

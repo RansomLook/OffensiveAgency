@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "_rules.html" import rule_list %}
+{% block title %}Detection rules · offensive.agency{% endblock %}
+{% block content %}
+<h1>Detection rules</h1>
+<p class="lede">Rules to spot the agents of this tracker in your own logs and on your own network. Each rule points to the page of its agent, where the same rules are listed.</p>
+<div class="tiles">
+  <div class="tile"><span class="tile-num">{{ counts.suricata | n }}</span><span class="tile-lbl">Suricata rules</span></div>
+  <div class="tile"><span class="tile-num">{{ counts.sigma | n }}</span><span class="tile-lbl">Sigma rules</span></div>
+  <div class="tile"><span class="tile-num">{{ counts.yara | n }}</span><span class="tile-lbl">YARA rules</span></div>
+  <div class="tile"><span class="tile-num">{{ rows | length }}</span><span class="tile-lbl">agents covered</span></div>
+</div>
+<div class="grid-2">
+<div class="card">
+  <h2>Download</h2>
+  <ul>
+    <li><a href="{{ url_for('rules_file', name=archive) }}">All the rules in one zip</a> (Suricata, Sigma, YARA and the README).</li>
+    <li><a href="{{ url_for('rules_file', name=suricata_file) }}">The Suricata rules in one file</a>; each agent page also gives its own.</li>
+    <li><a href="{{ url_for('rules_file', name='README.md') }}">README</a>: numbering, licence, language.</li>
+  </ul>
+  <p class="muted">Suricata signature identifiers run from 9410001 and a published rule keeps its number. They do not overlap the
+  <a href="{{ url_for('api_docs') }}">IP feed</a> (<code>/api/v1/feeds/suricata.rules</code>, from 9400000), which alerts on traffic towards the listed hosts.
+  Licence: CC BY 4.0.</p>
+</div>
+<div class="card">
+  <h2>What they are worth</h2>
+  <ul>
+    <li>Written from the published source of each tool, and for a few of them from the indicators that security vendors published. Not from attacks we observed.</li>
+    <li>A rule recognises a tool, not an attacker: most of these tools are also used in authorised tests.</li>
+    <li>Whoever runs a tool can change a User-Agent in one line, and several tools imitate a browser on purpose. A rule that stays silent proves nothing.</li>
+    <li>The Suricata rules were replayed on synthetic traffic with Suricata 8: every rule that can be synthesised fires on its own flow and none fires on ordinary traffic. None was tried on real traffic.</li>
+    <li>Rules on a TLS certificate only see TLS 1.2, where the certificate travels in clear.</li>
+    <li>The Sigma and YARA rules were checked for syntax only.</li>
+  </ul>
+</div>
+</div>
+<div class="table-scroll card">
+<table class="table sortable">
+  <thead><tr><th>Agent</th><th>Suricata</th><th>Sigma</th><th>YARA</th><th>Total</th><th>Files</th></tr></thead>
+  <tbody>
+  {% for slug, name, b in rows %}
+  <tr>
+    <td><a href="{{ url_for('agent', slug=slug) }}#rules">{{ name }}</a></td>
+    <td class="num">{{ b.suricata | length }}</td>
+    <td class="num">{{ b.sigma | length }}</td>
+    <td class="num">{{ b.yara | map(attribute='rules') | map('length') | sum }}</td>
+    <td class="num">{{ total(b) }}</td>
+    <td>{% if b.suricata %}<a href="{{ url_for('agent_suricata', slug=slug) }}">suricata.rules</a>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if total(other) %}
+<div class="card">
+  <h2>Other rules ({{ total(other) }})</h2>
+  <p class="muted">Rules for a family of tools, for traits several tools share, or for tools that have no page on this site.</p>
+  {{ rule_list(other) }}
+</div>
+{% endif %}
+{% endblock %}

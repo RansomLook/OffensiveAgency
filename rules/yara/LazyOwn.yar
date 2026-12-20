@@ -1,4 +1,4 @@
-rule OA_LazyOwn_outil
+rule OA_LazyOwn_tool
 {
     meta:
         author = "RansomLook Team"

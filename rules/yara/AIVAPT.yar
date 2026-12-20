@@ -1,4 +1,4 @@
-rule OA_AIVAPT_outil
+rule OA_AIVAPT_tool
 {
     meta:
         author = "RansomLook Team"

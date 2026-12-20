@@ -1,4 +1,4 @@
-rule OA_SapperV2_outil
+rule OA_SapperV2_tool
 {
     meta:
         author = "RansomLook Team"

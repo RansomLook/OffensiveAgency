@@ -1,4 +1,4 @@
-rule OA_Halberd_outil
+rule OA_Halberd_tool
 {
     meta:
         author = "RansomLook Team"

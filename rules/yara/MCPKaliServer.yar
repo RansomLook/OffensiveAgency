@@ -1,4 +1,4 @@
-rule OA_MCPKaliServer_outil
+rule OA_MCPKaliServer_tool
 {
     meta:
         author = "RansomLook Team"

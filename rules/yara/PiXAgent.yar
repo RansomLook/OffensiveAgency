@@ -4,7 +4,7 @@ rule OA_PiXAgent_sources
         author = "RansomLook Team"
         date = "2026-12-17"
         description = "Sources or deployed extension of PiX (xsec777/PiX-Agent): 30142 dashboard, own multipart boundary, pi-web patch, guards and tools of the Pi extension"
-        reference = "https://www.offensive.agency/agents"
+        reference = "https://www.offensive.agency/agent/pix"
     strings:
         $s1 = "PiX Matrix Server is read-only" ascii
         $s2 = "WebKitFormBoundaryPiX" ascii
@@ -29,7 +29,7 @@ rule OA_PiXAgent_matrix_page
         author = "RansomLook Team"
         date = "2026-12-17"
         description = "PiX dashboard page served on port 30142 (scripts/matrix-server.mjs), without authentication"
-        reference = "https://www.offensive.agency/agents"
+        reference = "https://www.offensive.agency/agent/pix"
     strings:
         $t = { 3C 74 69 74 6C 65 3E 50 69 58 20 E2 80 94 20 }
         $l = "(Live SSE Matrix)" ascii

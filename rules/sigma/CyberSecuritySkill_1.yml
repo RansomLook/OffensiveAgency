@@ -3,7 +3,7 @@ id: de93ce46-8981-5f36-8b1e-4d97227ba619
 status: experimental
 description: Claude Code CyberSecurity Skills tool started on an internal workstation or server.
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/claude-code-cybersecurity-skill
 author: RansomLook Team
 date: 2026-11-28
 tags:

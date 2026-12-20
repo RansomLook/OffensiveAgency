@@ -1,4 +1,4 @@
-rule OA_Viper_outil
+rule OA_Viper_tool
 {
     meta:
         author = "RansomLook Team"

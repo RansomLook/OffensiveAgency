@@ -1,4 +1,4 @@
-rule OA_Elenxa_outil
+rule OA_Elenxa_tool
 {
     meta:
         author = "RansomLook Team"

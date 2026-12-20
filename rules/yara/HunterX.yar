@@ -1,4 +1,4 @@
-rule OA_HunterX_outil
+rule OA_HunterX_tool
 {
     meta:
         author = "RansomLook Team"

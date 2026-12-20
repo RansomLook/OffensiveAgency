@@ -1,4 +1,4 @@
-rule OA_Kestrel_outil
+rule OA_Kestrel_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_VulnHunterCapitalOne_outil
+rule OA_VulnHunterCapitalOne_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,10 +1,10 @@
-rule OA_FORANG_outil
+rule OA_FORANG_tool
 {
     meta:
         author = "RansomLook Team"
         date = "2026-11-24"
         description = "Sources or binary of FORANG"
-        reference = "https://www.offensive.agency/agents"
+        reference = "https://www.offensive.agency/agent/artex"
     strings:
         $a1 = "FORANG-DirScan" ascii
         $a2 = "forang-selfupdate" ascii

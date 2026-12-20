@@ -1,4 +1,4 @@
-rule OA_OpenKritt_outil
+rule OA_OpenKritt_tool
 {
     meta:
         author = "RansomLook Team"

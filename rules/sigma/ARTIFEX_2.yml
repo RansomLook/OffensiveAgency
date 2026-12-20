@@ -3,7 +3,7 @@ id: eec99de6-7195-50d8-aee5-44618eab135d
 status: experimental
 description: Start of the ARTIFEX server, its egress proxy or its stealth browser on an internal server or workstation.
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/artex
 author: RansomLook Team
 date: 2026-12-10
 tags:

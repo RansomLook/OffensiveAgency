@@ -1,4 +1,4 @@
-rule OA_Ocellus_noeud
+rule OA_Ocellus_node
 {
     meta:
         author = "RansomLook Team"

@@ -56,6 +56,9 @@ paths = ["/", "/?scope=all&c2=1", "/?q=tencent&level=confirmed&page=2", "/stats"
          "/host/1.2.3.4", "/host/notanip", "/clusters", "/cluster/bob-research-labs", "/cluster/antifox", "/cluster/nope", "/api/ips.txt?tool=pentagi",
          "/api/hosts.csv?c2=1", "/favicon.ico", "/robots.txt", "/sitemap.xml", "/static/js/app.js", "/static/img/logo.png", "/api/domains.txt", "/api/domains.txt?tool=pentagi", "/?kind=cdn", "/?domain=1&q=artex", "/api/hosts.json?tool=strix", f"/api/host/{sample}", "/api/stats.json", "/api/ips.txt?tool=nope", "/api", "/map", "/graph", f"/graph?center=ip:{sample}&depth=2", "/graph/classic", f"/graph/classic?mode=path&start=ip:{sample}", "/static/vendor/pivotick/pivotick.iife.js", "/static/js/graph-pivotick.js", "/api/v1/graph", f"/api/v1/graph/entities/ip:{sample}"]
 paths += [f"/agent/{slug}" for slug in s["tools"]]
+paths += ["/rules", "/rules/README.md", "/rules/suricata/offensive-agency.rules", "/rules/sigma/ARTEX_1.yml", "/rules/yara/ARTEX.yar",
+          "/rules/offensive-agency-rules.zip", "/agent/artex/suricata.rules", "/agent/vulnhunter-capitalone", "/rules/../config/generic.json",
+          "/rules/sigma/nope.yml", "/rules/sigma", "/rules/..%2fREADME.md", "/agent/nope/suricata.rules"]
 for p in paths:
     r = c.get(p)
     print(r.status_code, len(r.data), p)

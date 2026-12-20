@@ -1,4 +1,4 @@
-rule OA_ZimZilla_outil
+rule OA_ZimZilla_tool
 {
     meta:
         author = "RansomLook Team"

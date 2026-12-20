@@ -1,4 +1,4 @@
-rule OA_SecSkills_outil
+rule OA_SecSkills_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_OpenHack_outil
+rule OA_OpenHack_tool
 {
     meta:
         author = "RansomLook Team"

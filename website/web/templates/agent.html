@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_hosts.html" import host_table, filters, pager with context %}
+{% from "_rules.html" import rule_list %}
 {% block title %}{{ tool.name }} · offensive.agency{% endblock %}
 {% block content %}
 {% set st = s.tools[slug] if s and tracked else {} %}
@@ -13,6 +14,7 @@
 <div class="detail-head">
   <h1><i class="dot" style="background:{{ color(slug) }};width:14px;height:14px;border-radius:5px"></i>{{ tool.name }}{% if research %} <span class="pill pill-research">vulnerability research</span>{% endif %}{% if not tracked %} <span class="pill">not seen online</span>{% endif %}</h1>
   <div class="actions">{% if tracked and st and st.total %}<a class="btn btn-sm" href="{{ url_for('graph_page', center='agent:' ~ slug) }}">Explore relations</a>{% endif %}
+  {% if rules %}<a class="btn btn-sm" href="#rules">Detection rules</a>{% endif %}
   {% if tool.repo %}<a class="btn btn-sm" href="{{ tool.repo }}" rel="noopener nofollow">Source repository</a>{% endif %}</div>
 </div>
 <p class="lede">{{ tool.summary }}</p>
@@ -78,6 +80,19 @@
   {{ trace_list() }}
 </div>
 {% endif %}
+{% endif %}
+{% if rules %}
+<div class="card rules" id="rules">
+  <h2>Detection rules</h2>
+  <p class="muted">Written from the published source of {{ tool.name }} or from indicators published by security vendors, not from attacks we observed.
+  A rule recognises the tool, not an attacker, and whoever runs it can change what a rule looks for: a silent rule proves nothing.
+  Suricata rules replayed on synthetic traffic only, Sigma and YARA checked for syntax only. <a href="{{ url_for('rules_page') }}">All the rules and how they were tested</a>.</p>
+  <div class="actions">
+    {% if rules.suricata %}<a class="btn btn-sm" href="{{ url_for('agent_suricata', slug=slug) }}">suricata.rules for {{ tool.name }}</a>{% endif %}
+    <a class="btn btn-sm" href="{{ url_for('rules_file', name=rules_archive) }}">all rules (zip)</a>
+  </div>
+  {{ rule_list(rules) }}
+</div>
 {% endif %}
 {% if graphs %}
 <div class="card howitworks">

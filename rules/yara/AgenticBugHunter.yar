@@ -1,4 +1,4 @@
-rule OA_AgenticBugHunter_outil
+rule OA_AgenticBugHunter_tool
 {
     meta:
         author = "RansomLook Team"

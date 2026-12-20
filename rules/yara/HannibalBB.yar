@@ -1,4 +1,4 @@
-rule OA_HannibalBB_outil
+rule OA_HannibalBB_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_Villager_outil
+rule OA_Villager_tool
 {
     meta:
         author = "RansomLook Team"

@@ -3,7 +3,7 @@ id: 0310372f-efb6-563d-aeea-c2f619a47801
 status: experimental
 description: Requests carrying a User-Agent specific to FORANG.
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/artex
 author: RansomLook Team
 date: 2026-11-24
 tags:

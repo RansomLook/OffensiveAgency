@@ -1,4 +1,4 @@
-rule OA_Mergen_outil
+rule OA_Mergen_tool
 {
     meta:
         author = "RansomLook Team"
@@ -20,7 +20,7 @@ rule OA_Mergen_outil
         2 of them
 }
 
-rule OA_Mergen_preuve_exportee
+rule OA_Mergen_exported_proof
 {
     meta:
         author = "RansomLook Team"
@@ -36,7 +36,7 @@ rule OA_Mergen_preuve_exportee
         filesize < 2MB and $h in (0..200) and 2 of ($s*)
 }
 
-rule OA_Mergen_journal_pare_feu
+rule OA_Mergen_firewall_log
 {
     meta:
         author = "RansomLook Team"

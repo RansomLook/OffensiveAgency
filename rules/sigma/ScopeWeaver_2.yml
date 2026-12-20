@@ -3,7 +3,7 @@ id: 05f0eb97-4e4c-5b83-9f25-10071023e5fc
 status: experimental
 description: Requests carrying a User-Agent specific to ScopeWeaver.
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/artex
 author: RansomLook Team
 date: 2026-11-24
 tags:

@@ -1,4 +1,4 @@
-rule OA_WSARTEX_outil
+rule OA_WSARTEX_tool
 {
     meta:
         author = "RansomLook Team"

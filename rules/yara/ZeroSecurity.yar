@@ -1,4 +1,4 @@
-rule OA_ZeroSecurity_outil
+rule OA_ZeroSecurity_tool
 {
     meta:
         author = "RansomLook Team"

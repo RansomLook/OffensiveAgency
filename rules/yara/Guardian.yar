@@ -1,4 +1,4 @@
-rule OA_Guardian_outil
+rule OA_Guardian_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_Jiutouniao_outil
+rule OA_Jiutouniao_tool
 {
     meta:
         author = "RansomLook Team"

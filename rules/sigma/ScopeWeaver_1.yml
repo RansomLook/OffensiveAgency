@@ -3,7 +3,7 @@ id: d510c165-d06a-5a30-99c4-d804f3e1edfe
 status: experimental
 description: ScopeWeaver or its components started on an internal server or workstation.
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/artex
 author: RansomLook Team
 date: 2026-11-24
 tags:

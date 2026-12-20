@@ -1,4 +1,4 @@
-rule OA_DesRedTeam_outil
+rule OA_DesRedTeam_tool
 {
     meta:
         author = "RansomLook Team"

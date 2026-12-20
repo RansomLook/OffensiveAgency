@@ -4,7 +4,7 @@ rule OA_BobResearchLabs_binary
         author = "RansomLook Team"
         date = "2026-11-22"
         description = "Bob Research Labs binary (renamed ARTEX, Claude access by OAuth token)"
-        reference = "https://www.offensive.agency/agents"
+        reference = "https://www.offensive.agency/agent/artex"
     strings:
         $a1 = "github.com/Autumn-27/artex" ascii
         $a2 = "artex-enrich/1.0" ascii

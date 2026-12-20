@@ -1,4 +1,4 @@
-rule OA_AIOPS_outil
+rule OA_AIOPS_tool
 {
     meta:
         author = "RansomLook Team"

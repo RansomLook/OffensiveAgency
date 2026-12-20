@@ -1,4 +1,4 @@
-rule OA_YueLuo_outil
+rule OA_YueLuo_tool
 {
     meta:
         author = "RansomLook Team"
@@ -12,7 +12,7 @@ rule OA_YueLuo_outil
         any of them
 }
 
-rule OA_YueLuo_outils_internes
+rule OA_YueLuo_internal_tools
 {
     meta:
         author = "RansomLook Team"

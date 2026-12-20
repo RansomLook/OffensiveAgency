@@ -1,4 +1,4 @@
-rule OA_Muteki_outil
+rule OA_Muteki_tool
 {
     meta:
         author = "RansomLook Team"

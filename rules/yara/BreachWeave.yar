@@ -1,4 +1,4 @@
-rule OA_BreachWeave_outil
+rule OA_BreachWeave_tool
 {
     meta:
         author = "RansomLook Team"

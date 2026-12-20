@@ -1,4 +1,4 @@
-rule OA_Clearwing_outil
+rule OA_Clearwing_tool
 {
     meta:
         author = "RansomLook Team"

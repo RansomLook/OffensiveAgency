@@ -1,4 +1,4 @@
-rule OA_CyberAutoAgentNG_outil
+rule OA_CyberAutoAgentNG_tool
 {
     meta:
         author = "RansomLook Team"

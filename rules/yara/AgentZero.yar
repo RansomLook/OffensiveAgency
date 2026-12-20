@@ -1,4 +1,4 @@
-rule OA_AgentZero_profil_hacker
+rule OA_AgentZero_hacker_profile
 {
     meta:
         author = "RansomLook Team"

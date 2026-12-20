@@ -1,4 +1,4 @@
-rule OA_T3MP3ST_outil
+rule OA_T3MP3ST_tool
 {
     meta:
         author = "RansomLook Team"

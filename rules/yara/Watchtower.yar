@@ -1,4 +1,4 @@
-rule OA_Watchtower_outil
+rule OA_Watchtower_tool
 {
     meta:
         author = "RansomLook Team"

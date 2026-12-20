@@ -1,4 +1,4 @@
-rule OA_CommunityTools_outil
+rule OA_CommunityTools_tool
 {
     meta:
         author = "RansomLook Team"

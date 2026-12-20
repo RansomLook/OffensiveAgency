@@ -1,4 +1,4 @@
-rule OA_InsomniaMCP_pont
+rule OA_InsomniaMCP_bridge
 {
     meta:
         author = "RansomLook Team"

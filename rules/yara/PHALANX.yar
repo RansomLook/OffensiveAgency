@@ -1,4 +1,4 @@
-rule OA_PHALANX_outil
+rule OA_PHALANX_tool
 {
     meta:
         author = "RansomLook Team"

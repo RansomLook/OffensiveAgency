@@ -1,4 +1,4 @@
-rule OA_Syd_outil
+rule OA_Syd_tool
 {
     meta:
         author = "RansomLook Team"

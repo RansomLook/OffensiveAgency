@@ -1,4 +1,4 @@
-rule OA_VulneratorAI_outil
+rule OA_VulneratorAI_tool
 {
     meta:
         author = "RansomLook Team"

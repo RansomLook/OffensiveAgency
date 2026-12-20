@@ -3,7 +3,7 @@ id: 2d90fe5b-8bae-58dd-829d-8f40bf6e2c5d
 status: experimental
 description: Connection from our network to the domain that carries the Bob Research Labs consoles.
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/artex
 author: RansomLook Team
 date: 2026-11-22
 tags:

@@ -1,4 +1,4 @@
-rule OA_Z3r0_plateforme
+rule OA_Z3r0_platform
 {
     meta:
         author = "RansomLook Team"

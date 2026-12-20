@@ -1,4 +1,4 @@
-rule OA_RedStrikeAI_outil
+rule OA_RedStrikeAI_tool
 {
     meta:
         author = "RansomLook Team"

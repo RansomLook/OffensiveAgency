@@ -1,4 +1,4 @@
-rule OA_ClaudeBugHunter_outil
+rule OA_ClaudeBugHunter_tool
 {
     meta:
         author = "RansomLook Team"

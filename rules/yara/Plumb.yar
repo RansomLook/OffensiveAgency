@@ -1,4 +1,4 @@
-rule OA_Plumb_outil
+rule OA_Plumb_tool
 {
     meta:
         author = "RansomLook Team"

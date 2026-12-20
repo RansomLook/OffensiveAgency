@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, send_from_directory, url_for
+from werkzeug.security import safe_join
 
 from agentlook import stats as stats_mod
 from agentlook import store
@@ -19,6 +20,7 @@ from agentlook.signatures import load_clusters, load_networks, load_sigs, tools
 from agentlook.signatures import CATEGORIES, TRACE_LABELS, catalog, category, load_graphs, profile
 
 from . import api as api_v1
+from . import rules as rules_mod
 from . import graph_api  # noqa: F401  (declares the /api/v1/graph endpoints on the same blueprint)
 from .charts import bars, color, lines, mix, spark, total
 
@@ -92,7 +94,7 @@ def robots() -> Response:
 @app.route("/sitemap.xml")
 def sitemap() -> Response:
     """The pages worth indexing: sections, one page per agent and per cluster. Host pages are left out."""
-    paths = [url_for(e) for e in ("index", "agents", "clusters_index", "stats", "world_map", "graph_page", "about", "api_docs")]
+    paths = [url_for(e) for e in ("index", "agents", "clusters_index", "stats", "world_map", "graph_page", "rules_page", "about", "api_docs")]
     paths += [url_for("agent", slug=slug) for slug in sorted({**catalog(), **tools()})]
     paths += [url_for("cluster", slug=slug) for slug in sorted(load_clusters())]
     last = (_summary() or {}).get("ref_day")
@@ -117,7 +119,7 @@ def security_txt() -> Response:
 def inject() -> dict[str, Any]:
     up = ping()
     return {"version": VERSION, "cache_up": up, "tools": tools(), "clusters": load_clusters(), "kinds": load_networks()["kinds"],
-            "social_url": str(get_config("generic", "social_url", quiet=True) or ""),
+            "social_url": str(get_config("generic", "social_url", quiet=True) or ""), "rules_archive": rules_mod.ARCHIVE,
             "ref_day": (store.summary() or {}).get("ref_day") if up else None}
 
 
@@ -205,11 +207,21 @@ def agents() -> str:
 def agent(slug: str) -> str:
     if slug in catalog():
         return render_template("agent.html", slug=slug, tool=catalog()[slug], tracked=False, profile=profile(slug),
-                               trace_labels=TRACE_LABELS, s=_summary(), graphs=load_graphs().get(slug, []))
+                               trace_labels=TRACE_LABELS, s=_summary(), graphs=load_graphs().get(slug, []), rules=rules_mod.for_agent(slug))
     if slug not in tools():
         abort(404)
     return render_template("agent.html", slug=slug, tool=tools()[slug], device_tag=load_sigs()["device_tag"], profile=profile(slug),
-                           tracked=True, trace_labels=TRACE_LABELS, graphs=load_graphs().get(slug, []), **_listing(f"tool:{slug}"))
+                           tracked=True, trace_labels=TRACE_LABELS, graphs=load_graphs().get(slug, []), rules=rules_mod.for_agent(slug),
+                           **_listing(f"tool:{slug}"))
+
+
+@app.route("/agent/<slug>/suricata.rules")
+def agent_suricata(slug: str) -> Response:
+    """The Suricata rules of one agent, cut from rules/suricata/offensive-agency.rules."""
+    body = rules_mod.suricata_of(slug) if slug in catalog() or slug in tools() else None
+    if body is None:
+        abort(404)
+    return Response(body, mimetype="text/plain")
 
 
 @app.route("/host/<ip>")
@@ -269,6 +281,31 @@ def graph_classic() -> str:
 @app.route("/about")
 def about() -> str:
     return render_template("about.html", s=_summary(), meta=store.meta() if ping() else {}, active_days=stats_mod.ACTIVE_DAYS)
+
+
+@app.route("/rules")
+def rules_page() -> str:
+    data, names = rules_mod.load(), {**catalog(), **tools()}
+    rows = sorted(((slug, names[slug]["name"], bucket) for slug, bucket in data["agents"].items() if slug in names), key=lambda r: r[1].lower())
+    return render_template("rules.html", rows=rows, other=data["other"], counts=data["counts"], total=rules_mod.total,
+                           suricata_file=rules_mod.SURICATA, archive=rules_mod.ARCHIVE)
+
+
+@app.route("/rules/<path:name>")
+def rules_file(name: str) -> Response:
+    """The published rule files, as text, and all of them in one zip. Nothing outside rules/ and no other kind of file."""
+    if name == rules_mod.ARCHIVE:
+        return Response(rules_mod.archive(), mimetype="application/zip",
+                        headers={"Content-Disposition": f"attachment; filename={rules_mod.ARCHIVE}"})
+    path = safe_join(str(rules_mod.rules_dir()), name)
+    if not path or not name.endswith(tuple(rules_mod.SUFFIXES)):
+        abort(404)
+    try:
+        with open(path, encoding="utf-8") as f:
+            body = f.read()
+    except (FileNotFoundError, IsADirectoryError, NotADirectoryError):
+        abort(404)
+    return Response(body, mimetype="text/plain")
 
 
 # ── exports ──────────────────────────────────────────────────────────────

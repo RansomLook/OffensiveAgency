@@ -1,4 +1,4 @@
-rule OA_DiamondShovel_outil
+rule OA_DiamondShovel_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_WebKiller_outil
+rule OA_WebKiller_tool
 {
     meta:
         author = "RansomLook Team"

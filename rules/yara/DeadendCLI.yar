@@ -1,4 +1,4 @@
-rule OA_DeadendCLI_outil
+rule OA_DeadendCLI_tool
 {
     meta:
         author = "RansomLook Team"

@@ -371,6 +371,9 @@ engine saw it, and a host seen by an external source alone is never announced as
 
 `rules/` holds Suricata, Sigma and YARA rules for the tracked and reviewed agents, with what
 they are worth and how they were tested: see `rules/README.md`.
+The site reads them from there, once per worker (`website/web/rules.py`): `/rules` lists them by agent, each agent page
+shows its own, `/rules/<file>` serves a file and `/rules/offensive-agency-rules.zip` all of them. A rule is filed under the
+agent whose page it names (`reference` of Suricata and YARA, `references` of Sigma); restart the site after changing them.
 
 ## Tests
 

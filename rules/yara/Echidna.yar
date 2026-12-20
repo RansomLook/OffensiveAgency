@@ -1,4 +1,4 @@
-rule OA_Echidna_outil
+rule OA_Echidna_tool
 {
     meta:
         author = "RansomLook Team"

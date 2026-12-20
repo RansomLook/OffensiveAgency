@@ -1,4 +1,4 @@
-rule OA_DeepAudit_outil
+rule OA_DeepAudit_tool
 {
     meta:
         author = "RansomLook Team"

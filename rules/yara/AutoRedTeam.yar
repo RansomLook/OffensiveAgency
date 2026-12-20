@@ -26,7 +26,7 @@ rule OA_AutoRedTeam_sources
         filesize < 2MB and any of them
 }
 
-rule OA_AutoRedTeam_rapport
+rule OA_AutoRedTeam_report
 {
     meta:
         author = "RansomLook Team"

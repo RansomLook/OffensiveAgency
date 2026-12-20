@@ -3,7 +3,7 @@ id: 113bdad2-700e-5243-af30-76a300e978fd
 status: experimental
 description: Requests to our web servers from the network block that hosts 131 Bob Research Labs consoles (renamed ARTEX).
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/artex
 author: RansomLook Team
 date: 2026-11-22
 tags:

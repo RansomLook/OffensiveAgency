@@ -1,4 +1,4 @@
-rule OA_WolfShell_webshell_defaut
+rule OA_WolfShell_default_webshell
 {
     meta:
         author = "RansomLook Team"
@@ -15,7 +15,7 @@ rule OA_WolfShell_webshell_defaut
         filesize < 2MB and $k and any of ($a*)
 }
 
-rule OA_WolfShell_webshell_variante
+rule OA_WolfShell_webshell_variant
 {
     meta:
         author = "RansomLook Team"
@@ -41,7 +41,7 @@ rule OA_WolfShell_webshell_variante
         filesize < 16KB and 1 of ($d*) and 1 of ($c*) and 1 of ($l*) and 1 of ($i*) and 1 of ($g*)
 }
 
-rule OA_WolfShell_porte_derobee
+rule OA_WolfShell_backdoor
 {
     meta:
         author = "RansomLook Team"
@@ -54,7 +54,7 @@ rule OA_WolfShell_porte_derobee
         filesize < 2MB and $u
 }
 
-rule OA_WolfShell_outils
+rule OA_WolfShell_tools
 {
     meta:
         author = "RansomLook Team"

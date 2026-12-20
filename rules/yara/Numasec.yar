@@ -1,4 +1,4 @@
-rule OA_Numasec_outil
+rule OA_Numasec_tool
 {
     meta:
         author = "RansomLook Team"

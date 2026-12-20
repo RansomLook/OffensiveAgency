@@ -1,4 +1,4 @@
-rule OA_ARTEXCopies_outil
+rule OA_ARTEXCopies_tool
 {
     meta:
         author = "RansomLook Team"

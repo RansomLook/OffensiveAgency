@@ -1,4 +1,4 @@
-rule OA_WormXGPT_outil
+rule OA_WormXGPT_tool
 {
     meta:
         author = "RansomLook Team"

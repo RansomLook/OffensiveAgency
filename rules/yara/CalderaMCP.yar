@@ -1,4 +1,4 @@
-rule OA_CalderaMCP_outil
+rule OA_CalderaMCP_tool
 {
     meta:
         author = "RansomLook Team"

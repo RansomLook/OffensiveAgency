@@ -1,4 +1,4 @@
-rule OA_RedRun_outil
+rule OA_RedRun_tool
 {
     meta:
         author = "RansomLook Team"

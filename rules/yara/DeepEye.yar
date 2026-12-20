@@ -1,4 +1,4 @@
-rule OA_DeepEye_outil
+rule OA_DeepEye_tool
 {
     meta:
         author = "RansomLook Team"

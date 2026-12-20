@@ -1,4 +1,4 @@
-rule OA_Ares_outil
+rule OA_Ares_tool
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_Sage_outil
+rule OA_Sage_tool
 {
     meta:
         author = "RansomLook Team"

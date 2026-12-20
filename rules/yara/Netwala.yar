@@ -1,4 +1,4 @@
-rule OA_Netwala_outil
+rule OA_Netwala_tool
 {
     meta:
         author = "RansomLook Team"

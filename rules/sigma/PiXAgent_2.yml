@@ -3,7 +3,7 @@ id: 3f4f4e6b-c70d-52ef-948b-5464ebdfa9b7
 status: experimental
 description: Start of the PiX dashboard (port 30142), the model synchroniser and the service scripts by PiX-Web.cmd, PiX-Stop.cmd or the desktop client (PiX-Web.cmd:34-64, app/main.js:149-161).
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/pix
 author: RansomLook Team
 date: 2026-12-17
 tags:

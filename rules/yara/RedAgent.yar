@@ -1,4 +1,4 @@
-rule OA_RedAgent_outil
+rule OA_RedAgent_tool
 {
     meta:
         author = "RansomLook Team"

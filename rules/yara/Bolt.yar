@@ -1,4 +1,4 @@
-rule OA_Bolt_outil
+rule OA_Bolt_tool
 {
     meta:
         author = "RansomLook Team"

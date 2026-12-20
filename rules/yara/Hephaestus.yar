@@ -1,4 +1,4 @@
-rule OA_Hephaestus_operateur
+rule OA_Hephaestus_operator
 {
     meta:
         author = "RansomLook Team"

@@ -1,4 +1,4 @@
-rule OA_CyberHarness_outil
+rule OA_CyberHarness_tool
 {
     meta:
         author = "RansomLook Team"

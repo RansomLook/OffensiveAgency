@@ -1,4 +1,4 @@
-rule OA_RedCell_plateforme
+rule OA_RedCell_platform
 {
     meta:
         author = "RansomLook Team"

@@ -3,7 +3,7 @@ id: effc8610-3466-58ea-8911-ca24cd332846
 status: experimental
 description: Files written by the PiX extension in the user profile (~/.pi/agent/extensions/pix/, scripts/install.mjs:28-29) and in the working directory - graph state pix-state.json, snapshot pix-live-matrix.json, evidence, traces and archives under .pix, snapshots pix-snapshots/board-*.md (extension/state.ts:292-310, extension/live-matrix.ts:128-129, extension/artifacts.ts:66, extension/hooks/session.ts:109-114).
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/pix
 author: RansomLook Team
 date: 2026-12-17
 tags:

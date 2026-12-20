@@ -1,10 +1,10 @@
-rule OA_RatAgent_outil
+rule OA_RatAgent_tool
 {
     meta:
         author = "RansomLook Team"
         date = "2026-12-06"
         description = "Sources or binary of the rat agent (cntunglam/rat, former name aipentest)"
-        reference = "https://www.offensive.agency/agents"
+        reference = "https://www.offensive.agency/agent/rat"
     strings:
         $a1 = "X-Aipentest-CRLF" ascii
         $a2 = "aipentest.example" ascii

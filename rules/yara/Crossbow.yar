@@ -1,4 +1,4 @@
-rule OA_Crossbow_outil
+rule OA_Crossbow_tool
 {
     meta:
         author = "RansomLook Team"

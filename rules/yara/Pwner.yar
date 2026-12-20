@@ -1,4 +1,4 @@
-rule OA_Pwner_outil
+rule OA_Pwner_tool
 {
     meta:
         author = "RansomLook Team"

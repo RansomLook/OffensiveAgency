@@ -1,4 +1,4 @@
-rule OA_RAPTOR_outil
+rule OA_RAPTOR_tool
 {
     meta:
         author = "RansomLook Team"

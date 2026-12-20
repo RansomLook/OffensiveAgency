@@ -1,4 +1,4 @@
-rule OA_FERAL_outil
+rule OA_FERAL_tool
 {
     meta:
         author = "RansomLook Team"

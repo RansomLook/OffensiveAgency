@@ -1,4 +1,4 @@
-rule OA_LuaN1aoAgent_outil
+rule OA_LuaN1aoAgent_tool
 {
     meta:
         author = "RansomLook Team"

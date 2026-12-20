@@ -1,4 +1,4 @@
-rule OA_Incalmo_outil
+rule OA_Incalmo_tool
 {
     meta:
         author = "RansomLook Team"

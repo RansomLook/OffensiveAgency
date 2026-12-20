@@ -1,4 +1,4 @@
-rule OA_DarkMoon_outil
+rule OA_DarkMoon_tool
 {
     meta:
         author = "RansomLook Team"

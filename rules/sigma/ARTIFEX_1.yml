@@ -3,7 +3,7 @@ id: 53f39dae-73d5-542b-8435-f9495d27c642
 status: experimental
 description: Requests carrying a User-Agent specific to ARTIFEX (enrichment probe or sandbox egress proxy).
 references:
-- https://www.offensive.agency/agents
+- https://www.offensive.agency/agent/artex
 author: RansomLook Team
 date: 2026-12-10
 tags:
