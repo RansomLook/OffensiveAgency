@@ -12,8 +12,11 @@
   <meta property="og:site_name" content="offensive.agency">
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="{{ self.description() }}">
-  <meta property="og:image" content="{{ site }}{{ url_for('static', filename='img/og.png') }}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{{ site }}{{ url_for('static', filename='img/og-card.png') }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="offensive.agency: offensive AI agents exposed on the Internet. Daily tracker, passive data by ONYPHE.">
+  <meta name="twitter:card" content="summary_large_image">
   {% if social_url %}<link rel="me" href="{{ social_url }}">{% endif %}
   <link rel="alternate" type="application/atom+xml" title="offensive.agency · new hosts" href="{{ url_for('api_v1.feed_atom') }}">
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">

@@ -55,6 +55,10 @@
     <a class="btn btn-sm" href="{{ url_for('api_csv', **a) }}">CSV</a>
     <a class="btn btn-sm" href="{{ url_for('api_hosts', **a) }}">JSON</a>
   </span>
+  <p class="filters-help muted"><b>Confirmed</b>: two independent fingerprint families match, or the ONYPHE “Offensive Agent” class.
+    <b>Probable</b>: a single family. <b>Active</b>: seen in the last 7 days. A listed IP says nothing about who runs it:
+    look for these IPs and domains in your logs with the exports (IPs, Domains, CSV, JSON) and check before blocking.
+    <a href="{{ url_for('about') }}#method">Method</a></p>
 </form>
 {% endmacro %}
 

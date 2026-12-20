@@ -93,7 +93,7 @@ def lines(days: list[str], series: dict[str, list[int]], names: dict[str, str], 
     keep = sorted((s for s in series if any(series[s])), key=lambda s: -max(series[s]))[:top]
     if not days or not keep:
         return Markup('<p class="muted">No data.</p>')
-    w, h, left, bottom, pad = 860, height, 46, 24, 22
+    w, h, left, bottom, pad = 860, height, 46, 28, 22
     peak = max(max(series[s]) for s in keep) or 1
     n = max(1, len(days) - 1)
 
@@ -108,13 +108,16 @@ def lines(days: list[str], series: dict[str, list[int]], names: dict[str, str], 
                            "values": series[s]} for s in keep]}
     out = [f'<div class="chart-wrap"><svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}" '
            f'data-payload="{escape(json.dumps(payload, ensure_ascii=False))}">']
+    # Narrow screens shrink the whole chart: the CSS then enlarges the labels and hides the "tick-minor" ones (style.css).
     for frac in (0, 0.25, 0.5, 0.75, 1):
         v = round(peak * frac)
+        kind = " tick-zero" if frac == 0 else " tick-minor" if frac in (0.25, 0.75) else ""
         out.append(f'<line x1="{left}" x2="{w - pad}" y1="{y(v):.1f}" y2="{y(v):.1f}" class="grid"/>'
-                   f'<text x="{left - 8}" y="{y(v) + 4:.1f}" class="axis" text-anchor="end">{v}</text>')
+                   f'<text x="{left - 8}" y="{y(v) + 4:.1f}" class="axis y-tick{kind}" text-anchor="end">{v}</text>')
     step = max(1, len(days) // 8)
-    for i in range(0, len(days), step):
-        out.append(f'<text x="{x(i):.1f}" y="{h - 6}" class="axis" text-anchor="middle">{days[i][5:]}</text>')
+    for k, i in enumerate(range(0, len(days), step)):
+        anchor = "end" if i == len(days) - 1 and i else "middle"   # the last day sits on the right edge: keep it inside
+        out.append(f'<text x="{x(i):.1f}" y="{h - 6}" class="axis x-tick{" tick-minor" if k % 2 else ""}" text-anchor="{anchor}">{days[i][5:]}</text>')
     for meta, s in zip(payload["series"], keep):
         pts = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(series[s]))
         if fill and (len(keep) == 1 or s == accent):
