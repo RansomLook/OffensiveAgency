@@ -1,0 +1,23 @@
+title: ARTEX - zzz_artx_ backdoor routes and zzz-exec or zzz-fetch paths in web logs (Storm-3358, Flare)
+id: fb085087-8781-5d6e-b31b-1312773155b4
+status: experimental
+description: Requests to the routes that the Storm-3358 agent leaves on compromised servers, named zzz_artx_ followed by the task number (zzz_artx_i13006, zzz_artx_i13029), or to the /zzz-exec and /zzz-fetch paths. Indicators reported by Flare on 17 December 2026, absent from the public code reviewed.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-stem|contains:
+    - /zzz_artx_
+    - /zzz-exec
+    - /zzz-fetch
+  condition: selection
+falsepositives:
+- No known legitimate use of these paths
+level: high

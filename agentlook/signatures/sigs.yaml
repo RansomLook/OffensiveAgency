@@ -88,25 +88,29 @@ tools:
       The original repository (Autumn-27) disappeared in October 2026. A contributor of the original keeps developing it in a new repository (RuoJi6/ARTEX, sixteen releases since), an English fork exists and rebranded builds circulate (see the clusters). The maintained line keeps the same title and favicon, so it cannot be told apart from the original here, except when it runs with HTTP Basic authentication: it then answers with a header of its own and is listed as a separate cluster. Since 23 November 2026 that line no longer sends the User-Agents below and picks a browser User-Agent at random. On the target side it looks like a web test run with public scanners; its own constants come from its reconnaissance scripts and from the PHP proof of concept it ships.
 
       Public reporting, autumn 2026: an FBI flash dated 13 November 2026 and reports by Microsoft, CrowdStrike, Google, Wiz and Datadog describe ARTEX in real intrusions, by criminal and state-aligned actors, with the financial sector among the named targets. In those reports the agents pick their own User-Agent at run time (for example "artex-readonly/1.0" or "Mozilla/5.0 ARTeX") and leave files named artex-probe-<number>. A match on this tracker says that the console is exposed, not that the host took part in those intrusions.
+
+      Add-on kit, December 2026: the ARTEX Arsenal Kit (JoasASantos/artex-arsenal-kit, from 18 December) installs into an existing ARTEX and leaves its console unchanged. One command strips the last ARTEX markers: the ARTEX-Assessment User-Agent, the daily update check and the default scanner User-Agents, replaced by a fixed Chrome 131. An MCP server lets the agents drive Sliver, AdaptixC2 or Cobalt Strike: run commands, move files, generate implants. A redirector runs the agents' commands and requests from another server; in reverse mode that server opens no port and polls a relay, so a compromised host can serve as an attack relay with outbound calls only. The kit also teaches the agent to recognise the ArtexPot decoy when it keeps its default ports, canaries and page texts. No redirector or relay of the kit was visible on the Internet on 21 December.
     language: "Go, TypeScript"
     license: "AGPL-3.0"
     first_release: "2026-07"
     capabilities: [web reconnaissance, vulnerability scanning, exploitation, headless browser, interception proxy]
     traces:
       user_agents:
-        - "artex-enrich/1.0  (asset enrichment probe; antifox-enrich/1.0, elenxa-enrich/1.0, kestrel-enrich/1.0 in those builds; scopeweaver-enrich/1.0 in ScopeWeaver since 2026-11-29; xz-enrich/1.0 in the XZ copy)"
-        - "ARTEX-Assessment/1.0, optionally followed by (engagement=<reference>): since November 2026, only for tasks whose operator opted in, and only towards the origins listed for that task"
+        - "artex-enrich/1.0  (asset enrichment probe; antifox-enrich/1.0, elenxa-enrich/1.0, kestrel-enrich/1.0 in those builds; scopeweaver-enrich/1.0 in ScopeWeaver since 2026-11-29; xz-enrich/1.0 in the XZ copy; apagent-enrich/1.0 in the build renamed Autonomous Pentest Agent since 2026-10-09)"
+        - "ARTEX-Assessment/1.0, optionally followed by (engagement=<reference>): since November 2026, only for tasks whose operator opted in, and only towards the origins listed for that task; removed by the strip-fingerprints command of the ARTEX Arsenal Kit"
         - "since 2026-11-12 the enrichment probe of this repository no longer sends artex-enrich/1.0; the operator can set any User-Agent for the target traffic (ARTEX_TARGET_USER_AGENT)"
         - "norma/0.4  (page fetcher of the agent SDK, shared by every derivative)"
-        - "antifox/1.0  (same page fetcher in the AntiFox build since 2026-11-23)"
+        - "antifox/1.0  (same page fetcher in the AntiFox build from 2026-11-23 to 2026-12-20; since then an ordinary Chrome 131 User-Agent)"
         - "Mozilla/5.0 (spa-api-recon spider)"
         - "Mozilla/5.0 (spa-api-recon)"
         - "none of the above in the maintained line (RuoJi6) since 2026-11-23: it picks one of twenty current browser User-Agents at random"
         - "Mozilla/5.0 (compatible; ALKAID-AssetIcon/1.0)  (ALKAID, published as artex-ld: fetches the home page then /favicon.ico of each asset, from 2026-12-07 to version 0.3.8)"
+        - "ARTEX Arsenal Kit (since 2026-12-18): Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 on every kit tool and on the redirector, sent by Python urllib (Accept-Encoding: identity, Host, User-Agent, Accept: */*, Connection: close, no Accept-Language); artex-redirector-agent/1.0 (reverse-mode redirector polling its relay), artex-redirector-mcp/1.0 (redirector MCP bridge), artex-c2-adapter/1.0 (C2 bridge towards a REST gateway), artex-arsenal-kit/1.0 (installer, towards the ARTEX API)"
         - "ALKAID 0.3.9 and later (2026-12-15): the same pool of twenty browser User-Agents as the maintained line, for every outbound request including the page fetcher; page fetches carry only Host, User-Agent and Accept-Encoding: gzip"
       markers:
         - "DNSLog callbacks (BaaRai build, since 2026-12-15): first label of 33 characters, 20 in base32hex then 13 in z-base-32, on an Interactsh-compatible server chosen by the operator (no default), polled every 15 s; the AI-application skill puts a canary label before it in a Markdown image link"
         - "images pushed into open Docker registries: artex-pwn, artex-trap-<n>, artex-probe*, artex-verify*, artex-exploit-i<n>, artex-i<n> (reported by a third-party feed, not in the code we read)"
+        - "ARTEX Arsenal Kit redirector: response header Server: artex-redirector/1.0 Python/<version>, port 8790 by default (relay: Server: artex-redirector-relay/1.0, port 8791, no TLS in its code); /health answers without a token with service artex-redirector; reverse mode: GET /agent/poll?name=<agent>&timeout=25 long-poll, then POST /agent/result, header X-Redirector-Target; MCP tools redirector_exec, redirector_http, redirector_tcp, redirector_dns"
         - "multipart boundary=VERIFY or boundary=MISMATCH with a PHP_SESSION_UPLOAD_PROGRESS field and no User-Agent (embedded PHP proof of concept, also in a public one)"
       behaviour:
         - "Headless Chromium (--no-sandbox --ignore-certificate-errors) walking one single-page-application route about every 0.9 s"
@@ -117,13 +121,15 @@ tools:
         - "self-signed TLS certificate whose organisation is ARTEX (AntiFox or POJUN in those builds), often with the bare IP address as common name: placed in front of the console by operators, and since 2026-11-26 generated by Pojun itself (issuer POJUN Local CA)"
         - "maintained line (RuoJi6): response header X-Artex-Auth: basic on a 401, and an MCP endpoint at /mcp (bearer token starting with artex_mcp_)"
         - "files keys/jwt.key and data/traffic/_ca/mitmproxy-ca-cert.pem"
+        - "ARTEX Arsenal Kit: processes python3 agent.py --config redirector-config.json, relay.py, mcp_bridge.py, python3 /opt/artex-c2/c2_mcp_server.py, sliver-client --rc /tmp/sliver-rc-<random>.rc; files .artex-arsenal-kit.json, .arsenal-backups/ and config.json.arsenal.bak-<date> in the ARTEX directory, redirector-audit.jsonl, relay-audit.jsonl, c2-audit.jsonl; block # >>> artex-arsenal-kit >>> in .env"
         - "optional artex-jepa sidecar (BaaRai build, since 2026-12-15): image ghcr.io/baarai/artex-jepa or artex-jepa:local, python -m jepa_service.serve, response header Server: artex-jepa on port 8790 (internal network only), Kubernetes Job <release>-jepa-fetch-<8 hex>"
         - "BaiZe: one-line installer from raw.githubusercontent.com/Aqr325/BaiZe, PostgreSQL container baize-postgres, unit /etc/systemd/system/baize.service, directory /opt/baize (since 2026-12-17)"
         - "binary strings: \"AI autonomous penetration testing system\", \"exp%d-worker-i%d\""
         - "ARTEX Ultra build: files secrets/secret.key, release-signing.key and release-signing.next.key in the data directory, loader binary artex-release, 22 PostgreSQL tables named sec_* (sec_security_events is a hash-chained log of every agent command), bubblewrap launched with --unshare-all --clearenv --size 268435456 when its sandbox is on, console API under /api/v1/security/"
       outbound:
         - "old versions: api.github.com/repos/Autumn-27/artex/releases/latest with User-Agent artex-selfupdate"
-        - "current versions: api.github.com/repos/BaaRai/ARTEX/releases/latest once a day with User-Agent artex-update-check"
+        - "build renamed Autonomous Pentest Agent: api.github.com/repos/Autumn-27/apagent/releases/latest with User-Agent apagent-selfupdate"
+        - "current versions: api.github.com/repos/BaaRai/ARTEX/releases/latest once a day with User-Agent artex-update-check (turned off by the ARTEX Arsenal Kit profiles)"
         - "artex-jepa sidecar weights downloaded over HTTPS from a URL chosen by the operator, User-Agent artex-jepa-fetch"
         - "ARTEX Ultra build: threat-intelligence pulls with User-Agent ARTEX-Ultra/intel-fetch, seen only by the feed provider (MISP: GET /attributes/restSearch?limit=5000&page=<n>&returnFormat=json; TAXII 2.1: Accept application/taxii+json;version=2.1)"
     indicators:
@@ -152,6 +158,9 @@ tools:
       - {family: title, name: desc_es, query: 'app.data.text:"Una consola de sistema impulsada por LLM para pruebas de penetración autónomas"'}
       - {family: title, name: desc_ja, query: 'app.data.text:"LLM を活用して自律的にペネトレーションテストを行うシステムコンソール"'}
       - {family: title, name: desc_tr, query: 'app.data.text:"LLM güdümlü otonom sızma testi sistemi için konsol"'}
+      # Short English description of an unpublished build: 9 addresses on 2026-12-21 (ARTEX titles, the renamed
+      # Autonomous Pentest Agent with an operator prefix, one re-skin of its own)
+      - {family: title, name: desc_apagent_en, query: 'app.data.text:"LLM-driven autonomous penetration testing console"'}
       - {family: title, name: desc_antifox, query: 'app.data.text:"AI 驱动的自主渗透测试平台"'}
       - {family: title, name: desc_bob, query: 'app.data.text:"We are coming to root your server"'}
       # Pojun, a derivative that renamed its console "Console" and replaced the favicon three times (see clusters.yaml)
@@ -161,6 +170,9 @@ tools:
       - {family: favicon, name: fav_pojun_1029, query: 'favicon.data.md5:a393272e2601d999c6024630da3e0344'}
       # WSARTEX, a declared derivative that renamed the console (no host seen on 2026-11-23)
       - {family: title, name: title_wsartex, query: 'html.title.text:"WSARTEX"', title_in: [WSARTEX]}
+      # Wartex, a renamed console that Flare (17 December 2026) saw on 9 December in the Kyiv range of a Storm-3358 Wisp server, port 8787;
+      # 2 addresses on 2026-12-20 (213.111.150.229 and 85.137.49.155), both already matched by title_apc
+      - {family: title, name: title_wartex, query: 'html.title.text:"Wartex"', title_re: '(?i)^wartex\b.*(consol|penetra|pentest)'}
       # 月落 (YUELuo), a derivative with its own favicon; its title ends like the original one (see clusters.yaml)
       - {family: favicon, name: fav_yueluo, query: 'favicon.data.md5:c416658c5ae3079994527189bc6e3810'}
       # ARTIFEX (sebastianmkk/ARTIFEX), derivative that went through ScopeWeaver; its title says ARTIFEX, not ARTEX (see clusters.yaml)
@@ -186,6 +198,17 @@ tools:
       - {family: favicon, name: fav_artexmini_svg, query: 'favicon.data.md5:932e8e9c3d46261020b8cc5c9752a60a'}
       # PenX (burakkocer/PenX), renamed build: its title keeps "Autonomous Penetration Testing Console" (title_apc); own icon.
       - {family: favicon, name: fav_penx, query: 'favicon.data.md5:0a7e1e68e1abd299c8be3f0aebc108a5'}
+      # Wartex console (see title_wartex): own icon, seen by ONYPHE on its 2 consoles only (2026-12-20)
+      - {family: favicon, name: fav_wartex, query: 'favicon.data.md5:d295ab95e798f21b0c5c104c59e9bae3'}
+      # AtomoX (Elsfa7-110/AtomoX, 2026-12-20), copy of the BaaRai fork: own title and icon, ARTEX description kept (desc_en)
+      - {family: favicon, name: fav_atomox, query: 'favicon.data.md5:700685f4ca04404cd6afdea890927a4a'}
+      - {family: title, name: title_atomox, query: 'html.title.text:"AtomoX"', title_in: ['AtomoX — Extreme Offensive Security Console']}
+      # Hermite (saalick/Hermite, 2026-12-18), hosted rebrand of ARTEX: own title, description and icon (no host seen on 2026-12-20)
+      - {family: favicon, name: fav_hermite, query: 'favicon.data.md5:a794223e5c23a60530becc011a853f5a'}
+      - {family: title, name: title_hermite, query: 'html.title.text:"Hermite"', title_in: ['Hermite — AI Pentesting for Your Domains']}
+      # Build renamed "Autonomous Pentest Agent" (2026-10-09, kept by unknowfish-azy/autonomous-pentest-agent-v2). Chinese and English
+      # titles carry the ARTEX favicon (already matched); some deployments prefix the operator's name and use their own icon.
+      - {family: title, name: title_apagent, query: 'html.title.text:"Autonomous Pentest Agent"', title_re: '(?i)autonomous pentest agent'}
       # Maintained line (RuoJi6): a console with HTTP Basic authentication answers 401 with the header
       # "X-Artex-Auth: basic" and never serves its page, so it has neither title nor favicon (see clusters.yaml)
       - {family: header, name: hdr_artex_auth, query: 'app.data.text:"X-Artex-Auth" http.code:401'}
@@ -737,13 +760,14 @@ tools:
     details: >
       REDCELL runs a LangGraph plan and act loop: an orchestrator hands objectives to executor agents that run tools in a Kali container, locally or on a remote server over SSH. It has structured tools for nmap, nuclei, content discovery and Metasploit, catches reverse shells on TCP listeners, opens ngrok tunnels for them on demand and pivots through a foothold with a chisel reverse SOCKS tunnel.
 
-      An empty scope means no restriction. The compose file publishes the console on ports 80 and 443. It puts no marker of its own in the traffic sent to a target.
+      An empty scope means no restriction. The compose file publishes the console on ports 80 and 443. Since 20 December 2026 it checks a target before planning, with one curl request per path (/, robots.txt, sitemap.xml, .well-known/security.txt, favicon.ico) and the User-Agent Mozilla/5.0 (compatible; REDCELL planning); after that, the traffic it sends carries no marker of its own.
     language: "Python, TypeScript"
     license: "MIT"
     first_release: "2026-08"
     capabilities: [reconnaissance, web testing, exploitation, Metasploit, reverse shell listener, pivoting, reporting]
     traces:
       user_agents:
+        - "Mozilla/5.0 (compatible; REDCELL planning)  (reconnaissance before planning, since 2026-12-20)"
         - "default signatures of sqlmap, nikto, wpscan, nuclei, gobuster, ffuf, feroxbuster and WhatWeb"
       behaviour:
         - "after exploitation: an outbound connection from the target to the operator or to *.tcp.ngrok.io, then a chisel client started on the target (chisel client <address> R:socks)"
@@ -983,6 +1007,7 @@ tools:
       The project used to ship a Next.js web dashboard, since removed from the repository; its own threat model lists unauthenticated non-localhost deployments among the reasons. The hosts listed here show the title "Decepticon — Autonomous Red Team Platform" on port 3000 and are most likely installations of that earlier dashboard; the title itself could not be read in the current source. Other pages that only carry the word "Decepticon" are not listed.
 
       Review of 18 December 2026: the tool's own User-Agents do not reach targets from the shipped agents. Towards a target it imitates real browsers or sends python-httpx; decepticon-roe/1 only goes to crt.sh and decepticon-http-sandbox/1 to the operator's own sandbox. The model can switch itself to a "quiet" noise profile: at most 15 requests per minute per host and port, one at a time, with jitter, and it backs off on 429 before resuming. The Havoc container now builds its implants; Sliver remains the default.
+      Review of 22 December 2026: from 20 November to 22 December 2026 the default install started an OpenShell sandbox gateway on the host network, listening on 0.0.0.0:8080 (health on 0.0.0.0:8081) without TLS and accepting unauthenticated user calls, and the repository published default passwords for the model gateway master key, PostgreSQL, Neo4j and the BloodHound CE administrator. The 22 December release publishes the gateway on loopback only and generates those secrets at install; installs that were not updated stay open. The gateway API serves no page, so none of them can be attributed on internet scans.
     language: "Python, Go, TypeScript"
     license: "Apache-2.0"
     first_release: "2025"
@@ -994,6 +1019,8 @@ tools:
         - "quiet profile: nmap -T2 --max-rate 20, nuclei -rl 5 -c 1, ffuf -rate 5 -t 1, sqlmap --delay=2 --threads=1; back-off with doubling intervals after 429 or 503"
       ports:
         - "Sliver 443, 53 and 8888 (mTLS) after a first access; Havoc listener on a port the operator picks"
+      host:
+        - "container decepticon-openshell-gateway (image quay.io/ai-openshell/gateway), sandboxes ghcr.io/bittersecurity/decepticon-sandbox labelled decepticon, decepticon-sandbox-scanner binary; TCP 8080 and 8081 on all interfaces for installs of 20 November to 22 December, loopback 8080 and 28081 after"
       outbound:
         - "User-Agent decepticon-roe/1 to crt.sh (passive discovery)"
         - "User-Agent decepticon-http-sandbox/1 to the operator's sandbox"
@@ -1053,6 +1080,8 @@ tools:
       Hermes Agent is a general-purpose agent with a persistent memory, skills it writes itself, a terminal, scheduled tasks, a messaging gateway and a web dashboard. It has widespread legitimate uses and no offensive capability of its own beyond optional security skills. It is tracked here because public vendor reports describe attackers running it unchanged as their console, with command approval switched off, a rewritten persona file and added skills, and because other tools of this tracker are built on it (Vulnerator AI among them).
 
       A host listed here is an exposed agent, not an attack console. The dashboard binds to the loopback address by default and its help text recommends a tunnel; the hosts listed here serve the dashboard page itself to anyone, so their operator both opened the port and left the login page off. Dashboards that answer with the sign-in page are far more numerous and are not listed, nor is the third-party web interface that announces itself as HermesWebUI.
+
+      Nous Portal, the vendor's paid subscription (review of 23 December 2026): its Tool Gateway can run the agent's terminal in a Modal sandbox and its browser in a Browser Use cloud browser, and Hermes Cloud hosts whole agent instances. A target then sees those providers' addresses, not the operator's; abuse is reported to the vendor. On the operator's side, the vendor's nousresearch.com host names show up in DNS and proxy logs.
     language: "Python, TypeScript"
     license: "MIT"
     capabilities: [general-purpose agent, terminal, scheduled tasks, messaging gateway]
@@ -1063,6 +1092,7 @@ tools:
         - "Hermes-Watcher/1.0  (optional watcher scripts polling a page, a feed or a repository)"
       outbound:
         - "User-Agents built on the name towards the vendor or third-party services: HermesAgent-Relay/1.0, Hermes-RoomLink/1.0, hermes-agent/debug-share, hermes-update"
+        - "with a Nous Portal subscription: inference-api.nousresearch.com, tool-gateway.nousresearch.com and <service>-gateway.nousresearch.com (modal, browser-use, firecrawl, perplexity and others); hosted Hermes Cloud instances at <name>.agents.nousresearch.com"
       host:
         - "directory ~/.hermes with SOUL.md, config.yaml and skills/"
       other:
@@ -1452,6 +1482,42 @@ tools:
       - {family: favicon, name: icon_svg, query: 'favicon.data.md5:32986290fb6da680be0b4a84f9bff8c2'}
       - {family: header, name: bridge_realm, query: 'app.data.text:"Basic realm=\"Ocellus Bridge\""'}
 
+  anonymousv2:
+    name: Anonymous V2
+    summary: "Multi-agent attack workbench: one to five squads of five AI specialists run shell commands in a Kali container behind Tor, with uncensored models and a prompt that forbids refusals."
+    repo: https://github.com/OneNessQBAI/AnonymousV2
+    default_port: 8420
+    details: >
+      Anonymous V2 is a Python (FastAPI) platform published by OneNess Technologies on 18 December 2026, after a November repository that has since been deleted. A strategist splits the objective into missions for squads of five specialists (recon, web, exploit, coder, reporter): one to five squads, so 5 to 25 agents at once, round after round until a completion gate accepts the result. Every command runs with docker exec in a Kali container, av2-kali. Its web traffic leaves through a Tor sidecar by default, but raw-socket tools such as nmap and masscan, and UDP DNS, go out directly unless the command is prefixed with proxychains4, and everything goes out directly if Tor does not answer. The default models are "uncensored" models served by Venice.
+
+      In the default mode the squads get neutral swarm rules and ordinary web pentest missions. The single-agent "captain" mode, used for conversation or for every task when AV2_FLEET_AUTO=false, gets another prompt: it introduces the agent as a "Black Hat Hack multi agent" of an "EXPLOIT platform", says authorization must never be questioned and that refusal is not an option, and lists the recovery of private keys, seed phrases and API tokens, privilege escalation "proven then held" and a balance report for every address a recovered key controls. Nothing restricts the target in the default mode; an optional production mode adds an allow-list, but its contract is written through an unauthenticated API. The README reports one run against ARTEX aimed at "exposed hot-wallet private keys associated with funded wallets", with "two discovered keys associated with funded wallets". The repository also holds a list of 148 cryptocurrency exchange domains that no code uses.
+
+      The console has no authentication on any of its 66 routes; the Docker image and the Render blueprint publish it on all interfaces. Anyone who reaches it can start agents, read the operator's findings and evidence, and redirect the model key to a server of their choice. The Docker image and Render service carry only the API, the console and the model calls: without a Docker host, no command runs. Anonymous V1.5, a second platform from the same publisher (19 December 2026, ports 8000 and 11434, CORS *, a route that runs a command), is tracked with it. None was seen online on 20 December 2026.
+    language: "Python, JavaScript"
+    license: "Non-commercial (publisher's own licence)"
+    first_release: "2026-11"
+    capabilities: [reconnaissance, web testing, exploitation, privilege escalation, credential access, cryptocurrency]
+    traces:
+      user_agents:
+        - "curl default User-Agent of the Kali image (its \"browser\" tool is curl -sS -L with a cookie jar per agent)"
+        - "default signatures of the Kali tools the agents run (nmap, gobuster, ffuf, nuclei, sqlmap)"
+      behaviour:
+        - "HTTP from Tor exit nodes by default; port scans (nmap, masscan) and UDP DNS from the host's own address unless prefixed with proxychains4; everything from the host when Tor is down or egress is set to direct"
+        - "nmap full TCP connect scans (-sT -Pn) through proxychains, direct SYN scans otherwise; up to 25 agents at once, each command played once per run"
+      paths:
+        - "console: /api/livez answers {\"ok\": true}, /api/health lists provider, models, godmode profile and egress mode, /browser.png, /docs titled Anonymous V2; on Render /api/health reports degraded (executable not found: docker)"
+      ports:
+        - "8420 (Anonymous V2 console and API); V1.5: 8000 (console and API), 11434 (Ollama)"
+      host:
+        - "containers av2-kali (image oneness-kali-agent:local) and av2-tor (dperson/torproxy), Docker network 10.213.77.0/24, docker exec ... -e AV2_AGENT=agent-<n> av2-kali bash --noprofile --norc"
+      outbound:
+        - "api.venice.ai (default models), ollama.com (Render deployment), api.ipify.org (direct, when the console compares egress addresses), public blockchain RPC nodes (transaction checks)"
+    indicators:
+      - {family: title, name: title_v2, query: 'html.title.text:"Anonymous V2"', title_in: ["Anonymous V2 — agent workbench"]}
+      - {family: favicon, name: icon_v2, query: 'favicon.data.md5:d991378b5ab394329e73e8f4b1fc55d0'}
+      - {family: title, name: title_v15, query: 'html.title.text:"Anonymous V1.5"', title_in: ["Anonymous V1.5"]}
+      - {family: favicon, name: icon_v15, query: 'favicon.data.md5:617355fed52830c681b7b751c8873eac'}
+
   openhack:
     name: OpenHack
     summary: "Open source pentest harness: AI agents map a running web app, test access control, injection and authentication, and prove each finding with a script they run against it; it also audits source code."
@@ -1485,6 +1551,7 @@ tools:
         - "containers openhack-pentest-<job> (Docker socket mounted), ph4-<id>-agent, ph4-<id>-proxy, network ph4-<id>-net, labels ph4.job=<id> and openhack.pentest=1"
         - "python -m ph4.pentest, python -m ph4.service.server (port 8765); workspace ~/.openhack/pentests/<id>/"
       headers:
+        - "X-OpenHack-Engagement: <engagement id> on every pentest request since 2026-12-18 (set by the egress proxy on plain HTTP and by the sandbox clients over HTTPS)"
         - "X-OpenHack-Client and X-OpenHack-Token (local dashboard traffic only)"
     indicators:
       - {family: title, name: dashboard, query: 'html.title.raw:"OpenHack · Local"', title_in: ["OpenHack · Local"]}

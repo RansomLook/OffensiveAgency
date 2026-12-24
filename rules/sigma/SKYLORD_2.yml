@@ -1,0 +1,31 @@
+title: SKYLORD - Commands run over SSH with the tool markers (KEY_INSTALLED, UPLOAD_OK, BEACON_OK, LP_REMOVED, ---SUDO---)
+id: 3c3d5ae1-4696-5aa9-baeb-e77a4583ecfb
+status: experimental
+description: SKYLORD SSH tools end their remote commands with fixed markers that the server looks for in the output - install of a mission SSH key (echo KEY_INSTALLED), drop of a binary (echo UPLOAD_OK), beacon start (echo BEACON_OK), linpeas pushed to /dev/shm/.lp-<base36>.sh then deleted (echo LP_REMOVED), series of privilege escalation checks (---SUDO---, ---SUID---) - or mark the end of a command run through the beacon (__COBRA_GS_RC__) (cobra-mcp.js:32294, :32552, :32653, :33015, :33023-33035, :32457).
+references:
+- https://www.offensive.agency/agent/skylord
+author: RansomLook Team
+date: 2026-12-21
+tags:
+- attack.persistence
+- attack.t1098.004
+- attack.discovery
+- attack.t1082
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - echo KEY_INSTALLED
+    - echo UPLOAD_OK
+    - echo BEACON_OK
+    - echo LP_REMOVED
+    - echo ---SUDO---
+    - /dev/shm/.lp-
+    - __COBRA_GS_RC__
+    - __COBRA_SH_RC__
+  condition: selection
+falsepositives:
+- Declared lab evaluation of SKYLORD
+level: high

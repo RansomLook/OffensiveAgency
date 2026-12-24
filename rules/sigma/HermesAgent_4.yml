@@ -1,0 +1,22 @@
+title: Hermes Agent - Nous Portal subscription used from our network
+id: 84af2488-0a5a-57f4-95e7-32e33ab00983
+status: experimental
+description: 'Requests to the Nous Research inference API, Tool Gateway or a Hermes Cloud instance: a Hermes Agent subscribed to Nous Portal runs on a host of our network or is driven from it.'
+references:
+- https://www.offensive.agency/agent/hermes-agent
+author: RansomLook Team
+date: 2026-12-23
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection_api:
+    cs-host|re: (?i)^(inference-api|[a-z0-9-]+-gateway)\.nousresearch\.com$
+  selection_cloud:
+    cs-host|endswith: .agents.nousresearch.com
+  condition: 1 of selection_*
+falsepositives:
+- Developer or user workstation subscribed to Nous Portal
+level: low

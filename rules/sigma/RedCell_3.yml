@@ -1,0 +1,20 @@
+title: REDCELL - REDCELL planning reconnaissance User-Agent in web logs
+id: ef496a10-2140-5daa-9cf9-ead321fe8e1b
+status: experimental
+description: Requests of the reconnaissance that REDCELL runs before planning an attack (since 2026-12-20) - one curl request per path on /, robots.txt, sitemap.xml, .well-known/security.txt and favicon.ico, with the User-Agent Mozilla/5.0 (compatible; REDCELL planning) (packages/core/redcell_core/engine/planning/gate.py:21, :36).
+references:
+- https://www.offensive.agency/agent/redcell
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: REDCELL planning
+  condition: selection
+falsepositives:
+- Planned security audit using REDCELL (rule out with the audit calendar)
+level: high

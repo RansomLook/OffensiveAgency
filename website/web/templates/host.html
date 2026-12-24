@@ -4,13 +4,19 @@
 {% block content %}
 <div class="detail-head">
   <h1 class="ip">{{ h.ip }}
+    {% if h.false_positive %}<span class="pill pill-fp">False positive</span>{% endif %}
     {% if h.kind and h.kind != 'hosting' %}<span class="pill pill-{{ h.kind }}">{{ kinds[h.kind].label }}</span>{% endif %}
     {% if h.tools | length >= 2 %}<span class="pill pill-multi">{{ h.tools | length }} agents</span>{% endif %}
     {% for c in h.c2 %}<span class="pill pill-c2">{{ c }}</span>{% endfor %}</h1>
   <div class="actions"><button class="btn btn-sm" type="button" data-copy="{{ h.ip }}">Copy IP</button>
-  <a class="btn btn-sm" href="{{ url_for('graph_page', center='ip:' ~ h.ip, depth=2) }}">Explore relations</a>
+  {% if not h.false_positive %}<a class="btn btn-sm" href="{{ url_for('graph_page', center='ip:' ~ h.ip, depth=2) }}">Explore relations</a>{% endif %}
   <a class="btn btn-sm" href="{{ url_for('api_host', ip=h.ip) }}">JSON</a></div>
 </div>
+{% if h.false_positive %}
+<div class="banner banner-fp"><strong>Confirmed false positive{% if h.false_positive.confirmed %} ({{ h.false_positive.confirmed }}){% endif %}.</strong>
+  {{ h.false_positive.reason }} This IP matched the fingerprints below but does not run an offensive agent. It is left out of the lists,
+  the feeds (ips.txt, hosts.csv, hosts.json), the counters and the relationship graph. The record is kept as it was when the IP was listed.</div>
+{% endif %}
 {% if h.kind and kinds[h.kind].warning %}
 <div class="banner banner-warn"><strong>{{ kinds[h.kind].label }}.</strong> {{ kinds[h.kind].warning }}</div>
 {% endif %}
@@ -51,7 +57,7 @@
   <thead><tr><th>Domain</th><th>Agent</th><th>Level</th></tr></thead>
   <tbody>
   {% for d in h.domains %}{% for slug, level in d.tools.items() %}
-  <tr><td class="mono-val">{{ d.name }}</td><td><a href="{{ url_for('agent', slug=slug) }}">{{ tools[slug].name }}</a></td><td>{{ level }}</td></tr>
+  <tr><td class="mono-val">{{ d.name }}{% if d.name in fp_domains %} <span class="pill pill-fp">False positive</span>{% endif %}</td><td><a href="{{ url_for('agent', slug=slug) }}">{{ tools[slug].name }}</a></td><td>{{ level }}</td></tr>
   {% endfor %}{% endfor %}
   </tbody>
 </table>

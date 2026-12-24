@@ -1,0 +1,27 @@
+title: SKYLORD - gs-netcat beacon dropped in /dev/shm (.gsnc) or started with GSOCKET_ARGS
+id: 2c0c1999-4001-5904-b36a-a14b318638a2
+status: experimental
+description: SKYLORD c2_gs_deploy drops the gs-netcat binary in /dev/shm/.gsnc over SSH (base64 -d), starts it as a daemon with the GSOCKET_ARGS variable (secret and shell, socks or login mode), possibly under a borrowed name (exec -a), then checks it with pgrep (cobra-mcp.js:32359-32366, :32552, :32646-32655). The executable keeps the /dev/shm/.gsnc path whatever name is shown.
+references:
+- https://www.offensive.agency/agent/skylord
+author: RansomLook Team
+date: 2026-12-21
+tags:
+- attack.command_and_control
+- attack.t1572
+- attack.defense_evasion
+- attack.t1036.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_image:
+    Image: /dev/shm/.gsnc
+  selection_cmd:
+    CommandLine|contains:
+    - /dev/shm/.gsnc
+    - GSOCKET_ARGS=
+  condition: 1 of selection_*
+falsepositives:
+- Declared administrative use of gsocket (GSOCKET_ARGS alone)
+level: high

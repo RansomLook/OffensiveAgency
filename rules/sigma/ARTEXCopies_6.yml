@@ -1,0 +1,27 @@
+title: Hermite - Target-side markers in web logs (User-Agent HERMITE-Assessment, canary-*.invalid and X-Canary- probes)
+id: 8f0632f0-874f-5ece-a5b0-fbc743a96589
+status: experimental
+description: Requests carrying the markers of Hermite, a hosted version of ARTEX - optional User-Agent HERMITE-Assessment/1.0 (config/task_user_agents.go:15), open redirect probe to canary-<12 hex>.invalid and CRLF injection probe X-Canary-<12 hex> (traffic/injectprobe_live.go), sent when the model runs traffic_inject_probe in live mode.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|startswith: HERMITE-Assessment/
+  selection_redirect:
+    cs-uri-query|contains|all:
+    - canary-
+    - .invalid
+  selection_crlf:
+    cs-uri-query|contains: 0aX-Canary-
+  condition: 1 of selection_*
+falsepositives:
+- Announced security audit using Hermite
+- Another scanner that would use a canary-*.invalid domain
+level: medium

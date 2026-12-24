@@ -292,9 +292,9 @@ def select() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 # ── serialisation ────────────────────────────────────────────────────────
 def host_out(h: dict[str, Any], s: dict[str, Any]) -> dict[str, Any]:
     names = tools()
-    return {
+    out = {
         "ip": h["ip"],
-        "active": h["last_seen"] >= s["active_since"],
+        "active": h["last_seen"] >= s["active_since"] and not h.get("false_positive"),
         "first_seen": h["first_seen"],
         "last_seen": h["last_seen"],
         "agents": [{"slug": a, "name": names[a]["name"] if a in names else a, "level": lvl,
@@ -307,6 +307,9 @@ def host_out(h: dict[str, Any], s: dict[str, Any]) -> dict[str, Any]:
         "sources": h["sources"],
         "links": {"self": f"/api/v1/hosts/{h['ip']}", "html": f"/host/{h['ip']}"},
     }
+    if h.get("false_positive"):  # only on the host's own record: lists never hold a false positive
+        out["false_positive"] = h["false_positive"]
+    return out
 
 
 def _pruned(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -432,7 +435,9 @@ def api_hosts() -> Response:
 
 
 @route("/hosts/<ip>", "One host: agents, network, domains, every co-hosted service and the days it was seen.", "Hosts",
-       example="/api/v1/hosts/49.51.141.166")
+       example="/api/v1/hosts/49.51.141.166",
+       description="A host confirmed as a false positive keeps its record, with `false_positive` (`confirmed`, `reason`) and "
+                   "`active` false; it is left out of every list, feed and counter.")
 def api_host(ip: str) -> Response:
     s = _summary()
     try:
@@ -449,8 +454,13 @@ def api_host(ip: str) -> Response:
         sv.pop("tools", None)
     out["timeline"] = store.host_days(ip, list(h["tools"]), s["days"])
     by_name = {d["name"]: d for d in _domains()}
+    for d in h["domains"]:  # a false positive host keeps its names, which the domain lists leave out
+        if d["name"] not in by_name and (row := store.get_domain(d["name"])):
+            by_name[d["name"]] = row
     out["domains"] = [{"name": d["name"], "agents": d["tools"], **{k: by_name[d["name"]].get(k) for k in ("first_seen", "last_seen") if d["name"] in by_name},
-                       "behind_cdn": bool(by_name.get(d["name"], {}).get("behind_cdn"))} for d in h["domains"]]
+                       "behind_cdn": bool(by_name.get(d["name"], {}).get("behind_cdn")),
+                       **({"false_positive": by_name[d["name"]]["false_positive"]} if by_name.get(d["name"], {}).get("false_positive") else {})}
+                      for d in h["domains"]]
     return envelope(s, out)
 
 
@@ -506,7 +516,8 @@ def _indicators() -> list[str]:
        ("indicators",), methods=("GET", "POST"), example="/api/v1/lookup?indicators=49.51.141.166,artex.h1xx.net,5.39.0.0/16",
        description=f"POST a JSON body {{\"indicators\": [...]}} or plain text with one indicator per line, {MAX_INDICATORS} at most "
                    f"({MAX_CIDRS} networks). The whole history is searched; each match says whether the host is still active. "
-                   "A domain also matches its subdomains.")
+                   "A domain also matches its subdomains. IPs and names confirmed as false positives come back in `false_positives` "
+                   "(with the day of the confirmation and the reason), never in `matches`.")
 def api_lookup() -> Response:
     s = _summary()
     items = list(dict.fromkeys(_indicators()))
@@ -516,8 +527,15 @@ def api_lookup() -> Response:
         raise ApiError(413, "too_many", f"{len(items)} indicators sent, {MAX_INDICATORS} at most per call.")
     idx = _idx()
     doms = {d["name"]: d for d in _domains()}
-    matches, not_found, invalid = [], [], []
+    fps, fpd = store.fp_ips(), store.fp_domains()
+    matches, false_pos, not_found, invalid = [], [], [], []
     cidrs = 0
+
+    def fp_ip(ip: str) -> dict[str, Any]:
+        return {"ip": ip, **fps[ip], "links": {"self": f"/api/v1/hosts/{ip}", "html": f"/host/{ip}"}}
+
+    def fp_domain(name: str) -> dict[str, Any]:
+        return {"domain": name, **fpd[name], "links": {"self": f"/api/v1/domains/{name}"}}
 
     def brief(h: dict[str, Any]) -> dict[str, Any]:
         o = host_out(h, s)
@@ -533,6 +551,8 @@ def api_lookup() -> Response:
             h = idx["by_ip"].get(ip)
             if h:
                 matches.append({"indicator": raw, "type": "ip", "hosts": [brief(h)]})
+            elif ip in fps:
+                false_pos.append({"indicator": raw, "type": "ip", "entries": [fp_ip(ip)]})
             else:
                 not_found.append(raw)
             continue
@@ -546,25 +566,31 @@ def api_lookup() -> Response:
             if cidrs > MAX_CIDRS:
                 raise ApiError(413, "too_many", f"{MAX_CIDRS} networks at most per call.")
             hit = [h for h in idx["src"] if idx["num"][h["ip"]].version == net.version and idx["num"][h["ip"]] in net]
+            fhit = [a for a in fps if (n := ipaddress.ip_address(a)).version == net.version and n in net]
             if hit:
                 matches.append({"indicator": raw, "type": "cidr", "hosts": [brief(h) for h in hit]})
-            else:
+            if fhit:
+                false_pos.append({"indicator": raw, "type": "cidr", "entries": [fp_ip(a) for a in sorted(fhit, key=ipaddress.ip_address)]})
+            if not hit and not fhit:
                 not_found.append(raw)
             continue
         if _DOMAIN.match(item):
             names = [n for n in doms if n == item or n.endswith("." + item)]
+            fnames = sorted(n for n in fpd if n == item or n.endswith("." + item))
+            if fnames:
+                false_pos.append({"indicator": raw, "type": "domain", "entries": [fp_domain(n) for n in fnames]})
             if names:
                 ips = sorted({ip for n in names for ip in doms[n]["ips"]})
                 matches.append({"indicator": raw, "type": "domain",
                                 "domains": [{"name": n, "agents": doms[n]["tools"], "ips": doms[n]["ips"], "first_seen": doms[n]["first_seen"],
                                              "last_seen": doms[n]["last_seen"], "behind_cdn": bool(doms[n].get("behind_cdn"))} for n in sorted(names)],
                                 "hosts": [brief(idx["by_ip"][i]) for i in ips if i in idx["by_ip"]]})
-            else:
+            elif not fnames:
                 not_found.append(raw)
             continue
         invalid.append(raw)
-    return envelope(s, {"matches": matches, "not_found": not_found, "invalid": invalid},
-                    submitted=len(items), matched=len(matches), not_found=len(not_found), invalid=len(invalid))
+    return envelope(s, {"matches": matches, "false_positives": false_pos, "not_found": not_found, "invalid": invalid},
+                    submitted=len(items), matched=len(matches), false_positives=len(false_pos), not_found=len(not_found), invalid=len(invalid))
 
 
 # ── domains ──────────────────────────────────────────────────────────────
@@ -598,15 +624,27 @@ def api_domains() -> Response:
     return paged(s, rows, lambda d: _domain_out(d, s))
 
 
-@route("/domains/<name>", "One domain name and the hosts behind it.", "Domains", example="/api/v1/domains/artex.h1xx.net")
+@route("/domains/<name>", "One domain name and the hosts behind it.", "Domains", example="/api/v1/domains/artex.h1xx.net",
+       description="A name confirmed as a false positive keeps its record, with `false_positive` (`confirmed`, `reason`) and `active` false.")
 def api_domain(name: str) -> Response:
     s = _summary()
     name = name.lower().rstrip(".")
     d = next((x for x in _domains() if x["name"] == name), None)
+    if not d and name in store.fp_domains():
+        d = store.get_domain(name)
     if not d:
         raise ApiError(404, "not_found", f"{name} is not in the tracker.")
     by_ip = _idx()["by_ip"]
-    return envelope(s, {**_domain_out(d, s), "hosts": [host_out(by_ip[i], s) for i in d["ips"] if i in by_ip]})
+    hosts = []
+    for i in d["ips"]:  # the IPs of a false positive name may be false positives too: show them on its own record
+        h = by_ip.get(i) or (store.get_host(i) if i in store.fp_ips() else None)
+        if h:
+            hosts.append(host_out(h, s))
+    out = {**_domain_out(d, s), "hosts": hosts}
+    if d.get("false_positive"):
+        out["active"] = False
+        out["false_positive"] = d["false_positive"]
+    return envelope(s, out)
 
 
 # ── agents, clusters, C2 ─────────────────────────────────────────────────

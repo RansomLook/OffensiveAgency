@@ -218,6 +218,56 @@ get("/api/v1/map?scope=all", 400)
 page = c.get("/map")
 check("map page", page.status_code == 200 and b'data-cc="HK"' in page.data and b"connect-src 'self'" in page.headers["Content-Security-Policy"].encode())
 
+# false positives: applied when the store is read, so the same records are tagged, hidden, then shown again
+from agentlook import notify  # noqa: E402
+
+real_fp = store.load_false_positives
+fp_ip = next((ip for ip, h in hosts.items() if ip in {x["ip"] for x in active} and h["clusters"] and h["domains"]),
+             next(ip for ip in hosts if ip in {x["ip"] for x in active}))
+fp_dom = next(n for n, d in domains.items() if fp_ip not in d["ips"])
+FP = {"ips": {fp_ip: {"confirmed": "2026-12-24", "reason": "test"}}, "domains": {fp_dom: {"confirmed": "2026-12-24", "reason": "test"}}}
+
+
+def use_fp(fp: dict) -> dict:
+    store.load_false_positives = notify.load_false_positives = lambda: fp  # type: ignore[assignment]
+    db.client("config").hset("meta", mapping={"last_ingest": f"offline-test-{len(fp['ips'])}"})
+    web._stamp[:] = [0.0, ""]
+    return stats.build()
+
+
+s2 = use_fp(FP)
+check("fp: total and active drop by one", (s2["total"], s2["active"]) == (s["total"] - 1, s["active"] - 1), (s2["total"], s2["active"]))
+check("fp: hosts list leaves it out", fp_ip not in {h["ip"] for h in get("/api/v1/hosts?scope=all&limit=10000")["data"]}
+      and get("/api/v1/hosts?limit=1")["meta"]["total"] == s2["active"])
+j = get(f"/api/v1/hosts/{fp_ip}")["data"]
+check("fp: host record kept, tagged, inactive", j["false_positive"]["reason"] == "test" and j["active"] is False and j["timeline"], j.get("false_positive"))
+page = c.get(f"/host/{fp_ip}")
+check("fp: host page shows the banner", page.status_code == 200 and b"Confirmed false positive" in page.data and b"Explore relations" not in page.data)
+r = c.post("/api/v1/lookup", json={"indicators": [fp_ip, fp_dom, str(ipaddress.ip_network(fp_ip + "/32"))]}).get_json()
+check("fp: lookup answers false_positives, not matches", r["meta"]["matched"] == 0 and r["meta"]["false_positives"] == 3
+      and r["data"]["not_found"] == [] and {x["type"] for x in r["data"]["false_positives"]} == {"ip", "domain", "cidr"}, r["meta"])
+for feed in ("/api/v1/feeds/ips.txt?scope=all&include_cdn=1", "/api/ips.txt?scope=all", "/api/v1/feeds/hosts.csv", "/api/v1/feeds/suricata.rules",
+             "/api/v1/feeds/stix.json?scope=all", "/api/v1/feeds/misp.json?scope=all", "/api/hosts.csv"):
+    r = c.get(feed)
+    check(f"fp: {feed} leaves it out", r.status_code == 200 and fp_ip.encode() not in r.data)
+for feed in ("/api/v1/feeds/domains.txt?scope=all", "/api/domains.txt?scope=all"):
+    r = c.get(feed)
+    check(f"fp: {feed} leaves the name out", r.status_code == 200 and fp_dom not in r.get_data(as_text=True).split())
+check("fp: domain list leaves it out", fp_dom not in {d["name"] for d in get("/api/v1/domains?scope=all&limit=10000")["data"]})
+j = get(f"/api/v1/domains/{fp_dom}")["data"]
+check("fp: domain record kept, tagged", j["false_positive"]["reason"] == "test" and j["active"] is False)
+check("fp: day sets and series", all(fp_ip not in ips for d in s2["days"] for ips in store.day_members(d, list(s2["series"])).values())
+      and sum(map(sum, s2["series"].values())) < sum(map(sum, s["series"].values())))
+check("fp: graph has no node for it", c.get(f"/api/v1/graph/entities/ip:{fp_ip}").status_code == 404
+      and c.get(f"/api/v1/graph/entities/domain:{fp_dom}").status_code == 404)
+for cl in hosts[fp_ip]["clusters"]:
+    check(f"fp: cluster {cl} drops it", s2["clusters"][cl] == s["clusters"][cl] - 1 and fp_ip not in store.cluster_ips(cl))
+check("fp: never announced", notify.run({fp_ip: hosts[fp_ip]}, dry=True) == 0)
+s3 = use_fp({"ips": {}, "domains": {}})
+check("fp: taking it off the list brings everything back", (s3["total"], s3["active"], s3["series"]) == (s["total"], s["active"], s["series"])
+      and fp_ip in {h["ip"] for h in get("/api/v1/hosts?scope=all&limit=10000")["data"]} and "false_positive" not in get(f"/api/v1/hosts/{fp_ip}")["data"])
+store.load_false_positives = notify.load_false_positives = real_fp  # type: ignore[assignment]
+
 import time  # noqa: E402
 for label, call in (("map whole history", lambda: c.get("/api/v1/map?kind=hosting")),
                     ("hosts limit=10000 scope=all", lambda: c.get("/api/v1/hosts?scope=all&limit=10000")),

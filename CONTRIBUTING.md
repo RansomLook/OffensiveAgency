@@ -20,6 +20,8 @@ If you operate the host and do not want to say so publicly, write to the contact
 [`/.well-known/security.txt`](https://www.offensive.agency/.well-known/security.txt).
 
 We check the fingerprints that matched, and either tighten them or explain why the host stays.
+A confirmed false positive is listed in `agentlook/signatures/false_positives.yaml`: its page stays,
+marked as such, and it leaves the lists, feeds and counters (see "Confirmed false positives" in the README).
 
 ## Propose a fingerprint
 

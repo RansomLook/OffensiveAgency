@@ -1,0 +1,24 @@
+title: osm - osm agent started on a host (bwrap then prlimit with osm limits)
+id: 3d878869-eda9-54dc-a7f9-6052ee555068
+status: experimental
+description: osm runs every model command in bubblewrap, followed by prlimit with fixed limits of 4 GB of data and 2 GB of files (internal/tools/tools.go:138-174). These exact values after bwrap point to the tool.
+references:
+- https://www.offensive.agency/agent/osm
+author: RansomLook Team
+date: 2026-12-21
+tags:
+- attack.execution
+- attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains|all:
+    - prlimit
+    - --data=4294967296
+    - --fsize=2147483648
+  condition: selection
+falsepositives:
+- Declared use of osm by a tester or a CTF player
+level: medium

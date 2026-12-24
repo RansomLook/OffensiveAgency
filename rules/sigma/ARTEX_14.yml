@@ -1,0 +1,23 @@
+title: ARTEX - Files dropped under ProgramData DeviceSync (Storm-3358, Flare)
+id: 91e0b307-0613-56f2-8fc6-083b0b38a1a1
+status: experimental
+description: Files created in C:\ProgramData\DeviceSync or C:\ProgramData\Microsoft\DeviceSync, folders where Storm-3358 keeps its Windows implants. Indicator reported by Flare on 17 December 2026, absent from the public code reviewed.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.defense-evasion
+- attack.t1036.005
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|contains:
+    - :\ProgramData\DeviceSync\
+    - :\ProgramData\Microsoft\DeviceSync\
+  condition: selection
+falsepositives:
+- Legitimate component or software that would use a DeviceSync folder under ProgramData (check on a clean host before enabling)
+level: medium

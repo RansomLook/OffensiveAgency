@@ -1,0 +1,21 @@
+title: ARTEX - DeviceSyncUpdate_ Run value that starts implants (Storm-3358, Flare)
+id: 109e3fa1-1850-5c6f-ab57-f3d942064131
+status: experimental
+description: Startup value named DeviceSyncUpdate_ under the user's Run key, set by Storm-3358 to restart its Windows implants. Flare does not give the exact key path; the rule targets the usual Run key. Indicator reported on 17 December 2026, absent from the public code reviewed.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.persistence
+- attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains: \CurrentVersion\Run\DeviceSyncUpdate_
+  condition: selection
+falsepositives:
+- Legitimate software whose startup value starts with DeviceSyncUpdate_
+level: high

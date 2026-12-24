@@ -15,6 +15,10 @@ STATS    day:<day>:<slug>     set of IPs seen that day for that tool
          days                 set of known days
          summary              JSON, precomputed by agentlook.stats
 CONFIG   meta                 hash (last_ingest, raw_dir...)
+
+False positives (signatures/false_positives.yaml) are applied here, when the store is read: the
+lists, day sets, clusters, domains and relations leave them out; ``get_host`` and ``get_domain``
+still return them, with a ``false_positive`` entry. Nothing is written or deleted for them.
 """
 from __future__ import annotations
 
@@ -25,6 +29,7 @@ from typing import Any
 
 from . import graph
 from .db import client
+from .signatures import load_false_positives
 
 JSON_FIELDS = ("tools", "families", "ports", "titles", "c2", "classes", "clusters", "rdns", "domains", "sources")
 
@@ -127,15 +132,57 @@ def rebuild_relations() -> int:
 
 
 def relations_all() -> dict[str, dict[str, dict[str, Any]]]:
-    """Every relation of the graph: {type: {"<source>\t<target>": record}}."""
+    """Every relation of the graph: {type: {"<source>\t<target>": record}}, false positives left out."""
     r = client("hosts")
-    return {rtype: {k: json.loads(v) for k, v in r.hgetall(f"rel:{rtype}").items()} for rtype in graph.RELATION_TYPES}
+    hide = fp_entities()
+
+    def shown(key: str) -> bool:
+        return not hide or not any(n in hide for n in key.split(graph.SEP, 1))
+
+    return {rtype: {k: json.loads(v) for k, v in r.hgetall(f"rel:{rtype}").items() if shown(k)} for rtype in graph.RELATION_TYPES}
+
+
+def fp_ips() -> dict[str, dict[str, str]]:
+    """Confirmed false positive IPs: {ip: {"confirmed", "reason"}}."""
+    return load_false_positives()["ips"]
+
+
+def fp_domains() -> dict[str, dict[str, str]]:
+    """Confirmed false positive host names: {name: {"confirmed", "reason"}}."""
+    return load_false_positives()["domains"]
+
+
+def fp_entities() -> set[str]:
+    """Graph identifiers of the false positives (``ip:<address>``, ``domain:<name>``)."""
+    return {graph.eid("ip", ip) for ip in fp_ips()} | {graph.eid("domain", n) for n in fp_domains()}
+
+
+def _hidden(key: str, low: Any = "-inf") -> set[str]:
+    """False positive IPs that a zset holds with a score of at least ``low``."""
+    fps = list(fp_ips())
+    if not fps:
+        return set()
+    p = client("hosts").pipeline()
+    for ip in fps:
+        p.zscore(key, ip)
+    floor = float("-inf") if low == "-inf" else float(low)
+    return {ip for ip, sc in zip(fps, p.execute()) if sc is not None and float(sc) >= floor}
+
+
+def count(key: str) -> int:
+    """Members of a host zset, false positives left out."""
+    return client("hosts").zcard(key) - len(_hidden(key))
 
 
 def _load(row: dict[str, str]) -> dict[str, Any]:
     h: dict[str, Any] = dict(row)
     for k in JSON_FIELDS:
         h[k] = json.loads(row[k]) if row.get(k) else []
+    entry = fp_ips().get(h.get("ip", ""))
+    if entry:
+        h["false_positive"] = dict(entry)
+    elif fp_domains() and h["domains"]:  # a real host keeps its other names
+        h["domains"] = [d for d in h["domains"] if not (isinstance(d, dict) and d.get("name") in fp_domains())]
     return h
 
 
@@ -160,6 +207,10 @@ def latest(key: str = "hosts", since_day: str | None = None, start: int = 0, cou
     """Hosts of a zset, most recently seen first. Returns (total, page)."""
     r = client("hosts")
     low = _score(since_day) if since_day else "-inf"
+    hidden = _hidden(key, low)
+    if hidden:  # a handful at most: read the whole range and drop them, so that totals and pages agree
+        every = [ip for ip in r.zrevrangebyscore(key, "+inf", low) if ip not in hidden]
+        return len(every), get_hosts(every[start:start + count])
     total = r.zcount(key, low, "+inf")
     ips = r.zrevrangebyscore(key, "+inf", low, start=start, num=count)
     return total, get_hosts(ips)
@@ -167,7 +218,8 @@ def latest(key: str = "hosts", since_day: str | None = None, start: int = 0, cou
 
 def members(key: str, since_day: str | None = None) -> list[str]:
     low = _score(since_day) if since_day else "-inf"
-    return client("hosts").zrangebyscore(key, low, "+inf")
+    fps = fp_ips()
+    return [ip for ip in client("hosts").zrangebyscore(key, low, "+inf") if ip not in fps]
 
 
 def get_domains(since_day: str | None = None, tool: str = "") -> list[dict[str, Any]]:
@@ -179,21 +231,37 @@ def get_domains(since_day: str | None = None, tool: str = "") -> list[dict[str, 
     for name in names:
         p.hgetall(f"domain:{name}")
     out = []
+    fps, fpd = fp_ips(), fp_domains()
     for row in p.execute():
-        if not row:
+        if not row or row.get("name") in fpd:
             continue
-        row["tools"], row["ips"] = json.loads(row["tools"]), json.loads(row["ips"])
+        row["tools"], row["ips"] = json.loads(row["tools"]), [ip for ip in json.loads(row["ips"]) if ip not in fps]
         if not tool or tool in row["tools"]:
             out.append(row)
     return out
 
 
+def get_domain(name: str) -> dict[str, Any] | None:
+    """One host name as stored, false positive or not (``false_positive`` set when it is one)."""
+    row = client("hosts").hgetall(f"domain:{name}")
+    if not row:
+        return None
+    row["tools"], row["ips"] = json.loads(row["tools"]), json.loads(row["ips"])
+    entry = fp_domains().get(name)
+    if entry:
+        row["false_positive"] = dict(entry)
+    else:
+        row["ips"] = [ip for ip in row["ips"] if ip not in fp_ips()]
+    return row
+
+
 def cluster_ips(slug: str) -> list[str]:
-    return sorted(client("clusters").smembers(f"cluster:{slug}"))
+    fps = fp_ips()
+    return sorted(ip for ip in client("clusters").smembers(f"cluster:{slug}") if ip not in fps)
 
 
 def host_days(ip: str, slugs: list[str], days: list[str]) -> dict[str, list[str]]:
-    """Days on which each tool was seen on one IP."""
+    """Days on which each tool was seen on one IP (a false positive keeps its history on its own page)."""
     p = client("stats").pipeline()
     for s in slugs:
         for d in days:
@@ -209,9 +277,10 @@ def days_members(days: list[str], slugs: list[str]) -> dict[str, dict[str, tuple
         for s in slugs:
             p.smembers(f"day:{d}:{s}")
     hits = iter(p.execute())
+    fps = fp_ips()
     out: dict[str, dict[str, tuple[str, ...]]] = {}
     for d in days:
-        out[d] = {s: tuple(sys.intern(ip) for ip in ips) for s in slugs if (ips := next(hits))}
+        out[d] = {s: tuple(sys.intern(ip) for ip in ips) for s in slugs if (ips := set(next(hits)) - fps.keys())}
     return out
 
 
@@ -222,7 +291,8 @@ def external_only_days(days: list[str]) -> list[set[str]]:
         p.smembers(f"xday:{d}")
         p.smembers(f"oday:{d}")
     hits = p.execute()
-    return [set(hits[2 * i]) - set(hits[2 * i + 1]) for i in range(len(days))]
+    fps = fp_ips().keys()
+    return [set(hits[2 * i]) - set(hits[2 * i + 1]) - fps for i in range(len(days))]
 
 
 def days_sources(days: list[str]) -> dict[str, tuple[frozenset[str], frozenset[str]]]:
@@ -232,7 +302,8 @@ def days_sources(days: list[str]) -> dict[str, tuple[frozenset[str], frozenset[s
         p.smembers(f"oday:{d}")
         p.smembers(f"xday:{d}")
     hits = p.execute()
-    return {d: (frozenset(hits[2 * i]), frozenset(hits[2 * i + 1])) for i, d in enumerate(days)}
+    fps = fp_ips().keys()
+    return {d: (frozenset(set(hits[2 * i]) - fps), frozenset(set(hits[2 * i + 1]) - fps)) for i, d in enumerate(days)}
 
 
 def day_members(day: str, slugs: list[str]) -> dict[str, set[str]]:
@@ -240,7 +311,8 @@ def day_members(day: str, slugs: list[str]) -> dict[str, set[str]]:
     p = client("stats").pipeline()
     for s in slugs:
         p.smembers(f"day:{day}:{s}")
-    return dict(zip(slugs, p.execute()))
+    fps = fp_ips().keys()
+    return {s: set(ips) - fps for s, ips in zip(slugs, p.execute())}
 
 
 def meta() -> dict[str, str]:

@@ -1,0 +1,25 @@
+title: Decepticon - Decepticon OpenShell gateway, sandbox or scanner started on a host
+id: c09d0527-e74e-5fc8-a93f-14007116811a
+status: experimental
+description: Decepticon starts an OpenShell gateway by default (decepticon-openshell-gateway container, quay.io/ai-openshell/gateway image) that admits its ghcr.io/bittersecurity/decepticon-sandbox sandboxes; the sandbox image holds the decepticon-sandbox-scanner code scanner (docker-compose.yml:338-375, containers/openshell/gateway.docker.toml:48-58, containers/sandbox.Dockerfile). Installs made from 2026-11-20 to 2026-12-22 exposed the gateway on 0.0.0.0:8080 without TLS or authentication. On a host that does not belong to a declared tester, an offensive agent is running.
+references:
+- https://www.offensive.agency/agent/decepticon
+author: RansomLook Team
+date: 2026-12-22
+tags:
+- attack.reconnaissance
+- attack.t1595
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - decepticon-openshell-gateway
+    - bittersecurity/decepticon-sandbox
+    - decepticon-sandbox-scanner
+    - decepticon-gateway
+  condition: selection
+falsepositives:
+- Declared tester using the tool
+level: medium

@@ -1,0 +1,26 @@
+# Confirmed false positives: IPs and host names that matched a fingerprint but do not run an
+# offensive agent, as confirmed by their owner or by a check of the host itself.
+#
+# The tag is applied when the store is read, never written into it: the records and their
+# history stay, so removing an entry here brings the host back as it was.
+#
+# A tagged IP or name:
+#   - keeps its page (/host/<ip>, /api/v1/hosts/<ip>, /api/v1/domains/<name>), marked as a false
+#     positive with the reason below, and is never "active";
+#   - leaves the lists, feeds and counters: /api/v1/hosts, facets, map, timeline, days, clusters,
+#     the relationship graph, ips.txt, domains.txt, hosts.json, hosts.csv, and the statistics;
+#   - comes back in /api/v1/lookup under "false_positives" instead of "matches";
+#   - is never announced on Mastodon.
+#
+# After editing: `poetry run collect --refresh-stats`, then restart the website.
+#
+# Keys: ip or domain (one of them), confirmed (day of the confirmation), reason (public, short:
+# do not name the owner without their consent).
+
+false_positives:
+  - ip: 163.47.9.28
+    confirmed: "2026-12-24"
+    reason: Confirmed false positive (owner confirmation).
+  - domain: www.igloopedia.com
+    confirmed: "2026-12-24"
+    reason: Confirmed false positive (owner confirmation).

@@ -1,0 +1,27 @@
+title: Anonymous V2 - av2-kali and av2-tor containers or oneness-kali-agent image on a server
+id: 89e2f29b-a045-57f7-899c-b66fe2ba1f49
+status: experimental
+description: Docker commands aimed at the fixed containers of Anonymous V2 - av2-kali, where the agents run their commands through docker exec, and av2-tor, its Tor egress - or at the oneness-kali-agent:local image (docker/docker-compose.yml, backend/app/core/sandbox.py:147-163, backend/app/config.py:242-258). The backend opens one docker exec per agent, with the variable AV2_AGENT=agent-<n>; a server that produces them is running the tool.
+references:
+- https://www.offensive.agency/agent/anonymousv2
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.execution
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_docker:
+    Image|endswith: /docker
+  selection_names:
+    CommandLine|contains:
+    - av2-kali
+    - av2-tor
+    - oneness-kali-agent
+    - AV2_AGENT=agent-
+  condition: selection_docker and selection_names
+falsepositives:
+- Declared lab evaluation of Anonymous V2
+level: high

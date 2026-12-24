@@ -43,6 +43,7 @@ class Fake:
     def sismember(self, k: str, v: str) -> bool: return v in self.d.get(k, ())
     def zadd(self, k: str, m: dict[str, float]) -> None: self.d.setdefault(k, {}).update(m)
     def zcard(self, k: str) -> int: return len(self.d.get(k, {}))
+    def zscore(self, k: str, m: str) -> Any: return self.d.get(k, {}).get(m)
 
     def _rng(self, k: str, lo: Any, hi: Any) -> list[tuple[str, float]]:
         lo = float("-inf") if lo == "-inf" else float(lo)

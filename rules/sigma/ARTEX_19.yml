@@ -1,0 +1,20 @@
+title: ARTEX Arsenal Kit - Installation or tuning of the kit on an ARTEX host (artex_kit.py)
+id: 656b2233-a514-5f84-8082-68e520837383
+status: experimental
+description: Run of the ARTEX Arsenal Kit manager (scripts/artex_kit.py, also started by install.sh and install.ps1), which installs the kit skills, tools, MCP servers and rules into an ARTEX, or strips its markers (strip-fingerprints). Points to a host where ARTEX runs.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-21
+tags:
+- attack.resource_development
+- attack.t1588.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains: artex_kit.py
+  condition: selection
+falsepositives:
+- Declared lab evaluation of ARTEX and the kit
+level: medium

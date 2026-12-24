@@ -269,7 +269,7 @@ def host(ip: str) -> str:
     h = store.get_host(ip) if ping() else None
     if not h:
         abort(404)
-    return render_template("host.html", h=h, services=store.get_services(ip))
+    return render_template("host.html", h=h, services=store.get_services(ip), fp_domains=store.fp_domains())
 
 
 @app.route("/clusters")

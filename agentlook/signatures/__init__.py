@@ -1,6 +1,7 @@
 """Load the tool fingerprints and the cluster rules."""
 from __future__ import annotations
 
+import ipaddress
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,32 @@ def load_networks() -> dict[str, Any]:
 
 def tools() -> dict[str, Any]:
     return load_sigs()["tools"]
+
+
+@lru_cache(maxsize=None)
+def load_false_positives() -> dict[str, dict[str, dict[str, str]]]:
+    """Confirmed false positives (false_positives.yaml, may be absent): {"ips": {ip: entry}, "domains": {name: entry}}.
+
+    An entry is {"confirmed": day, "reason": text}. A malformed entry stops the load: a typo must not
+    silently leave a false positive in the feeds."""
+    out: dict[str, dict[str, dict[str, str]]] = {"ips": {}, "domains": {}}
+    path = _DIR / "false_positives.yaml"
+    if not path.exists():
+        return out
+    with path.open(encoding="utf-8") as f:
+        rows = (yaml.safe_load(f) or {}).get("false_positives") or []
+    for row in rows:
+        if not isinstance(row, dict) or ("ip" in row) == ("domain" in row):
+            raise ValueError(f"false_positives.yaml: each entry needs one ip or one domain, got {row!r}")
+        entry = {"confirmed": str(row.get("confirmed") or ""), "reason": str(row.get("reason") or "Confirmed false positive.").strip()}
+        if "ip" in row:
+            out["ips"][str(ipaddress.ip_address(str(row["ip"]).strip()))] = entry
+        else:
+            name = str(row["domain"]).strip().lower().rstrip(".")
+            if not name or "/" in name or " " in name:
+                raise ValueError(f"false_positives.yaml: bad domain {row['domain']!r}")
+            out["domains"][name] = entry
+    return out
 
 
 @lru_cache(maxsize=None)

@@ -1,0 +1,24 @@
+title: SKYLORD - cobra-mcp.js MCP server, SKYLORD console or mkegg.sh generator started on a host
+id: 52d8b552-1100-58ea-abf3-e7e485dbd8e8
+status: experimental
+description: The SKYLORD agent runs on the operator machine - node cobra-mcp.js (MCP server), cobra.js (client), scripts/skylord-gui.sh or gui/server.mjs (console), scripts/mkegg.sh (implant). One of our hosts that starts it acts as an operator, whether compromised or misused.
+references:
+- https://www.offensive.agency/agent/skylord
+author: RansomLook Team
+date: 2026-12-21
+tags:
+- attack.resource_development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - cobra-mcp.js
+    - skylord-gui.sh
+    - scripts/mkegg.sh
+  condition: selection
+falsepositives:
+- Declared lab evaluation of SKYLORD
+level: medium

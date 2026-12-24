@@ -38,6 +38,7 @@ rule OA_Loop_k8s_manifest
         $m5 = "loop-api-auth" ascii
         $m6 = "fetchd.kagent.svc.cluster.local" ascii
         $m7 = "reconsd.kagent.svc.cluster.local" ascii
+        $m8 = "loop-model-api-key" ascii
     condition:
         filesize < 5MB and $k and 2 of ($m*)
 }

@@ -1,0 +1,21 @@
+title: ARTEX - PySvc_keepalive_ scheduled task that keeps implants running (Storm-3358, Flare)
+id: cad4a17f-fab6-5643-9d89-737435f8219e
+status: experimental
+description: Creation or start of a scheduled task named PySvc_keepalive_ followed by a site code, which Storm-3358 sets to restart its Windows implants. Indicator reported by Flare on 17 December 2026, absent from the public code reviewed.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.persistence
+- attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|contains: PySvc_keepalive_
+  condition: selection
+falsepositives:
+- Internal task whose name happens to start with PySvc_keepalive_
+level: high

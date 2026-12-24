@@ -1,0 +1,22 @@
+title: offsec-browser - offsec-browser MCP server started on a host (~/.local/share/offsec-browser folder)
+id: 3ead8dd2-3338-5585-a6ac-fbbc4395b9ac
+status: experimental
+description: offsec-browser writes its screenshots to ~/.local/share/offsec-browser/shots and copies Chrome profiles (Cookies, Login Data, Local State) to ~/.local/share/offsec-browser/profiles before starting Chrome on them (server.mjs:60-63, :82-90, :1000-1035). On a workstation or server that does not belong to a declared tester, an offensive agent is running, or the user web sessions are being taken over.
+references:
+- https://www.offensive.agency/agent/offsec-browser
+author: RansomLook Team
+date: 2026-12-21
+tags:
+- attack.credential_access
+- attack.t1539
+- attack.t1555.003
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|contains: /.local/share/offsec-browser/
+  condition: selection
+falsepositives:
+- Declared tester using the tool on their own workstation
+level: medium

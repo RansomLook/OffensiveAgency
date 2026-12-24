@@ -757,6 +757,10 @@ graphs:
       title: 'Walkthrough: an instruction received through messaging'
       w: 1725
       h: 1026
+    - file: HermesAgent_5.svg
+      title: 'Nous Portal subscription: Tool Gateway and Hermes Cloud'
+      w: 1840
+      h: 550
   artex-cc:
   - name: ARTEX-CC
     figures:
@@ -3218,3 +3222,105 @@ graphs:
       title: Walkthrough of a hunt
       w: 2575
       h: 1970
+  anonymousv2:
+  - name: Anonymous V2
+    figures:
+    - file: AnonymousV2_1.svg
+      title: 'Overall architecture: from the operator to the target'
+      w: 3253
+      h: 1057
+    - file: AnonymousV2_2.svg
+      title: 'Artificial intelligence: agents, models, tools, guardrails'
+      w: 2886
+      h: 1041
+    - file: AnonymousV2_3.svg
+      title: Execution, data and outbound flows
+      w: 1946
+      h: 1578
+    - file: AnonymousV2_4.svg
+      title: Walkthrough of a run
+      w: 3120
+      h: 2027
+  skylord:
+  - name: SKYLORD (CobraStrike)
+    figures:
+    - file: SKYLORD_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2253
+      h: 775
+    - file: SKYLORD_2.svg
+      title: "Artificial intelligence: models, tools, guardrails"
+      w: 1152
+      h: 1791
+    - file: SKYLORD_3.svg
+      title: Execution, data and outbound flows
+      w: 1078
+      h: 959
+    - file: SKYLORD_4.svg
+      title: Walkthrough of a mission
+      w: 1645
+      h: 1178
+  offsec-browser:
+  - name: offsec-browser
+    figures:
+    - file: offsecbrowser_1.svg
+      title: "Overall architecture: from the agent to the target"
+      w: 1815
+      h: 984
+    - file: offsecbrowser_2.svg
+      title: "Artificial intelligence: tools and guardrails"
+      w: 661
+      h: 1114
+    - file: offsecbrowser_3.svg
+      title: What the target sees
+      w: 575
+      h: 944
+    - file: offsecbrowser_4.svg
+      title: Walkthrough of a test
+      w: 1735
+      h: 850
+  osm:
+  - name: osm
+    figures:
+    - file: osm_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1533
+      h: 973
+    - file: osm_2.svg
+      title: "Artificial intelligence: tools and guardrails"
+      w: 735
+      h: 864
+    - file: osm_3.svg
+      title: Walkthrough of a task
+      w: 1343
+      h: 816
+  redteamagent:
+  - name: RedteamAgent
+    figures:
+    - file: RedteamAgent_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1901
+      h: 953
+    - file: RedteamAgent_2.svg
+      title: "Artificial intelligence: agents, skills and guardrails"
+      w: 1057
+      h: 639
+    - file: RedteamAgent_3.svg
+      title: "Course of an /autoengage engagement"
+      w: 1411
+      h: 828
+  c0mr4de:
+  - name: c0mr4de
+    figures:
+    - file: c0mr4de_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1545
+      h: 713
+    - file: c0mr4de_2.svg
+      title: "Artificial intelligence: specialists, tools and guardrails"
+      w: 663
+      h: 1018
+    - file: c0mr4de_3.svg
+      title: "Course of a confirmed XSS test"
+      w: 1367
+      h: 615

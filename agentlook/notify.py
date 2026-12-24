@@ -5,7 +5,8 @@ database) remembers what was already announced. The first run with a token only 
 set, so that turning the feature on does not post the whole history.
 
 IPs known to ONYPHE go in one thread that credits ONYPHE. IPs that only the external source
-saw go in a separate thread, without any source line. Shared CDN fronts are never posted.
+saw go in a separate thread, without any source line. Shared CDN fronts and confirmed false
+positives (signatures/false_positives.yaml) are never posted.
 
 Configuration (``config/generic.json``): ``mastodon_url``, ``mastodon_token`` (empty = off),
 ``mastodon_visibility``, ``mastodon_max_posts``. A failure is never fatal for a collection.
@@ -23,7 +24,7 @@ from typing import Any
 from .db import client
 from .default.config import get_config
 from .default.logging import get_logger
-from .signatures import tools
+from .signatures import load_false_positives, tools
 
 logger = get_logger("notify")
 
@@ -125,6 +126,9 @@ def run(hosts: dict[str, dict[str, Any]], dry: bool = False) -> int:
         rc.sadd("notified", *cdn)
     for ip in cdn:
         new.pop(ip)
+    # confirmed false positives are skipped without being marked: if one is taken off the list, it is announced then
+    for ip in load_false_positives()["ips"]:
+        new.pop(ip, None)
     account = None if dry else _account()
     if not dry and (account is None or not rc.get("notified:init")):
         # feature off, or first run with a token: remember everything, announce nothing

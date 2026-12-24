@@ -1,7 +1,7 @@
 title: loop - Creation of loop's agents, model and MCP servers in kagent
 id: b4ad2eab-56f4-5418-af2e-3cf1c305388b
 status: experimental
-description: The loop deployment creates in the api.kagent.dev group the ModelConfig foundry-deepseek (deploy/10-model.yaml:5), the AgentTemplate and Agent loop-planner and loop-worker (deploy/30-agents.yaml:8, :41, :120, :127), the EgressPolicy loop-egress (scripts/30-deploy.sh:220-222) and the RemoteMCPServer graphd, fetchd, scand, reconsd, searchd, sysreptord (deploy/20-graphd.yaml:72-78, deploy/25 to 31-*.yaml).
+description: The loop deployment creates in the api.kagent.dev group the ModelConfig foundry-deepseek (deploy/10-model.yaml:5), named loop-model since 2026-12-20 (deploy/providers/foundry.yaml:7, deploy/providers/openrouter.yaml:9), the AgentTemplate and Agent loop-planner and loop-worker (deploy/30-agents.yaml:8, :41, :120, :127), the EgressPolicy loop-egress (scripts/30-deploy.sh:220-222) and the RemoteMCPServer graphd, fetchd, scand, reconsd, searchd, sysreptord (deploy/20-graphd.yaml:72-78, deploy/25 to 31-*.yaml).
 references:
 - https://www.offensive.agency/agent/loop
 author: RansomLook Team
@@ -27,6 +27,7 @@ detection:
     - egresspolicies
     objectRef.name:
     - foundry-deepseek
+    - loop-model
     - loop-planner
     - loop-worker
     - loop-egress

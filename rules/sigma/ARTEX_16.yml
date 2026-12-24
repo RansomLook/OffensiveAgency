@@ -1,0 +1,21 @@
+title: ARTEX - Entra ID sign-in with User-Agent azure-toolkit/1.0 (Storm-0940, Microsoft via SANS)
+id: 15684832-0769-5ef6-94f7-8c0cc98ee21d
+status: experimental
+description: Entra ID sign-in carrying the User-Agent azure-toolkit/1.0, which Microsoft published for Storm-0940 (application secrets tried against many tenants, October 2026). Cited by SANS on 14 December 2026 in its review of intrusions carried out with ARTEX.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.initial-access
+- attack.t1078.004
+logsource:
+  product: azure
+  service: signinlogs
+detection:
+  selection:
+    userAgent: azure-toolkit/1.0
+  condition: selection
+falsepositives:
+- Internal tool that would carry this User-Agent (check in the sign-in history)
+level: high

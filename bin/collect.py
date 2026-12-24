@@ -6,6 +6,7 @@
     poetry run collect --no-post             # same as a full run, without the Mastodon announcement
     poetry run collect --raw <dir> --no-fetch   # ingest an existing raw directory (seed, replay)
     poetry run collect --seed-graph          # build the relationship graph from the stored records, then stop
+    poetry run collect --refresh-stats       # rebuild the statistics only (after editing false_positives.yaml)
 
 Meant for a daily cron. Raw files are kept: they are the proof behind every record.
 """
@@ -33,7 +34,15 @@ def main() -> None:
     parser.add_argument("--seed-graph", action="store_true",
                         help="Build the relationship graph from the records already stored, without collecting. "
                              "Safe to run again: relations are merged, never deleted")
+    parser.add_argument("--refresh-stats", action="store_true",
+                        help="Rebuild the statistics from the stored records, without collecting: run it after editing "
+                             "signatures/false_positives.yaml, then restart the website")
     args = parser.parse_args()
+    if args.refresh_stats:
+        s = stats.build()
+        logger.info("statistics rebuilt: active=%s total=%s (%s false positives listed)", s.get("active"), s.get("total"),
+                    len(store.fp_ips()) + len(store.fp_domains()))
+        return
     if args.seed_graph:
         n = store.rebuild_relations()
         store.client("config").hset("meta", mapping={"relations_since": store.meta().get("relations_since") or date.today().isoformat()})

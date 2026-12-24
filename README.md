@@ -34,6 +34,28 @@ Fingerprints live in `agentlook/signatures/sigs.yaml`. Each one belongs to a fam
 **confirmed**, one makes it **probable**. The ONYPHE "Offensive Agent" device class
 confirms on its own. IPs tagged as honeypots, or answering on 150 ports or more, are dropped.
 
+### Confirmed false positives
+
+An IP or a host name that matched but does not run an agent, as its owner or a check of the host
+confirmed, goes in `agentlook/signatures/false_positives.yaml`:
+
+```yaml
+false_positives:
+  - ip: 198.51.100.7
+    confirmed: "2026-12-24"
+    reason: Confirmed false positive (owner confirmation).
+  - domain: www.example.org
+    confirmed: "2026-12-24"
+    reason: Confirmed false positive (owner confirmation).
+```
+
+The tag is applied when the store is read, never written into it. The IP or the name keeps its page
+and its record in the API (`false_positive`, `active` false), with the reason; it leaves every list,
+feed and counter, the clusters and the relationship graph, and is never announced on Mastodon.
+`/api/v1/lookup` returns it under `false_positives` instead of `matches`. Removing the entry brings it
+back with its whole history. After an edit, run `poetry run collect --refresh-stats`, then restart the
+website. The reason is public: do not name the owner without their consent.
+
 # Install guide
 
 ```bash

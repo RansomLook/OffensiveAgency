@@ -1,0 +1,21 @@
+title: ARTEX - vshell client disguised as kernel thread [kworker0:2] (Storm-3358, Flare)
+id: c0306835-8b20-505a-9bff-e2c4aa7d2009
+status: experimental
+description: Process whose command line is [kworker0:2]. Real kernel threads are written kworker/0:2, with a slash, and are not started by an exec; Storm-3358 gives this name to the vshell client. Indicator reported by Flare on 17 December 2026.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-20
+tags:
+- attack.defense-evasion
+- attack.t1036.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine: '[kworker0:2]'
+  condition: selection
+falsepositives:
+- None known
+level: high

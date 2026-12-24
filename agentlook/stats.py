@@ -18,7 +18,7 @@ def active_since(ref: str) -> str:
 
 
 def build() -> dict[str, Any]:
-    rt, rh = client("stats"), client("hosts")
+    rt = client("stats")
     days = sorted(rt.smembers("days"))
     if not days:
         return {}
@@ -26,17 +26,12 @@ def build() -> dict[str, Any]:
     since = active_since(ref)
     slugs = list(tools())
 
-    # per-day series: IPs seen that day, per tool
-    p = rt.pipeline()
-    for d in days:
-        for s in slugs:
-            p.scard(f"day:{d}:{s}")
-    counts = p.execute()
-    series = {s: [counts[i * len(slugs) + j] for i in range(len(days))] for j, s in enumerate(slugs)}
+    # per-day series: IPs seen that day, per tool (read through the store, so that false positives are left out)
+    members = store.days_members(days, slugs)
+    series = {s: [len(members.get(d, {}).get(s, ())) for d in days] for s in slugs}
 
     # Distinct IPs over the seven days ending on each day: the same rule as "active".
     # One day alone only shows what the scanner visited that day, and the current day is partial.
-    members = store.days_members(days, slugs)
     seen = [set().union(*members.get(d, {}).values()) if members.get(d) else set() for d in days]
     # ONYPHE alone = everything, minus what only the external source saw that day
     onyphe = [seen[i] - x for i, x in enumerate(store.external_only_days(days))]
@@ -64,7 +59,7 @@ def build() -> dict[str, Any]:
             "name": tools()[s]["name"],
             "active": len(act),
             "confirmed": sum(1 for h in act if h["tools"][s] == "confirmed"),
-            "total": rh.zcard(f"tool:{s}"),
+            "total": store.count(f"tool:{s}"),
             "new": sum(1 for h in act if h["first_seen"] >= since),
             "countries": Counter(h["country"] or "??" for h in act).most_common(10),
             "orgs": Counter(h["org"] or "unknown" for h in act).most_common(10),
@@ -80,7 +75,7 @@ def build() -> dict[str, Any]:
     out = {
         "ref_day": ref, "active_since": since, "days": days, "series": series, "tools": per_tool,
         "days7": days7, "active7": active7, "active7_onyphe": active7_onyphe,
-        "active": len(hosts), "total": rh.zcard("hosts"),
+        "active": len(hosts), "total": store.count("hosts"),
         "new": sum(1 for h in hosts if h["first_seen"] >= since),
         "multi": sum(1 for h in hosts if len(h["tools"]) >= 2),
         "with_c2": sum(1 for h in hosts if h["c2"]),

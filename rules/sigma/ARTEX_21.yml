@@ -1,0 +1,21 @@
+title: ARTEX - Operator shell artex_shell.py written on a Linux host
+id: 5e692c28-0c6d-569c-be9a-3a19d8e6f278
+status: experimental
+description: Previdian found a Python shell artex_shell.py in the staging folder of an operator suspected of using ARTEX, next to chisel, fscan and gogo. On one of our servers, this file points to a compromised host or a relay set up by the attacker.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-22
+tags:
+- attack.execution
+- attack.t1059.006
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection:
+    TargetFilename|endswith: /artex_shell.py
+  condition: selection
+falsepositives:
+- Analyst keeping samples
+level: high

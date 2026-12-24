@@ -1,7 +1,7 @@
 title: loop - loop Secrets, workloads and network policies in the kagent namespace
 id: 531cf26c-d9f2-5b42-ae31-e263be4f8c2e
 status: experimental
-description: Fixed-name loop Kubernetes objects in the kagent namespace - Secrets loop-tool-token, loop-api-auth, loop-postgres, loop-db, loop-tavily, loop-sysreptor and foundry-api-key (scripts/20-model.sh:4, scripts/30-deploy.sh:130-187), read at each deployment and loop-api-auth at each task (scripts/run-task.sh:39-40); NetworkPolicy loop-tools-egress and loop-postgres-ingress (deploy/28-tool-egress.yaml:19, deploy/15-postgres.yaml:60); Deployments and StatefulSet (deploy/*.yaml), restarted by kubectl rollout restart at each deployment (scripts/30-deploy.sh:202); port-forward to a graphd pod (scripts/run-task.sh:37); OpenShift SCC loopkit-anyuid and loopkit-scand (deploy/flavors/openshift-rbac.yaml:18, :40).
+description: Fixed-name loop Kubernetes objects in the kagent namespace - Secrets loop-tool-token, loop-api-auth, loop-postgres, loop-db, loop-tavily, loop-sysreptor and foundry-api-key, named loop-model-api-key since 2026-12-20 (scripts/20-model.sh:4, scripts/30-deploy.sh:130-187), read at each deployment and loop-api-auth at each task (scripts/run-task.sh:39-40); NetworkPolicy loop-tools-egress and loop-postgres-ingress (deploy/28-tool-egress.yaml:19, deploy/15-postgres.yaml:60); Deployments and StatefulSet (deploy/*.yaml), restarted by kubectl rollout restart at each deployment (scripts/30-deploy.sh:202); port-forward to a graphd pod (scripts/run-task.sh:37); OpenShift SCC loopkit-anyuid and loopkit-scand (deploy/flavors/openshift-rbac.yaml:18, :40).
 references:
 - https://www.offensive.agency/agent/loop
 author: RansomLook Team
@@ -25,6 +25,7 @@ detection:
     - loop-tavily
     - loop-sysreptor
     - foundry-api-key
+    - loop-model-api-key
     verb:
     - create
     - get

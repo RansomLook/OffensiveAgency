@@ -1,0 +1,26 @@
+title: c0mr4de - c0mr4de agent started on a host (Python module, web interface or MCP server)
+id: 7f2d41b8-9ef4-527b-9268-1ffa3838cb65
+status: experimental
+description: c0mr4de starts with python -m c0mr4de.cli (agent), python -m c0mr4de.web.app (web interface without authentication on 127.0.0.1:8800) or as the c0mr4de MCP server, then starts Kali and interactsh containers for its tools (README.md:37-44, web/app.py:1080, tools/recon.py:1-14). On a host that does not belong to a declared tester, an offensive agent is running.
+references:
+- https://www.offensive.agency/agent/c0mr4de
+author: RansomLook Team
+date: 2026-12-22
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - -m c0mr4de
+    - c0mr4de.web.app
+    - c0mr4de.cli
+    - c0mr4de.mcp
+    - c0mr4de mcp-approve
+  condition: selection
+falsepositives:
+- Declared tester using the tool
+level: medium

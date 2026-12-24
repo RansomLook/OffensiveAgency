@@ -1,0 +1,27 @@
+title: ARTEX Arsenal Kit - MCP C2 bridge (c2_mcp_server.py, c2_adapter.py) or sliver-client driven by a sliver-rc- file
+id: 1e175de2-e4c7-568c-87bb-da20b9e4a692
+status: experimental
+description: Start of the ARTEX Arsenal Kit C2 bridge, which gives ARTEX agents command execution, file transfer and implant generation on Sliver, AdaptixC2, Cobalt Strike or another C2 (c2/c2_mcp_server.py, c2/c2_adapter.py, /opt/artex-c2/), or sliver-client started with a temporary command file sliver-rc-<random>.rc written by the kit Sliver adapter (c2/adapters/sliver.py:44-48).
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-21
+tags:
+- attack.command_and_control
+- attack.t1219
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_bridge:
+    CommandLine|contains:
+    - c2_mcp_server.py
+    - c2_adapter.py
+    - /opt/artex-c2/
+  selection_sliver:
+    Image|endswith: /sliver-client
+    CommandLine|contains: /sliver-rc-
+  condition: 1 of selection_*
+falsepositives:
+- Announced red team exercise using the kit
+level: high

@@ -1,0 +1,23 @@
+title: ARTEX - Operation markers written by the agent in web or application logs (ARTEX207NF, ARTEXSHELL_OK, ARTEX_OOB_, ARTEX-CVE)
+id: 04223dbb-7ba0-5029-aba3-035e5c9628d9
+status: experimental
+description: Previdian found, in the logs of an application attacked by an operator suspected of using ARTEX, an execution marker ARTEX207NF, a shell identifier ARTEXSHELL_OK, callback identifiers ARTEX_OOB_207_CB and ARTEX_OOB_INLINE_207 and a User-Agent ARTEX-CVE2026-133968. These strings are written by the agent in its payloads; their presence in a web or application log points to a command execution attempt driven by ARTEX.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-22
+tags:
+- attack.initial_access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  keywords:
+  - ARTEX207NF
+  - ARTEXSHELL_OK
+  - ARTEX_OOB_
+  - ARTEX-CVE20
+  condition: keywords
+falsepositives:
+- Declared penetration test run with ARTEX
+level: high
