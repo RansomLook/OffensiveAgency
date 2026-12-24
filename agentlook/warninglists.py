@@ -266,7 +266,7 @@ def apply(hosts: dict[str, dict[str, Any]] | None = None, domains: dict[str, dic
         logger.warning("warninglists_exclude names lists that do not exist: %s", ", ".join(unknown))
     report.update(ips=len(ip_hits), names=len(name_hits), excluded=sorted(cfg["exclude"]), commit=commit(cfg["dir"]))
     client("config").hset("meta", mapping={"warninglists": json.dumps({k: report[k] for k in ("commit", "lists", "used", "ips", "names", "excluded")}),
-                                           "annotated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                                           "annotated_at": datetime.now(timezone.utc).isoformat(timespec="microseconds")})
     for line in report["skipped"]:
         logger.warning("warning list %s", line)
     logger.info("MISP warning lists %s: %s read (%s excluded), %s apply to IPs or names; %s IPs and %s names tagged",

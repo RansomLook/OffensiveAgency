@@ -16,6 +16,8 @@ and never presented as ONYPHE data.
 - Domains serving an agent, including instances hidden behind a CDN (from ctiurl)
 - Network type of every IP (hosting, cloud provider, CDN front) with a warning for analysts who only see the IP in their logs
 - Clusters of hosts sharing a deployment detail (for example a modified build)
+- Every IP and domain checked against the MISP warning lists (cloud and CDN ranges, scanners, resolvers, top domains), as information
+- Confirmed false positives kept on their page and marked, but left out of every list, feed and counter
 - Relationship graph: agents, IPs, domains, ASNs, certificates and co-hosted C2 linked by typed, dated and sourced relations, explorable from any agent, host or cluster page
 - Agents that expose nothing are described too: a catalogue of tools reviewed from their source code, with how to recognise them in your own logs
 - Vulnerability research agents, which find and prove flaws in software their operator holds instead of attacking networks, are marked as such, with what to do about them
@@ -150,6 +152,11 @@ If the client is not on the `PATH` of the cron user, set its full path in
 poetry run start        # valkey cache, then the website under gunicorn
 poetry run collect      # one collection: fetch, classify, store, rebuild statistics
 poetry run collect --external   # same, and also query the external sources (once a day is enough)
+poetry run collect --no-post    # same as a full run, without the Mastodon announcement
+poetry run collect --refresh-stats    # rebuild the statistics only, after editing false_positives.yaml
+poetry run collect --seed-graph       # build the relationship graph from the stored records
+poetry run update-warninglists        # clone or pull the MISP warning lists, then tag the stored hosts
+poetry run update-warninglists --no-pull   # tag again with the copy on disk
 poetry run stop
 ```
 
@@ -288,21 +295,23 @@ Valkey over a unix socket (`cache/`), append-only file enabled.
 
 | DB | Name | Content |
 |---|---|---|
-| 0 | CONFIG | meta of the last collection |
+| 0 | CONFIG | meta of the last collection and of the last tagging with the MISP warning lists, IPs already announced on Mastodon (`notified`) |
 | 1 | TASKS | `running`, `shutdown` |
-| 2 | HOSTS | one hash per IP, indexes per agent, relations of the graph (`rel:<TYPE>`) |
+| 2 | HOSTS | one hash per IP (with its MISP warning lists), one per domain, indexes per agent, relations of the graph (`rel:<TYPE>`) |
 | 3 | SERVICES | co-hosting, services per IP |
 | 4 | CLUSTERS | cluster members |
 | 5 | STATS | per-day sets, precomputed summary |
 
 Back up `cache/appendonlydir/` and `cache/dump.rdb`: they hold the only copy of the history.
+False positives are not stored: they are applied when the store is read (see [Confirmed false positives](#confirmed-false-positives)).
 
 ## Site files for robots and reporters
 
 - `/robots.txt` points to `/sitemap.xml`, which lists the sections, one page per agent and one per cluster (host pages are left out).
 - `/.well-known/security.txt` (RFC 9116) is served only when `security_contact` is set in `config/generic.json`
   to a `mailto:` or `https:` address; its expiry date is always 180 days ahead. Empty = 404.
-- Host lists are kept in memory by each worker until the collection stamp changes (the stamp is read every 60 seconds).
+- Host lists are kept in memory by each worker until the data stamp changes: the time of the last collection, then the time of
+  the last tagging with the MISP warning lists (the stamp is read every 60 seconds). An edit of `false_positives.yaml` needs a restart.
 
 ## Web API
 
@@ -318,6 +327,10 @@ The API is under `/api/v1`. The page `/api` documents every endpoint with its pa
 | Feeds | `/feeds/ips.txt`, `/feeds/domains.txt`, `/feeds/hosts.csv`, `/feeds/hosts.ndjson`, `/feeds/stix.json`, `/feeds/misp.json`, `/feeds/new.atom`, `/feeds/suricata.rules` |
 | Graph | `/graph` and the endpoints of the next section |
 | Meta | `/`, `/status`, `/openapi.json` |
+
+Host and domain records carry `warninglists`, the MISP warning lists that hold the address or the name (information only).
+A confirmed false positive is in no list; its own record has `false_positive` and `active` false, and `/lookup` returns it
+under `false_positives` instead of `matches`.
 
 The earlier paths still answer: `/api/ips.txt`, `/api/domains.txt`, `/api/hosts.csv`, `/api/hosts.json`, `/api/host/<ip>`, `/api/stats.json`.
 
@@ -423,7 +436,7 @@ No server and no query to a search engine is needed:
 ```bash
 export AGENTLOOK_HOME=$(pwd)
 poetry run python tools/offline_test.py data/raw/<day>    # ingestion, classification and every page of the site
-poetry run python tools/api_test.py data/raw/<day>        # every endpoint of the API
+poetry run python tools/api_test.py data/raw/<day>        # every endpoint of the API, false positives and warning lists included
 poetry run python tools/graph_test.py data/raw/<day>      # the graph, on a real raw directory
 poetry run python tools/graph_v2_test.py                  # the graph, on a data set built by the test
 ```

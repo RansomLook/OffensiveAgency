@@ -56,7 +56,7 @@
 
 <footer class="foot">
   <span>offensive.agency v{{ version }} · passive tracking, public and free · data under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></span>
-  <span>Data by <a href="https://www.onyphe.io/" rel="noopener">ONYPHE</a>, with special thanks to the ONYPHE team · <a href="{{ url_for('api_docs') }}">API</a> · <a href="{{ url_for('api_v1.feed_atom') }}">Atom feed</a> · <a href="{{ url_for('about') }}">Method and limits</a>{% if social_url %} · <a rel="me noopener" href="{{ social_url }}">Mastodon</a>{% endif %}</span>
+  <span>Data by <a href="https://www.onyphe.io/" rel="noopener">ONYPHE</a>, with special thanks to the ONYPHE team · <a href="{{ url_for('api_docs') }}">API</a> · <a href="{{ url_for('api_v1.feed_atom') }}">Atom feed</a> · <a href="{{ url_for('about') }}">Method and limits</a> · <a href="{{ source_url }}" rel="noopener">Source code</a>{% if social_url %} · <a rel="me noopener" href="{{ social_url }}">Mastodon</a>{% endif %}</span>
 </footer>
 <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
 </body>

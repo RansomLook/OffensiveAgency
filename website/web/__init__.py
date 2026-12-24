@@ -122,6 +122,7 @@ def inject() -> dict[str, Any]:
     ref_day = (store.summary() or {}).get("ref_day") if up else None
     return {"version": VERSION, "cache_up": up, "tools": tools(), "clusters": load_clusters(), "kinds": load_networks()["kinds"],
             "social_url": str(get_config("generic", "social_url", quiet=True) or ""), "rules_archive": rules_mod.ARCHIVE, "site": api_v1.SITE,
+            "source_url": api_v1.SOURCE,
             "ref_day": ref_day, **_collected(ref_day)}
 
 

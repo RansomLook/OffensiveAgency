@@ -22,6 +22,12 @@
     <li><strong>Confirmed or probable.</strong> Each agent has several fingerprints grouped in families (page, favicon, certificate…).
       Two independent families on one IP make it confirmed, one makes it probable. The ONYPHE “Offensive Agent” device class confirms on its own.</li>
     <li><strong>Decoys are removed.</strong> IPs tagged as honeypots by ONYPHE, or answering on 150 ports or more, are dropped{% if meta.decoys_dropped %} ({{ meta.decoys_dropped }} in the last collection){% endif %}.</li>
+    <li><strong>Confirmed false positives.</strong> An IP or a name that matched but does not run an agent, as its owner or a check of the host confirmed,
+      keeps its page, marked as such with the reason, and leaves every list, feed and counter.
+      To report one, see <a href="{{ source_url }}/blob/main/CONTRIBUTING.md" rel="noopener">how to contribute</a>.</li>
+    <li><strong>MISP warning lists.</strong> Every IP and domain is checked against the <a href="https://github.com/MISP/misp-warninglists" rel="noopener nofollow">MISP warning lists</a>
+      (cloud and CDN ranges, research scanners, public resolvers, top domains). A match is shown on the host page and in the API, and clears <code>to_ids</code> in the MISP feed.
+      It is information, not a verdict: most agents run in those clouds, so nothing is hidden for it.</li>
     <li><strong>Active</strong> means seen in the last {{ active_days }} days. An IP is scanned about once a week, so a shorter window would hide live hosts.</li>
     <li><strong>Domains.</strong> ctiurl is keyed by host name. It gives the domains that serve an agent, and reaches instances hidden behind a CDN that an IP scan cannot see.</li>
     <li><strong>Network type.</strong> Each IP is marked as hosting, cloud provider or CDN front. A CDN front is shared by thousands of unrelated sites:
@@ -70,6 +76,9 @@
   <p>The data of this site (pages, API and feeds) is published under the
   <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">Creative Commons Attribution 4.0 International</a> licence (CC BY 4.0).
   You may copy, share and reuse it, including commercially, as long as you credit the source: “offensive.agency, data by ONYPHE”.</p>
+  <p>The code of the tracker, its fingerprints and its <a href="{{ url_for('rules_page') }}">detection rules</a> are on <a href="{{ source_url }}" rel="noopener">GitHub</a>.
+  Code under the <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license noopener">GNU AGPL 3.0 or later</a>, rules under CC BY 4.0,
+  fingerprints taken from Athar under the Detection Rule License 1.1. False positives, fingerprints, new agents and rules are welcome there.</p>
   {% if social_url %}<p>New IPs are announced on Mastodon: <a rel="me noopener" href="{{ social_url }}">{{ social_url.split('//')[-1] }}</a>.</p>{% endif %}
 </div>
 {% endblock %}

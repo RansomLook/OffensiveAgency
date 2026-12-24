@@ -26,6 +26,7 @@ from agentlook.signatures import CATEGORIES, catalog, category, load_clusters, l
 
 API_VERSION = "1.0.0"
 SITE = "https://www.offensive.agency"
+SOURCE = "https://github.com/RansomLook/OffensiveAgency"
 ATTRIBUTION = "Data by ONYPHE (https://www.onyphe.io), published by offensive.agency. Free to use, please credit both."
 DEFAULT_LIMIT, MAX_LIMIT = 100, 10000
 MAX_INDICATORS = 10000          # per bulk lookup
@@ -1118,7 +1119,9 @@ def openapi() -> dict[str, Any]:
     return {
         "openapi": "3.1.0",
         "info": {"title": "offensive.agency API", "version": API_VERSION,
-                 "description": "Offensive AI agents exposed on the Internet. Read-only, no key. " + ATTRIBUTION},
+                 "description": "Offensive AI agents exposed on the Internet. Read-only, no key. " + ATTRIBUTION,
+                 "license": {"name": "CC BY 4.0 (data)", "url": "https://creativecommons.org/licenses/by/4.0/"}},
+        "externalDocs": {"description": "Source code (AGPL-3.0-or-later)", "url": SOURCE},
         "servers": [{"url": SITE + "/api/v1"}],
         "paths": paths,
         "components": {"responses": {"Error": {"description": "Error", "content": {"application/json": {"schema": {
