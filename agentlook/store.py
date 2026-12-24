@@ -1,6 +1,6 @@
 """Read and write tracker records in Valkey.
 
-HOSTS    host:<ip>            hash (scalars + JSON fields)
+HOSTS    host:<ip>            hash (scalars + JSON fields; ``warninglists`` written by agentlook.warninglists)
          hosts                zset ip -> last_seen (epoch day), every tracked IP
          tool:<slug>          zset ip -> last_seen, per tool
          idx:c2 / idx:multi   sets of IPs with a C2 / with two tools or more
@@ -64,6 +64,8 @@ def save(hosts: dict[str, dict[str, Any]], services: dict[str, list[dict[str, An
                "first_seen": first, "last_seen": h["last_seen"], "kind": h.get("kind", "hosting")}
         for k in JSON_FIELDS:
             row[k] = json.dumps(h.get(k, []), ensure_ascii=False)
+        if "warninglists" in h:  # set by agentlook.warninglists; left alone otherwise
+            row["warninglists"] = json.dumps(h["warninglists"], ensure_ascii=False)
         ph.hset(f"host:{ip}", mapping=row)
         score = _score(h["last_seen"])
         ph.zadd("hosts", {ip: score})
@@ -97,9 +99,12 @@ def save(hosts: dict[str, dict[str, Any]], services: dict[str, list[dict[str, An
     old = dict(zip(names, p.execute()))
     for name in names:
         d = (domains or {})[name]
-        p.hset(f"domain:{name}", mapping={"name": name, "tools": json.dumps(d["tools"]), "ips": json.dumps(d["ips"]),
-                                          "first_seen": min(filter(None, [old.get(name), d["first_seen"]])),
-                                          "last_seen": d["last_seen"], "behind_cdn": "1" if d["behind_cdn"] else ""})
+        row = {"name": name, "tools": json.dumps(d["tools"]), "ips": json.dumps(d["ips"]),
+               "first_seen": min(filter(None, [old.get(name), d["first_seen"]])),
+               "last_seen": d["last_seen"], "behind_cdn": "1" if d["behind_cdn"] else ""}
+        if "warninglists" in d:
+            row["warninglists"] = json.dumps(d["warninglists"], ensure_ascii=False)
+        p.hset(f"domain:{name}", mapping=row)
         p.zadd("domains", {name: _score(d["last_seen"])})
     p.execute()
     save_relations(graph.relations(hosts, services, domains))
@@ -178,6 +183,7 @@ def _load(row: dict[str, str]) -> dict[str, Any]:
     h: dict[str, Any] = dict(row)
     for k in JSON_FIELDS:
         h[k] = json.loads(row[k]) if row.get(k) else []
+    h["warninglists"] = json.loads(row["warninglists"]) if row.get("warninglists") else []
     entry = fp_ips().get(h.get("ip", ""))
     if entry:
         h["false_positive"] = dict(entry)
@@ -236,6 +242,7 @@ def get_domains(since_day: str | None = None, tool: str = "") -> list[dict[str, 
         if not row or row.get("name") in fpd:
             continue
         row["tools"], row["ips"] = json.loads(row["tools"]), [ip for ip in json.loads(row["ips"]) if ip not in fps]
+        row["warninglists"] = json.loads(row["warninglists"]) if row.get("warninglists") else []
         if not tool or tool in row["tools"]:
             out.append(row)
     return out
@@ -247,6 +254,7 @@ def get_domain(name: str) -> dict[str, Any] | None:
     if not row:
         return None
     row["tools"], row["ips"] = json.loads(row["tools"]), json.loads(row["ips"])
+    row["warninglists"] = json.loads(row["warninglists"]) if row.get("warninglists") else []
     entry = fp_domains().get(name)
     if entry:
         row["false_positive"] = dict(entry)

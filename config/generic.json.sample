@@ -12,6 +12,9 @@
     "website_listen_port": 8000,
     "loglevel": "INFO",
     "siteurl": "https://offensive.agency",
+    "warninglists_dir": "data/misp-warninglists",
+    "warninglists_repo": "https://github.com/MISP/misp-warninglists.git",
+    "warninglists_exclude": [],
     "_notes": {
         "onyphe_bin": "Path of the ONYPHE CLI. Its API key lives in the CLI own configuration (~/.onyphe.ini), never here.",
         "onyphe_window": "Time window appended to every query. Use days: some licences refuse -since:1M and cap the range at 30d.",
@@ -25,6 +28,9 @@
         "website_listen_ip": "IP gunicorn binds to. Keep 127.0.0.1 behind a reverse proxy.",
         "website_listen_port": "Port gunicorn binds to.",
         "siteurl": "Public URL of the instance.",
-        "loglevel": "DEBUG | INFO | WARNING | ERROR (also AGENTLOOK_LOG_LEVEL env var)."
+        "loglevel": "DEBUG | INFO | WARNING | ERROR (also AGENTLOOK_LOG_LEVEL env var).",
+        "warninglists_dir": "Local clone of the MISP warning lists, relative to AGENTLOOK_HOME or absolute. Kept out of git (data/ is ignored). Filled and refreshed by `poetry run update-warninglists`; absent = no tagging.",
+        "warninglists_repo": "Git URL cloned on the first run of update-warninglists.",
+        "warninglists_exclude": "Lists to leave out, by their directory name under lists/ (for example [\"tranco\", \"datacenter-ipv4\"]). Run `poetry run update-warninglists --no-pull` after a change."
     }
 }

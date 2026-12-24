@@ -46,6 +46,8 @@
       <dt>Agent last seen</dt><dd><span class="seen seen-{{ fresh(h.last_seen, ref_day) }}">{{ h.last_seen }}</span></dd>
       <dt>Seen by</dt><dd>{% for s in h.sources %}{{ 'external source' if s == 'external' else 'ONYPHE ' ~ s }}{{ ', ' if not loop.last }}{% endfor %}</dd>
       {% if h.c2 %}<dt>C2</dt><dd>{% for c in h.c2 %}<span class="pill pill-c2">{{ c }}</span>{% endfor %}</dd>{% endif %}
+      {% if h.warninglists %}<dt>MISP warning lists</dt><dd>{% for w in h.warninglists %}<span class="pill pill-wl" title="{{ w.id }}">{{ w.name }}</span>{% endfor %}
+        <div class="muted wl-note">Information only: the address is in these lists of known networks or services. It says nothing about who runs the agent.</div></dd>{% endif %}
       {% if h.clusters %}<dt>Cluster</dt><dd>{% for c in h.clusters %}<a class="pill pill-cluster" href="{{ url_for('cluster', slug=c) }}">{{ clusters[c].name }}</a>{% endfor %}</dd>{% endif %}
     </dl>
   </div>
@@ -57,7 +59,7 @@
   <thead><tr><th>Domain</th><th>Agent</th><th>Level</th></tr></thead>
   <tbody>
   {% for d in h.domains %}{% for slug, level in d.tools.items() %}
-  <tr><td class="mono-val">{{ d.name }}{% if d.name in fp_domains %} <span class="pill pill-fp">False positive</span>{% endif %}</td><td><a href="{{ url_for('agent', slug=slug) }}">{{ tools[slug].name }}</a></td><td>{{ level }}</td></tr>
+  <tr><td class="mono-val">{{ d.name }}{% if d.name in fp_domains %} <span class="pill pill-fp">False positive</span>{% endif %}{% for w in domain_wl.get(d.name, []) %} <span class="pill pill-wl" title="MISP warning list {{ w.id }}">{{ w.name }}</span>{% endfor %}</td><td><a href="{{ url_for('agent', slug=slug) }}">{{ tools[slug].name }}</a></td><td>{{ level }}</td></tr>
   {% endfor %}{% endfor %}
   </tbody>
 </table>

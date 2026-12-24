@@ -130,7 +130,7 @@ def _collected(ref_day: str | None) -> dict[str, str]:
 
     ``collected`` is the full UTC time; ``collected_short`` drops the date when it is the day of the data."""
     try:
-        t = datetime.fromisoformat(_data_stamp()).astimezone(timezone.utc)
+        t = datetime.fromisoformat(_data_stamp().split("#", 1)[0]).astimezone(timezone.utc)
     except (TypeError, ValueError):
         return {"collected": "", "collected_short": ""}
     day, hm = t.strftime("%Y-%m-%d"), t.strftime("%H:%M")
@@ -269,7 +269,9 @@ def host(ip: str) -> str:
     h = store.get_host(ip) if ping() else None
     if not h:
         abort(404)
-    return render_template("host.html", h=h, services=store.get_services(ip), fp_domains=store.fp_domains())
+    names = {d["name"]: store.get_domain(d["name"]) for d in h["domains"]}
+    return render_template("host.html", h=h, services=store.get_services(ip), fp_domains=store.fp_domains(),
+                           domain_wl={n: (d or {}).get("warninglists", []) for n, d in names.items()})
 
 
 @app.route("/clusters")
@@ -443,10 +445,12 @@ _stamp: list[Any] = [0.0, ""]
 
 
 def _data_stamp() -> str:
-    """Identifier of the current collection, for the ETag of API answers."""
+    """Identifier of the current data, for the caches and the ETag of API answers: the collection time, then the
+    time of the last tagging with the MISP warning lists, which can run between two collections."""
     now = time.monotonic()
     if now - _stamp[0] > CACHE_TTL or not _stamp[1]:
-        _stamp[:] = [now, store.meta().get("last_ingest", "") if ping() else ""]
+        m = store.meta() if ping() else {}
+        _stamp[:] = [now, m.get("last_ingest", "") + ("#" + m["annotated_at"] if m.get("annotated_at") else "")]
     return _stamp[1]
 
 

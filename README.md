@@ -34,6 +34,22 @@ Fingerprints live in `agentlook/signatures/sigs.yaml`. Each one belongs to a fam
 **confirmed**, one makes it **probable**. The ONYPHE "Offensive Agent" device class
 confirms on its own. IPs tagged as honeypots, or answering on 150 ports or more, are dropped.
 
+### MISP warning lists
+
+Every collection tags the tracked IPs and host names that appear in the
+[MISP warning lists](https://github.com/MISP/misp-warninglists) (CC0): cloud and CDN ranges,
+public resolvers, research scanners, top domain lists. The tag is information, not a verdict: most
+agents run in those clouds, so nothing is hidden. The record of a host or a name lists the warning
+lists it is in (`warninglists` in the API, a line on the host page), and the MISP feed clears `to_ids`
+on it, as MISP does on import. A host proven harmless goes in `false_positives.yaml` by hand.
+
+The lists are not in this repository. `poetry run update-warninglists` clones them into
+`warninglists_dir` (`data/misp-warninglists` by default) on the first run, pulls them afterwards, then
+tags the whole history; `--no-pull` tags again with the copy on disk. Leave lists out with
+`warninglists_exclude` in `config/generic.json`, by directory name (`tranco`, `datacenter-ipv4`...).
+Matching follows MISP for the attribute types of the MISP feed (`ip-dst`, `domain`, `hostname`): a
+`hostname` list also covers the subdomains of each entry.
+
 ### Confirmed false positives
 
 An IP or a host name that matched but does not run an agent, as its owner or a check of the host
@@ -254,8 +270,11 @@ matches; the `tool` key only says which agent the cluster page names.
 ## Cron setup
 
 ```
+15 4 * * *  cd /opt/offensive.agency && poetry run update-warninglists >> logs/warninglists.log 2>&1
 30 4 * * *  cd /opt/offensive.agency && poetry run collect --external >> logs/collect.log 2>&1
 ```
+
+`update-warninglists` pulls the MISP warning lists from GitHub; the collection tags with the copy on disk.
 
 `--external` does nothing when no external source is configured. New IPs are announced on Mastodon when `mastodon_url`
 and `mastodon_token` are set in `config/generic.json`; `--no-post` skips the announcement for one run.

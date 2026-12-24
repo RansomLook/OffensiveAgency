@@ -27,6 +27,7 @@ run-backend = "bin.run_backend:main"
 start_website = "bin.start_website:main"
 webdev = "bin.webdev:main"
 collect = "bin.collect:main"
+update-warninglists = "bin.update_warninglists:main"
 
 [tool.poetry]
 packages = [

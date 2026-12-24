@@ -305,6 +305,7 @@ def host_out(h: dict[str, Any], s: dict[str, Any]) -> dict[str, Any]:
         "cohosting": {"c2": h["c2"], "classes": h["classes"]},
         "clusters": h["clusters"],
         "sources": h["sources"],
+        "warninglists": h.get("warninglists", []),
         "links": {"self": f"/api/v1/hosts/{h['ip']}", "html": f"/host/{h['ip']}"},
     }
     if h.get("false_positive"):  # only on the host's own record: lists never hold a false positive
@@ -459,6 +460,7 @@ def api_host(ip: str) -> Response:
             by_name[d["name"]] = row
     out["domains"] = [{"name": d["name"], "agents": d["tools"], **{k: by_name[d["name"]].get(k) for k in ("first_seen", "last_seen") if d["name"] in by_name},
                        "behind_cdn": bool(by_name.get(d["name"], {}).get("behind_cdn")),
+                       "warninglists": by_name.get(d["name"], {}).get("warninglists", []),
                        **({"false_positive": by_name[d["name"]]["false_positive"]} if by_name.get(d["name"], {}).get("false_positive") else {})}
                       for d in h["domains"]]
     return envelope(s, out)
@@ -539,7 +541,7 @@ def api_lookup() -> Response:
 
     def brief(h: dict[str, Any]) -> dict[str, Any]:
         o = host_out(h, s)
-        return {k: o[k] for k in ("ip", "active", "first_seen", "last_seen", "agents", "network", "cohosting", "clusters", "links")}
+        return {k: o[k] for k in ("ip", "active", "first_seen", "last_seen", "agents", "network", "cohosting", "clusters", "warninglists", "links")}
 
     for raw in items:
         item = raw.lower().rstrip(".")
@@ -583,7 +585,8 @@ def api_lookup() -> Response:
                 ips = sorted({ip for n in names for ip in doms[n]["ips"]})
                 matches.append({"indicator": raw, "type": "domain",
                                 "domains": [{"name": n, "agents": doms[n]["tools"], "ips": doms[n]["ips"], "first_seen": doms[n]["first_seen"],
-                                             "last_seen": doms[n]["last_seen"], "behind_cdn": bool(doms[n].get("behind_cdn"))} for n in sorted(names)],
+                                             "last_seen": doms[n]["last_seen"], "behind_cdn": bool(doms[n].get("behind_cdn")),
+                                             "warninglists": doms[n].get("warninglists", [])} for n in sorted(names)],
                                 "hosts": [brief(idx["by_ip"][i]) for i in ips if i in idx["by_ip"]]})
             elif not fnames:
                 not_found.append(raw)
@@ -596,7 +599,8 @@ def api_lookup() -> Response:
 # ── domains ──────────────────────────────────────────────────────────────
 def _domain_out(d: dict[str, Any], s: dict[str, Any]) -> dict[str, Any]:
     return {"name": d["name"], "active": d["last_seen"] >= s["active_since"], "first_seen": d["first_seen"], "last_seen": d["last_seen"],
-            "agents": d["tools"], "ips": d["ips"], "behind_cdn": bool(d.get("behind_cdn")), "links": {"self": f"/api/v1/domains/{d['name']}"}}
+            "agents": d["tools"], "ips": d["ips"], "behind_cdn": bool(d.get("behind_cdn")), "warninglists": d.get("warninglists", []),
+            "links": {"self": f"/api/v1/domains/{d['name']}"}}
 
 
 @route("/domains", "Domain names that serve an agent (seen by ONYPHE ctiurl, a few by the external source).", "Domains",
@@ -1026,22 +1030,32 @@ def feed_atom() -> Response:
 
 
 @route("/feeds/misp.json", "MISP event: one ip-dst attribute per IP and one domain attribute per name. CDN fronts left out.", "Feeds", FEED_PARAMS,
-       description="to_ids is set on confirmed hosts only. Import with the MISP 'Add event > Import from > MISP JSON' form.")
+       description="to_ids is set on confirmed hosts only, and cleared on values that a MISP warning list holds (named in the comment). "
+                   "Import with the MISP 'Add event > Import from > MISP JSON' form.")
 def feed_misp() -> Response:
     s, rows = _feed_hosts()
     attrs: list[dict[str, Any]] = []
     seen_names: set[str] = set()
+    by_name = {d["name"]: d for d in _domains()}
+
+    def warned(hits: list[dict[str, str]]) -> str:
+        return " · MISP warning lists: " + ", ".join(x["name"] for x in hits) if hits else ""
+
     for h in rows:
         names = ", ".join(f"{tools()[a]['name']} ({lvl})" for a, lvl in h["tools"].items())
+        wl = h.get("warninglists", [])
         attrs.append({"uuid": _uid("misp-ip", h["ip"]), "type": "ip-dst", "category": "Network activity", "value": h["ip"],
-                      "to_ids": "confirmed" in h["tools"].values(), "comment": f"{names} · {h['org'] or ''} {h['asn'] or ''}".strip(),
+                      "to_ids": "confirmed" in h["tools"].values() and not wl,
+                      "comment": f"{names} · {h['org'] or ''} {h['asn'] or ''}".strip() + warned(wl),
                       "first_seen": _ts(h["first_seen"]), "last_seen": _ts(h["last_seen"]),
                       "Tag": [{"name": f"offensive-agency:agent=\"{a}\""} for a in h["tools"]]})
         for d in h["domains"]:
             if d["name"] not in seen_names:
                 seen_names.add(d["name"])
+                dwl = by_name.get(d["name"], {}).get("warninglists", [])
                 attrs.append({"uuid": _uid("misp-domain", d["name"]), "type": "domain", "category": "Network activity", "value": d["name"],
-                              "to_ids": "confirmed" in d["tools"].values(), "comment": "serves " + ", ".join(tools()[a]["name"] for a in d["tools"]),
+                              "to_ids": "confirmed" in d["tools"].values() and not dwl,
+                              "comment": "serves " + ", ".join(tools()[a]["name"] for a in d["tools"]) + warned(dwl),
                               "Tag": [{"name": f"offensive-agency:agent=\"{a}\""} for a in d["tools"]]})
     return jsonify({"Event": {
         "uuid": _uid("misp-event", "offensive.agency" + request.full_path), "info": f"offensive.agency: offensive AI agents exposed on the Internet ({s['ref_day']})",

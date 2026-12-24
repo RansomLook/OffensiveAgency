@@ -268,6 +268,53 @@ check("fp: taking it off the list brings everything back", (s3["total"], s3["act
       and fp_ip in {h["ip"] for h in get("/api/v1/hosts?scope=all&limit=10000")["data"]} and "false_positive" not in get(f"/api/v1/hosts/{fp_ip}")["data"])
 store.load_false_positives = notify.load_false_positives = real_fp  # type: ignore[assignment]
 
+# MISP warning lists: a tag on the record, nothing hidden; exclusion; wrong attribute types ignored; MISP feed clears to_ids
+import tempfile  # noqa: E402
+
+from agentlook import warninglists as wl  # noqa: E402
+
+real_wl_settings = wl.settings
+wl_ip = next(h["ip"] for h in active if "confirmed" in h["tools"].values() and h["kind"] != "cdn")
+other_ip = next(h["ip"] for h in active if h["ip"] != wl_ip)
+dom2 = next(n for n in domains if n.count(".") >= 2)
+with tempfile.TemporaryDirectory() as tmp:
+    def mklist(lid: str, kind: str, attrs: list[str], values: list[str]) -> None:
+        (Path(tmp) / "lists" / lid).mkdir(parents=True)
+        (Path(tmp) / "lists" / lid / "list.json").write_text(json.dumps(
+            {"name": f"Test {lid}", "type": kind, "matching_attributes": attrs, "list": values, "version": 1, "description": "test"}))
+
+    mklist("fake-cloud", "cidr", ["ip-dst", "ip-src"], [str(ipaddress.ip_network(wl_ip + "/32"))])
+    mklist("fake-top", "hostname", ["hostname", "domain"], ["." + dom2.split(".", 1)[1]])
+    mklist("fake-hashes", "string", ["sha256"], [wl_ip, dom2])
+    mklist("fake-excluded", "cidr", ["ip-dst"], [other_ip])
+
+    def use_wl(exclude: set[str]) -> dict:
+        wl.settings = lambda: {"dir": Path(tmp), "repo": "", "exclude": exclude}  # type: ignore[assignment]
+        rep = wl.apply()
+        web._stamp[:] = [0.0, ""]
+        return rep
+
+    rep = use_wl({"fake-excluded"})
+    check("wl: report", rep["lists"] == 3 and rep["used"] == 2 and rep["ips"] == 1 and rep["names"] >= 1, rep)
+    j = get(f"/api/v1/hosts/{wl_ip}")["data"]
+    check("wl: host tagged, still active", [x["id"] for x in j["warninglists"]] == ["fake-cloud"] and j["active"] is True, j["warninglists"])
+    check("wl: excluded list and hash list ignored", get(f"/api/v1/hosts/{other_ip}")["data"]["warninglists"] == [])
+    check("wl: nothing hidden", get("/api/v1/hosts?limit=1")["meta"]["total"] == s["active"] and wl_ip in get("/api/v1/feeds/ips.txt")["_text"].split())
+    j = get(f"/api/v1/domains/{dom2}")["data"]
+    check("wl: hostname list covers subdomains", "fake-top" in [x["id"] for x in j["warninglists"]], j["warninglists"])
+    r = c.post("/api/v1/lookup", json={"indicators": [wl_ip]}).get_json()
+    check("wl: lookup carries the tag", r["data"]["matches"][0]["hosts"][0]["warninglists"][0]["id"] == "fake-cloud")
+    at = {x["value"]: x for x in get("/api/v1/feeds/misp.json")["Event"]["Attribute"]}
+    check("wl: MISP feed clears to_ids and says why", at[wl_ip]["to_ids"] is False and "MISP warning lists: Test fake-cloud" in at[wl_ip]["comment"])
+    check("wl: page shows it", b"MISP warning lists" in c.get(f"/host/{wl_ip}").data)
+    mem = {wl_ip: {}}
+    wl.apply(mem)
+    check("wl: records of an ingestion are tagged in memory", [x["id"] for x in mem[wl_ip]["warninglists"]] == ["fake-cloud"])
+    use_wl({"fake-excluded", "fake-cloud"})
+    check("wl: excluding a list clears its tags", get(f"/api/v1/hosts/{wl_ip}")["data"]["warninglists"] == []
+          and get("/api/v1/feeds/misp.json")["Event"]["Attribute"] and {x["value"]: x for x in get("/api/v1/feeds/misp.json")["Event"]["Attribute"]}[wl_ip]["to_ids"] is True)
+wl.settings = real_wl_settings  # type: ignore[assignment]
+
 import time  # noqa: E402
 for label, call in (("map whole history", lambda: c.get("/api/v1/map?kind=hosting")),
                     ("hosts limit=10000 scope=all", lambda: c.get("/api/v1/hosts?scope=all&limit=10000")),

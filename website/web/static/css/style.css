@@ -218,6 +218,8 @@ a.pill:hover { text-decoration: none; border-color: var(--line-2); color: var(--
 .agent-card .pill-research { align-self: flex-start; }
 .pill-cloud { color: var(--serious); border-color: rgba(236,131,90,.45); background: rgba(236,131,90,.08); }
 .pill-ok { color: #4fd24f; border-color: rgba(12,163,12,.5); background: rgba(12,163,12,.1); }
+.pill-wl { color: var(--muted); border-style: dotted; }
+.wl-note { font-size: .84rem; margin-top: .3rem; }
 .pill-fp { color: #4fd24f; border-color: rgba(12,163,12,.5); background: rgba(12,163,12,.1); font-weight: 600; }
 
 /* ── forms and buttons ── */

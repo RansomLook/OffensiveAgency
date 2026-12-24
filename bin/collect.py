@@ -16,7 +16,7 @@ import argparse
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from agentlook import external, fetch, ingest, notify, stats, store
+from agentlook import external, fetch, ingest, notify, stats, store, warninglists
 from agentlook.default import get_homedir
 from agentlook.default.logging import get_logger
 
@@ -101,6 +101,10 @@ def main() -> None:
         raise SystemExit(1)
     if undated:
         logger.warning("%s IPs without any dated document left out: %s ...", len(undated), ", ".join(undated[:5]))
+    try:
+        warninglists.apply(hosts, domains)  # before save, so that the website never shows the new records untagged
+    except Exception as e:  # information only: it must never cost a collection
+        logger.warning("MISP warning lists skipped: %s", e)
     store.save(hosts, services, {"last_ingest": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                  "raw_dir": str(raw), "decoys_dropped": str(len(decoys))}, domains)
     s = stats.build()

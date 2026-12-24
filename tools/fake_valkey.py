@@ -35,6 +35,7 @@ class Fake:
     def get(self, k: str) -> Any: return self.d.get(k)
     def hset(self, k: str, mapping: dict[str, Any]) -> None: self.d.setdefault(k, {}).update({a: str(b) for a, b in mapping.items()})
     def hget(self, k: str, f: str) -> Any: return self.d.get(k, {}).get(f)
+    def hdel(self, k: str, *f: str) -> None: [self.d.get(k, {}).pop(x, None) for x in f]
     def hgetall(self, k: str) -> dict[str, str]: return dict(self.d.get(k, {}))
     def sadd(self, k: str, *v: str) -> None: self.d.setdefault(k, set()).update(v)
     def srem(self, k: str, *v: str) -> None: self.d.setdefault(k, set()).difference_update(v)
