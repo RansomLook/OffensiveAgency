@@ -187,7 +187,8 @@ tools:
       # listener). On 2026-12-25 over 30 days: 2 addresses with the Gateway title and 2 with artex-oob, none tracked yet.
       # "ARTEX Proxy Pool" (1 address, port 8899) is already tracked through another indicator.
       - {family: title, name: title_gateway, query: 'html.title.text:"ARTEX Gateway"', title_in: ['ARTEX Gateway']}
-      - {family: title, name: title_oob, query: 'html.title.text:"artex-oob"', title_re: '(?i)^artex-oob\b'}
+      # FOFA shows the same listener as "ARTEX OOB" (159.195.80.218:18080 on 2026-12-25): accept a hyphen or a space.
+      - {family: title, name: title_oob, query: 'html.title.text:"artex-oob"', title_re: '(?i)^artex[- ]oob\b'}
       # 月落 (YUELuo), a derivative with its own favicon; its title ends like the original one (see clusters.yaml)
       - {family: favicon, name: fav_yueluo, query: 'favicon.data.md5:c416658c5ae3079994527189bc6e3810'}
       # ARTIFEX (sebastianmkk/ARTIFEX), derivative that went through ScopeWeaver; its title says ARTIFEX, not ARTEX (see clusters.yaml)
