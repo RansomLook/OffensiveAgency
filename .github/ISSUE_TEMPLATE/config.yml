@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a false positive privately
+    url: https://www.offensive.agency/.well-known/security.txt
+    about: If you operate a listed host and do not want to say so publicly, write to this contact instead of opening an issue.
+  - name: Report a vulnerability in the site or the code
+    url: https://github.com/RansomLook/OffensiveAgency/security/advisories/new
+    about: Never in a public issue. Report it privately; see SECURITY.md for the scope.

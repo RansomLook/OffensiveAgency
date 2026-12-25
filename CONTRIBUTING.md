@@ -15,7 +15,8 @@ The house rules:
 
 ## Report a false positive
 
-Open an issue with the IP or the domain, the agent it is listed under, and what the host really is.
+Open an issue with the [False positive form](https://github.com/RansomLook/OffensiveAgency/issues/new?template=false_positive.yml):
+the IP or the domain, the agent it is listed under, and what the host really is.
 If you operate the host and do not want to say so publicly, write to the contact in
 [`/.well-known/security.txt`](https://www.offensive.agency/.well-known/security.txt).
 

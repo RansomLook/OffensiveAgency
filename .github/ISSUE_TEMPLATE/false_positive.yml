@@ -1,0 +1,65 @@
+name: False positive
+description: An IP or a domain is listed but does not run an offensive AI agent.
+title: "False positive: "
+labels: ["false positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A wrong entry accuses someone, so every report is checked against the data before anything changes.
+
+        **Everything in this issue is public.** If you operate the host and do not want to say so publicly,
+        do not open an issue: write to the contact in [security.txt](https://www.offensive.agency/.well-known/security.txt).
+  - type: input
+    id: indicator
+    attributes:
+      label: IP or domain
+      description: One per issue, as shown on the site.
+      placeholder: 203.0.113.10 or app.example.org
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page on offensive.agency
+      placeholder: https://www.offensive.agency/host/203.0.113.10
+  - type: input
+    id: agent
+    attributes:
+      label: Agent it is listed under
+      placeholder: HexStrike AI
+    validations:
+      required: true
+  - type: textarea
+    id: reality
+    attributes:
+      label: What the host really is
+      description: What runs on it, and since when. Leave out personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: |
+        Anything that can be checked without connecting to the host: a public page that describes the service,
+        a DNS record, a change of owner or of address, the date the agent was removed.
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to the host
+      options:
+        - I operate it
+        - I do not operate it
+    validations:
+      required: true
+  - type: checkboxes
+    id: publication
+    attributes:
+      label: Publication
+      description: |
+        A confirmed false positive keeps its page, marked as such with its date and a short reason, and leaves the lists,
+        feeds and counters. The owner is not named without consent.
+      options:
+        - label: I understand that the reason will be public.
+          required: true
