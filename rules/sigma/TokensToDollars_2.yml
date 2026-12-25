@@ -1,0 +1,27 @@
+title: tokens-to-dollars - Autonomous relentless loop (codex exec restarted without a human, open network access)
+id: b6f25972-cf09-5a63-ab73-b966d3bd1e40
+status: experimental
+description: tools/relentless.sh restarts codex exec at the end of each iteration for 60 minutes with the workspace-write sandbox and sandbox_workspace_write.network_access=true, the prompt starts with the Relentless contract, which forbids stopping to ask a question, and tools/relentless-watchdog.sh restarts the loop through nohup (tools/relentless.sh lines 158 to 165, tools/relentless-watchdog.sh lines 38 to 43). An offensive agent then runs without a human.
+references:
+- https://www.offensive.agency/agent/tokens-to-dollars
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.execution
+- attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_loop:
+    CommandLine|contains:
+    - tools/relentless.sh
+    - tools/relentless-watchdog.sh
+  selection_codex:
+    CommandLine|contains:
+    - Relentless contract
+    - memory/runs/last-message-
+  condition: selection_loop or selection_codex
+falsepositives:
+- Declared tester using the loop on their own lab
+level: high

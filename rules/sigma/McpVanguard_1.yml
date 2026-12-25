@@ -1,0 +1,26 @@
+title: mcp-vanguard - Kali or Windows program started by the mcp-vanguard MCP server (mcp-vanguard-run- directory)
+id: a2c080e4-fee5-5ea1-9962-ec21354d8aea
+status: experimental
+description: mcp-vanguard starts each scanning program (nmap, ffuf, nuclei, john, smbclient, ldapsearch, snmpwalk, arp-scan) in an empty temporary directory mcp-vanguard-run-XXXXXX, either directly on Windows or through wsl.exe -d kali-linux --exec env -C into that directory (src/executor/wsl.ts:102, src/executor/work-dir.ts:49). On a workstation that does not belong to a declared tester, an AI assistant is scanning or attacking.
+references:
+- https://www.offensive.agency/agent/mcp-vanguard
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.discovery
+- attack.t1046
+- attack.defense-evasion
+- attack.t1202
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_wsl:
+    Image|endswith: \wsl.exe
+    CommandLine|contains: mcp-vanguard-run-
+  selection_cwd:
+    CurrentDirectory|contains: \mcp-vanguard-run-
+  condition: selection_wsl or selection_cwd
+falsepositives:
+- Declared tester using the tool
+level: high

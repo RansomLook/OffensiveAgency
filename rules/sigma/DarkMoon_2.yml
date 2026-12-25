@@ -1,0 +1,20 @@
+title: DarkMoon - Industrial device probe (Darkmoon-OT-ReadOnly User-Agent)
+id: cc71dcbb-a35b-5a36-b3f0-f031e3764292
+status: experimental
+description: HTTP request from the DarkMoon read-only probe to an industrial device (PLC, gateway, HMI web interface). The User-Agent is fixed in the code.
+references:
+- https://www.offensive.agency/agent/darkmoon
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|contains: Darkmoon-OT-ReadOnly
+  condition: selection
+falsepositives:
+- Planned security audit using DarkMoon
+level: high

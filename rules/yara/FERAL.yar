@@ -14,8 +14,12 @@ rule OA_FERAL_tool
         $a6 = "<title>Harness ledger</title>" ascii
         $a8 = "<title>FERAL // FLOW</title>" ascii
         $a7 = "feral-{}-{nonce}@example.test" ascii
+        $a9 = "feral-verify-" ascii
+        $a10 = "FERAL_LLM_API_KEY" ascii
         $b1 = "harness_core" ascii
         $b2 = "harness_verify" ascii
+        $b3 = "feral_core" ascii
+        $b4 = "feral_verify" ascii
     condition:
         2 of ($a*) or (1 of ($a*) and 1 of ($b*))
 }

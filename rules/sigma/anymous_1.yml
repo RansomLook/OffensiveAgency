@@ -1,0 +1,32 @@
+title: anymous - anymous agent started on a host (npm binary, desktop application or HUD)
+id: 2aa6598e-e798-5ab9-a709-2558161d4a52
+status: experimental
+description: anymous starts with the anymous binary of the npm package (anymous-<os>-<arch>), with bun run on its sources, with the desktop application ai.anymous.desktop or with its HUD, and its agents then run commands on the host without confirmation (agent/agent.ts:158-175, bin/anymous.cjs:33, hud/backend/src/index.ts:180). On a host that does not belong to a declared tester, an offensive agent is running.
+references:
+- https://www.offensive.agency/agent/anymous
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith:
+    - /anymous
+    - \anymous.exe
+    - /ai.anymous.desktop
+  selection_cmdline:
+    CommandLine|contains:
+    - node_modules/anymous
+    - /anymous-linux-
+    - /anymous-darwin-
+    - \anymous-windows-
+    - anymous run --agent
+    - anymous serve
+    - anymous web
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+level: medium

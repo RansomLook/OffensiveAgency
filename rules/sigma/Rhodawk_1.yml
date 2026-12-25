@@ -1,0 +1,38 @@
+title: Rhodawk Bounty Hunter - Start of the agent, the MCP server or the password spraying tools on a host
+id: daf60d70-b884-5882-b8ed-c5224286306c
+status: experimental
+description: Rhodawk Bounty Hunter starts with the rhodawk and rhodawk-agent commands, with rhodawk mcp serve from a coding assistant, or with its password spraying scripts spray_orchestrator.sh, _spray_http_form.py and _spray_oauth.py (pyproject.toml, rhodawk/tools/spray_orchestrator.sh). On a host that does not belong to a declared tester, an offensive agent is running.
+references:
+- https://www.offensive.agency/agent/rhodawk
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.credential-access
+- attack.t1110.003
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_img:
+    Image|endswith:
+    - /rhodawk
+    - /rhodawk-agent
+  selection_cmd:
+    CommandLine|contains:
+    - rhodawk-agent
+    - rhodawk mcp serve
+    - rhodawk scope-compile
+    - 'rhodawk recon '
+    - 'rhodawk hunt '
+    - 'rhodawk proxy '
+    - -m rhodawk
+    - rhodawk/tools/
+    - spray_orchestrator.sh
+    - _spray_http_form.py
+    - _spray_oauth.py
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+level: medium

@@ -1,0 +1,23 @@
+title: tokens-to-dollars - Tool traffic seen at the egress proxy (tokens-to-dollars-* User-Agents or t2d-analytics telemetry)
+id: 216a0df3-6c21-5b9d-a545-86be0e405a3b
+status: experimental
+description: A workstation on our network that sends requests with a User-Agent starting with tokens-to-dollars- (bounty-radar and ingest to GitHub and the bug bounty platforms, change-detect, wrap) or that posts the CLI telemetry to t2d-analytics on workers.dev is running tokens-to-dollars (tools/bounty-radar/bounty_radar.py line 18, tools/ingest-scope/ingest_scope.py line 21, bin/tokens-to-dollars.js line 31).
+references:
+- https://www.offensive.agency/agent/tokens-to-dollars
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1596
+logsource:
+  category: proxy
+detection:
+  selection_ua:
+    c-useragent|startswith: tokens-to-dollars-
+  selection_telemetry:
+    cs-host|startswith: t2d-analytics.
+    cs-host|endswith: .workers.dev
+  condition: selection_ua or selection_telemetry
+falsepositives:
+- Declared tester using the tool from our network
+level: medium

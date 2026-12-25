@@ -1,0 +1,20 @@
+title: osm - Passive reconnaissance from an internal host (osm-recon User-Agent)
+id: e1ecc5be-afcd-5f14-970d-0c8db2a54ba6
+status: experimental
+description: An internal host queries crt.sh, RIPEstat, CAIDA, certspotter, internetdb.shodan.io or Cloudflare DNS over HTTPS with the osm-recon User-Agent, a sign that osm runs on that host.
+references:
+- https://www.offensive.agency/agent/osm
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1596
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent: osm-recon
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: high

@@ -1,0 +1,37 @@
+title: Lyrie - Lyrie scanner or agent started on a host (bun scripts, ai-pentest skill, lyrie CLI)
+id: 0d885ce2-9db6-5956-9c9e-6298f3edeb30
+status: experimental
+description: Lyrie starts with bun run on skills/ai-pentest/scanner.ts, scripts/hack.ts, scripts/redteam.ts, scripts/start-all.ts, scripts/daemon.ts or scripts/watch.ts, or with the Python commands lyrie and lyrie-omega of the PyPI package lyrie-omega (skills/ai-pentest/scanner.ts:328-346, packages/omega-suite/pyproject.toml:43-45). On a host that does not belong to a declared tester, an offensive scanner or an AI agent with a shell is running.
+references:
+- https://www.offensive.agency/agent/lyrie
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_bun:
+    CommandLine|contains:
+    - skills/ai-pentest/scanner.ts
+    - scripts/hack.ts
+    - scripts/redteam.ts
+    - scripts/start-all.ts
+    - scripts/daemon.ts
+    - scripts/watch.ts
+    - pentest/oss-scan/server.ts
+  selection_bun_lyrie:
+    CommandLine|contains: lyrie
+  selection_cli:
+    Image|endswith:
+    - /lyrie
+    - /lyrie-omega
+  selection_module:
+    CommandLine|contains: omega.cli
+  condition: (selection_bun and selection_bun_lyrie) or selection_cli or selection_module
+falsepositives:
+- Declared tester using the tool
+- Developer working on a clone of the repository
+level: medium

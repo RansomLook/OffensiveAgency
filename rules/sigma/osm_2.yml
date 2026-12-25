@@ -1,0 +1,23 @@
+title: osm - Request replayed by the agent (osm User-Agent)
+id: e80d60fe-d37b-581a-9486-20bc97502bd4
+status: experimental
+description: Request whose User-Agent is exactly "osm", a sign that the osm agent is replaying a request through its Caido tool. Exact value, with no version number.
+references:
+- https://www.offensive.agency/agent/osm
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: osm
+  condition: selection
+falsepositives:
+- Planned security audit using osm
+- Internal client whose User-Agent is also "osm"
+level: high

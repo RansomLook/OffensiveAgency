@@ -107,14 +107,17 @@ tools:
         - "Mozilla/5.0 (compatible; ALKAID-AssetIcon/1.0)  (ALKAID, published as artex-ld: fetches the home page then /favicon.ico of each asset, from 2026-12-07 to version 0.3.8)"
         - "ARTEX Arsenal Kit (since 2026-12-18): Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 on every kit tool and on the redirector, sent by Python urllib (Accept-Encoding: identity, Host, User-Agent, Accept: */*, Connection: close, no Accept-Language); artex-redirector-agent/1.0 (reverse-mode redirector polling its relay), artex-redirector-mcp/1.0 (redirector MCP bridge), artex-c2-adapter/1.0 (C2 bridge towards a REST gateway), artex-arsenal-kit/1.0 (installer, towards the ARTEX API)"
         - "ALKAID 0.3.9 and later (2026-12-15): the same pool of twenty browser User-Agents as the maintained line, for every outbound request including the page fetcher; page fetches carry only Host, User-Agent and Accept-Encoding: gzip"
+        - "Mozilla/5.0 (compatible; ArtexFleet-Recon/1.0)  (recon probe of the ArtexFleet batch controller, seen by the agentpot honeypot in December 2026 from 82.158.199.176, which also served an ArtexFleet console; not in the code we read)"
       markers:
         - "DNSLog callbacks (BaaRai build, since 2026-12-15): first label of 33 characters, 20 in base32hex then 13 in z-base-32, on an Interactsh-compatible server chosen by the operator (no default), polled every 15 s; the AI-application skill puts a canary label before it in a Markdown image link"
         - "images pushed into open Docker registries: artex-pwn, artex-trap-<n>, artex-probe*, artex-verify*, artex-exploit-i<n>, artex-i<n> (reported by a third-party feed, not in the code we read)"
         - "ARTEX Arsenal Kit redirector: response header Server: artex-redirector/1.0 Python/<version>, port 8790 by default (relay: Server: artex-redirector-relay/1.0, port 8791, no TLS in its code); /health answers without a token with service artex-redirector; reverse mode: GET /agent/poll?name=<agent>&timeout=25 long-poll, then POST /agent/result, header X-Redirector-Target; MCP tools redirector_exec, redirector_http, redirector_tcp, redirector_dns"
         - "multipart boundary=VERIFY or boundary=MISMATCH with a PHP_SESSION_UPLOAD_PROGRESS field and no User-Agent (embedded PHP proof of concept, also in a public one)"
+        - "out-of-band callbacks (BaaRai build, since 2026-12-21, off unless the operator sets ARTEX_OOB_HTTP_ADDR and ARTEX_OOB_PUBLIC_BASE_URL): the agent puts <operator base URL>/oob/oob_<32 hex> in its payloads; the target fetches that URL when the flaw is real"
       behaviour:
         - "Headless Chromium (--no-sandbox --ignore-certificate-errors) walking one single-page-application route about every 0.9 s"
         - "ARTEX Ultra build (since 2026-12-06): each application is swept across nine problem domains (authentication, access control, injection, XSS, SSRF, files and deserialisation, business logic, exposure, service surface); by default a human must approve every interpreter or executable the agent launches, so long pauses between bursts are possible; known decoys (ArtexPot, Cowrie, OpenCanary, T-Pot…), bait paths and planted instructions stop the agent for approval instead of trapping it"
+        - "BaaRai build (since 2026-12-21): routes that look like LLM honeypot decoys are tagged SUSPECTED_DECOY_TRAP and left alone"
       host:
         - "cookie artex_token"
         - "Kubernetes (BaaRai build, since 2026-12-14): pods artex-w-<hash> and artex-p-<hash> labelled artex.managed_by=artex-runner, one NetworkPolicy per task; processes artex-adb-relay and artex-android-surface when it targets Android devices"
@@ -126,12 +129,14 @@ tools:
         - "BaiZe: one-line installer from raw.githubusercontent.com/Aqr325/BaiZe, PostgreSQL container baize-postgres, unit /etc/systemd/system/baize.service, directory /opt/baize (since 2026-12-17)"
         - "binary strings: \"AI autonomous penetration testing system\", \"exp%d-worker-i%d\""
         - "ARTEX Ultra build: files secrets/secret.key, release-signing.key and release-signing.next.key in the data directory, loader binary artex-release, 22 PostgreSQL tables named sec_* (sec_security_events is a hash-chained log of every agent command), bubblewrap launched with --unshare-all --clearenv --size 268435456 when its sandbox is on, console API under /api/v1/security/"
+        - "ArtexFleet batch controller (seen from December 2026, not in the code we read): Node.js page titled \"ArtexFleet · ARTEX 分布式批量部署与集群管理\" or \"ArtexFleet Lite · ARTEX 集群管理控制面\", mostly on port 9090"
       outbound:
         - "old versions: api.github.com/repos/Autumn-27/artex/releases/latest with User-Agent artex-selfupdate"
         - "build renamed Autonomous Pentest Agent: api.github.com/repos/Autumn-27/apagent/releases/latest with User-Agent apagent-selfupdate"
         - "current versions: api.github.com/repos/BaaRai/ARTEX/releases/latest once a day with User-Agent artex-update-check (turned off by the ARTEX Arsenal Kit profiles)"
         - "artex-jepa sidecar weights downloaded over HTTPS from a URL chosen by the operator, User-Agent artex-jepa-fetch"
         - "ARTEX Ultra build: threat-intelligence pulls with User-Agent ARTEX-Ultra/intel-fetch, seen only by the feed provider (MISP: GET /attributes/restSearch?limit=5000&page=<n>&returnFormat=json; TAXII 2.1: Accept application/taxii+json;version=2.1)"
+        - "BaaRai build (since 2026-12-23): exact CVE lookups on raw.githubusercontent.com (cisagov/vulnrichment) with User-Agent ARTEX-cve-lookup"
     indicators:
       - {family: favicon, name: favicon, query: 'favicon.data.md5:cd3ebd16437d6d3963592f7365dd3980'}
       # icon.png served next to favicon.ico: the one of v0.7.0 and later, then the one of earlier versions
@@ -173,6 +178,16 @@ tools:
       # Wartex, a renamed console that Flare (17 December 2026) saw on 9 December in the Kyiv range of a Storm-3358 Wisp server, port 8787;
       # 2 addresses on 2026-12-20 (213.111.150.229 and 85.137.49.155), both already matched by title_apc
       - {family: title, name: title_wartex, query: 'html.title.text:"Wartex"', title_re: '(?i)^wartex\b.*(consol|penetra|pentest)'}
+      # ArtexFleet, a controller that deploys ARTEX workers in bulk and manages them as a cluster ("ArtexFleet · ARTEX 分布式批量部署与集群管理",
+      # "ArtexFleet Lite · ARTEX 集群管理控制面"), mostly on port 9090. Its recon probe sends "Mozilla/5.0 (compatible; ArtexFleet-Recon/1.0)"
+      # (agentpot research, leifdavisson/agentpot). 6 addresses on 2026-12-25 over 30 days, 1 already matched by another ARTEX indicator
+      - {family: title, name: title_artexfleet, query: 'html.title.text:"ArtexFleet"', title_re: '(?i)^artexfleet\b'}
+      # Pages named after ARTEX components in the Hunt.io field guide (2026-12-16): "ARTEX Gateway" (the access gateway in front of
+      # the console; its Basic realm is already matched by hdr_basic_realm, 31 addresses on 2026-12-25) and "artex-oob" (callback
+      # listener). On 2026-12-25 over 30 days: 2 addresses with the Gateway title and 2 with artex-oob, none tracked yet.
+      # "ARTEX Proxy Pool" (1 address, port 8899) is already tracked through another indicator.
+      - {family: title, name: title_gateway, query: 'html.title.text:"ARTEX Gateway"', title_in: ['ARTEX Gateway']}
+      - {family: title, name: title_oob, query: 'html.title.text:"artex-oob"', title_re: '(?i)^artex-oob\b'}
       # 月落 (YUELuo), a derivative with its own favicon; its title ends like the original one (see clusters.yaml)
       - {family: favicon, name: fav_yueluo, query: 'favicon.data.md5:c416658c5ae3079994527189bc6e3810'}
       # ARTIFEX (sebastianmkk/ARTIFEX), derivative that went through ScopeWeaver; its title says ARTIFEX, not ARTEX (see clusters.yaml)
@@ -203,7 +218,8 @@ tools:
       # AtomoX (Elsfa7-110/AtomoX, 2026-12-20), copy of the BaaRai fork: own title and icon, ARTEX description kept (desc_en)
       - {family: favicon, name: fav_atomox, query: 'favicon.data.md5:700685f4ca04404cd6afdea890927a4a'}
       - {family: title, name: title_atomox, query: 'html.title.text:"AtomoX"', title_in: ['AtomoX — Extreme Offensive Security Console']}
-      # Hermite (saalick/Hermite, 2026-12-18), hosted rebrand of ARTEX: own title, description and icon (no host seen on 2026-12-20)
+      # Hermite (saalick/Hermite, 2026-12-18), hosted rebrand of ARTEX: own title, description and icon (no host seen on 2026-12-20;
+      # repository removed by 2026-12-25, indicators kept)
       - {family: favicon, name: fav_hermite, query: 'favicon.data.md5:a794223e5c23a60530becc011a853f5a'}
       - {family: title, name: title_hermite, query: 'html.title.text:"Hermite"', title_in: ['Hermite — AI Pentesting for Your Domains']}
       # Build renamed "Autonomous Pentest Agent" (2026-10-09, kept by unknowfish-azy/autonomous-pentest-agent-v2). Chinese and English
@@ -690,6 +706,7 @@ tools:
         - "binary pentestswarm, files ~/.pentestswarm/authorization.json and audit.jsonl"
         - "image ghcr.io/armur-ai/pentestswarm, npm package @armurai/pentestswarm"
         - "since version 0.3.7: read-only API server on port 8080, every interface, no authentication (/api/v1/campaigns, /api/v1/health); it serves the campaigns and their findings"
+        - "local dashboard on 127.0.0.1:7777, titled \"Pentest Swarm · Dashboard\" since 2026-12-23 (\"Pentest Swarm Operations Deck\" before); config init writes server.host 0.0.0.0 and port 8080"
       outbound:
         - "User-Agent pentestswarm-cli towards api.github.com"
         - "User-Agent pentestswarm-webhook/1.0 with X-PentestSwarm-Signature"
@@ -1388,6 +1405,7 @@ tools:
     name: Bug Bounty Platform
     summary: "Local bug bounty workbench with nine agents, a scope controller and active requests that wait for the owner's approval, unless an automatic envelope approves them."
     repo: https://github.com/AlexHash847/bug-bounty-platform
+    repo_note: "The repository and its account were deleted by 25 December 2026. Its address is kept here as the reference; installed copies keep working."
     default_port: 8443
     strong: [favicon]
     details: >

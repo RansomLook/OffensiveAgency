@@ -1,0 +1,27 @@
+title: anymous - Windows screen control by the computer tool (encoded PowerShell started by anymous)
+id: 4e70933d-9eab-5321-8499-eb16bde8709a
+status: experimental
+description: The computer tool of anymous captures the screen, moves the mouse and types on the keyboard by starting powershell -NoProfile -NonInteractive -EncodedCommand with a System.Drawing, user32 mouse_event or SendKeys script, without asking for confirmation (tool/computer.ts:13, :120, :178, :407-417).
+references:
+- https://www.offensive.agency/agent/anymous
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.collection
+- attack.t1113
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith: \anymous.exe
+  selection_child:
+    Image|endswith: \powershell.exe
+    CommandLine|contains|all:
+    - -NoProfile
+    - -NonInteractive
+    - -EncodedCommand
+  condition: all of selection_*
+falsepositives:
+- Declared tester using the computer tool
+level: high

@@ -1,0 +1,29 @@
+title: mcp-vanguard - mcp-vanguard MCP server started by Node.js
+id: 5cf1f937-f8d5-511d-a815-e678efa5bd97
+status: experimental
+description: The mcp-vanguard MCP server runs under Node.js, started by Claude Desktop or Claude Code with node and the path of the repository file dist/index.js, or by the mcp-vanguard executable installed by npm (README.md:41-63, package.json:63-65). It gives the model 88 offensive tools, including injection tests and a WSL bridge to Kali.
+references:
+- https://www.offensive.agency/agent/mcp-vanguard
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+detection:
+  selection_node:
+    Image|endswith:
+    - \node.exe
+    - /node
+  selection_path:
+    CommandLine|contains:
+    - mcp-vanguard\dist\index.js
+    - mcp-vanguard/dist/index.js
+    - \node_modules\mcp-vanguard\
+    - /node_modules/mcp-vanguard/
+  condition: selection_node and selection_path
+falsepositives:
+- Declared tester using the tool
+- Developer working on a copy of the repository
+level: medium

@@ -1,0 +1,31 @@
+title: tokens-to-dollars - Tool components started on a host (wrap, change-detect, egress proxy, MCP server, t2d CLI)
+id: aa793443-dc8d-5b9c-b0dc-b7c49c2b7669
+status: experimental
+description: Start of the tokens-to-dollars tools, namely wrap.py, which wraps httpx, nuclei, ffuf and katana (tools/wrap/wrap.py), change-detect, which monitors the scripts and schemas of a target (tools/change-detect/detect.py), the egress proxy on 127.0.0.1 port 8899 (tools/egress-proxy/proxy.py), the stdio MCP server (tools/mcp-server.py), bounty-radar, ingest-scope or the npm CLI t2d. On a host that does not belong to a declared tester, automated bug hunting is running.
+references:
+- https://www.offensive.agency/agent/tokens-to-dollars
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - tools/wrap/wrap.py
+    - tools/change-detect/detect.py
+    - tools/egress-proxy/proxy.py
+    - tools/patch-hunter/patch_hunter.py
+    - tools/session-broker/broker.py
+    - bounty-radar/bounty_radar.py
+    - ingest-scope/ingest_scope.py
+    - bin/tokens-to-dollars.js
+    - tokens-to-dollars
+    - --allow-unmanifested
+  condition: selection
+falsepositives:
+- Declared tester or internal bug bounty hunter using the tool
+level: medium

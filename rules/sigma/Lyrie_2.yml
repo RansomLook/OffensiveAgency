@@ -1,0 +1,28 @@
+title: Lyrie - Lyrie scanner request seen by a web server (User-Agent or fixed marker)
+id: b39ef8a6-d916-54be-b861-793c86d37736
+status: experimental
+description: The Lyrie scanner signs its requests with the User-Agents Lyrie-Security-Scanner/1.0 (OTT Cybersecurity), Lyrie/<version> or LyrieAgent/0.1 and requests the fixed pages /lyrie-baseline-check-404-<timestamp>-xyz and /nonexistent-page-lyrie-test-404 (skills/ai-pentest/config.ts:78, vuln-scanner.ts:558, web-app-test.ts:335, packages/omega-suite/omega/cli.py:423).
+references:
+- https://www.offensive.agency/agent/lyrie
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_ua_start:
+    cs-user-agent|startswith:
+    - Lyrie/
+    - Lyrie-Security-Scanner/
+  selection_ua_url:
+    cs-user-agent|contains: +https://lyrie.ai
+  selection_uri:
+    cs-uri-stem|contains:
+    - /lyrie-baseline-check-404-
+    - /nonexistent-page-lyrie-test-404
+  condition: 1 of selection_*
+falsepositives:
+- Declared test run with Lyrie
+level: medium

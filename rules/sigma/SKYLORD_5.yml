@@ -1,0 +1,22 @@
+title: SKYLORD - Model call in shroud mode (codename User-Agent)
+id: 9ff388ef-c641-5ed0-bdd0-a1686cdfe161
+status: experimental
+description: Outbound request whose User-Agent is a SKYLORD shroud-mode codename, on by default since 2026-12-21, of the form <alien>-<reptile>-<4 hex>/1.0 (for example wraith-gekko-41f2/1.0). This mode replaces the X-Title Skylord Console header and drops HTTP-Referer.
+references:
+- https://www.offensive.agency/agent/skylord
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.resource-development
+- attack.t1588.002
+- attack.defense-evasion
+- attack.t1036
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent|re: ^(xeno|zerg|wraith|klaatu|yautja|vorta|protoss|drax|zorak|quarian|krypton|vulcan|martian|nebula|orion|tribble)-(basilisk|gekko|adder|taipan|krait|mamba|anole|skink|gila|naga|viper|boa|draco|komodo|caiman|tuatara|iguana|monitor)-[0-9a-f]{4}/1\.0$
+  condition: selection
+falsepositives:
+- Declared internal offensive security team
+level: high

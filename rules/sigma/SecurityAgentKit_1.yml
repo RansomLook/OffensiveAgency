@@ -1,0 +1,35 @@
+title: Security Agent Kit - RiskVoid Security Agent Kit stack started on a host (rvkit, kali-mcp, console)
+id: 5dd6143d-2b28-5d10-9a55-79320b0feec8
+status: experimental
+description: Security Agent Kit is driven by the ./rvkit script (setup, up, approve, console, connect), starts the local console python3 scripts/console.py on 127.0.0.1 port 8100 and a Kali container that runs /opt/kali-mcp/server.py, rv-sandbox.sh and one dnsmasq per mission (rvkit-dns), or rv-llm against an AI application. On a host that does not belong to a declared tester, an AI penetration testing platform is running.
+references:
+- https://www.offensive.agency/agent/security-agent-kit
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial_access
+- attack.t1190
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - rvkit setup
+    - rvkit approve
+    - rvkit console
+    - rvkit connect
+    - scripts/console.py
+    - /opt/kali-mcp/server.py
+    - /opt/kali-mcp/rvctl.py
+    - rv-sandbox.sh
+    - rvkit-dns-
+    - rv-llm probe
+    - rv-llm mcp
+    - security-agent-kit-kali
+  condition: selection
+falsepositives:
+- Declared tester using the kit
+level: medium

@@ -1,0 +1,24 @@
+title: ARTEX - CVE lookup or out-of-band callback from an internal host
+id: fdac7cef-f521-5393-9a1d-87a0976d5a78
+status: experimental
+description: An internal host queries raw.githubusercontent.com with the ARTEX-cve-lookup User-Agent (ARTEX runs on that host), or requests a /oob/oob_ URL followed by 32 hexadecimal characters (an internal server followed an ARTEX payload, so the targeted flaw is real).
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.resource-development
+- attack.t1588.002
+- attack.command-and-control
+- attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection_cve:
+    c-useragent|startswith: ARTEX-cve-lookup
+  selection_oob:
+    c-uri|contains: /oob/oob_
+  condition: 1 of selection_*
+falsepositives:
+- Declared internal offensive security team
+level: high

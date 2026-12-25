@@ -1,0 +1,29 @@
+title: Pencheff - Pencheff agent started on a host (CLI, MCP server or interception proxy)
+id: 2fb8fec9-a1d6-56bf-92a0-e98019d7d612
+status: experimental
+description: Start of Pencheff with the pencheff command or python -m pencheff (stdio MCP server without arguments, __main__.py:1028-1032), or of its mitmdump proxy loaded with a /tmp/pencheff-addon-<id>.py module (core/proxy.py:95-108). On a host that does not belong to a declared tester, an offensive tool is running.
+references:
+- https://www.offensive.agency/agent/pencheff
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.credential-access
+- attack.t1003.006
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_cli:
+    CommandLine|contains:
+    - -m pencheff
+    - '/bin/pencheff '
+    - pencheff-addon-
+  selection_bare:
+    CommandLine|endswith: /bin/pencheff
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+- Development workstation where the package is installed for evaluation
+level: medium

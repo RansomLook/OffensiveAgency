@@ -1,0 +1,30 @@
+title: ARTEX - artx markers made up by the agent in web logs (VulnCheck, Lupovis)
+id: 01c13ca4-c4b7-5931-96b3-35e54624c7c6
+status: experimental
+description: Request carrying a marker of the artx family that ARTEX agents make up for one session, in the User-Agent (ARTX…, Artx… or artx-…, for example ARTX1384-whd-fp/1.0 or ArtxRecon/1.0), in the path (/artx followed by random characters) or in the URL (ARTX_CALC=, artx_created_, ARTEX_MARK, ARTEXVRFY). Reported by VulnCheck and Lupovis in November and December 2026.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|re: (?i)(^|[^a-z])artx
+  selection_path:
+    cs-uri-stem|re: (?i)/artx[a-z0-9]*[0-9][a-z0-9]*(\.txt)?$
+  selection_marks:
+    cs-uri-query|contains:
+    - ARTX_CALC=
+    - artx_created_
+    - ARTEX_MARK
+    - ARTEXVRFY
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using ARTEX (rule out with the audit calendar)
+level: high

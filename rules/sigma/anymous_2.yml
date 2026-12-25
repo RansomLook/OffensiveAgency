@@ -1,0 +1,23 @@
+title: anymous - Outbound anymous User-Agent to model providers, search or GitHub
+id: 10086dc8-7814-5860-bb6b-44db37eae3db
+status: experimental
+description: A workstation that sends the User-Agent anymous/<channel>/<version>/cli (model providers), anymous/<version> (Exa or Parallel search, several providers) or exactly anymous (version check on api.github.com at each startup) is running the anymous agent (installation/index.ts:41-45, tool/websearch.ts:55, cli/upgrade.ts:12).
+references:
+- https://www.offensive.agency/agent/anymous
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  category: proxy
+detection:
+  selection_prefix:
+    c-useragent|startswith: anymous/
+  selection_exact:
+    c-useragent: anymous
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+- Other software with the same name
+level: medium

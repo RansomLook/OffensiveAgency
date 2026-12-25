@@ -1,0 +1,32 @@
+title: Rhodawk Bounty Hunter - User-Agents, upload canary file and password spraying in web logs
+id: 5819c231-c2a8-5f88-8198-a014c4d24066
+status: experimental
+description: Requests seen by our web servers that carry a User-Agent specific to Rhodawk Bounty Hunter (rhodawk-bounty-hunter/, rhodawk-openapi-ingest/1.0, rhodawk-js-crawl/1.0), the name of its upload canary file rhodawk_rce_canary_, or a POST with the Bug-Bounty-Research User-Agent of its password spraying tools.
+references:
+- https://www.offensive.agency/agent/rhodawk
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+- attack.credential-access
+- attack.t1110.003
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|startswith:
+    - rhodawk-bounty-hunter/
+    - rhodawk-openapi-ingest/
+    - rhodawk-js-crawl/
+  selection_canary:
+    cs-uri-stem|contains: rhodawk_rce_canary_
+  selection_spray:
+    cs-method: POST
+    cs-user-agent|endswith: Bug-Bounty-Research
+  condition: 1 of selection_*
+falsepositives:
+- Bug bounty hunters acting within a programme we opened
+level: high

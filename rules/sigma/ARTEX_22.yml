@@ -1,0 +1,25 @@
+title: ARTEX - ArtexFleet probe or out-of-band callback token in web logs
+id: 6a7faab5-d7bb-5fca-9614-639bca1fe0bb
+status: experimental
+description: Request carrying the reconnaissance User-Agent of the ArtexFleet controller (ArtexFleet-Recon/1.0), or an ARTEX out-of-band callback token (/oob/oob_ followed by 32 hexadecimal characters) in the URL. The token only appears when the operator has turned out-of-band callbacks on.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|contains: ArtexFleet-Recon/
+  selection_oob:
+  - cs-uri-query|contains: /oob/oob_
+  - cs-uri-stem|contains: /oob/oob_
+  condition: 1 of selection_*
+falsepositives:
+- Planned security audit using ARTEX (rule out with the audit calendar)
+level: high

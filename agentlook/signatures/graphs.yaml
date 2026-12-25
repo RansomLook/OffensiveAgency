@@ -3324,3 +3324,108 @@ graphs:
       title: "Course of a confirmed XSS test"
       w: 1367
       h: 615
+  lyrie:
+  - name: Lyrie
+    figures:
+    - file: Lyrie_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2097
+      h: 1082
+    - file: Lyrie_2.svg
+      title: "Artificial intelligence: modules, tools and guardrails"
+      w: 1034
+      h: 1623
+    - file: Lyrie_3.svg
+      title: "Walkthrough of a /pentest command received via messaging"
+      w: 1851
+      h: 831
+  rhodawk:
+  - name: Rhodawk Bounty Hunter
+    figures:
+    - file: Rhodawk_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1395
+      h: 1172
+    - file: Rhodawk_2.svg
+      title: "Artificial intelligence: models, tools and guardrails"
+      w: 791
+      h: 1812
+    - file: Rhodawk_3.svg
+      title: "Walkthrough of a hunt with canary file upload"
+      w: 1716
+      h: 751
+  security-agent-kit:
+  - name: Security Agent Kit (rvkit)
+    figures:
+    - file: SecurityAgentKit_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1701
+      h: 943
+    - file: SecurityAgentKit_2.svg
+      title: "Artificial intelligence: models, tools and guardrails"
+      w: 638
+      h: 1221
+    - file: SecurityAgentKit_3.svg
+      title: "Walkthrough of a typical web mission"
+      w: 1312
+      h: 927
+  anymous:
+  - name: anymous
+    figures:
+    - file: anymous_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1694
+      h: 558
+    - file: anymous_2.svg
+      title: "Artificial intelligence: agents, tools and guardrails"
+      w: 1322
+      h: 936
+    - file: anymous_3.svg
+      title: "Walkthrough of a redteam engagement"
+      w: 2170
+      h: 787
+  mcp-vanguard:
+  - name: mcp-vanguard
+    figures:
+    - file: McpVanguard_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1927
+      h: 755
+    - file: McpVanguard_2.svg
+      title: "Artificial intelligence: tools and guardrails"
+      w: 897
+      h: 1058
+    - file: McpVanguard_3.svg
+      title: "Walkthrough of a typical run on a web application"
+      w: 1527
+      h: 797
+  tokens-to-dollars:
+  - name: tokens-to-dollars
+    figures:
+    - file: TokensToDollars_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2100
+      h: 1215
+    - file: TokensToDollars_2.svg
+      title: "Artificial intelligence: skills, tools and guardrails"
+      w: 913
+      h: 1295
+    - file: TokensToDollars_3.svg
+      title: "Walkthrough of a typical hunt"
+      w: 1412
+      h: 847
+  pencheff:
+  - name: Pencheff
+    figures:
+    - file: Pencheff_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1533
+      h: 1074
+    - file: Pencheff_2.svg
+      title: "Artificial intelligence: tools and guardrails"
+      w: 869
+      h: 963
+    - file: Pencheff_3.svg
+      title: "Walkthrough of a webscan followed by an XSS test via MCP"
+      w: 1511
+      h: 753
