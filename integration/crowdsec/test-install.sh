@@ -27,13 +27,20 @@ SH
 chmod +x "$tmp/bin/curl"
 export SOURCE_DIR="$source_dir" PATH="$tmp/bin:$PATH"
 
-if FAIL_DOWNLOAD=feed.go bash "$source_dir/install.sh" --destdir "$tmp/failed"; then
+if PYTHON=/bin/false bash "$source_dir/install.sh" --destdir "$tmp/unsupported"; then
+    echo "Installer accepted an unsupported Python interpreter" >&2
+    exit 1
+fi
+test ! -e "$tmp/unsupported/usr"
+if FAIL_DOWNLOAD=crowdsec_offensive_agency.py bash "$source_dir/install.sh" --destdir "$tmp/failed"; then
     echo "Installer ignored a failed download" >&2
     exit 1
 fi
 test ! -e "$tmp/failed/usr"
 bash "$source_dir/install.sh" --destdir "$tmp/staged"
 test -x "$tmp/staged/usr/local/bin/crowdsec-offensive-agency"
+"$tmp/staged/usr/local/bin/crowdsec-offensive-agency" --help >/dev/null
+"$tmp/staged/opt/crowdsec-offensive-agency/venv/bin/python" -c 'import sys, yaml; assert sys.version_info >= (3, 13)'
 test -f "$tmp/staged/etc/systemd/system/crowdsec-offensive-agency.timer"
 config="$tmp/staged/etc/crowdsec-offensive-agency/config.yaml"
 echo '# preserved during upgrade' >> "$config"

@@ -1,4 +1,6 @@
-# Rolling window in days, measured in UTC (60 days, not two calendar months).
+# Include confirmed, non-CDN IPs last seen on or after today UTC minus this many days.
+# 60 = seen 60 days ago or more recently; an IP last seen 61 days ago is excluded.
+# This is the observation window. The ban duration is configured separately below.
 feed_url: https://www.offensive.agency/api/v1/feeds/ips.txt
 lookback_days: 60
 duration: 4h

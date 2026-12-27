@@ -4,11 +4,41 @@ Linux connector for an **existing CrowdSec installation**, with a working LAPI
 and bouncer. It imports the confirmed IP feed every three hours through
 `cscli decisions import`. No changes to the CrowdSec engine are required.
 
-The feed uses `scope=all`, `level=confirmed`, `include_cdn=0`, and
-`last_seen_from=today UTC − 60 days`. The window is **60 days**, rather than two
-calendar months. Decisions last four hours and carry the reason
-`offensive-agency`. Addresses leaving the feed expire within four hours of their
-last successful import. Other decisions are never deleted by this connector.
+## Which IPs are banned?
+
+**An IP observed by Offensive Agency 60 days ago or more recently is selected
+for a ban**, provided its detection is confirmed and it is not a shared CDN IP.
+The 60-day boundary is included. This is a rolling window of observations,
+controlled by `lookback_days`.
+
+| Most recent observation | Selected for a ban? |
+| --- | --- |
+| Today | Yes |
+| 30 days ago | Yes |
+| 60 days ago | Yes: the cutoff date is included |
+| 61 days ago, with no newer observation | No |
+
+This uses the **most recent observation**, not the IP's first appearance. An IP
+first seen six months ago and seen again yesterday is selected. Each new
+observation moves its most recent observation forward.
+
+The API request uses `scope=all` to search the whole history, `level=confirmed`
+for confirmed detections, `include_cdn=0` to exclude shared CDN addresses, and
+`last_seen_from=today UTC − 60 days` for the inclusive cutoff. The API works with
+UTC calendar dates, not timestamps: the whole cutoff day is included.
+
+## How long does the ban last?
+
+The **60 days select the IPs**. Each CrowdSec decision lasts **four hours** and
+uses the reason `offensive-agency`. Every three hours, the connector imports the
+current selection again, renewing those decisions. With successful scheduled
+runs, a selected IP stays banned throughout the observation window.
+
+Once an IP falls outside the window or disappears from the filtered feed, its
+ban is no longer renewed. Its last imported ban expires at most four hours
+after that import. For example, an IP last seen 61 days ago is no longer selected,
+but its previous ban can remain active until it expires. The connector never
+deletes other CrowdSec decisions.
 
 An exposed offensive agent console does not establish malicious activity.
 Review the feed before enabling bans. Shared CDN addresses are excluded by the
@@ -18,12 +48,17 @@ handled by `cscli`; log parser whitelists do not protect manual imports.
 
 ## Online installation
 
-Requirements: Linux, systemd, CrowdSec with `cscli decisions import` supporting
-`--format values` and `--batch`, plus `curl`, `tar` and `sha256sum`.
+Requirements: Linux, systemd, **Python 3.13+ with venv and pip**, `curl`, and an
+existing CrowdSec with `cscli decisions import` supporting `--format values`
+and `--batch`. Python must already be installed; use `PYTHON=/path/to/python3.13`
+to select a nonstandard interpreter. Distribution packages may provide venv
+separately, for example `python3.13-venv`.
+
 The installer downloads only this integration's files, never the full repository.
-It builds a static binary with Go; when Go is absent, a temporary, checksum-checked
-official compiler is downloaded on amd64 and arm64. Other architectures need
-Go 1.23+ already installed. No compiler remains installed by the bootstrap.
+It installs the Python script and PyYAML into a dedicated environment under
+`/opt/crowdsec-offensive-agency` and a launcher at
+`/usr/local/bin/crowdsec-offensive-agency`. PyYAML is installed from a wheel;
+no compiler is needed. The tracker's Python environment is left untouched.
 
 **Once this PR is merged**, installation from upstream is:
 
@@ -43,6 +78,7 @@ curl -fsSL https://raw.githubusercontent.com/OWNER/OffensiveAgency/COMMIT_SHA/in
 preserved when reinstalling. `CROWDSEC_CONFIG=/path/to/config.yaml` selects a
 nonstandard CrowdSec configuration on first installation. The installed connector
 does not need API credentials of its own: `cscli` uses the existing credentials.
+The configuration keys and feed cache are compatible with the earlier connector.
 
 Review `/etc/crowdsec-offensive-agency/config.yaml`, then validate and enable:
 
@@ -80,21 +116,26 @@ private temporary directory. If changing `state_dir`, add the corresponding
 
 ## Development
 
-This directory is an independent Go module to keep the online download small.
-It does not change the tracker's Python dependencies. From this directory:
+The connector targets Python 3.13 and uses its standard library plus PyYAML.
+From this directory, prepare a separate environment and run the tests:
 
 ```bash
-go test -count=1 -cover ./...
-go vet ./...
+python3.13 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+.venv/bin/python -m unittest -v
 bash -n install.sh test-install.sh
-bash test-install.sh
+PYTHON=python3.13 bash test-install.sh
 ```
 
-The installer test downloads fixtures through a local `curl` substitute, builds
-the actual binary, checks staged installation and preservation of configuration,
-and validates the systemd units. It never writes to the host's `/etc` or starts
-a timer. `bash install.sh --destdir /absolute/staging/path` also stages an online
-installation without root or a running CrowdSec.
+The tests cover feed validation, the UTC cutoff, renewal after an HTTP 304,
+timeouts, import failures, the cache and concurrent executions. The installer
+test downloads fixtures through a local `curl` substitute, creates a real Python
+environment, checks the launcher and preservation of configuration, and validates
+the systemd units. It never writes to the host's `/etc` or starts a timer.
+`bash install.sh --destdir /absolute/staging/path` stages an online installation
+without root or a running CrowdSec; the staged environment uses that absolute
+path. CI runs on Python 3.13 and also stages an installation from the published
+GitHub commit.
 
 Also verify the connector against a running CrowdSec instance before deployment.
 
