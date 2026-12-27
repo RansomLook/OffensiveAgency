@@ -93,6 +93,262 @@ The timer first runs ten seconds after activation, then at 00:00, 03:00, … UTC
 If the server was offline, systemd catches up once. Inspect the next execution
 with `systemctl list-timers crowdsec-offensive-agency.timer`.
 
+## Verify synchronization and bans
+
+Run the following commands **as root**, from any directory, including `/root`.
+They use the default paths and the default reason `offensive-agency`; adjust
+these if you changed the configuration. The Python commands use the installed
+venv and do not require `jq` or manual venv activation.
+
+### Check the installed environment and configuration
+
+```bash
+/opt/crowdsec-offensive-agency/venv/bin/python --version
+/opt/crowdsec-offensive-agency/venv/bin/python -m pip show PyYAML
+cat /etc/crowdsec-offensive-agency/config.yaml
+systemctl cat crowdsec-offensive-agency.service crowdsec-offensive-agency.timer
+```
+
+Python should be 3.13 or newer. The configuration should contain
+`lookback_days: 60`, `duration: 4h` and the correct `cscli` and CrowdSec
+configuration paths. `systemctl cat` shows the installed units and any overrides.
+
+### Check automatic scheduling and the last result
+
+```bash
+systemctl is-enabled crowdsec-offensive-agency.timer
+systemctl is-active crowdsec-offensive-agency.timer
+systemctl list-timers --all crowdsec-offensive-agency.timer
+systemctl show crowdsec-offensive-agency.timer \
+  -p LastTriggerUSec -p NextElapseUSecRealtime
+systemctl show crowdsec-offensive-agency.service \
+  -p Result -p ExecMainStatus -p ExecMainStartTimestamp -p ExecMainExitTimestamp
+```
+
+The timer should be `enabled` and `active`, with a next execution displayed.
+After a completed successful run, the service should report `Result=success`
+and `ExecMainStatus=0`. Before the first execution, empty timestamps or an initial
+zero status do not prove an import occurred. Check the timestamps and journal.
+
+The service is a oneshot: **`inactive (dead)` between executions is normal**.
+The timer stays active. Calendar executions are configured at 00:00, 03:00, …
+UTC; displayed times can use the server's local timezone. A manual import does
+not move that calendar schedule.
+
+### Read the import history and errors
+
+```bash
+journalctl -u crowdsec-offensive-agency.service --since "24 hours ago" --no-pager
+systemctl status crowdsec-offensive-agency.service --no-pager
+```
+
+To watch the next execution live, use the following command and press `Ctrl+C`
+to stop watching:
+
+```bash
+journalctl -u crowdsec-offensive-agency.service -f
+```
+
+Look for `validated ... dry_run=False`, the `cscli` import output, and a
+successful service result. **The `validated` message alone is not proof of a
+successful import**: validation happens before `cscli` runs. `dry_run=True`
+validates the feed without importing or renewing any bans.
+
+### Validate the feed or request an import now
+
+Validate without changing decisions:
+
+```bash
+crowdsec-offensive-agency --dry-run
+```
+
+The following command performs a **real import and renews bans**, recording the
+result in the service journal:
+
+```bash
+systemctl start crowdsec-offensive-agency.service
+systemctl show crowdsec-offensive-agency.service -p Result -p ExecMainStatus
+journalctl -u crowdsec-offensive-agency.service -n 50 --no-pager
+```
+
+If the timer has not been enabled yet, enable it for subsequent automatic runs:
+
+```bash
+systemctl enable --now crowdsec-offensive-agency.timer
+```
+
+### Check the last successful synchronization and feed freshness
+
+After a successful run, inspect the cache using the installed configuration:
+
+```bash
+/opt/crowdsec-offensive-agency/venv/bin/python -I - <<'PY'
+from datetime import UTC, datetime
+from pathlib import Path
+import sys
+
+sys.path.insert(0, "/opt/crowdsec-offensive-agency")
+from crowdsec_offensive_agency import load_config, parse_feed, read_cache
+
+config = load_config(Path("/etc/crowdsec-offensive-agency/config.yaml"))
+path = Path(config.state_dir) / "feed.json"
+cache = read_cache(path)
+if cache is None:
+    raise SystemExit("No valid feed cache: inspect the service journal.")
+print("Last successful synchronization (UTC):",
+      datetime.fromtimestamp(path.stat().st_mtime, UTC).isoformat())
+print("Feed URL:", cache.URL)
+print("ETag:", cache.ETag)
+print("Unique IPs in the cached feed:", len(parse_feed(cache.Body)))
+PY
+```
+
+The cache modification time advances after a successful synchronization,
+including an empty feed or an HTTP 304. Dry runs and failed imports do not
+advance it. An HTTP 304 still causes the cached decisions to be imported again.
+
+Check the source API's health and collection date separately:
+
+```bash
+curl -fsS https://www.offensive.agency/api/v1/status \
+  | /opt/crowdsec-offensive-agency/venv/bin/python -m json.tool
+```
+
+The API publishes data daily. **An unchanged IP count or ETag between two
+three-hour runs is normal**. Cache modification time shows synchronization
+activity, not the age of the source observations; the API status reports the
+source data date. `Feed URL` shows the requested cutoff and filters.
+
+### List and count the active imported bans
+
+List all active decisions from this connector, with the remaining ban duration:
+
+```bash
+cscli decisions list --origin cscli-import --scenario offensive-agency --type ban --limit 0 | less -S
+```
+
+Use the arrow keys to navigate and `q` to quit. `--limit 0` removes the list
+limit. The `500` event count on a batch is **500 imported decisions**, not 500
+attacks from every IP. A shared alert ID identifies the import batch.
+
+Count unique IPs rather than rows or import batches:
+
+```bash
+cscli -o json decisions list --origin cscli-import --scenario offensive-agency --type ban --limit 0 \
+  | /opt/crowdsec-offensive-agency/venv/bin/python -c '
+import json, sys
+ips = {
+    decision["value"]
+    for alert in json.load(sys.stdin) or []
+    for decision in alert.get("decisions") or []
+    if decision.get("origin") == "cscli-import"
+    and decision.get("scenario") == "offensive-agency"
+    and decision.get("type") == "ban"
+    and str(decision.get("scope", "")).lower() == "ip"
+}
+print("Unique active imported IP bans:", len(ips))
+'
+```
+
+This number can be lower than the feed count because CrowdSec allowlists can
+exclude addresses. Repeated imports can temporarily overlap; the set above
+counts each IP once. The count alone does not establish freshness: check the
+last service result and remaining durations too.
+
+Inspect one address, replacing the example with an IP from your list:
+
+```bash
+cscli decisions list --origin cscli-import --scenario offensive-agency --type ban --ip 38.38.190.24 --limit 0
+```
+
+For an IP that remains selected, its remaining ban duration should return close
+to four hours after a successful renewal, then decrease between runs.
+
+### Verify that the bouncer is receiving decisions
+
+```bash
+cscli bouncers list
+```
+
+Check that the expected bouncer is valid and its last API pull is recent. A
+stored CrowdSec decision does not by itself prove a firewall rule was applied.
+The enforcement check depends on the bouncer in use.
+
+For the Linux firewall bouncer, inspect its service and journal (adapt the
+service name if your package uses a different name):
+
+```bash
+systemctl status crowdsec-firewall-bouncer.service --no-pager
+journalctl -u crowdsec-firewall-bouncer.service --since "1 hour ago" --no-pager
+```
+
+### Imported IPs versus IPs detected locally
+
+The feed count, imported bans and batch event count do **not** show how many of
+these IPs contacted your server. To inspect retained alerts associated with
+CrowdSec's own decisions during the last 24 hours:
+
+```bash
+cscli alerts list --origin crowdsec --since 24h --limit 0
+```
+
+The following read-only audit counts the intersection between **currently
+imported banned IPs** and **source IPs in those local CrowdSec alerts**. It also
+prints the matching IPs. Temporary JSON files are deleted on exit:
+
+```bash
+(
+  set -eu
+  audit_dir=$(mktemp -d)
+  trap 'rm -rf -- "$audit_dir"' EXIT
+  cscli -o json decisions list --origin cscli-import --scenario offensive-agency --type ban --limit 0 \
+    > "$audit_dir/imported.json"
+  cscli -o json alerts list --origin crowdsec --since 24h --limit 0 \
+    > "$audit_dir/local-alerts.json"
+  /opt/crowdsec-offensive-agency/venv/bin/python - "$audit_dir/imported.json" "$audit_dir/local-alerts.json" <<'PY'
+import ipaddress
+import json
+from pathlib import Path
+import sys
+
+def normalized(value):
+    ip = ipaddress.ip_address(value)
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped:
+        ip = ip.ipv4_mapped
+    return str(ip)
+
+imported = {
+    normalized(decision["value"])
+    for alert in json.loads(Path(sys.argv[1]).read_text()) or []
+    for decision in alert.get("decisions") or []
+    if decision.get("origin") == "cscli-import"
+    and decision.get("scenario") == "offensive-agency"
+    and decision.get("type") == "ban"
+    and str(decision.get("scope", "")).lower() == "ip"
+}
+observed = set()
+for alert in json.loads(Path(sys.argv[2]).read_text()) or []:
+    source = alert.get("source") or {}
+    if str(source.get("scope", "")).lower() == "ip" and source.get("value"):
+        observed.add(normalized(source["value"]))
+matches = imported & observed
+print("Unique active imported IP bans:", len(imported))
+print("Of those, IPs in local CrowdSec alerts during the last 24h:", len(matches))
+for ip in sorted(matches):
+    print(ip)
+PY
+)
+```
+
+This is **not a count of every IP that visited the server**. It only includes
+retained alerts associated with CrowdSec decisions. It misses traffic that did
+not trigger such an alert, logs CrowdSec does not read, and traffic dropped by
+the bouncer before it reaches application logs. An empty intersection does not
+prove these IPs never contacted the server. Counting all observed connections
+requires the relevant SSH, web server or firewall logs and a chosen time period.
+If the LAPI collects alerts from several machines, this audit includes those
+machines; inspect each alert's `machine_id` to distinguish the source hosts.
+
 ## Failures and configuration
 
 HTTPS requests are limited to two minutes and 16 MiB. The entire feed is
@@ -140,4 +396,7 @@ GitHub commit.
 Also verify the connector against a running CrowdSec instance before deployment.
 
 Sources: [Offensive Agency API](https://www.offensive.agency/api),
-[CrowdSec decisions import](https://docs.crowdsec.net/docs/cscli/cscli_decisions_import/).
+[CrowdSec decisions import](https://docs.crowdsec.net/docs/cscli/cscli_decisions_import/),
+[decisions list](https://docs.crowdsec.net/docs/cscli/cscli_decisions_list/),
+[alerts list](https://docs.crowdsec.net/docs/cscli/cscli_alerts_list/),
+[bouncers list](https://docs.crowdsec.net/docs/cscli/cscli_bouncers_list/).
