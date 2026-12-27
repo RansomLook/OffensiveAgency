@@ -30,3 +30,8 @@ jobs:
       - run: bash -n install.sh test-install.sh
       - run: shellcheck install.sh test-install.sh
       - run: bash test-install.sh
+      - name: Stage online installation from this commit
+        env:
+          CROWDSEC_REPOSITORY: ${{ github.repository }}
+          CROWDSEC_REF: ${{ github.sha }}
+        run: bash install.sh --destdir "$RUNNER_TEMP/crowdsec-online-install"

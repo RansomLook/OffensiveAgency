@@ -75,7 +75,7 @@ fi
     cd "$tmp"
     export GOCACHE="$tmp/build-cache" GOPATH="$tmp/gopath" GOTOOLCHAIN=local CGO_ENABLED=0
     export GOWORK=off GOFLAGS='' GOOS=linux GOPROXY=https://proxy.golang.org GOSUMDB=sum.golang.org
-    "$go_bin" build -mod=readonly -buildvcs=false -trimpath -o crowdsec-offensive-agency .
+    "$go_bin" build -mod=readonly -modcacherw -buildvcs=false -trimpath -o crowdsec-offensive-agency .
 )
 
 config_dir="$destdir/etc/crowdsec-offensive-agency"
