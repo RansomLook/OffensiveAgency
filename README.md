@@ -25,6 +25,7 @@ and never presented as ONYPHE data.
 - Statistics page and world map of the hosting countries, day by day, precomputed
 - Public API (`/api/v1`, described in OpenAPI) with filters, bulk lookup of your own IPs and networks, and what changed since a day
 - Feeds: IP and domain lists, CSV, NDJSON, STIX 2.1, MISP, Atom, Suricata
+- [CrowdSec integration](integration/crowdsec/): import the confirmed IP feed every three hours, with an online installer for an existing CrowdSec installation
 - Detection rules for the agents (Suricata, Sigma, YARA) in `rules/`
 - Optional announcement of the new IPs on Mastodon
 - 100 % passive: the tracker reads search engine data and never connects to a listed host

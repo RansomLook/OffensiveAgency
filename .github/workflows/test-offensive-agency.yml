@@ -1,0 +1,32 @@
+name: Offensive Agency integration
+
+on:
+  pull_request:
+    paths:
+      - integration/crowdsec/**
+      - .github/workflows/test-offensive-agency.yml
+  push:
+    paths:
+      - integration/crowdsec/**
+      - .github/workflows/test-offensive-agency.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integration/crowdsec
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: integration/crowdsec/go.mod
+          cache-dependency-path: integration/crowdsec/go.sum
+      - run: go test -race -count=1 -cover ./...
+      - run: go vet ./...
+      - run: bash -n install.sh test-install.sh
+      - run: shellcheck install.sh test-install.sh
+      - run: bash test-install.sh

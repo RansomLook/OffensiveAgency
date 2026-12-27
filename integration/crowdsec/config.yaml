@@ -1,0 +1,11 @@
+# Rolling window in days, measured in UTC (60 days, not two calendar months).
+feed_url: https://www.offensive.agency/api/v1/feeds/ips.txt
+lookback_days: 60
+duration: 4h
+reason: offensive-agency
+batch: 500
+cscli: /usr/bin/cscli
+crowdsec_config: /etc/crowdsec/config.yaml
+state_dir: /var/lib/crowdsec-offensive-agency
+http_timeout: 120s
+import_timeout: 5m
