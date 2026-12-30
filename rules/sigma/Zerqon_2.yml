@@ -1,0 +1,44 @@
+title: Zerqon - ZERQON fixed-marker probes in the logs of a web server
+id: b113bd39-96db-5b88-97f0-04f96c5faccc
+status: experimental
+description: The ZERQON scanner sends the probe /zerqon-probe-nonexistent- in every scan and, depending on the mode, paths and parameters with fixed markers (rmwx9y2q, __rmwCanary, zqprobe, X-ZQ-Probe, rmwpollute, rmwsqli, evil-rmw.example.com, rmw-redirect-check.example.com, rmw-deception). Its agents set the User-Agent zerqon-intel/1.0 (internal/brain/noise.go:66, internal/modules/vuln, internal/tools/intel.go:41).
+references:
+- https://www.offensive.agency/agent/zerqon
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_path:
+    cs-uri-stem|contains:
+    - /zerqon-probe-
+    - /zq-missing-probe-
+    - /rmw-deception.
+  selection_query:
+    cs-uri-query|contains:
+    - rmwx9y2q
+    - __rmwCanary
+    - zqprobe
+    - X-ZQ-Probe
+    - rmwpollute
+    - rmwsqli
+    - evil-rmw.example.com
+    - rmw-redirect-check.example.com
+    - __rmw_probe__
+    - zqcb=zqcb
+    - zerqon-probe
+  selection_ua_exact:
+    cs-user-agent: zerqon-intel/1.0
+  selection_ua_mark:
+    cs-user-agent|contains: rmwhdr7q2
+  selection_referer:
+    cs-referer|contains: evil-rmw.example
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+level: high

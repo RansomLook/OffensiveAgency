@@ -1,0 +1,24 @@
+title: Ars0n - The Ars0n Framework v2 started on a host (ars0n-framework-v2 containers, tools run by docker exec or docker run)
+id: 1bea181b-133a-5ca9-b7d2-9c073fe70dd7
+status: experimental
+description: The Ars0n Framework v2 runs in Docker Compose with containers named ars0n-framework-v2-<service>-1, and its API runs each tool by docker exec or by docker run --rm with the label ars0n.scan_id (server/utils/arjunUtils.go:365, server/utils/discoveryScanControl.go:58-59 and 135). On a host that is not a declared tester's, a web reconnaissance and exploitation platform is running, and its console has no authentication.
+references:
+- https://www.offensive.agency/agent/ars0n
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - ars0n-framework-v2-
+    - ars0n.scan_id=
+    - ARS0N_SCAN_ID=
+  condition: selection
+falsepositives:
+- Declared tester or bug bounty hunter using the tool on a known machine
+level: medium

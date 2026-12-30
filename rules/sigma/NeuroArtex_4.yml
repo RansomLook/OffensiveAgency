@@ -1,0 +1,22 @@
+title: NeuroArtex - DNS exfiltration query in the skill format (META., DONE., exfil. label)
+id: 977cdf6c-91b2-5181-8cd7-3af09af92957
+status: experimental
+description: DNS queries of the NeuroArtex exfiltration skill, which announce a file with META.<8 hex>.<chunks>.<size>, send each chunk in base32 as <n>.<chunk>.<8 hex> then end with DONE.<8 hex>.<chunks>, under an exfil. label of the attacker's domain (skills/exfiltration/exfiltration.md lines 175-199). The exfil. label comes from an example the model may keep or change.
+references:
+- https://www.offensive.agency/agent/neuroartex
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.exfiltration
+- attack.t1048.003
+logsource:
+  category: dns
+detection:
+  selection_meta:
+    query|re: (?i)^(meta|done)\.[0-9a-f]{8}\.[0-9]+\.([0-9]+\.)?exfil\.
+  selection_chunk:
+    query|re: (?i)^[0-9]+\.[a-z2-7]{16,63}\.[0-9a-f]{8}\.exfil\.
+  condition: 1 of selection_*
+falsepositives:
+- None known
+level: high

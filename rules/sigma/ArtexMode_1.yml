@@ -1,0 +1,26 @@
+title: artex-mode - artex_graph.py engine or artex-recon recon toolkit launched on a host
+id: ef174056-e145-5b69-b7ce-7c73de2ebe9a
+status: experimental
+description: The artex-mode skills for Hermes Agent drive their workers through the artex_graph.py engine (claim, poc-run, verify) and launch the recon pipeline installed under ~/.hermes/skills/artex-recon, often with nohup recon run --until-complete (install.sh:54-58, artex-skills/recon/SKILL.md:35). On a host that does not belong to a declared tester, this is a team of offensive agents at work.
+references:
+- https://www.offensive.agency/agent/artex-mode
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - artex_graph.py
+    - poc_runner.py
+    - whitebox_map.py
+    - /artex-recon/recon/recon
+    - /artex-mode/scripts/
+  condition: selection
+falsepositives:
+- Declared tester using the tool
+level: medium

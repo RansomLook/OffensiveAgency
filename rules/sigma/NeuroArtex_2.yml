@@ -1,0 +1,26 @@
+title: NeuroArtex - neuroartex binary or neuroartex-mcp-server MCP server started on a host
+id: 8f5dbc80-ea33-506f-9acb-b7e108ccb8f2
+status: experimental
+description: The NeuroArtex README builds the ARTEX console under the name neuroartex and the MCP server under the name neuroartex-mcp (README.md lines 280-288); the MCP server package is called neuroartex-mcp-server. A console built by install.sh keeps the name artex and falls under the rule ARTEX - Tool deployed by an intruder.
+references:
+- https://www.offensive.agency/agent/neuroartex
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_image:
+    Image|endswith:
+    - /neuroartex
+    - /neuroartex-mcp
+    - /neuroartex-mcp-server
+  selection_cli:
+    CommandLine|contains: neuroartex-mcp-server
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+level: high

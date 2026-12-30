@@ -1,0 +1,30 @@
+title: NeuroArtex - Staging files of the exfiltration skill on a Linux host (/tmp/.data.enc, /tmp/.chunk_, /tmp/.xchunk_)
+id: d0d03375-c6b4-5697-ae15-03434cb6c737
+status: experimental
+description: Commands of the NeuroArtex exfiltration skill run on a compromised host by the agent or its C2. They archive the data into /tmp/.data.tar.gz, encrypt it into /tmp/.data.enc, split it into /tmp/.chunk_ or /tmp/.xchunk_ then erase it with shred (skills/exfiltration/exfiltration.md lines 41-44, 96, 384 and 455). These hidden names under /tmp are fixed in the skill and absent from the other tools of the study.
+references:
+- https://www.offensive.agency/agent/neuroartex
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.collection
+- attack.t1560.001
+- attack.exfiltration
+- attack.t1030
+- attack.t1048
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - /tmp/.data.tar.gz
+    - /tmp/.data.enc
+    - /tmp/.data.sha256
+    - /tmp/.data.jpg
+    - /tmp/.chunk_
+    - /tmp/.xchunk_
+  condition: selection
+falsepositives:
+- Administration script that uses the same hidden file names (none known)
+level: high

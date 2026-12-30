@@ -1,0 +1,35 @@
+title: Knight - Knight agent started on a host (knight run, campaign, knightd, scope signing)
+id: 19a918bc-90ee-5d8a-b454-78521292e69f
+status: experimental
+description: Knight is driven by the knight command (run, campaign start, scope sign, authorize record, anchor init, opa install), keeps a queue through python -m knight.knightd, then starts its tools with docker run and the labels knight.engagement and knight.call (README.md 62-101, src/knight/cli.py 1920, src/knight/container.py 1360-1362). Outside the workstation of a declared tester, it is an offensive agent running.
+references:
+- https://www.offensive.agency/agent/knight
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.discovery
+- attack.t1046
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_cli:
+    CommandLine|contains:
+    - knight run --scope
+    - knight run --calls
+    - knight campaign start
+    - knight scope sign
+    - knight authorize record
+    - knight anchor init
+    - knight opa install
+    - -m knight.knightd
+  selection_docker:
+    CommandLine|contains|all:
+    - docker
+    - --label knight.engagement=
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester who uses Knight
+level: medium

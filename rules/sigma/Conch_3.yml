@@ -1,0 +1,31 @@
+title: Conch - conch reverse shell handler started on a host (listener, MCP or auto-root)
+id: b68fa185-ebd1-53be-8dac-bc3d0e34df30
+status: experimental
+description: conch is started by conch listen (reverse shell listener on 0.0.0.0:4444 and an unauthenticated control API on 127.0.0.1:31337), conch mcp (MCP server for Claude Code or Cursor) and conch root or --auto-root (autonomous privilege escalation), according to src/cli.rs:50-103 and src/protocol.rs:11-13. On a host of our network, it is a reverse shell command post, for example an internal pivot.
+references:
+- https://www.offensive.agency/agent/conch
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.command_and_control
+- attack.t1095
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_image:
+    Image|endswith: /conch
+  selection_cmd:
+    CommandLine|contains:
+    - conch listen
+    - conch mcp
+    - 'conch root '
+    - --auto-root
+    - conch payloads --host
+    - conch enum s
+    - conch analyze s
+  condition: all of selection_*
+falsepositives:
+- Declared tester using the tool
+- Namesake, the Twisted conch SSH client, ruled out in principle by the subcommands matched
+level: medium

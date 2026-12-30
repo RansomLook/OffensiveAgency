@@ -1,0 +1,26 @@
+title: REK - Outbound requests to crt.sh, HIBP or GitHub with a REK-specific User-Agent
+id: 19575060-d5b3-582a-8466-0f4dd1c2629a
+status: experimental
+description: An internal host runs REK if it sends rek-agent/0.2 to crt.sh (rek_agent/tools.py lines 266-271), REK-Recon-Platform/1.0 or rek-email-scanner to haveibeenpwned.com (scanners/rek_osint.py lines 420-428, scanners/rek_email_search.py lines 119-123), REK-maintainer-review to api.github.com (review/rek_advisories.py lines 82-86) or rek-research/0.3 to a target.
+references:
+- https://www.offensive.agency/agent/rek
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1596.003
+- attack.t1589.002
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent|startswith:
+    - rek-agent/
+    - rek-research/
+    - REK-Recon-Platform/
+    - rek-email-scanner
+    - REK-maintainer-review
+  condition: selection
+falsepositives:
+- Workstation of a declared tester
+level: medium

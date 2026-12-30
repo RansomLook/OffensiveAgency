@@ -1,0 +1,33 @@
+title: Evil Pinggy - Pinggy SSH tunnel or evil-pinggy MCP server started on a host
+id: 0dbb7e76-ad57-518c-b7f4-6fb1fbe151b7
+status: experimental
+description: Evil Pinggy opens each tunnel with ssh -p 443 -T -o BatchMode=yes -o PreferredAuthentications=none ... -o ExitOnForwardFailure=yes ... -R 0:127.0.0.1:<port> to free.pinggy.io, tcp@free.pinggy.io, tls@free.pinggy.io or <token>+tcp@pro.pinggy.io (tunnels.py:73-112), is started as evil-pinggy, pinggy-redteam-mcp or python -m evil_pinggy (pyproject.toml:59-60) and creates its certificate with openssl req -x509 ... -subj /CN=pinggy-redteam (shells.py:65-81). On one of our hosts, it is an intruder's infrastructure running.
+references:
+- https://www.offensive.agency/agent/evil-pinggy
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.command_and_control
+- attack.t1572
+- attack.t1090
+logsource:
+  category: process_creation
+detection:
+  selection_ssh:
+    CommandLine|contains|all:
+    - PreferredAuthentications=none
+    - ExitOnForwardFailure=yes
+    - -R
+    - pinggy.io
+  selection_mcp:
+    CommandLine|contains:
+    - evil-pinggy
+    - evil_pinggy
+    - pinggy-redteam-mcp
+  selection_cert:
+    CommandLine|contains: /CN=pinggy-redteam
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+- Cloning or browsing of the evil-pinggy repository
+level: high

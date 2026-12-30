@@ -1,0 +1,26 @@
+title: CLPZ - Grafana data sources of the kit called as a relay (UID eg7oalgq2uuioc, fg7pqixygnhfkb, zz-i990-, per ThreatDefence)
+id: 37a36ad8-4988-5050-89ae-f4917dd87158
+status: experimental
+description: Call to the Grafana data source proxy with a UID created by the CLPZ kit. According to ThreatDefence, the kit creates these sources with POST /api/datasources towards the admin API of the gateway (localhost, port 8001) and towards internal networks, then goes through /api/datasources/proxy to get past the edge firewall.
+references:
+- https://www.offensive.agency/agent/clpz
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.command-and-control
+- attack.t1090.001
+- attack.lateral-movement
+logsource:
+  category: webserver
+detection:
+  selection_path:
+    cs-uri-stem|contains: /api/datasources
+  selection_uid:
+    cs-uri-stem|contains:
+    - eg7oalgq2uuioc
+    - fg7pqixygnhfkb
+    - zz-i990-
+  condition: all of selection_*
+falsepositives:
+- Legitimate data source that has the same UID (very unlikely)
+level: high

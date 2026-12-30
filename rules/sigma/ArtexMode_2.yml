@@ -1,0 +1,23 @@
+title: artex-mode - recon-toolkit headless Chrome (DevTools pipe, AutomationControlled disabled, Chrome/155 User-Agent forced)
+id: ce7a17bb-9269-534e-a53e-62bb447e4a4d
+status: experimental
+description: The recon-toolkit browser capture launches the system Chrome driven over --remote-debugging-pipe, with --disable-blink-features=AutomationControlled to hide automation and a forced Chrome/155.0.0.0 User-Agent (reconlib/cdp.py:34-40, reconlib/browser.py:22-24). On a workstation or a server, this combination points to reconnaissance that tries to get past anti-bot protections.
+references:
+- https://www.offensive.agency/agent/artex-mode
+author: RansomLook Team
+date: 2026-12-25
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains|all:
+    - --remote-debugging-pipe
+    - --disable-blink-features=AutomationControlled
+    - Chrome/155.0.0.0 Safari/537.36
+  condition: selection
+falsepositives:
+- Another browser automation tool that forces the same User-Agent
+level: medium

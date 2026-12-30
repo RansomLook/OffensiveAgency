@@ -1,0 +1,36 @@
+title: HuntMCP - HuntMCP session launched on a host (Claude Code huntbrain agent, scope hooks, Podman sandbox)
+id: f2248b85-6748-5f48-a253-73e1cd4d0a6f
+status: experimental
+description: HuntMCP is started by claude --agent huntbrain (scripts/hunt.sh, scripts/lab-full-run.sh), runs scripts/hooks/scope_gate_hook.py before each tool call, starts its MCP servers through scripts/venv-python.sh and runs its scanners in huntmcp-sbx Podman containers from the localhost/huntmcp-sandbox image (scripts/hunt.sh:65, .claude/settings.json:46-57, mcp-servers/sandbox_runner.py:71). On a host that does not belong to a declared tester, an offensive agent is running.
+references:
+- https://www.offensive.agency/agent/huntmcp
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_agent:
+    CommandLine|contains: --agent huntbrain
+  selection_hooks:
+    CommandLine|contains:
+    - scripts/hooks/scope_gate_hook.py
+    - scripts/hooks/flow_trace_hook.py
+    - scripts/hooks/runbook_hook.py
+  selection_sandbox:
+    CommandLine|contains:
+    - localhost/huntmcp-sandbox
+    - huntmcp-sbx-
+    - huntmcp-sandbox=1
+  selection_mcp:
+    CommandLine|contains|all:
+    - scripts/venv-python.sh
+    - -mcp/server.py
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+- Developer working on the HuntMCP repository
+level: medium

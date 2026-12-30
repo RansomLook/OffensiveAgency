@@ -63,7 +63,7 @@ tools:
       - {name: chu0119/Pojun, url: "https://github.com/chu0119/Pojun", kind: derivative, note: "Pojun"}
       - {name: Maplisky/qisha, url: "https://github.com/Maplisky/qisha", kind: derivative, note: "from Pojun"}
       - {name: Aqr325/BaiZe, url: "https://github.com/Aqr325/BaiZe", kind: derivative, note: "from the maintained line"}
-      - {name: steveopen1/artex-ld, url: "https://github.com/steveopen1/artex-ld", kind: derivative, note: "ALKAID, merges the maintained line and AntiFox (history rewritten in December 2026)"}
+      - {name: steveopen1/artex-ld, url: "https://github.com/steveopen1/artex-ld", kind: derivative, note: "ALKAID, merges the maintained line and AntiFox (history rewritten in December 2026; repository gone from GitHub on 29 December 2026)"}
       - {name: bcyw/ARTEX, url: "https://github.com/bcyw/ARTEX", kind: derivative, note: "SQLite build"}
       - {name: Aporixa/elenxa, url: "https://github.com/Aporixa/elenxa", kind: derivative, note: "Elenxa, from version 0.3.15"}
       - {name: blackfoxxx/kestrel, url: "https://github.com/blackfoxxx/kestrel", kind: derivative, note: "KESTREL, renamed build"}
@@ -74,6 +74,7 @@ tools:
       - {name: markmini1234/ARTEX-Ultra, url: "https://github.com/markmini1234/ARTEX-Ultra", kind: derivative, note: "from the English build (base 06b36d7), adds a runtime guard that pauses for human approval on decoys, planted instructions and target code execution, and pulls MISP and TAXII feeds; same console, counted as ARTEX; its documented Docker install still runs the English build image"}
       - {name: SREsAreHumanToo/ARTEX-CC, url: "https://github.com/SREsAreHumanToo/ARTEX-CC", kind: derivative, note: "MCP server, tracked separately"}
       - {name: burakkocer/PenX, url: "https://github.com/burakkocer/PenX", kind: derivative, note: "PenX, renamed build of the English line (base 0f221124, December 2026), own icon; an earlier compose file pulled tomicdd/artex"}
+      - {name: JoasASantos/NeuroArtex, url: "https://github.com/JoasASantos/NeuroArtex", kind: derivative, note: "NeuroArtex, from the BaaRai build of 28 December 2026 with the ARTEX Ultra risk engine, the Arsenal Kit and C2 tools; same favicon"}
       - {name: lazycat-contrib/artex-lzcapp, url: "https://github.com/lazycat-contrib/artex-lzcapp", kind: derivative, note: "LazyCat app package that runs the tomicdd/artex image, pinned to a digest a third party links to the image reported as backdoored (not verified)"}
     default_port: 8787
     onyphe_product: ARTEX
@@ -82,6 +83,7 @@ tools:
       - {date: "2026-11-27", note: "Added the stylesheets of the published builds, the Portuguese and Russian titles and the HTTP Basic realm named ARTEX: consoles behind a password and re-skinned builds are now listed."}
       - {date: "2026-11-28", note: "Added the self-signed certificate named after the tool (listed as probable when alone), a second English description and the icons of two derivatives."}
       - {date: "2026-12-07", note: "Added the Server headers named after the tool (artex-c2, artex-oast, artex-drop and others): small servers written for an operation, listed as probable when alone."}
+      - {date: "2026-12-26", note: "Added three rebranded builds listed by the Athar rule set (HACK DOG, Qtzuu and Cat) with their own titles and icons: hosts already listed through the ARTEX stylesheets become confirmed. Added the AegisLoop title."}
     details: >
       ARTEX is an autonomous penetration testing platform: a Go backend and a Next.js console. A planner hands the work to three workers that run nuclei, sqlmap, ffuf, bbot and a headless browser, on Claude, OpenAI, any compatible gateway or a local model.
 
@@ -114,6 +116,8 @@ tools:
         - "ARTEX Arsenal Kit redirector: response header Server: artex-redirector/1.0 Python/<version>, port 8790 by default (relay: Server: artex-redirector-relay/1.0, port 8791, no TLS in its code); /health answers without a token with service artex-redirector; reverse mode: GET /agent/poll?name=<agent>&timeout=25 long-poll, then POST /agent/result, header X-Redirector-Target; MCP tools redirector_exec, redirector_http, redirector_tcp, redirector_dns"
         - "multipart boundary=VERIFY or boundary=MISMATCH with a PHP_SESSION_UPLOAD_PROGRESS field and no User-Agent (embedded PHP proof of concept, also in a public one)"
         - "out-of-band callbacks (BaaRai build, since 2026-12-21, off unless the operator sets ARTEX_OOB_HTTP_ADDR and ARTEX_OOB_PUBLIC_BASE_URL): the agent puts <operator base URL>/oob/oob_<32 hex> in its payloads; the target fetches that URL when the flaw is real"
+        - "DNS out-of-band callbacks (BaaRai build, since 2026-12-29, off unless the operator sets ARTEX_OOB_DNS_ADDR and ARTEX_OOB_DNS_DOMAIN): payloads carry oob-<32 hex>.<operator zone>; only the DNS lookup leaves the target"
+        - "GraphQL control field zqkvxwjqpzk in the BaaRai build's GraphQL probes"
       behaviour:
         - "Headless Chromium (--no-sandbox --ignore-certificate-errors) walking one single-page-application route about every 0.9 s"
         - "ARTEX Ultra build (since 2026-12-06): each application is swept across nine problem domains (authentication, access control, injection, XSS, SSRF, files and deserialisation, business logic, exposure, service surface); by default a human must approve every interpreter or executable the agent launches, so long pauses between bursts are possible; known decoys (ArtexPot, Cowrie, OpenCanary, T-Pot…), bait paths and planted instructions stop the agent for approval instead of trapping it"
@@ -175,6 +179,9 @@ tools:
       - {family: favicon, name: fav_pojun_1029, query: 'favicon.data.md5:a393272e2601d999c6024630da3e0344'}
       # WSARTEX, a declared derivative that renamed the console (no host seen on 2026-11-23)
       - {family: title, name: title_wsartex, query: 'html.title.text:"WSARTEX"', title_in: [WSARTEX]}
+      # NeuroArtex, a derivative published on 2026-12-28 that keeps the ARTEX favicon and renames the console
+      # "NeuroArtex — Autonomous Red Team & Penetration Testing Console" (no host seen on 2026-12-29)
+      - {family: title, name: title_neuroartex, query: 'html.title.text:"NeuroArtex"', title_re: '(?i)^neuroartex\b.*(consol|penetra|pentest|red team)'}
       # Wartex, a renamed console that Flare (17 December 2026) saw on 9 December in the Kyiv range of a Storm-3358 Wisp server, port 8787;
       # 2 addresses on 2026-12-20 (213.111.150.229 and 85.137.49.155), both already matched by title_apc
       - {family: title, name: title_wartex, query: 'html.title.text:"Wartex"', title_re: '(?i)^wartex\b.*(consol|penetra|pentest)'}
@@ -247,6 +254,19 @@ tools:
       - {family: title, name: css_09, query: 'app.data.text:"/_next/static/chunks/3em9qoz6fv46y.css"'}
       - {family: title, name: css_10, query: 'app.data.text:"/_next/static/chunks/1w2j12qeluzit.css"'}
       - {family: title, name: css_11, query: 'app.data.text:"/_next/static/chunks/3hq2fsi98ozj1.css"'}
+      # Rebranded builds listed by the Athar rule set (github.com/Athar-HQ/Athar, Detection Rule License 1.1), checked on
+      # ONYPHE on 2026-12-26 (30 days): they serve the ARTEX stylesheets above under their own title and icon. HACK DOG
+      # (14 addresses, its icon on 13 and nowhere else), Qtzuu (24 addresses, three icons on 7 and nowhere else), Cat
+      # (1 address), AegisLoop (11 addresses, ARTEX icon). Icon MD5 values from the bytes that ONYPHE returns.
+      - {family: title, name: title_hackdog, query: 'html.title.text:"HACK DOG"', title_in: ['HACK DOG — AI 自主攻击面验证平台']}
+      - {family: favicon, name: fav_hackdog, query: 'favicon.data.md5:7944c33c5572be2a8ff15652f969950f'}
+      - {family: title, name: title_qtzuu, query: 'html.title.text:"Qtzuu"', title_re: '(?i)qtzuu'}
+      - {family: favicon, name: fav_qtzuu_ico, query: 'favicon.data.md5:7d26f700ab34193e448ac4717d58f996'}
+      - {family: favicon, name: fav_qtzuu_png, query: 'favicon.data.md5:c4756dd225897ae8b64fa7a4ab48cc17'}
+      - {family: favicon, name: fav_qtzuu_ico2, query: 'favicon.data.md5:2acec38685616a522c1330adb7c07b07'}
+      - {family: title, name: title_cat, query: 'html.title.raw:"Cat自主渗透平台"'}
+      - {family: favicon, name: fav_cat, query: 'favicon.data.md5:fb8cc42f91949e1541dfacf0ca66a0b9'}
+      - {family: title, name: title_aegisloop, query: 'html.title.text:"AegisLoop"', title_re: '(?i)^aegisloop\b'}
       # HTTP Basic authentication named after the tool. With the charset it is the answer of a build;
       # without it, a reverse proxy the operator named "ARTEX" (86 addresses in a sample of 100 documents,
       # on hosting providers, port 8787 among them). Not found in the code we read: probable on its own.
@@ -1161,6 +1181,8 @@ tools:
 
       One mode bypasses the scope checks. It has no network signature towards its targets.
 
+      Reported in the wild: Censys (22 December 2026) describes a Russian-speaking operator who used PentestCode, driven by short Russian instructions, to break into five download sites between 20 and 22 December 2026 and swap their downloads for a loader (setup-instaler.exe) that installs a remote-control bot. The operator's open directory was on 48.102.161.144, port 8901.
+
       It is first a terminal tool. Its inherited local server (port 4096 when free) serves a web application titled "PentestCode"; its favicons are those of OpenCode and are not used here. It is tracked on that title alone, so a match is probable, never confirmed. No instance had been seen online when tracking started (27 November 2026): an empty list here means none was found, not that none exists.
     language: "TypeScript"
     license: "MIT"
@@ -1574,3 +1596,240 @@ tools:
         - "X-OpenHack-Client and X-OpenHack-Token (local dashboard traffic only)"
     indicators:
       - {family: title, name: dashboard, query: 'html.title.raw:"OpenHack · Local"', title_in: ["OpenHack · Local"]}
+
+  # Tracked from 2026-12-26 after the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by @Syndikalist.
+  zen-ai-pentest:
+    name: Zen-AI-Pentest
+    summary: "Large multi-agent pentest framework with compliance reports, idle since August 2026."
+    repo: https://github.com/SHAdd0WTAka/Zen-Ai-Pentest
+    default_port: 8000
+    coverage:
+      - {date: "2026-12-26", note: "Tracked from today: one console was seen online, on its page title."}
+    details: >
+      Zen-AI-Pentest bundles an API, task queues, dashboards and specialised agents. Development stopped in August 2026. Its target validators refuse internal addresses to protect the operator; they do not limit public targets.
+
+      Its requests name the tool. Its React dashboard is titled "Zen-AI-Pentest Platform" and an older one "Zen-AI Pentest Dashboard". One was seen online in December 2026, behind nginx on port 8000, the port of its API. It is tracked on the title alone, so a match is probable, never confirmed.
+    language: "Python, TypeScript"
+    license: "MIT"
+    first_release: "2026-01"
+    capabilities: [vulnerability scanning, web testing, reporting]
+    traces:
+      user_agents:
+        - "Zen-AI-Pentest/1.0 (Security Scanner)"
+        - "Zen-AI-Pentest/3.0"
+        - "Zen-Security-Test/1.0"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"Zen-AI-Pentest Platform"', title_in: ["Zen-AI-Pentest Platform"]}
+      - {family: title, name: title_old, query: 'html.title.text:"Zen-AI Pentest Dashboard"', title_in: ["Zen-AI Pentest Dashboard"]}
+
+  # Tracked from 2026-12-26 after the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by @Syndikalist.
+  flounder:
+    name: Flounder
+    category: vulnerability-research
+    summary: "Source code audit workflow for coding agents, from audit scopes to a proof of concept."
+    repo: https://github.com/adshao/flounder
+    default_port: 4500
+    coverage:
+      - {date: "2026-12-26", note: "Tracked from today: one dashboard was seen online, with the title and the icon of the project."}
+    details: >
+      It audits repositories and packages, not live services, so it sends no traffic to a victim. A coded policy blocks commands that target a public network or broadcast a transaction, and reproductions run in a Docker sandbox with no network by default.
+
+      Its dashboard and API listen on 127.0.0.1:4500 by default. One dashboard was seen online in December 2026, published by its operator behind nginx on port 4600, on an address that also serves an open-kritt console. Such a dashboard holds the findings on the audited code. A host is confirmed when the title and the icon of the project are both seen.
+    language: "TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2026-06"
+    capabilities: [source code audit]
+    traces:
+      outbound:
+        - "User-Agent flounder-prepare/0.1 (+https://github.com/adshao/flounder) to package registries"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"Flounder - An Autonomous White-Hat Security Auditor"', title_in: ["Flounder - An Autonomous White-Hat Security Auditor"]}
+      - {family: title, name: title_tracker, query: 'html.title.text:"Flounder - audit tracker"', title_in: ["Flounder - audit tracker"]}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:d38bfc572504b2b13d8ebb2570e845ee'}
+
+  # Tracked from 2026-12-26 after the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rules by @Syndikalist
+  # (KangCopas title and HackerAI icon). The keyword list and the older icon were checked on ONYPHE on 2026-12-26.
+  hackerai:
+    name: HackerAI
+    summary: "Penetration testing assistant sold as an online service; its published code is also deployed by others, some under another name."
+    repo: https://github.com/hackerai-tech/hackerai
+    vendor_domains: [hackerai.co]
+    default_port: 3000
+    coverage:
+      - {date: "2026-12-26", note: "Tracked from today: nine self-hosted copies were seen online, three of them renamed (KangCopas AI, Mindlink Hacker, Elkayem AI)."}
+    details: >
+      A moderation score is used to route requests rather than to block them: a request it rates as sensitive, outside a few excluded categories, is marked as authorised by the platform and handled without refusal, by an open model whose refusal behaviour has been removed from its weights. Commands run without asking by default: per-command approval exists but the default mode is full access (checked on 29 December 2026). The vendor publishes an abuse address. Scans leave from the sandbox provider's addresses with the default signatures of the tools.
+
+      The vendor runs it at hackerai.co, but the code is published and others deploy it with the same third-party services (WorkOS sign-in, Convex database, E2B cloud sandbox). In December 2026 nine addresses served a copy, on ports 80, 443, 3000, 3001 and 8088; three had renamed it. Renamed copies keep the keyword list of the project in their page metadata, which is tracked with the title and the icon of the project: two of them on one address make it confirmed, the keyword list alone probable.
+    language: "TypeScript"
+    license: "Apache-2.0"
+    first_release: "2025-08"
+    capabilities: [reconnaissance, web testing, exploitation]
+    traces:
+      outbound:
+        - "TLS to hackerai.co from the user's workstation (vendor service)"
+      behaviour:
+        - "usual scanners from cloud sandbox addresses that change between sessions"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"HackerAI - AI-Powered Penetration Testing Assistant"', title_in: ["HackerAI - AI-Powered Penetration Testing Assistant"]}
+      - {family: title, name: title_kangcopas, query: 'html.title.text:"KangCopas AI"', title_re: '(?i)^KangCopas AI'}
+      - {family: page, name: keywords, query: 'app.data.text:"hackerai,pentestgpt,hacker ai"'}
+      - {family: favicon, name: icon_2026_11, query: 'favicon.data.md5:4331511d883371022a65f1af2dc6aa50'}
+      - {family: favicon, name: icon_2026_12, query: 'favicon.data.md5:897f9ab56fde40924c3c6dfa44e482ef'}
+
+  # Tracked from 2026-12-26 after the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rules by the
+  # SOCRadar Threat Research Unit (title, icon). ONYPHE often stores the middle dot of the title as U+FFFD, hence title_re.
+  oktos:
+    name: Oktos
+    summary: "Closed-source post-exploitation C2 (XRED.TEAM) with an AI assistant that plans and runs attack goals and a built-in MCP server; reported by SOCRadar in real intrusions."
+    repo: https://github.com/1y0n/oktos
+    repo_note: "The repository holds only a README, the logo and screenshots; the teamserver is published as binaries in its releases."
+    default_port: 8080
+    coverage:
+      - {date: "2026-12-26", note: "Tracked from today: 24 consoles were seen online over 30 days, all with both the title and the icon of the tool."}
+    details: >
+      The repository holds only a README, the logo and screenshots; binaries for Linux, macOS and Windows are published as releases (0.2.0 and 0.3.0, October 2026). The Linux amd64 teamserver is a 240 MB static Go binary built with obfuscated names; implants and the web front end are stored encrypted or compressed inside it. The README says the code was written entirely by AI, that mimikatz is bundled, and that stronger evasion is sold to paying subscribers.
+      Implants cover Windows EXE, DLL and shellcode, Linux ELF, ASPX, ASMX and ASHX webshells, a DLL side-loading pack and one-liners, with sleep mask, heap encryption, API hashing, AMSI and ETW bypass, indirect syscalls and anti-sandbox checks. Windows commands run as BOFs without child processes; execute-assembly and execute-pe run in memory. Channels are HTTP, HTTPS and WebSocket, or asynchronous through Alibaba Cloud OSS, Tencent Cloud COS, Redis or RocketMQ. The HTTP profile is fully configurable; SOCRadar describes the default one: registration POST with JSON keys session and block to /v1/init, /auth or /login, beacon GET with Referer https://www.google.com/ and the host name in a SESSID cookie on /v1/status, /favicon.ico, /static/logo.png or /jquery-3.3.1.min.js with ?_= and cb= parameters, output POST with a data key to /upload, /submit.php or /v1/data. Non-beacon requests get a fake nginx 1.24.0 404. A forwarder relay on a VPS hides the teamserver.
+      The AI side has a per-session assistant, goal-driven orchestration where the model proposes and runs steps (semi-automatic, AI scheduling or auto-advance modes, steps waiting for acceptance), and AI-written daily and project reports. DeepSeek is the tested model; SOCRadar lists Claude, GPT, DeepSeek, Kimi and MiMo. The MCP server lets an outside agent create listeners, build payloads, run BOF and webshell commands, open SOCKS and port forwards and search credentials. SOCRadar reports an operator driving it through the Hermes agent against payment gateways in Indonesia, and ASP.NET downloaders such as go.aspx fetching Oktos and VShell agents on more than 60 e-commerce and gambling sites.
+
+      Its console is a Vue page titled "Oktos · Adaptive Offensive Intelligence." with the icon /oktos_logo.png, served on port 8080 by default over plain HTTP with no Server header. ONYPHE saw 24 of them in the 30 days to 26 December 2026, mostly on port 8080 in Hong Kong and China; 8 share their address with consoles of other tools listed here. A host is confirmed when both the title and the icon are seen.
+    language: Go, Vue
+    license: None (closed source, free binaries)
+    first_release: 2026-07
+    capabilities:
+    - command and control
+    - post-exploitation
+    - credential access
+    - lateral movement
+    - persistence
+    - defense evasion
+    - webshell management
+    - payload generation
+    - tunneling
+    - AI orchestration
+    - operator assistance
+    - reporting
+    - MCP server
+    traces:
+      markers:
+      - 'console page title Oktos · Adaptive Offensive Intelligence., icon /oktos_logo.png, <div id="app"></div> and /assets/index-<hash>.js, Cache-Control: no-cache, no-store, must-revalidate and no Server header'
+      - 'default beacon profile (SOCRadar): GET /v1/status, /favicon.ico, /static/logo.png or /jquery-3.3.1.min.js with ?_=<timestamp + 9 digits>&cb=<4 chars>, Referer https://www.google.com/, SESSID cookie; POST JSON session and block to /v1/init, /auth or /login; POST JSON data to /upload, /submit.php or /v1/data'
+      - 'listeners answer non-beacon requests with a 404 imitating Server: nginx/1.24.0'
+      user_agents:
+      - configurable per profile; the builder screenshot shows a Chrome on Windows 10 User-Agent
+      host:
+      - teamserver binary (Linux amd64 0.3.0 SHA-256 591a7a90a873d78f7498fafae03e422f8ec76fd14790e298f9428e32e41d2e7d) with a signed manifest.json, management port 8080 or --port; forwarder --password <password> --port <port> on a relay VPS
+      - 'on compromised hosts: in-memory BOFs, Chrome_Passwords.dat and Chrome_DPAPI Key.dat in %TEMP% (screenshot), .aspx, .ashx and .asmx webshells, go.aspx downloaders (SOCRadar)'
+      behaviour:
+      - automatic tasks such as whoami on first callback, then AI-proposed bursts of local and domain discovery, browser credential theft and privilege escalation
+      - asynchronous channels through cloud object storage, Redis or RocketMQ instead of direct contact with the teamserver
+    references:
+      - {title: "SOCRadar: Oktos, an agentic C2 framework for post-exploitation (16 December 2026)", url: "https://socradar.io/blog/oktos-agentic-c2-framework/"}
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"Oktos"', title_re: '(?i)^Oktos\W+Adaptive Offensive Intelligence'}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:8e32b6775213d8d25e346b0913f4f4d2'}
+
+  # Tracked from 2026-12-26 after the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by @Syndikalist.
+  ars0n:
+    name: The Ars0n Framework v2
+    summary: "Bug bounty platform in Docker: a Go API runs about fifty reconnaissance and web exploitation tools, and an outside AI agent drives it through an MCP server with 161 tools."
+    repo: https://github.com/R-s0n/ars0n-framework-v2
+    vendor_domains: [ars0nsecurity.com]
+    default_port: 80
+    coverage:
+      - {date: "2026-12-26", note: "Tracked from today: 10 consoles were seen online over 30 days."}
+      - {date: "2026-12-29", note: "The console title is now Ars0n Framework v2 (client/index.html); both titles are tracked. No console with the new title yet."}
+    details: >
+      Three workflows start from a company name (WHOIS and ASN to IP ranges, TCP scan of 10 discovery ports then 40 web and database ports, cloud assets), from a root domain (subdomains, live servers, ROI ranking) or from a URL (endpoint mapping, then scanners by vector). Wrapped tools include subfinder, Amass, httpx, nuclei, katana, ffuf, Arjun, x8, Dalfox, sqlmap (with --dump and --sql-query), Ghauri, commix (with --file-read), SSTImap, LFImap, SSRFmap, smugglex, nomore403, git-dumper, TruffleHog and jwt_tool. Native Go modules validate endpoints with not-found controls, run Tier 1 checks, a reflection probe and an Investigate engine of 24 attack classes, and replay recorded requests and authentication flows. A Python probe fingerprints the WAF and ramps up the request rate.
+      "AI native" means the MCP server, not a built-in model: no LLM SDK is in the code, and stored OpenAI, Anthropic, Google, Azure and Mistral keys are never read. The server adds guidance to every tool result, including a never-give-up layer that tells the model a target is never clean or exhausted, roles, XSS and SQLi campaigns and a base of accepted and rejected HackerOne reports. A goal gate blocks the scan tools until a goal is active on the target, but the model can create and activate that goal itself, and replay_request is never gated. The Go scope keeps traffic on the target's registrable domain and the hosts the operator named, with deny winning; it does not check that the target runs a bug bounty programme. An exposed console gives anyone the targets, the findings, the captured browsing with its session cookies, full database exports and the operator's scanners and API keys.
+
+      It is exposed by default: nginx publishes the web interface and the API on port 80 of every interface, with no login, and the API controls the host's Docker through the mounted socket. The MCP server (SSE, port 3001) is bound to 127.0.0.1. ONYPHE saw 10 consoles titled "The Ars0n Framework v2 Beta" in the 30 days to 26 December 2026, on ports 80, 3000 and 8080. A host is confirmed when the title and the icon of the project are both seen; older builds serve no icon, so they stay probable.
+    language: Go
+    license: GPL-3.0
+    first_release: 2024-12
+    capabilities:
+    - reconnaissance
+    - web testing
+    - API testing
+    - vulnerability scanning
+    - exploitation
+    - network scanning
+    - WAF evasion
+    - out-of-band callbacks
+    - headless browser
+    - operator assistance
+    - reporting
+    traces:
+      markers:
+      - 'header X-Ars0n-Framework: endpoint-workflow on every request of the Go modules, kept when the User-Agent is changed'
+      - not-found controls /ars0nprobe-<12 [a-z0-9]> as /x, /x/, /x.json and /api/x, then per directory
+      - 'CORS probe Origin: https://ars0nprobe.invalid; value ars0nprobe in optional ffuf header and cookie fuzzing'
+      - reflection canary rs0nR<8 hex><>"'rs0nE in path, query, cookies, headers or body
+      - Investigate payloads tagged zqj plus 13 [0-9a-z] characters; SSTI ${1721*913}, {{1721*913}}, <%=1721*913%>; CSTI {{7919*6271}}
+      - 'WAF probe header X-Ars0n-Probe: authorized-testing, on by default'
+      - out-of-band callbacks to *.rs0n.observer when the operator picks rs0n.io
+      user_agents:
+      - ars0n-framework/2.0 (+authorized-testing) towards the target, optionally followed by a programme tag
+      - ars0n-probe/2.0 (+authorized-testing) from the WAF probe when enabled or with the thorough preset; otherwise python-requests/2.32 and Chrome 124
+      - truncated Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36, Chrome 91, headless Chromium and the default User-Agents of the wrapped tools
+      - ars0n-framework-v2 towards urlscan.io, HackerTarget, OTX and certspotter, ars0n-framework/2.0 (+archive-discovery) towards web.archive.org and Ars0n-Framework-Webhook-Check/2.0 towards the operator's OAST listener, not the target
+      host:
+      - containers ars0n-framework-v2-<service>-1, docker exec ars0n-framework-v2-<tool>-1, docker run --rm --label ars0n.scan_id=<id>, Docker socket mounted in the API container
+      - listens on 0.0.0.0:80, 127.0.0.1:3001 (/sse) and 127.0.0.1:8000; Chrome extension Ars0n Framework - Manual Crawling; .rs0n export files; MCP_AUTH_TOKEN, GOAL_GATE and ARS0N_SCAN_ID variables
+      - console title The Ars0n Framework v2 Beta, icon /images/logo.avif (MD5 2e1a32c2d35b919e89d75b2c67db4dba), /api/health answering {"service":"ars0n-framework","status":"ok"}
+      behaviour:
+      - four not-found requests per host and per directory before each real request, then robots.txt, security.txt, sitemap.xml, OPTIONS and a hostile Origin
+      - one reflection request per parameter, then wrapped scanners by vector at a few requests per second
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"Ars0n Framework v2"', title_in: ["The Ars0n Framework v2 Beta", "Ars0n Framework v2"]}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:2e1a32c2d35b919e89d75b2c67db4dba'}
+
+  # Tracked from 2026-12-26 after the Athar rule set (github.com/Athar-HQ/Athar), Detection Rule License 1.1; rule by @Syndikalist.
+  # The title alone is weak: six addresses of one decoy fleet replay a copy of a real console page under that title.
+  vigolium:
+    name: Vigolium
+    summary: "Go web vulnerability scanner with over 300 modules and an in-process AI agent that picks targets, replays and adapts attacks, writes its own attack extensions and triages findings."
+    repo: https://github.com/vigolium/vigolium
+    vendor_domains: [vigolium.com]
+    default_port: 9002
+    weak: [title]
+    coverage:
+      - {date: "2026-12-26", note: "Tracked from today: 2 consoles were seen online over 30 days; six decoy addresses that replay a console page under the same title are left out."}
+    details: >
+      A single Go binary runs a deterministic native scan (content discovery, stealth Chromium crawler, URL harvesting from public archives, Nuclei SDK for known issues, dynamic assessment by 337 modules, JavaScript extensions) and an agentic scan on its own agent engine, olium. In autopilot mode the agent runs "without human supervision until you decide the audit is complete": it triages and replays recorded requests, sends raw HTTP for smuggling and CRLF, mints and polls OAST URLs, launches targeted native scans and writes custom extensions. Swarm mode adds a master agent with phases from recon to triage; audit mode drives the vigolium-audit harness (Claude Agent SDK or Codex SDK, 36 agent roles including a proof-of-concept author and runner) for source code review.
+      Eleven provider drivers are available; with no configuration it uses the operator's ChatGPT subscription through the Codex OAuth token, with gpt-5.5, claude-opus-5 or gemini-2.5-pro as defaults. There is no sandbox: the model has a shell, file access and an unscoped web_fetch. A prompt classifier fails open, is skipped whenever a target is given and can be disabled with --disable-guardrail; only the raw HTTP tool is limited to the scope. The native scan scope defaults to hosts sharing the target's registrable domain. Attack modules cover SQL, NoSQL and command injection, SSTI, XXE, XSS, SSRF, path traversal, deserialization, request smuggling, cache poisoning, JWT, OAuth, SAML, IDOR and BFLA, default credentials (29 pairs), RCE probes for known products and MCP servers. No post-exploitation or C2.
+
+      The API and the Vigolium Workbench console listen on port 9002, bound to 127.0.0.1 since v0.5.3 (October 2026) but to 0.0.0.0 in the Docker images and in older versions; a random bearer token is required unless --no-auth is set, and the static console answers without it. ONYPHE saw 2 real consoles in the 30 days to 26 December 2026, both on port 9002. A host is confirmed when the title and the icon are both seen; the icon alone makes it probable and the title alone is not enough.
+    language: Go, TypeScript
+    license: MIT (AGPL-3.0 before v0.4.8)
+    first_release: 2026-05
+    capabilities:
+    - web testing
+    - API testing
+    - MCP testing
+    - reconnaissance
+    - content discovery
+    - exploit validation
+    - OAST
+    - code audit
+    - reporting
+    traces:
+      markers:
+      - 'the word vigolium in probes of over 90 modules: 404 calibration paths /vigolium-<module>-404-<random>, canaries vigolium<10 hex>, vigolium-sx-<hex>, vigoliumbaseline, parameters vigolium_cb and __vigolium_cache_probe, DOM XSS probe <img src=x onerror=window.__vigoliumxss<n>=1>'
+      - decoy logins vigolium-invalid-user-7a3f / vigolium-invalid-pass-9b2e; headers X-Vigolium-Pad and X-Vigolium-Encoding; injected hosts evil.vigolium-test.example.com and <canary>.vigolium-hhi.example; HTTP method VIGOLIUMX; MCP clientInfo name vigolium-scanner
+      - OAST callbacks to *.oast.pro (public interactsh)
+      - 'fixed browser headers on Go client requests: Sec-Ch-Ua "Google Chrome";v="143", "Not=A?Brand";v="8", "Chromium";v="143" and Accept-Language en-US;q=0.9,en;q=0.8'
+      - 'console: title Vigolium Workbench, favicon MD5 619cec857fac68de054b9b6dea2fb2b4 (mmh3 1960791770), header Server: Vigolium <version> (source https://github.com/vigolium/vigolium), X-Author: @j3ssie, Vigolium-Api-Version: 1, port 9002'
+      user_agents:
+      - Mozilla/5.0 (compatible; Vigolium/<version>; +https://github.com/vigolium/vigolium) towards the target by default (preset setting; random setting or VIGOLIUM_DEFAULT_UA replaces it)
+      - olium/0.1 (+https://vigolium.com) (agent web_fetch), Mozilla/5.0 (vigolium-replay) (replay), vigolium-recon/1 (swarm recon), vigolium-kit/js-beautify towards the target
+      - 'vigolium-update-check (npm registry), vigolium-selfupdate (cdn.vigolium.com), Vigolium-Scanner/1.0 (Discord webhooks), olium (<os> <arch>) with originator: olium (chatgpt.com), not the target'
+      host:
+      - vigolium binary (scan, run, agent autopilot|swarm|audit|query, ol, server, kit, replay), vigolium-audit bridge run, agent-browser, Chromium
+      - listeners 127.0.0.1:9002 (0.0.0.0:9002 in Docker) and 127.0.0.1:9009; ~/.vigolium/ (vigolium-configs.yaml, database-vgnm.sqlite, users.json, ca/, agent-sessions/); reads ~/.codex/auth.json; VIGOLIUM_* environment variables
+      behaviour:
+      - one or two 404 calibration requests before each module's probes
+      - after the native scan, replays of recorded requests with parameter variants, raw malformed requests and model-written extensions
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"Vigolium Workbench"', title_in: ["Vigolium Workbench"]}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:619cec857fac68de054b9b6dea2fb2b4'}

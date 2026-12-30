@@ -1,0 +1,34 @@
+title: Kaiken - Kaiken harness launched on a host (autonomous scan, own loop, MCP server or Docker sandbox)
+id: 248a86b0-ea90-593b-a152-28bb4cc20d03
+status: experimental
+description: Kaiken is started by kaiken scan or kaiken run (own loop), by python -I -m kaiken mcp started by a coding agent (Claude Code, Cursor, Codex, Gemini CLI), and starts a kaiken-sandbox container from the kaiken-sandbox latest image (install.py line 110, sandbox.py lines 42 and 213). On a host that does not belong to a declared tester, an offensive harness is running.
+references:
+- https://www.offensive.agency/agent/kaiken
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_cli:
+    CommandLine|contains:
+    - -m kaiken mcp
+    - 'kaiken scan '
+    - 'kaiken run '
+    - 'kaiken approve '
+    - 'kaiken mcp '
+    - --lab-approvals
+    - kaiken.range
+  selection_docker:
+    CommandLine|contains:
+    - kaiken-sandbox-
+    - kaiken-sandbox:latest
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester or developer using the tool
+level: medium

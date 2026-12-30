@@ -1,0 +1,30 @@
+title: REK - rek-research or rek-agent User-Agent, or REK probe markers, in the web logs
+id: da5079b8-cfee-5af1-8ce3-566356e3bbb9
+status: experimental
+description: REK requests recognised in the web logs by their User-Agent (rek-research/0.3 for the console and hunt, rek-agent/0.2 for the command line agent) or by a fixed marker in the query (rek-baseline, rek-validation, rek_proof_, rek.invalid, rek<xss canary).
+references:
+- https://www.offensive.agency/agent/rek
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|startswith:
+    - rek-research/
+    - rek-agent/
+  selection_query:
+    cs-uri-query|contains:
+    - rek-baseline
+    - rek-validation
+    - rek_proof_
+    - rek.invalid
+    - rek%3Cxss
+    - rek<xss
+  condition: 1 of selection_*
+falsepositives:
+- Scheduled security audit using REK
+level: high

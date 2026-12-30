@@ -1,0 +1,31 @@
+title: Odyssey - Odyssey worker Docker containers created on a macOS workstation
+id: 8a9db9b7-272c-5b6e-8c7f-b898bbb57d0e
+status: experimental
+description: Odyssey creates its containers through the Docker Desktop client with fixed names and labels (odyssey-python-, odyssey-session-, odyssey-egress-proxy-, odyssey.python-worker, alias odyssey-egress) and builds the odyssey/security-worker image (src/execution/python-worker.ts:87, :318-322, :372-376, :693-704). These containers hold the shell and the offensive tools (sqlmap, ffuf, nuclei) that the model drives.
+references:
+- https://www.offensive.agency/agent/odyssey
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.execution
+- attack.t1610
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: process_creation
+  product: macos
+detection:
+  selection_img:
+    Image|endswith: /docker
+  selection_args:
+    CommandLine|contains:
+    - --name=odyssey-python-
+    - --name=odyssey-session-
+    - --name=odyssey-egress-proxy-
+    - --label=odyssey.python-worker
+    - --network-alias=odyssey-egress
+    - odyssey/security-worker
+  condition: selection_img and selection_args
+falsepositives:
+- Declared tester using the tool
+level: medium

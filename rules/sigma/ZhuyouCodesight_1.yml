@@ -1,0 +1,31 @@
+title: Zhuyou CodeSight - PentestPlatform or CodeSight-AI User-Agent, or fixed probe marker, in the web logs
+id: d9a72b2b-b08e-5c75-a2ce-dbd1266bd86d
+status: experimental
+description: 烛幽 CodeSight (Pentest Platform) sends the User-Agents PentestPlatform/1.0, PentestPlatform AI-Exploit, PentestPlatform/verify, Mozilla/5.0 (PentestPlatform AI-Assisted Scanner) and CodeSight-AI/1.0 to the target, and places fixed markers in its probes (PentestCRLFMarker, pentest-redirect-test, XSSPROVEN, echo POC_OK, config.COMPUTERNAME). A single line is enough to show the tool passed by.
+references:
+- https://www.offensive.agency/agent/zhuyou-codesight
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|contains:
+    - PentestPlatform
+    - CodeSight-AI/1.0
+  selection_marker:
+    cs-uri-query|contains:
+    - PentestCRLFMarker
+    - pentest-redirect-test
+    - XSSPROVEN
+    - POC_OK
+    - config.COMPUTERNAME
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+level: high

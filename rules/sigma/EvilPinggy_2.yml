@@ -1,0 +1,30 @@
+title: Evil Pinggy - Reverse shell or download towards a Pinggy tunnel endpoint
+id: 50349b74-9c5b-5a70-9213-5ee0298fac8c
+status: experimental
+description: Evil Pinggy payloads (bash, nc, ncat, socat, openssl s_client, python3 -c, perl, php, ruby, node, lua, PowerShell in clear or as UTF-16LE -EncodedCommand) and the curl download of the second stage carry the name of the Pinggy tunnel endpoint, of the form <5 letters>-<4 numbers>.run.pinggy-free.link (payloads.py:97-461, channels.py:265-276, server.py:1105, tests/test_tunnels.py:69-97). A server that runs such a command calls back to a public tunnel.
+references:
+- https://www.offensive.agency/agent/evil-pinggy
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.command_and_control
+- attack.t1572
+- attack.execution
+- attack.t1059
+- attack.t1105
+logsource:
+  category: process_creation
+detection:
+  selection_clair:
+    CommandLine|contains:
+    - .run.pinggy-free.link
+    - .free.pinggy.net
+  selection_encode:
+    CommandLine|wide|base64offset|contains:
+    - .run.pinggy-free.link
+    - .free.pinggy.net
+  condition: 1 of selection_*
+falsepositives:
+- Developer who calls a service they expose themselves through Pinggy
+- Declared tester using the tool
+level: high

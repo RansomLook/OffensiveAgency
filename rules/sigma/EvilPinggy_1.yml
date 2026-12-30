@@ -1,0 +1,33 @@
+title: Evil Pinggy - keeper daemon, SOCKS5 relay or pgx FIFO started on a compromised Linux host
+id: f59997a9-cd28-5dce-82b0-5b4545510bec
+status: experimental
+description: On a host taken over by an Evil Pinggy reverse shell, the tool starts python3 /tmp/.pgxkeeper_rs-<id>.py (daemon that follows the rotation of free Pinggy tunnels), python3 /tmp/.pgxpivot_pv-<id>.py <host> <port> <token> <lanes> (SOCKS5 relay) and FIFO payloads /tmp/.pgx_f, /tmp/.pgx_t or /tmp/.pgx_s (channels.py:170-172 and 218-231, pivots.py:179-188 and 601, payloads.py:107-122). Its host survey also runs timeout 8 find / -xdev -perm -4000 -type f (recon.py:363).
+references:
+- https://www.offensive.agency/agent/evil-pinggy
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.command_and_control
+- attack.t1572
+- attack.t1090
+- attack.execution
+- attack.t1059.004
+- attack.discovery
+- attack.t1082
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_artefacts:
+    CommandLine|contains:
+    - /tmp/.pgxkeeper_
+    - /tmp/.pgxpivot_
+    - /tmp/.pgx_f
+    - /tmp/.pgx_t
+    - /tmp/.pgx_s
+  selection_releve:
+    CommandLine|contains: timeout 8 find / -xdev -perm -4000 -type f
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+level: high

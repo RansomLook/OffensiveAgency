@@ -1,0 +1,22 @@
+title: ARTEX - User-Agent of the ARTEX family in the Okta system log (pattern published by Reco)
+id: 7296fe55-129e-52c6-9939-0b70ab46dbfa
+status: experimental
+description: Request to Okta whose User-Agent names ARTEX, ScopeWeaver, AntiFox, spa-api-recon or the Norma library, as a separate word. Reco saw in September and November 2026 sign-in attempts blocked by Okta with artex-spray/1.0 and the unexpanded values $ARTEX_UA and %ARTEX_UA%. The pattern does not catch AcuStartex or artexample.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.credential-access
+- attack.t1110.003
+- attack.reconnaissance
+logsource:
+  product: okta
+  service: okta
+detection:
+  selection:
+    client.userAgent.rawUserAgent|re: (?i)(^|[^a-z])(norma/|(artex|scopes?weaver|antifox|spa-api-recon)($|[^a-z]))
+  condition: selection
+falsepositives:
+- Authorised test that keeps the tool's User-Agent (Reco read the Salesforce crawl of 14 November that way)
+level: high

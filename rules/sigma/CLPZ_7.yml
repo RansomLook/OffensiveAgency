@@ -1,0 +1,22 @@
+title: CLPZ - sudoers file zz-clpz created on a server (campaign kit, per ThreatDefence)
+id: e42f2eb3-61b1-5372-a081-7c547a424f4f
+status: experimental
+description: Creation of the file /etc/sudoers.d/zz-clpz. According to ThreatDefence (update of 2026-12-23), the CLPZ kit writes it so that the postgres account can run any command as root without a password. The name is chosen by the operator and will change.
+references:
+- https://www.offensive.agency/agent/clpz
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.privilege-escalation
+- attack.t1548.003
+- attack.persistence
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    TargetFilename|startswith: /etc/sudoers.d/zz-clpz
+  condition: selection
+falsepositives:
+- No known legitimate use of this name
+level: critical

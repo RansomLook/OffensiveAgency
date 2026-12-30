@@ -1,0 +1,30 @@
+title: HuntMCP - Fixed HuntMCP markers in the web server logs (User-Agent, XSS canary, hmcb cache-buster)
+id: ce3378e4-b5ea-5daa-9ce4-07176b9d72b9
+status: experimental
+description: Requests carrying a fixed HuntMCP marker, the User-Agent HuntMCP-target-discovery/1.0 (security.txt read) or huntmcp-timing (request smuggling probes), the XSS canary onerror=alert('hm…') placed in URL parameters, or the hmcb cache-buster of the request mutations (target-discovery-mcp/server.py:80, browser-mcp/mutation_smuggle.py:62, ui_walk_logic.py:157, mutation_xform.py:46-51).
+references:
+- https://www.offensive.agency/agent/huntmcp
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent:
+    - HuntMCP-target-discovery/1.0
+    - huntmcp-timing
+  selection_xss:
+    cs-uri-query|contains:
+    - onerror=alert('hm
+    - onerror%3Dalert%28%27hm
+  selection_buster:
+    cs-uri-query|re: (^|&)hmcb=[0-9a-f]{12}(&|$)
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+level: high

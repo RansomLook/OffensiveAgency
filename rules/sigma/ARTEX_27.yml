@@ -1,0 +1,25 @@
+title: ARTEX - Installation archive of an ARTEX or ARTEX Ultra decoy repository written on a workstation
+id: 71fa808a-26db-50d0-b784-5cb3f6b662b0
+status: experimental
+description: File named like an archive offered by the decoy repositories artex-global/artex-global and ARTEX-ultra/ARTEX-ultra. The real ARTEX publishes no binary under these names. The two Windows archives seen are 74,616,049 bytes and are not the advertised software. Treat it as a workstation infection until analysis of the archive says otherwise.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.execution
+- attack.t1204.002
+- attack.initial-access
+logsource:
+  category: file_event
+detection:
+  selection:
+    TargetFilename|endswith:
+    - \ARTEX-Windows-x64.7z
+    - \ARTEX-Ultra-x64.7z
+    - /ARTEX-Ultra-Linux-x64.run
+    - /ARTEX-Ultra-macOS-arm64.dmg
+  condition: selection
+falsepositives:
+- Analyst who retrieves the archive to study it
+level: high

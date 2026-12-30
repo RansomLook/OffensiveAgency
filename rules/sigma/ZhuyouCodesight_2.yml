@@ -1,0 +1,47 @@
+title: Zhuyou CodeSight - Platform launched on a host (Celery worker, ai_sbx_ sandbox, Nuclei, sqlmap or verification Chrome)
+id: ce6c48f1-5722-59e0-b1b8-4c5e142567b9
+status: experimental
+description: The platform starts a Celery worker app.core.celery_app in a solo pool, runs the model's scripts with python -I in an ai_sbx_ temporary folder, opens headless Chrome with a chrome-verify- profile and calls Nuclei and sqlmap with fixed options (backend/start.py, services/ai_sandbox.py, exploiters/verify_exploit.py, scanners/nuclei_scanner.py, scanners/sqlmap_scanner.py). On a host that does not belong to a declared tester, an offensive platform is running.
+references:
+- https://www.offensive.agency/agent/zhuyou-codesight
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.execution
+- attack.t1059.006
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+detection:
+  selection_sandbox:
+    CommandLine|contains|all:
+    - ' -I '
+    - ai_sbx_
+    - run.py
+  selection_chrome:
+    CommandLine|contains|all:
+    - chrome-verify-
+    - --dump-dom
+  selection_nuclei:
+    CommandLine|contains|all:
+    - -jsonl
+    - -duc
+    - -rate-limit 150
+    - -retries 1
+  selection_sqlmap:
+    CommandLine|contains|all:
+    - --random-agent
+    - --flush-session
+    - --smart
+    - sqlmap_
+  selection_worker:
+    CommandLine|contains|all:
+    - celery
+    - app.core.celery_app
+    - --pool=solo
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+- Another FastAPI and Celery project stored in app/core/celery_app.py and started in a solo pool (selection_worker only)
+level: medium

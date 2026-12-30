@@ -1,0 +1,22 @@
+title: Oktos - Request to an ASP.NET downloader go.aspx (campaign described by SOCRadar)
+id: d126c7d8-2a77-5da8-b697-ad2f01bb209d
+status: experimental
+description: SOCRadar describes ASP.NET downloaders such as go.aspx placed on more than 60 compromised e-commerce and gambling sites to fetch and run Oktos and VShell agents (quick read, report of 2026-12-16 read through excerpts). Hunting rule for our IIS servers, the name is also used by legitimate redirect pages.
+references:
+- https://www.offensive.agency/agent/oktos
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.persistence
+- attack.t1505.003
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-stem|endswith: /go.aspx
+  condition: selection
+falsepositives:
+- Legitimate redirect page named go.aspx, to inventory then exclude per site
+level: low

@@ -1,0 +1,30 @@
+title: Vigolium - Request of the Vigolium scanner in web logs (default User-Agent or vigolium marker in the URL)
+id: ee38e34d-21c5-53c5-85d3-5cbd9e746a0c
+status: experimental
+description: The Vigolium HTTP client announces itself by default as Mozilla/5.0 (compatible; Vigolium/version; +https://github.com/vigolium/vigolium) and its modules put the word vigolium in calibration paths, canaries and probe parameters (pkg/httpmsg/useragent.go 19, pkg/modules/modkit/notfound_fingerprint.go 34-46). Such a request on our web servers signals a Vigolium scan.
+references:
+- https://www.offensive.agency/agent/vigolium
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|contains:
+    - (compatible; Vigolium/
+    - olium/0.1 (+https://vigolium.com)
+    - vigolium-replay
+    - vigolium-recon/1
+    - vigolium-kit/js-beautify
+  selection_uri:
+    cs-uri-stem|contains: vigolium
+  selection_query:
+    cs-uri-query|contains: vigolium
+  condition: 1 of selection_*
+falsepositives:
+- Page of our own site that mentions the tool
+- Declared tester
+level: high

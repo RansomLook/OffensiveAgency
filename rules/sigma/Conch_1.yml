@@ -1,0 +1,31 @@
+title: Conch - SUID, SGID, capability and history search with the fixed arguments of conch
+id: f3dd74c2-323b-518a-b542-3ac9b67d70ec
+status: experimental
+description: The enumeration checks of conch run commands with fixed arguments in the compromised shell (find over the list /usr /bin /sbin /home /root /tmp /var/tmp /snap /srv with -perm -4000 or -2000, find /opt /usr/local -maxdepth 7, getcap -r on five directories, grep -Ei on the histories) according to src/privesc.rs:153, :159 and :201. These exact strings do not come from common administration tools.
+references:
+- https://www.offensive.agency/agent/conch
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.discovery
+- attack.t1083
+- attack.privilege_escalation
+- attack.t1548.001
+- attack.credential_access
+- attack.t1552.003
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - find /usr /bin /sbin /home /root /tmp /var/tmp /snap /srv -xdev -perm -4000 -type f
+    - find /usr /bin /sbin /home /root /tmp /var/tmp /snap /srv -xdev -perm -2000 -type f
+    - find /opt /usr/local -maxdepth 7 -xdev -perm -4000 -type f
+    - find /opt /usr/local -maxdepth 7 -xdev -perm -2000 -type f
+    - getcap -r /usr/bin /usr/sbin /bin /sbin /usr/local/bin
+    - pass|sudo|ssh |token|secret|key|mysql|curl|wget|chmod|backup|
+  condition: selection
+falsepositives:
+- Declared tester who uses conch or copies its commands
+level: high

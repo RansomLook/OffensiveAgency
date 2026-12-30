@@ -1,0 +1,24 @@
+title: ARES X - Ownership verification probe or web_fetch read in our web logs
+id: 10fb7601-9d6c-547d-ac88-41e238d8b17e
+status: experimental
+description: ARES X only starts a task on a proven domain and for that reads https://<host>/.well-known/ares-verify.txt with the User-Agent ARES-Verifier/1.0 (agent/safety.go:325-363). Its web_fetch tool reads pages with the User-Agent ARES-X/1.0 (agent/tools.go:803). Without a declared test, this shows a third party trying to register our site as a target.
+references:
+- https://www.offensive.agency/agent/ares-x
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595
+logsource:
+  category: webserver
+detection:
+  selection_path:
+    cs-uri-stem: /.well-known/ares-verify.txt
+  selection_ua:
+    cs-user-agent:
+    - ARES-Verifier/1.0
+    - ARES-X/1.0
+  condition: 1 of selection_*
+falsepositives:
+- Declared test run with ARES X on our sites
+level: high

@@ -1,0 +1,24 @@
+title: NeuroArtex - C2 bridge or operations engine started by the console (python3 -c, from c2.c2_adapter, C2OperationsEngine)
+id: 67818eb3-b8fc-5fcf-ab13-2f4d6e309041
+status: experimental
+description: The NeuroArtex console starts python3 -c with a script that imports c2.c2_adapter or c2.operations.engine to run a command, transfer a file or generate an implant on a Sliver, Cobalt Strike or AdaptixC2 server, or to install a tool with apt-get or pip3 (integration/tools_c2_bridge.go lines 50-54 and 443-469, c2/operations/engine.py lines 341-399). On a host of the organisation, it is an offensive agent linked to a C2 running.
+references:
+- https://www.offensive.agency/agent/neuroartex
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.command-and-control
+- attack.execution
+- attack.t1059.006
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - from c2.c2_adapter import load_adapters
+    - from c2.operations.engine import C2OperationsEngine
+  condition: selection
+falsepositives:
+- Announced red team exercise using NeuroArtex or the ARTEX Arsenal Kit
+level: high

@@ -1,0 +1,30 @@
+title: RedClaw - nuclei or nmap started by RedClaw (redclaw-dast User-Agent, redclaw-nuclei file, nmap scan with fixed settings)
+id: d54dad59-bb9d-59fc-90d7-7412feeeefe0
+status: experimental
+description: In DAST, RedClaw starts nuclei with the User-Agent redclaw-dast and an output redclaw-nuclei-<pid>-<hash>.jsonl in the temporary directory (engage.rs lines 1048 to 1082). On networks, it starts nmap with the fixed sequence -sT -sV --version-intensity 2 -Pn -n --open --max-rate (net_probe.rs lines 149 to 165). These command lines point to a web or network test driven by RedClaw.
+references:
+- https://www.offensive.agency/agent/redclaw
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.discovery
+- attack.t1046
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_nuclei:
+    Image|endswith: /nuclei
+    CommandLine|contains:
+    - 'User-Agent: redclaw-dast'
+    - redclaw-nuclei-
+  selection_nmap:
+    Image|endswith: /nmap
+    CommandLine|contains: -sT -sV --version-intensity 2 -Pn -n --open --max-rate
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+- For nmap, a script that would use exactly the same sequence of options
+level: medium

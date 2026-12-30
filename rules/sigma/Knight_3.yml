@@ -1,0 +1,22 @@
+title: Knight - DNS lookup of the _knight-authorization or _knight-key proof record
+id: 2e4ea957-feaa-5bbc-b67e-e9d88de62720
+status: experimental
+description: Knight asks for the TXT record _<token>._knight-authorization.<domain> (or under in-addr.arpa) and _<token>._knight-key.<domain> through the Cloudflare and Google DoH resolvers before testing a name or address, then every 5 minutes (src/knight/authorize.py 399-403, config/knight.toml 69-72). Without a declared test, a third party is checking whether our zone allows it to test us.
+references:
+- https://www.offensive.agency/agent/knight
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.reconnaissance
+- attack.t1596.001
+logsource:
+  category: dns
+detection:
+  selection:
+    query|contains:
+    - ._knight-authorization.
+    - ._knight-key.
+  condition: selection
+falsepositives:
+- Declared penetration test run with Knight
+level: high

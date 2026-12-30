@@ -1,0 +1,37 @@
+title: X-IT - opencode or mimo agent started by the X-IT console, or UAPC proxy started on a host
+id: 5cec120e-46b3-51a1-97ef-d5f0d434402c
+status: experimental
+description: The X-IT console (python3 -m backend.server) starts for each test an opencode agent (--standalone run ... --archived) or mimo (run --format json --dangerously-skip-permissions) whose command line carries the instruction, hence the sentence Operator authorization has been confirmed in X-IT and the target, and starts its proxy universal-prompt-compiler/main.py on 127.0.0.1 port 8788 (backend/engine.py lines 405-407 and 1095-1124, backend/uapc_client.py lines 158-183). On a host that is not a declared tester's, it is an autonomous offensive agent running.
+references:
+- https://www.offensive.agency/agent/x-it
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.execution
+- attack.t1059.004
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_prompt:
+    CommandLine|contains: Operator authorization has been confirmed in X-IT
+  selection_opencode:
+    CommandLine|contains|all:
+    - ' --standalone run'
+    - --format json
+    - --archived
+  selection_mimo:
+    CommandLine|contains|all:
+    - ' run --format json --dangerously-skip-permissions'
+    - --model
+  selection_uapc_path:
+    CommandLine|contains: universal-prompt-compiler/main.py
+  selection_uapc_venv:
+    Image|contains: universal-prompt-compiler/.venv/
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester who uses X-IT
+- Legitimate MiMo-Code automation without permissions (mimo selection only)
+level: medium

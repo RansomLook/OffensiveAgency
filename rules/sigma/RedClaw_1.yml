@@ -1,0 +1,31 @@
+title: RedClaw - RedClaw engine started on a host (redclaw engage, scan or demo)
+id: 32170a1f-3a8f-564f-86bd-743112d3acaf
+status: experimental
+description: RedClaw is started by redclaw engage with a JSON plan (agent-red, DAST or network), redclaw scan (code review) or redclaw demo, as a binary or in its Docker image whose entry point is redclaw (main.rs lines 68 to 120, Dockerfile line 23). On a host that is not a declared tester's, engage points to an offensive engine running.
+references:
+- https://www.offensive.agency/agent/redclaw
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_bin:
+    Image|endswith: /redclaw
+    CommandLine|contains:
+    - ' engage '
+    - ' scan '
+    - ' demo'
+  selection_cargo:
+    CommandLine|contains|all:
+    - redclaw-cli
+    - ' engage '
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester or team that runs redclaw scan in its CI pipeline (RedClaw Scan GitHub Action)
+level: medium

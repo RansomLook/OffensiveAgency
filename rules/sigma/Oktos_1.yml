@@ -1,0 +1,35 @@
+title: Oktos - Oktos teamserver or forwarder relay started on a host
+id: 847cb378-c3b2-583d-b5f1-2db3dbc04f7f
+status: experimental
+description: The Oktos teamserver starts in a terminal with a management port set by --port (README.md:21, 8080 by default), and its relay with forwarder --password <password> --port <port> (screenshot ForwarderManagement.jpg); the SHA-256 is that of the Linux amd64 0.3.0 teamserver. On one of our hosts, a command and control server is running.
+references:
+- https://www.offensive.agency/agent/oktos
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.command-and-control
+- attack.t1071.001
+- attack.t1090
+logsource:
+  category: process_creation
+detection:
+  selection_teamserver_image:
+    Image|endswith:
+    - /teamserver
+    - \teamserver.exe
+  selection_teamserver_port:
+    CommandLine|contains: --port
+  selection_hash:
+    Hashes|contains: SHA256=591A7A90A873D78F7498FAFAE03E422F8EC76FD14790E298F9428E32E41D2E7D
+  selection_forwarder_image:
+    Image|endswith:
+    - /forwarder
+    - \forwarder.exe
+  selection_forwarder_args:
+    CommandLine|contains|all:
+    - --password
+    - --port
+  condition: (selection_teamserver_image and selection_teamserver_port) or selection_hash or (selection_forwarder_image and selection_forwarder_args)
+falsepositives:
+- Another program named teamserver or forwarder started with these options (the Cobalt Strike teamserver is a script, its Image is the interpreter)
+level: medium

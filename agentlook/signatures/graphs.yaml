@@ -3429,3 +3429,288 @@ graphs:
       title: "Walkthrough of a webscan followed by an XSS test via MCP"
       w: 1511
       h: 753
+  artex-mode:
+  - name: artex-mode
+    figures:
+    - file: ArtexMode_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1307
+      h: 928
+    - file: ArtexMode_2.svg
+      title: "Artificial intelligence: roles, skills and guardrails"
+      w: 609
+      h: 1319
+    - file: ArtexMode_3.svg
+      title: "Walkthrough of a typical engagement"
+      w: 1395
+      h: 875
+  arikexploit:
+  - name: "ArikExploit-AI"
+    figures:
+    - file: ArikExploit_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2093
+      h: 874
+    - file: ArikExploit_2.svg
+      title: "Artificial intelligence: agents, tools and guardrails"
+      w: 988
+      h: 1512
+    - file: ArikExploit_3.svg
+      title: "Walkthrough of a DAST scan started from the interface"
+      w: 1413
+      h: 699
+  zerqon:
+  - name: "ZERQON"
+    figures:
+    - file: Zerqon_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2397
+      h: 944
+    - file: Zerqon_2.svg
+      title: "Artificial intelligence: agents, tools and guardrails"
+      w: 929
+      h: 1472
+    - file: Zerqon_3.svg
+      title: "Walkthrough of a scan then a campaign"
+      w: 1664
+      h: 791
+  kaiken:
+  - name: "Kaiken"
+    figures:
+    - file: Kaiken_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1753
+      h: 828
+    - file: Kaiken_2.svg
+      title: "Artificial intelligence: stages, tools and guardrails"
+      w: 680
+      h: 1460
+    - file: Kaiken_3.svg
+      title: "Walkthrough of an autonomous scan with active consent"
+      w: 1592
+      h: 823
+  huntmcp:
+  - name: "HuntMCP"
+    figures:
+    - file: HuntMCP_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2458
+      h: 851
+    - file: HuntMCP_2.svg
+      title: "Artificial intelligence: agents, tools and guardrails"
+      w: 901
+      h: 1639
+    - file: HuntMCP_3.svg
+      title: "Walkthrough of a typical audit"
+      w: 1858
+      h: 909
+  ares-x:
+  - name: "ARES X"
+    figures:
+    - file: AresX_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1622
+      h: 790
+    - file: AresX_2.svg
+      title: "Artificial intelligence: agents, tools and guardrails"
+      w: 677
+      h: 1193
+    - file: AresX_3.svg
+      title: "Walkthrough of a website assessment"
+      w: 1569
+      h: 803
+  zhuyou-codesight:
+  - name: "烛幽 CodeSight (Zhuyou CodeSight)"
+    figures:
+    - file: ZhuyouCodesight_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1846
+      h: 1055
+    - file: ZhuyouCodesight_2.svg
+      title: "Artificial intelligence: actions, tools and guardrails"
+      w: 836
+      h: 1454
+    - file: ZhuyouCodesight_3.svg
+      title: "Walkthrough of a command injection found then exploited"
+      w: 1153
+      h: 739
+  rek:
+  - name: "REK"
+    figures:
+    - file: Rek_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1791
+      h: 896
+    - file: Rek_2.svg
+      title: "Artificial intelligence: roles, tools and guardrails"
+      w: 1201
+      h: 1173
+    - file: Rek_3.svg
+      title: "Walkthrough of a console run with a confirmed XSS"
+      w: 1662
+      h: 835
+  366pentest:
+  - name: "366Pentest"
+    figures:
+    - file: Pentest366_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1666
+      h: 1166
+    - file: Pentest366_2.svg
+      title: "Artificial intelligence: roles, tools and guardrails"
+      w: 693
+      h: 1125
+    - file: Pentest366_3.svg
+      title: "Walkthrough of an XSS proof started by the agent"
+      w: 1824
+      h: 689
+  odyssey:
+  - name: "Odyssey"
+    figures:
+    - file: Odyssey_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1818
+      h: 1038
+    - file: Odyssey_2.svg
+      title: "Artificial intelligence: modes, tools and guardrails"
+      w: 898
+      h: 1281
+    - file: Odyssey_3.svg
+      title: "Walkthrough of a field survey"
+      w: 1583
+      h: 908
+  oktos:
+  - name: "Oktos"
+    figures:
+    - file: Oktos_1.svg
+      title: "Overall architecture: from the operator to the compromised machines"
+      w: 2390
+      h: 829
+    - file: Oktos_2.svg
+      title: "Artificial intelligence: modes, tools and guardrails"
+      w: 1175
+      h: 1114
+    - file: Oktos_3.svg
+      title: "Reported run: an agent drives Oktos over MCP"
+      w: 1802
+      h: 701
+  ars0n:
+  - name: "The Ars0n Framework v2"
+    figures:
+    - file: Ars0n_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2643
+      h: 1155
+    - file: Ars0n_2.svg
+      title: "Artificial intelligence: tools and guardrails"
+      w: 1185
+      h: 1080
+    - file: Ars0n_3.svg
+      title: "Walkthrough of a URL workflow driven by the agent"
+      w: 1554
+      h: 1013
+  vigolium:
+  - name: "Vigolium"
+    figures:
+    - file: Vigolium_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2008
+      h: 948
+    - file: Vigolium_2.svg
+      title: "Artificial intelligence: modes, tools and guardrails"
+      w: 1313
+      h: 786
+    - file: Vigolium_3.svg
+      title: "Walkthrough of an autopilot run on a target"
+      w: 1586
+      h: 841
+  redclaw:
+  - name: "RedClaw"
+    figures:
+    - file: RedClaw_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2255
+      h: 657
+    - file: RedClaw_2.svg
+      title: "Artificial intelligence: techniques, judge and guardrails"
+      w: 897
+      h: 898
+    - file: RedClaw_3.svg
+      title: "Walkthrough of an agent-red campaign against a chatbot with tools"
+      w: 1404
+      h: 821
+  x-it:
+  - name: "X-IT"
+    figures:
+    - file: XIT_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1670
+      h: 493
+    - file: XIT_2.svg
+      title: "Artificial intelligence: engines, tools and guardrails"
+      w: 1659
+      h: 871
+    - file: XIT_3.svg
+      title: "Walkthrough of a test started from the console"
+      w: 1567
+      h: 731
+  knight:
+  - name: "Knight"
+    figures:
+    - file: Knight_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1934
+      h: 937
+    - file: Knight_2.svg
+      title: "Artificial intelligence: planning, tools and guardrails"
+      w: 941
+      h: 1129
+    - file: Knight_3.svg
+      title: "Walkthrough of a letter-mode mission against a public site"
+      w: 1464
+      h: 775
+  conch:
+  - name: "conch"
+    figures:
+    - file: Conch_1.svg
+      title: "Overall architecture: from the operator to the compromised host"
+      w: 1655
+      h: 631
+    - file: Conch_2.svg
+      title: "Artificial intelligence: MCP tools, engine and guardrails"
+      w: 876
+      h: 961
+    - file: Conch_3.svg
+      title: "Walkthrough of an autonomous escalation"
+      w: 1427
+      h: 799
+  evil-pinggy:
+  - name: "Evil Pinggy"
+    figures:
+    - file: EvilPinggy_1.svg
+      title: "Overall architecture: from the intruder to our network"
+      w: 1995
+      h: 991
+    - file: EvilPinggy_2.svg
+      title: "Artificial intelligence: tools and guardrails"
+      w: 1017
+      h: 1036
+    - file: EvilPinggy_3.svg
+      title: "Walkthrough of an intrusion driven by the agent"
+      w: 2194
+      h: 1109
+  neuroartex:
+  - name: "NeuroArtex"
+    figures:
+    - file: NeuroArtex_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2738
+      h: 537
+    - file: NeuroArtex_2.svg
+      title: "Artificial intelligence: added tools and guardrails"
+      w: 888
+      h: 1129
+    - file: NeuroArtex_3.svg
+      title: "Post-exploitation run through the C2 bridge"
+      w: 2071
+      h: 901

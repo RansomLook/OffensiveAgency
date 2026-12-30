@@ -1,0 +1,22 @@
+title: Kaiken - kaiken or kaiken-browser User-Agent in the web server logs
+id: 8103f866-8c9f-5919-b1c0-94a9066baa71
+status: experimental
+description: The Kaiken HTTP engine sends the User-Agent kaiken/<version> by default and its headless Chromium browser kaiken-browser/0.2 (tools.py lines 1933 and 1934, doctor.py line 372, browser.py line 345). A request signed this way to our sites comes from a test agent driven by Kaiken.
+references:
+- https://www.offensive.agency/agent/kaiken
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - kaiken/
+    - kaiken-browser/
+  condition: selection
+falsepositives:
+- Declared tester using the tool on our applications
+level: medium

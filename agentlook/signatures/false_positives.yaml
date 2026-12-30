@@ -24,3 +24,12 @@ false_positives:
   - domain: www.igloopedia.com
     confirmed: "2026-12-24"
     reason: Confirmed false positive (owner confirmation).
+  - domain: docs.vigolium.com
+    confirmed: "2026-12-29"
+    reason: Documentation site of another tool (Vigolium); its phrase "autonomous offensive-security agent" matched the CyberStrike tagline (check of the page itself).
+  - ip: 172.67.167.69
+    confirmed: "2026-12-29"
+    reason: Shared Cloudflare address; the only hit was docs.vigolium.com, a documentation site whose wording matched the CyberStrike tagline (check of the page itself).
+  - ip: 104.21.11.213
+    confirmed: "2026-12-29"
+    reason: Shared Cloudflare address; the only hit was docs.vigolium.com, a documentation site whose wording matched the CyberStrike tagline (check of the page itself).

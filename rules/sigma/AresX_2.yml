@@ -1,0 +1,20 @@
+title: ARES X - Lookup of the _ares-verify TXT record on our domains
+id: 0deb37cd-c68d-5d70-b937-531fd469b113
+status: experimental
+description: To prove ownership of a domain, ARES X looks up the TXT record _ares-verify.<domain> then the domain itself (agent/safety.go:303-322). Seen by our authoritative DNS servers, the query shows that an ARES X instance is trying to validate one of our domains as a target. The source address is the resolver's, not the attacker's.
+references:
+- https://www.offensive.agency/agent/ares-x
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1590.002
+logsource:
+  category: dns
+detection:
+  selection:
+    query|startswith: _ares-verify.
+  condition: selection
+falsepositives:
+- Declared test run with ARES X on our domains
+level: high

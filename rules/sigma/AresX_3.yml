@@ -1,0 +1,27 @@
+title: ARES X - ARES X platform launched on a host (task containers, egress proxy, recorder)
+id: d7a01000-e136-59ad-ae11-485754c481d5
+status: experimental
+description: For each task the ARES X platform starts a docker container named ares-task-<id> labelled ares.task=<id> from the local ares-worker image, and MCP containers labelled ares.stdio=true (sandbox/sandbox.go:481-516, :715-717). Its helper binaries are ares-egress-proxy and ares-recorder. On a host that does not belong to a declared tester, an offensive agent is running.
+references:
+- https://www.offensive.agency/agent/ares-x
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    CommandLine|contains:
+    - ares.task=
+    - ares.stdio=true
+    - ares-worker:local
+    - ares-egress-proxy
+    - ares-recorder
+    - I_UNDERSTAND_ARES_LAB_MODE_IS_UNRESTRICTED
+  condition: selection
+falsepositives:
+- Declared tester using the tool
+level: medium

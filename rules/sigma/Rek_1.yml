@@ -1,0 +1,34 @@
+title: REK - Mission Control console, rek_agent agent or REK scanners launched on a host
+id: ed314311-160f-5ffb-af46-2d1d30305ab9
+status: experimental
+description: REK is started by python3 rek.py (Mission Control console on 127.0.0.1 port 5050), rek.py hunt or rek.py agent (agents), python -m rek_agent, scanners/web_ui.py (old interface on 0.0.0.0 port 8080 with no authentication) or the rek-playbook playbooks (rek.py lines 38-51, rek_agent/web.py lines 974-999, scanners/web_ui.py lines 3221-3241). On a host that does not belong to a declared tester, an offensive tool is running.
+references:
+- https://www.offensive.agency/agent/rek
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.t1595.003
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_cli:
+    CommandLine|contains:
+    - rek.py hunt
+    - rek.py agent
+    - rek.py --interactive
+    - -m rek_agent
+    - rek_agent.web
+    - scanners/web_ui.py
+    - scanners/rek_api.py
+    - scanners/rek_osint.py
+    - rek-playbook
+  selection_bare:
+    CommandLine|endswith: /rek.py
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+- Another script named rek.py
+level: medium

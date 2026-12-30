@@ -1,0 +1,30 @@
+title: ARTEX - cve-ops services or Hermes cve-batch-exploitation skills launched on a host (Hunt.io ARTEX node)
+id: edf9ef2d-2aef-50ec-aec3-8e0694f2e033
+status: experimental
+description: Launch of the cve-ops services (cve-ops-api, cve-ops-runner, cve-ops-lifecycle), of Hermes skills stored under .hermes/skills/cve-batch-exploitation or of a screen session named artex or cve-ops. Hunt.io found them on 2026-12-21 on the ARTEX node of an operator who mass-exploited CVEs against defence and aerospace suppliers.
+references:
+- https://www.offensive.agency/agent/artex
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.execution
+- attack.t1059.004
+- attack.initial-access
+- attack.t1190
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection_services:
+    CommandLine|contains:
+    - cve-ops-api
+    - cve-ops-runner
+    - cve-ops-lifecycle
+    - /.hermes/skills/cve-batch-exploitation/
+  selection_screen:
+    Image|endswith: /screen
+    CommandLine|re: \s-[dmS]*S\s+(artex|cve-ops)(\s|$)
+  condition: 1 of selection_*
+falsepositives:
+- Unrelated internal tool named cve-ops
+level: high

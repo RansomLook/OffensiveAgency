@@ -1,0 +1,20 @@
+title: RedClaw - redclaw-dast User-Agent in web server logs
+id: 40772bd8-0100-56d9-ae07-284ca90a7fae
+status: experimental
+description: The RedClaw DAST clients (passive, active injections, API, identity) and nuclei started by RedClaw send the exact User-Agent redclaw-dast (engage.rs lines 839, 922 and 1073). A request signed this way towards our sites comes from a web test driven by RedClaw.
+references:
+- https://www.offensive.agency/agent/redclaw
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: redclaw-dast
+  condition: selection
+falsepositives:
+- Declared tester using the tool on our applications
+level: medium

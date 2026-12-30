@@ -1,0 +1,22 @@
+title: Odyssey - Odyssey-Assessment User-Agent in the web logs
+id: 2ac574db-2f2a-597a-8560-946f1b1e414c
+status: experimental
+description: Requests of the Odyssey web survey recognised by their fixed User-Agent Odyssey-Assessment/0.1 (+authorized-security-assessment), set on every request sent to the target (src/contracts/field-web.ts:78, src/execution/field-web-executor.ts:73-77).
+references:
+- https://www.offensive.agency/agent/odyssey
+author: RansomLook Team
+date: 2026-12-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: Odyssey-Assessment/
+  condition: selection
+falsepositives:
+- Scheduled security audit using Odyssey (rule out through the audit calendar)
+level: high

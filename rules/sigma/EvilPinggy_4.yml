@@ -1,0 +1,26 @@
+title: Evil Pinggy - Tool markers in PowerShell script blocks
+id: 489c6010-bb60-577f-9850-2db877907da1
+status: experimental
+description: On a Windows victim, each command sent to the PowerShell reverse shell is wrapped by $global:LASTEXITCODE=0, then $pgxOk=$? and $pgxCode=$LASTEXITCODE, and followed by a marker __PGX_<16 hex>__ (shells.py:711-721). The host survey writes ===PGX_SECTION (recon.py:376-401) and the migration writes PGXMIGRATE (channels.py:271-275). Script block logging (event 4104) records them.
+references:
+- https://www.offensive.agency/agent/evil-pinggy
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.execution
+- attack.t1059.001
+- attack.command_and_control
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  selection:
+    ScriptBlockText|contains:
+    - $pgxCode=$LASTEXITCODE
+    - __PGX_
+    - ===PGX_SECTION
+    - 'PGXMIGRATE:'
+  condition: selection
+falsepositives:
+- Declared tester using the tool
+level: high

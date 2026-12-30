@@ -1,0 +1,23 @@
+title: Knight - knight-authorization.txt proof file or knight-* User-Agent (authorized security test) in web logs
+id: f6d27fcc-998f-5bf9-8d4c-2749fbf8bf85
+status: experimental
+description: Knight reads https://<host>/.well-known/knight-authorization.txt to prove ownership of a host, and its tools name themselves knight-<tool> (authorized security test) in the User-Agent (src/knight/authorize.py 272, containers/agent-probe/probe.py 74). Without a declared test, a third party is preparing or running a test against us.
+references:
+- https://www.offensive.agency/agent/knight
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_proof:
+    cs-uri-stem|endswith: /.well-known/knight-authorization.txt
+  selection_ua:
+    cs-user-agent|startswith: knight-
+    cs-user-agent|endswith: ' (authorized security test)'
+  condition: 1 of selection_*
+falsepositives:
+- Declared penetration test run with Knight
+level: high

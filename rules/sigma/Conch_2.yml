@@ -1,0 +1,31 @@
+title: Conch - conchpwn account, 99-conch sudoers rule or /tmp/.conch- file of the auto-root
+id: efe3c5a1-8792-5d72-a0a8-4e102d343495
+status: experimental
+description: The auto-root of conch (conch root, MCP tool get_root, option --auto-root) adds the passwordless uid 0 account conchpwn, writes /etc/sudoers.d/99-conch, drops a SUID copy of bash at /tmp/.conch-rootsh and works in /tmp/.conch-f2b, /tmp/.conch-pw, /tmp/.conch-z.zip and /tmp/.conch-rb.rb (src/autopwn.rs:222-327 and :512-536). The PTY upgrade also starts /tmp/.conch-pty-n followed by a nonce, and transfers go through .conch-n files followed by a nonce (src/handler.rs:896 and :1404).
+references:
+- https://www.offensive.agency/agent/conch
+author: RansomLook Team
+date: 2026-12-29
+tags:
+- attack.privilege_escalation
+- attack.t1548.001
+- attack.t1548.003
+- attack.persistence
+- attack.t1136.001
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_image:
+    Image|startswith: /tmp/.conch-
+  selection_cmd:
+    CommandLine|contains:
+    - conchpwn
+    - /tmp/.conch-
+    - /etc/sudoers.d/99-conch
+  selection_transfer:
+    CommandLine|re: \.conch-n[0-9a-f]{5,}\.(b64|bin)
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester who uses conch
+level: high
