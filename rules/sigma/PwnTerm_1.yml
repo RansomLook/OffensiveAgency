@@ -1,0 +1,28 @@
+title: PwnTerm - Fixed User-Agent of the PwnTerm agent in web server logs
+id: a30f0bf6-a767-5efd-9861-42cb1c5ed05b
+status: experimental
+description: The PwnTerm HTTP tools set a User-Agent that names the tool when the model sets none, namely PwnTerm-Go/2, PwnTerm-Go (pwnterm/1.0.0), PwnTerm-Oracle/1, PwnTerm-ProofReplay/1, PwnTerm-RawHTTP/1.1, PwnTerm-H2Race/2.0 and PwnTerm-Recon/1 (internal/tools/http_tool.go:303, internal/utils/http.go:69, internal/tools/verify_tools.go:764, internal/verify/http.go:37, internal/tools/raw_http_tool.go:746, internal/tools/h2_single_packet.go:500, internal/tools/js_openapi_recon_tool.go:1414).
+references:
+- https://www.offensive.agency/agent/pwnterm
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith:
+    - PwnTerm-Go
+    - PwnTerm-Oracle/
+    - PwnTerm-ProofReplay/
+    - PwnTerm-RawHTTP/
+    - PwnTerm-H2Race/
+    - PwnTerm-Recon/
+  condition: selection
+falsepositives:
+- Declared tester who uses PwnTerm
+level: high

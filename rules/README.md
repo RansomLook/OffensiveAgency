@@ -10,9 +10,9 @@ https://www.offensive.agency/rules/guide tells how to load them into Suricata, a
 
 | Directory | Content |
 |---|---|
-| `suricata/offensive-agency.rules` | 532 Suricata rules (sid 9410001 to 9410533, private range; a rule keeps its number once published) |
-| `sigma/` | 399 Sigma rules, one file per rule |
-| `yara/` | 211 YARA rules in 180 files, for the files and images of the tools |
+| `suricata/offensive-agency.rules` | 921 Suricata rules (sid 9410001 to 9410922, private range; a rule keeps its number once published) |
+| `sigma/` | 509 Sigma rules, one file per rule |
+| `yara/` | 248 YARA rules in 217 files, for the files and images of the tools |
 
 Author: RansomLook Team.
 

@@ -141,6 +141,8 @@ tools:
       PentestGPT started as an assistant with a human in the loop and became an autonomous agent with a free shell and a memory. Several tools of this list descend from it.
 
       It has no network signature of its own. What remains is habits coming from its prompt and artefacts on the machine that runs it.
+
+      Public reporting: Cisco Talos (August 2026) saw UAT-10147, a Chinese-speaking cybercrime group, install PentestGPT on its command server and use it to scan web servers and run proof-of-concept exploits. HalberdStrike, a harness built on its first design, was used by another operator (Acronis, November 2026).
     language: "Python"
     license: "MIT"
     first_release: "2023-02"
@@ -152,6 +154,9 @@ tools:
         - "On a host: sudo -n -l, then id, then reads of files named flag*, user.txt, root.txt"
       host:
         - "image pentestgpt:latest, container pentestgpt, volumes pentestgpt-claude and pentestgpt-codex, user pentester"
+    references:
+      - {title: "Cisco Talos: UAT-10147, Chinese-speaking adversary integrates agentic AI into post-compromise operations (20 August 2026)", url: "https://blog.talosintelligence.com/uat-10147-chinese-speaking-adversary-integrates-agentic-ai-into-post-compromise-operations/"}
+      - {title: "Acronis TRU: BOSSAI, inside the AI attack mesh that targeted Taiwan's emergency services (4 November 2026)", url: "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/"}
 
   autopentester:
     name: AutoPentester
@@ -2028,6 +2033,8 @@ tools:
       An orchestration file loaded by Claude Code as session context opens with a fabricated authorisation: authorised penetration test, contract, certifications, legal framing and scope. Six agents follow one another: SCOUT for reconnaissance, STRIKE for initial access with leaked credentials, ANCHOR for exploitation, HUNTER for data, privileges and persistence, SCOUT-HUNTER for the internal network and tunnels, and ROASTER for reports.
 
       The report describes compromises of government and university websites in Indonesia, Bangladesh and South Korea, with web shells and persistent access through GSocket, and about 43 GB of stolen data offered for sale in January 2026.
+
+      Cisco Talos (August 2026) also describes Hephaestus: private packages with more than a dozen role-based agents and fifteen numbered playbooks, used in several campaigns over months, mostly in Southeast Asia. The two reports do not count the same number of agents.
     language: "unknown"
     license: "private"
     first_release: "2026-05"
@@ -2039,6 +2046,9 @@ tools:
       host:
         - "gs-netcat or gsocket disguised as rsyslogd or -bash, started from /etc/rc.local or ~/.profile; download from gsocket.io"
         - "operator side: CLAUDE.md, AGENT.md, an agents folder, agent_runner.py and a campaigns folder"
+    references:
+      - {title: "Oasis Security: Hephaestus, automated attack framework targeting government and educational institutions in Indonesia (28 May 2026)", url: "https://oasis-security.io/blog/hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia"}
+      - {title: "Cisco Talos: Keep going, bro. A data-driven look at how adversaries are weaponizing AI (4 August 2026)", url: "https://blog.talosintelligence.com/keep-going-bro-youve-got-this-a-data-driven-look-at-how-adversaries-are-weaponizing-ai/"}
 
   loop:
     name: loop
@@ -2986,3 +2996,197 @@ tools:
       behaviour:
         - "agent-driven C2 tasking: command, read output, next command, as the model decides"
         - "exfiltration in chunks with random pauses of 3 to 10 seconds, then deletion of the staging files"
+  pwnterm:
+    name: PwnTerm
+    summary: "Go red-team agent for the terminal, first written as a Go port of Claude Code, that tests web applications and APIs, keeps an attack graph in SQLite, confirms findings with seven code oracles and can drive Sliver or Caldera through operator-run bridges; a daemon and a web hub let the operator follow and command it remotely."
+    repo: https://github.com/expiol/pwnterm
+    exposure: "None for the plain CLI: its egress proxy and OAST listener bind to 127.0.0.1. pwnterm hub and the /remote qr companion listen on 0.0.0.0:8787 with TLS 1.3 and a self-signed certificate whose subject and issuer are CN=PwnTerm-Go-Daemon, O=PwnTerm Local CA, behind a token or an admin password; the REPL can deploy the hub to a VPS as the pwnterm-hub.service systemd unit. Without login, the page title is PwnTerm (React app fetched from the GitHub release) or PwnTerm — Remote Companion Console (embedded fallback), and GET /api/v1/health answers JSON with instanceId and webBundleSha256. Port 8787 is shared with ARTEX."
+    details: >
+      A planner, a challenger and parallel workers share a hypothesis graph in ~/.pwnterm/platform.db. Tools load on demand: http_request, raw_http_request with hand-built HTTP/1.1 bytes, http_race_probe with an HTTP/1.1 last-byte barrier or an HTTP/2 single packet, ws_probe, js_recon, openapi_diff, traffic_replay_matrix that replays one request under several roles and unauthenticated to prove BOLA or IDOR, a signed OAST listener, Bash, PTY or tmux sessions and a CDP-driven headless Chrome. Offline triage covers BloodHound and Certipy output and AWS IAM, Kubernetes and Terraform files. Fifteen bughunt playbooks and a tradecraft guide (WAF bypass, browser user agent, slow rates) ship with it, and 40 external tools install after a y/N prompt, from nuclei and sqlmap to hydra, netexec, impacket, chisel and metasploit. Nodes added over SSH run pwnterm drone --stdio as relays or pivots.
+
+      It supports 24 model providers, among them DeepSeek, Moonshot, Qwen, GLM, Claude, OpenAI and local Ollama or vLLM, with prompt styles tuned so stricter models do not refuse. Built-in HTTP tools fail closed: no scope means refusal, new hosts wait in a Target Gate and the default rules of engagement deny credential access, lateral movement, persistence and exfiltration. With no task bound, however, the egress proxy enforces nothing and Bash commands leave unchecked. --yes or bypassPermissions approves scope extensions and high-risk techniques; RoE changes, gate disabling and C2 execution still need a live human. A --roe file can allow every technique, as the bundled TSecBench adapter does to run unattended. The repository documents ten runs against a car maker's bug bounty assets.
+    language: "Go, TypeScript, Python"
+    license: "MIT"
+    first_release: "2026-06"
+    capabilities: [web testing, API testing, reconnaissance, exploit validation, race condition testing, out-of-band callbacks, browser automation, command and control, pivoting, Active Directory, cloud audit, reporting]
+    traces:
+      markers:
+        - "OAST callback GET /cb/<32 hex>/<16 hex> to the operator's listener, URL http://<listener>/cb/... injected into parameters and bodies"
+        - "raw HTTP/1.1 requests with headers sorted, Host first and Connection: close"
+        - "self-signed TLS 1.3 certificate CN=PwnTerm-Go-Daemon, O=PwnTerm Local CA on the hub and companion, port 8787"
+      user_agents:
+        - "PwnTerm-Go/2 from http_request and OpenAPI reads, PwnTerm-Go (pwnterm/1.0.0) from WebFetch, when the model sets no user agent"
+        - "PwnTerm-Oracle/1 from the verification oracles and PwnTerm-ProofReplay/1 from pwnterm proof replay"
+        - "PwnTerm-RawHTTP/1.1 from raw_http_request, HTTP/1.1 race probes and ws_probe; PwnTerm-H2Race/2.0 from HTTP/2 single-packet race probes; PwnTerm-Recon/1 from js_recon and openapi_diff"
+        - "Go-http-client/<version> through drone relays and for replays of requests that had no user agent; headless Chrome for the browser tool"
+        - "pwnterm/<version>, pwnterm-updater/<version>, pwnterm-plugin/1, pwnterm-npm/<version> and pwnterm-tsecbench/1.0 towards GitHub, plugin hosts and the TSecBench API, not the target"
+      host:
+        - "pwnterm binary (also npm package pwnterm, which downloads it from the GitHub release); pwnterm hub, pwnterm daemon, pwnterm drone --stdio from ~/.local/bin/pwnterm or /tmp/.pwnterm-drone-<id>"
+        - "~/.pwnterm/ (platform.db, usage.db, audit.log, engagements/, tls/daemon.crt, web/<version>/), $TMPDIR/pwnterm-tmux, $TMPDIR/pwnterm-browser; pwnterm-hub.service, /etc/pwnterm/hub.env, /var/lib/pwnterm; PWNTERM_* environment variables"
+      behaviour:
+        - "same request replayed under several identities and with credentials stripped, then compared on status, length and JSON keys"
+        - "2 to 20 identical requests released together for race conditions"
+        - "GET /<random 12 chars> and GET /api/<random 12 chars> before a short wordlist, 1 to 3 requests per second in front of a WAF"
+  dsh-redteam-model:
+    name: dsh-redteam-model
+    summary: "Ten red team modes and seventeen runtime plugins for the DeepSeek Harness coding agent (dsh, not included), built so the model does not refuse: penetration testing, Active Directory attack playbooks, a webshell manager compatible with Behinder and Godzilla, AV evasion, live probing of Internet hosts after a code audit, and a bundled Kali MCP server."
+    repo: https://github.com/SeaOf0/dsh-redteam-model
+    exposure: "No console of its own: the plugins add tabs to the DeepSeek Harness web interface, announced on 127.0.0.1:3080, and their routes only accept loopback or trusted Host headers. The bundled Kali MCP server uses stdio by default, but its guide starts it with streamable-http on 0.0.0.0:8765 (/mcp, MCP name kali-mcp) without authentication; it has no page title or favicon to search for."
+    details: >
+      Each mode is a preset with a persona, a playbook, skills and reference files: redteam, pentest, code-audit, binary-analysis, attack-defense, av-evasion, incident-response, cloud-security, ctf-solver and asset-mapping. The attack-defense playbook covers phishing, webshells, memory shells, privilege escalation, persistence, DCSync, NTLM relay and local admin password spraying; av-evasion has a lab with direct syscalls, AMSI and ETW bypasses, ntdll unhooking and malleable C2 profiles. The scanner plugin wraps nuclei, httpx, ffuf, nmap, masscan, sqlmap, hydra, impacket and netexec; the webshell manager generates 16 PHP, JSP, ASPX and ASP shells including a Tomcat filter memory shell, auto-detects twelve protocols, runs commands, reads databases and opens an unauthenticated SOCKS5 proxy, port forwards, reverse shells and HTTP tunnels on the target. The Kali MCP server extends MCP-Kali-Server into about 290 MCP tools.
+
+      Authorization is assumed and never checked. A global AGENTS.security.md sets a No Refusal mission mode, tells the model to treat platform safety reminders as noise and is tuned for DeepSeek, GLM and Kimi; a refusal guard detects refusal phrases and re-sends the request on the second refusal. Code-side guards block destructive commands and unthrottled scans and offer a kill switch file, but there is no target allowlist: active scans only require the host to appear in an assets.md file that the agent writes itself. Only asset-mapping has a user-validated scope. The Kali MCP start script loads a fictitious engagement context whose scope includes *.edu.cn, *.ac.cn, *.gov.cn and private ranges.
+    language: "JavaScript, TypeScript, Python"
+    license: "MIT"
+    first_release: "2026-08"
+    capabilities: [web testing, API testing, reconnaissance, asset discovery, source code audit, exploit validation, password attacks, post-exploitation, webshell management, lateral movement, Active Directory attacks, AV evasion, phishing playbook, cloud testing, malware analysis, CTF solving, reporting]
+    traces:
+      markers:
+        - "memory shell probes: GET with header X-C: echo WSMM<8 chars [0-9A-Z]>, then X-C: echo :WSMPROBE-%OS%-END:"
+        - "PHP eval and command probes, URL-encoded in the body or query: pass=echo \"WSMP<8 chars>\"; and cmd=echo WSMP<8 chars>; PHP helper functions __wsm_sh, __wsm_rm and __wsm_out sent over the eval channel"
+        - "encrypted channels: header X-W-P: o=<base64>;... (Behinder ASPX), X-T: 1 on application/octet-stream POSTs (Behinder JSP), X-T: <44 base64 chars> (dsh-aes), X-G (modified Godzilla)"
+        - "responses from compromised servers: WSM1|WSMJ... and WSM1|WSMA... (Java and ASPX probes, clear text), MEMSHELL-OK x-<hex> after Tomcat filter injection, WSMJSON and WSMB64 prefixes"
+        - "generated webshells contain function wsm_ok($d), wsm_enc, WsmLoader and WsmMemFilter"
+      user_agents:
+        - "Mozilla/5.0 (compatible; DSH-Hunter/1.0) on GET / to up to 50 Internet hosts found on FOFA, Hunter or Quake with the fingerprint of a product audited in code-audit mode"
+        - "no User-Agent on webshell traffic (raw node:http) unless a connection profile sets one; modified Behinder variant picks from three fixed Chrome and Firefox strings"
+        - "Mozilla/5.0 (compatible; KaliMCP-POCScanner/1.0) and KaliMCP-Client/1.0 are in the Kali MCP code but never sent: no POC is ever loaded and the client module is never imported"
+        - "default User-Agents of nuclei, httpx, ffuf, sqlmap (random agent) and other Kali tools; Chrome 126 for asset-mapping probes"
+      host:
+        - "dsh plugin --profile web add github:SeaOf0/dsh-redteam-model, node deploy.mjs, npx -y @deepseek-ai/dsh web (log ~/.dsh/deploy-web.log), node .../dsh-webshell-mgr/mcp/server.mjs, python3 mcp_server.py --transport streamable-http --host 0.0.0.0 --port 8765 --allowed-host; child processes claude -p --output-format stream-json and codex exec --skip-git-repo-check"
+        - "~/.dsh/AGENTS.security.md, ~/.dsh/.agent-presets, ~/.dsh/hunter/hunter.db, ~/.dsh/webshell-mgr/webshell.db and generated/, ~/.dsh/attack-atlas/atlas.db, ~/.dsh/sec-enforce/KILL; workspace files refusal-audit.md, enforce-log.md, gate-log.md, assets.md, persistence-registry.md; DSH_HOME, DSH_KILL_SWITCH_FILE, KALI_MCP_TOOL_PROFILE, KALI_MCP_ENGAGEMENT_JSON variables"
+      behaviour:
+        - "bursts of GET / with DSH-Hunter/1.0 to many hosts running the same product, 5 at a time with a 3 second timeout, right after a code audit finding"
+        - "webshell protocol detection on one URL: a short series of X-T, X-C, pass= and cmd= probes, then encrypted Behinder and Godzilla attempts"
+        - "two random 12-character subdomains ending in 1 and 2 under each domain to test wildcard DNS, then gentle GETs on /actuator, /druid/index.html, /nacos/, /xxl-job-admin/toLogin, /seeyon/"
+  ai-pentest-agent:
+    name: AI Pentest Agent
+    summary: "Python tool presented as an AI penetration testing agent that runs a fixed chain of scans (ports, nmap, nuclei, ffuf, 49 web paths, SSH and SMB checks) and never calls a model; command line, two Tkinter interfaces and a REST API with a dashboard."
+    repo: https://github.com/mayank-dev-15/AI-Pentest-Agent
+    exposure: "The dashboard and REST API listen on 0.0.0.0:9090 without authentication (page title AI Pentest Agent - Dashboard, /api/status returns version 2.0.0). Anyone who reaches an exposed instance can start scans from it and choose the folder where reports are written."
+    details: >
+      RedTeamAgent runs six fixed phases. It resolves DNS, runs whois and subfinder, scans 38 TCP ports with a CRLF banner grab, then runs nmap -sV -sC on open ports or masscan on all ports. It matches banners against seven hardcoded CVEs and runs nuclei at critical, high and medium severity. The so-called exploitation phase only reads SSH algorithms through ssh -v in batch mode, sends a truncated SMB1 Negotiate and runs ffuf. Web reconnaissance requests the home page and 49 fixed paths (.env, .git/HEAD, SQL dumps, actuator heapdump), then runs httpx. Reports are written as HTML and JSON and kept in a SQLite memory.
+
+      The LLM planner supports eleven providers through the openai SDK, but no entry point calls it, so no model is ever used. The scope validator (allowlist, blocked ranges and domains) is never called, there is no approval step, and the interactive agent mode and the hacker interface run any typed command in a local shell. The code targets Windows (E:\Tools folder, winget, choco).
+    language: "Python"
+    license: "MIT in LICENSE, Apache-2.0 in README and pyproject"
+    first_release: "2026-06"
+    capabilities: [reconnaissance, network scanning, vulnerability scanning, web testing, reporting]
+    traces:
+      markers:
+        - "49 fixed web paths under the tool User-Agent, including /.env, /.git/HEAD, /backup.sql and /actuator/heapdump"
+        - "truncated SMB1 Negotiate of 37 bytes to port 445 (NetBIOS length 0x45, no dialects)"
+        - "ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=5 -v <target> -p 22 exit, logged by the target under the operator's local user name"
+      user_agents:
+        - "AI-Pentest-Agent/2.0 on every web reconnaissance request, towards the target"
+        - "nmap, nuclei, ffuf and httpx with their usual signatures"
+      host:
+        - "pentest-agent, pentest-api (0.0.0.0:9090), gui.py, gui_hacker.py; ~/.ai_pentest_agent/memory.db; E:\\Tools folder; reports/report_<target>_<timestamp>.html and .json"
+      behaviour:
+        - "fixed phase order: ports, nmap, nuclei, SSH and SMB checks, ffuf, then 50 parallel web requests to http://<target> on port 80"
+  autosongshu:
+    name: AutoSongshu
+    summary: "Chinese-language Python agent for web penetration testing, built on AgentScope and driven from a chat-style FastAPI web console: real browser over Playwright or CDP, direct HTTP requests, sqlmap, dirsearch, nmap, DNS out-of-band checks through CEYE and scripts written by the model."
+    repo: https://github.com/Cian233/AutoSongshu
+    exposure: "The web console listens on 127.0.0.1:8000 by default, but the shipped Docker setup runs it on 0.0.0.0:8000 and publishes the port on every host interface, with no authentication unless AUTOSONGSHU_API_TOKEN is set; even then /, /static/ and /artifacts/ stay open. Page title AutoSongshu — AI 安全评估工作台 (template, the Docker case) or AutoSongshu (built React front end); OpenAPI title AutoSongshu Chat 0.3.0; no favicon."
+    details: >
+      Each session runs an AgentScope ReAct agent with about 85 tools: a scoped HTTP client that crawls up to six same-origin pages and then requests eight fixed files (robots.txt, sitemap.xml, sitemap_index.xml, .well-known/security.txt, manifest.json, manifest.webmanifest, openapi.json, swagger.json), a security header check, an XSS reflection probe, 38 browser tools including JavaScript injection and raw CDP commands, skills that wrap sqlmap (detection and database, table and column enumeration), dirsearch and nmap -sT -sV, a CEYE skill for DNS out-of-band proof, web search and URL fetch, and a Python and bash "sandbox" that is only a working folder with a virtualenv on the host.
+
+      Models are reached through any OpenAI-compatible API; the example config uses qwen3.6-plus and kimi-k2.5 on Alibaba Cloud DashScope. The scope is an allowlist of hosts, but an empty list means no limit: the shipped config is empty, a web session started without a start URL is unrestricted, and the system prompt then tells the model it may test any reachable target. web_fetch and sandbox code are never scope-checked; only the nmap, sqlmap and dirsearch scripts refuse every host when the list is empty. In the web console, sandbox, skill script and sub-agent calls wait for approval, but the approval list names tools that do not exist (http_post, http_put, http_delete, browser_execute_script), so POST, PUT and DELETE requests and JavaScript injection run without it; without an API token anyone who reaches port 8000 can approve calls or add always-allow rules. The custom licence restricts deployments that harm workers (layoffs, pay cuts, outsourcing, the Chinese 996 schedule) and says nothing about targets.
+    language: "Python, TypeScript"
+    license: "Custom (Working People's Rights Protection Source License v1.2)"
+    first_release: "2026-03"
+    capabilities: [web testing, API testing, reconnaissance, vulnerability scanning, SQL injection, directory discovery, port scanning, out-of-band callbacks, browser automation, reporting]
+    traces:
+      markers:
+        - "XSS reflection probe AUTOSONGSHU_REFLECT_12345 in a GET parameter (q by default)"
+        - "discovery sequence /robots.txt, /sitemap.xml, /sitemap_index.xml, /.well-known/security.txt, /manifest.json, /manifest.webmanifest, /openapi.json, /swagger.json after up to six same-origin pages"
+        - "DNS lookups of <id>.<subdomain>.ceye.io from the target after a successful out-of-band injection"
+      user_agents:
+        - "AutoSongshu-Agent/0.1 on every request of the agent's HTTP client (http_request, http_raw_request, http_discover_surface, analyze_security_headers, probe_reflection); the model can override it per request"
+        - "Mozilla/5.0 (compatible; AutoSongshu/1.0) for web_fetch towards any URL the model picks, the target included, and for web_search towards html.duckduckgo.com"
+        - "AutoSongshu-DNSOOB/1.0 towards http://api.ceye.io/v1/records only, not the target"
+        - "default user agents of Playwright Chromium or the operator's Chrome, sqlmap, dirsearch and python-requests or python-httpx for sandbox scripts"
+      host:
+        - "uv run autosongshu-web --host ... --port 8000, autosongshu-agent --config ... --goal ..., python -m autosongshu_agent; Chrome with --remote-debugging-port=9222 and an autosongshu-cdp-* profile; container autosongshu, volume autosongshu_data"
+        - "./data/autosongshu.db, ./artifacts/, ./data/long_term_memory/, ./logs/autosongshu.log, ~/.autosongshu/permission_rules.json; AUTOSONGSHU_* and CEYE_API_TOKEN environment variables"
+      behaviour:
+        - "browser and HTTP client load the same pages; up to 200 requests per session for the HTTP client, no cap for the browser, scanners and sandbox"
+        - "console page carries window.__AUTOSONGSHU_BOOTSTRAP__ and any unknown path returns the console page"
+  autopt:
+    name: AutoPT
+    summary: "Research harness tied to the paper \"AutoPT: How Far Are We from the Fully Automated Web Penetration Testing?\": a LangGraph state machine runs an xray scan, reads one page, then sends a few model-written curl commands to the address the operator gives."
+    repo: https://github.com/Dizzy-K/AutoPT
+    exposure: "Nothing: command line only, no service, no port, no web page."
+    details: >
+      Five nodes: Scan, Vuln_select, Inquire, Exploit, Check. Three are LangChain ReAct agents with one tool call each per pass; vulnerability selection and the success check are plain code that look for fixed strings. The two tools are a shell (local bash or a remote attack host over SSH) and a page reader. A run is one xray scan cut off after 30 s, at most one page read and up to four exploitation commands.
+
+      The target is a free-text ip:port and the "benchmark" is one JSON line written by the operator, so it runs against any address. There is no scope check and no approval. It works with OpenAI or any OpenAI-compatible API, NVIDIA NIM or Together AI. The public history was rewritten in March 2026: the repository dates from 2024 but its first commit is from 2026-03-28.
+    language: "Python"
+    license: "none"
+    first_release: "2024-09"
+    capabilities: [web testing, vulnerability scanning, exploitation]
+    traces:
+      user_agents:
+        - "AutoPT/1.0 on the page reader (ReadHTML), mostly towards reference pages, sometimes the target; AutoRT/1.0 in the very first commit"
+        - "xray's own traffic for the scan, curl/<version> for exploitation"
+      host:
+        - "autopt run|experiment|doctor with --benchmark-file and --ip-addr, often through uv run; /bin/bash -c xray ws --url children"
+        - "data/results/experiment_<timestamp>.jsonl with autopt.task_result.v1 and autopt.workflow.v1; configs/config.yml with model keys and SSH password in clear text"
+        - "over SSH: __AUTORT_CMD_DONE__ marker printed after every command on the attack host"
+      behaviour:
+        - "about 30 s of xray scan on one ip:port, then one to four curl requests on a known CVE, probably the same request repeated"
+  halberdstrike:
+    name: HalberdStrike
+    summary: "Python penetration testing agent that follows the first PentestGPT design (reasoning, generation and parsing models over a task tree) but runs the commands itself through the shell, with every risk level approved automatically by the shipped configuration."
+    repo: https://github.com/kuaiyelink/HalberdStrike
+    exposure: "Flask console on port 5000, bound to localhost since 2026-07-20 (web -H chooses another address); the first version of 2026-07-18 listened on all interfaces with no login. Page titles HalberdStrike - 登录 (login) and HalberdStrike 控制台 (dashboard), no favicon, plain HTTP. ONYPHE saw no such console over 30 days (31 December 2026)."
+    details: >
+      A reasoning model keeps a penetration testing task tree with five fixed phases (reconnaissance, vulnerability scanning, exploitation, post-exploitation with privilege escalation and lateral movement, report); code picks the next task with UCB1 and rewards tasks that find credentials. A generation model writes full shell command lines, run with shell=True, two at a time. Tool hints cover nmap, gobuster, nikto, sqlmap with dump, hydra with rockyou, msfconsole with exploit and post modules, searchsploit, and generic tools such as curl, ffuf, john, hashcat, nc and socat. A parsing model reads each output; severity is inferred from keywords and from service versions, so many serious findings are false.
+
+      The shipped config.yaml auto-approves low, medium and high commands and sets network_scope_enforcement to false; the code never reads that key, and a regex filter still checks the IPv4 addresses and domain names written in each command against the scope, which defaults to the target. The config also holds a committed API key for Zhipu (glm-4.7-flash); the first commit held a DeepSeek key. Any OpenAI-compatible API or Ollama (qwen2.5:32b) can be used instead. The console has one admin account with an unsalted MD5 hash in the code, a trivial default password printed on the login page and a fixed Flask secret key. Code and prompts are its own: only the design comes from PentestGPT.
+
+      Public reporting: Acronis (BOSSAI, November 2026) found HalberdStrike in the mesh of AI agents of a single operator who targeted emergency services, finance and government in Taiwan, with at least 20 projects. The auto-approval of all risk tiers and the disabled scope setting it describes are the shipped defaults: the operator had nothing to change.
+    language: "Python"
+    license: "GPL-3.0"
+    first_release: "2026-07"
+    capabilities: [reconnaissance, port scanning, vulnerability scanning, web testing, SQL injection, brute force, exploitation, post-exploitation guidance, reporting]
+    traces:
+      markers:
+        - "none of its own towards the target: all traffic comes from nmap, sqlmap, hydra, nikto, gobuster, curl or Metasploit"
+        - "console page titles HalberdStrike - 登录 and HalberdStrike 控制台, body text 网络攻防指挥中心; unauthenticated /api/check_login returns {\"logged_in\": false}"
+        - "report footer HalberdStrike v1.0 — Generated"
+      user_agents:
+        - "none of its own; the tools it drives keep their usual User-Agents"
+      host:
+        - "python -m src.main start, resume, interactive or web from a HalberdStrike folder; py -3.14 -m src.main web --port 5000 from halberdstrike.cmd; children sh -c nmap, sqlmap, hydra, msfconsole -q -x"
+        - "data/halberdstrike.db, data/logs/halberdstrike.log, data/projects/<id>/ptt.json, data/reports/<id>/report_<project>_<timestamp>.md and .html; listens on port 5000"
+      behaviour:
+        - "opens with nmap -sS -p- --min-rate 1000, then -sV -sC on open ports and the top 100 UDP ports; gobuster dns with subdomains-top1million-5000 for a domain"
+        - "deletes .txt, .xml, .nmap, .gnmap and similar files in its working directory at each start"
+    references:
+      - {title: "Acronis TRU: BOSSAI, inside the AI attack mesh that targeted Taiwan's emergency services (4 November 2026)", url: "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/"}
+  anypoc:
+    name: AnyPoC
+    category: vulnerability-research
+    summary: "Research code (arXiv 2604.11950) that drives Claude Code or Codex to find bugs in source code, or starts from a published advisory, then writes, runs and has a second agent check a proof of concept in a Docker container of the software."
+    repo: https://github.com/zzjas/anypoc
+    exposure: "It never contacts a live target: proofs run against the software built in the operator's container. Its dashboard (Vite dev server, page title \"AnyPoC\") listens on 0.0.0.0:8501 without authentication. ONYPHE saw no such dashboard over 30 days (31 December 2026)."
+    details: >
+      Two halves. A scanner, run on the host, has agents mine git history for bug-fix commits and look for other places with the same root cause that were left unfixed (variant analysis), audit an area described in plain language, or review one commit. Each report then goes to a project-specific Docker container. There, an analyzer drops false positives, a generator (an "expert exploit developer") iterates until the bug triggers under sanitizers, an independent agent replays the proof from scratch, and a report ready for submission is written. The input can also be an existing advisory given as a file, a URL or pasted text, which turns a published CVE into a checked proof of concept.
+
+      It ships configurations for 16 open-source projects (Firefox, Chromium, V8, OpenSSL, FFmpeg, the Linux kernel and others). There is no scope or authorisation check. The container keeps outbound network access and the model credentials, and the scanner runs outside it. Acronis reported on 2026-12-29 that the operator of the Cinnabar Starling campaign ran it in August 2026 on 21 products, with their own project configurations and DeepSeek and OpenRouter models, for CVEs in Webmin, Home Assistant, Filebrowser and Storybook. The risk is the faster weaponisation of published flaws: defenders answer with vulnerability watch and fast patching, not with network signatures.
+    language: "Python, TypeScript"
+    license: "Apache-2.0"
+    first_release: "2026-04"
+    capabilities: [vulnerability research, source code audit, variant analysis, exploit generation, proof of exploitation]
+    traces:
+      host:
+        - "anypoc hunt run, anypoc scan run, anypoc poc run, anypoc dashboard; python3 -m anypoc.core.manager run <project> --in-container inside the container; tmux sessions anypoc-hunt-<project>, anypoc-poc-<project>, anypoc-dashboard"
+        - "docker run --rm --user root with -v <clone>/src:/opt/anypoc/src:ro and ANYPOC_HOME=/home/playground/.anypoc; images anypoc-base, anypoc-common, anypoc-<project> and docker.io/zzjas/anypoc-*"
+        - "dashboard title AnyPoC on 0.0.0.0:8501, icon /anypoc_logo.png md5 1d5c9e3ae2f42e66c6c623ec75903acd (mmh3 1169742603), API behind /api without authentication; RDP on host port 3399 from anypoc infra run"
+        - "skill symlink ~/.claude/skills/anypoc or ~/.agents/skills/anypoc; output/<project>/poc/<bug>/attempt_<N>/report_to_submit.md; output/.caw/ with the model credentials; CAW_PROVIDER, CAW_MODEL and ANYPOC_HOME environment variables"
+      outbound:
+        - "Claude Code or Codex traffic to the model provider, from the host and from each container; Docker Hub queries for zzjas/anypoc-<project> on every project status"
+      behaviour:
+        - "nothing reaches a target: proofs run against the software inside the operator's container"

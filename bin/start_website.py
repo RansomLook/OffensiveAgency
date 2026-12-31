@@ -29,7 +29,13 @@ class Website(AbstractManager):
         return Popen(
             [
                 "gunicorn",
-                "-w", "4",
+                # Each worker keeps its own copy of the host records (see website/web/__init__.py): two workers with
+                # four threads serve as many requests at once as four workers, with half the memory. A worker is
+                # replaced after about 2000 requests, which gives back the memory that Python keeps after a rebuild.
+                "-w", "2",
+                "--threads", "4",
+                "--max-requests", "2000",
+                "--max-requests-jitter", "200",
                 "--graceful-timeout", "2",
                 "--timeout", "300",
                 "-b", f"{ip}:{port}",

@@ -1,0 +1,27 @@
+title: ToShell - Download of a ToShell implant by a one-line command or by the UAC bypass
+id: aef6d38d-3d28-50af-bd56-e6cac42458ff
+status: experimental
+description: ToShell one-line commands download the implant from /api/v1/implant/payload/build-<identifier> with PowerShell, certutil, bitsadmin (BITS job named toshell), curl or wget, and the UAC bypass reloads an implant from /api/v1/implant/uac/<token> (internal/server/api/oneliner.go lines 147 and 180 to 250, handlers_privesc.go line 101). The Base64 encoded PowerShell variant hides the URL and is not covered.
+references:
+- https://www.offensive.agency/agent/toshell
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.command-and-control
+- attack.t1105
+- attack.defense-evasion
+- attack.t1197
+logsource:
+  category: process_creation
+detection:
+  selection_url:
+    CommandLine|contains:
+    - /api/v1/implant/payload/build-
+    - /api/v1/implant/uac/
+  selection_bits:
+    Image|endswith: \bitsadmin.exe
+    CommandLine|contains: '/transfer toshell '
+  condition: 1 of selection_*
+falsepositives:
+- None known
+level: high

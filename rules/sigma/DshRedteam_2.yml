@@ -1,0 +1,28 @@
+title: dsh-redteam-model - dsh-redteam-model probes in web server logs (DSH-Hunter User-Agent, WSMP and WSMPROBE tokens)
+id: 89a93e50-f780-5467-a316-cd780c5e00b5
+status: experimental
+description: dsh-hunter sends GET / with the User-Agent Mozilla/5.0 (compatible; DSH-Hunter/1.0) to hosts that share the fingerprint of an audited product (plugins/dsh-hunter/lib/verify.js:100). In GET mode, the webshell manager puts its echo WSMP and echo WSMPROBE tokens in the query string, URL encoded (lib/protocol/cmd.js:27-29, command-build.js:27).
+references:
+- https://www.offensive.agency/agent/dsh-redteam-model
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent: Mozilla/5.0 (compatible; DSH-Hunter/1.0)
+  selection_jeton:
+    cs-uri-query|contains:
+    - echo%20WSMP
+    - echo%20%22WSMP
+    - echo+WSMP
+    - WSMPROBE-
+  condition: selection_ua or selection_jeton
+falsepositives:
+- None known
+level: high

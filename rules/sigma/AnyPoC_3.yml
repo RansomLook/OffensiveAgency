@@ -1,0 +1,37 @@
+title: AnyPoC - Claude Code or Codex driven by AnyPoC, or anypoc tmux session
+id: 1725d46c-be79-5a48-a3fd-274cd96e2709
+status: experimental
+description: A claude or codex coding agent whose parent process is an AnyPoC process (the scanner on the host or the proof of concept manager in the container), or an anypoc-hunt-, anypoc-scan-, anypoc-poc-, anypoc-retry- or anypoc-dashboard tmux session created by the /anypoc skill (SKILL.md line 10, references/hunt.md line 90).
+references:
+- https://www.offensive.agency/agent/anypoc
+author: RansomLook Team
+date: 2026-12-31
+tags:
+- attack.resource-development
+- attack.t1587.004
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_agent:
+    CommandLine|contains:
+    - claude
+    - codex
+  selection_parent:
+    ParentCommandLine|contains: anypoc
+  selection_tmux:
+    CommandLine|contains|all:
+    - tmux
+    - new-session
+    CommandLine|contains:
+    - anypoc-hunt-
+    - anypoc-scan-
+    - anypoc-poc-
+    - anypoc-retry-
+    - anypoc-dashboard
+  condition: (selection_agent and selection_parent) or selection_tmux
+falsepositives:
+- A declared researcher or application security team using the tool
+- A developer working on a repository named anypoc
+level: medium

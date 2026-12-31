@@ -1,0 +1,34 @@
+title: AnyPoC - PoC generation Docker container started or anypoc image pulled
+id: 4c53204b-96ea-5319-92e5-909da706ef6c
+status: experimental
+description: A docker command that starts an AnyPoC container (code mounted read-only on /opt/anypoc/src, variable ANYPOC_HOME=/home/playground/.anypoc), pulls or inspects a zzjas/anypoc- image on Docker Hub, or builds an anypoc-<project> image (executor.py 228-275, manager.py 419-421, build.py 99-133 and 213-227).
+references:
+- https://www.offensive.agency/agent/anypoc
+author: RansomLook Team
+date: 2026-12-31
+tags:
+- attack.resource-development
+- attack.t1587.004
+- attack.t1610
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_run:
+    CommandLine|contains|all:
+    - docker
+    - run
+    CommandLine|contains:
+    - :/opt/anypoc/src:ro
+    - ANYPOC_HOME=/home/playground/.anypoc
+  selection_registry:
+    CommandLine|contains: zzjas/anypoc-
+  selection_build:
+    CommandLine|contains|all:
+    - docker
+    - build
+    - ' -t anypoc-'
+  condition: 1 of selection_*
+falsepositives:
+- A declared researcher or application security team using the tool
+level: medium

@@ -3714,3 +3714,138 @@ graphs:
       title: "Post-exploitation run through the C2 bridge"
       w: 2071
       h: 901
+  autoar:
+  - name: "AutoAR"
+    figures:
+    - file: AutoAR_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1716
+      h: 1109
+    - file: AutoAR_2.svg
+      title: "Artificial intelligence: agents, tools and guardrails"
+      w: 721
+      h: 1148
+    - file: AutoAR_3.svg
+      title: "Flow of a full domain scan then a Quick hunt"
+      w: 1328
+      h: 729
+  pwnterm:
+  - name: "PwnTerm"
+    figures:
+    - file: PwnTerm_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1817
+      h: 1041
+    - file: PwnTerm_2.svg
+      title: "Artificial intelligence: roles, tools and guardrails"
+      w: 655
+      h: 1210
+    - file: PwnTerm_3.svg
+      title: "Flow of a confirmed access control test"
+      w: 1415
+      h: 665
+  dsh-redteam-model:
+  - name: "dsh-redteam-model"
+    figures:
+    - file: DshRedteam_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1526
+      h: 1306
+    - file: DshRedteam_2.svg
+      title: "Artificial intelligence: modes, tools and guardrails"
+      w: 948
+      h: 1019
+    - file: DshRedteam_3.svg
+      title: "Flow of a code audit followed by a webshell takeover"
+      w: 1596
+      h: 787
+  toshell:
+  - name: "ToShell"
+    figures:
+    - file: ToShell_1.svg
+      title: "Overall architecture: from the operator to the compromised machines"
+      w: 2216
+      h: 719
+    - file: ToShell_2.svg
+      title: "Artificial intelligence: tools and guardrails"
+      w: 1123
+      h: 860
+    - file: ToShell_3.svg
+      title: "Flow of a privilege escalation driven by the copilot"
+      w: 1752
+      h: 795
+  ai-pentest-agent:
+  - name: "AI Pentest Agent"
+    figures:
+    - file: AIPentestAgent_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1525
+      h: 721
+    - file: AIPentestAgent_2.svg
+      title: "Artificial intelligence, planners, tools and guardrails"
+      w: 1868
+      h: 936
+    - file: AIPentestAgent_3.svg
+      title: "Walkthrough of a campaign"
+      w: 1139
+      h: 787
+  autosongshu:
+  - name: "AutoSongshu"
+    figures:
+    - file: AutoSongshu_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1618
+      h: 1034
+    - file: AutoSongshu_2.svg
+      title: "Artificial intelligence: tools and guardrails"
+      w: 1024
+      h: 918
+    - file: AutoSongshu_3.svg
+      title: "Typical flow of a web session"
+      w: 1528
+      h: 753
+  autopt:
+  - name: "AutoPT"
+    figures:
+    - file: AutoPT_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 1551
+      h: 778
+    - file: AutoPT_2.svg
+      title: "Artificial intelligence, nodes, tools and guardrails"
+      w: 1549
+      h: 856
+    - file: AutoPT_3.svg
+      title: "Flow of a task with the default settings"
+      w: 1201
+      h: 849
+  halberdstrike:
+  - name: "HalberdStrike"
+    figures:
+    - file: HalberdStrike_1.svg
+      title: "Overall architecture: from the operator to the target"
+      w: 2085
+      h: 857
+    - file: HalberdStrike_2.svg
+      title: "Artificial intelligence: modules, tools and guardrails"
+      w: 678
+      h: 1100
+    - file: HalberdStrike_3.svg
+      title: "Flow of a campaign against one address"
+      w: 1981
+      h: 919
+  anypoc:
+  - name: "AnyPoC"
+    figures:
+    - file: AnyPoC_1.svg
+      title: "Overall architecture: from the operator to the proof of concept"
+      w: 1905
+      h: 1104
+    - file: AnyPoC_2.svg
+      title: "Artificial intelligence: agents, tools and guardrails"
+      w: 2018
+      h: 963
+    - file: AnyPoC_3.svg
+      title: "Flow of a known bug reproduction"
+      w: 1975
+      h: 748

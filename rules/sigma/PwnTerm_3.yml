@@ -1,0 +1,33 @@
+title: PwnTerm - Start of the PwnTerm agent, its hub, its daemon or a drone node
+id: 91f37b25-178a-5926-9129-d483f6a1c0b8
+status: experimental
+description: PwnTerm is a Go binary named pwnterm; pwnterm hub listens by default on all interfaces on port 8787 with self-signed TLS, pwnterm daemon runs the agent without a terminal, and pwnterm drone --stdio is started over SSH on a host used as a relay from ~/.local/bin/pwnterm or /tmp/.pwnterm-drone-<id> (cmd/pwnterm/daemon_cmd.go:224, cmd/pwnterm/daemon_cmd.go:247, internal/daemon/ssh_manager.go:84-103, internal/cli/remote_hub.go:702). Outside a declared tester, an offensive agent is running or a host serves as its pivot.
+references:
+- https://www.offensive.agency/agent/pwnterm
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.command-and-control
+- attack.t1090
+logsource:
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith:
+    - /pwnterm
+    - \pwnterm.exe
+  selection_drone:
+    Image|contains: /.pwnterm-drone-
+  selection_cli:
+    CommandLine|contains:
+    - pwnterm hub
+    - pwnterm daemon
+    - ' drone --stdio'
+    - pwnterm node add
+    - pwnterm-hub.service
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester who uses PwnTerm
+level: medium

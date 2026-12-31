@@ -1,0 +1,26 @@
+title: ToShell - ToShell implant command run through a temporary toshell_*.bat file
+id: 18734f15-2236-5ede-b20d-39b9d181ea49
+status: experimental
+description: The ToShell Windows implant writes each command to a temporary toshell_<number>.bat file (GBK encoded, @echo off first) then runs it with cmd.exe /d /c (internal/server/builder/implant/platform_windows.go lines 81 to 95). Every Windows build does so, whatever the evasion option; the parent process is the implant.
+references:
+- https://www.offensive.agency/agent/toshell
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.execution
+- attack.t1059.003
+- attack.command-and-control
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: \cmd.exe
+    CommandLine|contains|all:
+    - ' /d /c '
+    - \toshell_
+    - .bat
+  condition: selection
+falsepositives:
+- None known (file name specific to the tool)
+level: high

@@ -1,0 +1,32 @@
+title: dsh-redteam-model - dsh-redteam-model components started on a host (package install, webshell MCP server, Kali MCP server, mapping scripts)
+id: 73aebb71-fca9-5413-b6eb-db0dc6cc2f75
+status: experimental
+description: dsh-redteam-model installs into DeepSeek Harness with dsh plugin --profile web add github:SeaOf0/dsh-redteam-model (README.md:79), exposes its webshells to other agents with node dsh-webshell-mgr/mcp/server.mjs (plugins/dsh-mcp-studio/src/client/presets.ts:27-30), starts the Kali MCP server with mcp_server.py and --allowed-host or --tool-profile (deploy/assets/kali-mcp-server/README.md:11-13) and its mapping scripts from asset-mapping-playbook/scripts. On a host that is not a declared tester's, an offensive agent is running.
+references:
+- https://www.offensive.agency/agent/dsh-redteam-model
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.execution
+- attack.t1059
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: process_creation
+detection:
+  selection_paquet:
+    CommandLine|contains:
+    - SeaOf0/dsh-redteam-model
+    - dsh-webshell-mgr
+    - asset-mapping-playbook
+    - '@dsh-external/dsh-'
+  selection_kali_script:
+    CommandLine|contains: mcp_server.py
+  selection_kali_options:
+    CommandLine|contains:
+    - --allowed-host
+    - --tool-profile
+  condition: selection_paquet or (selection_kali_script and selection_kali_options)
+falsepositives:
+- Declared tester using the tool
+level: high

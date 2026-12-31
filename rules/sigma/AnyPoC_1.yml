@@ -1,0 +1,40 @@
+title: AnyPoC - anypoc command line run on a host (scan, hunt, poc, dashboard, infra)
+id: 22af4efe-adcd-55c9-a2ce-ae0ef9748887
+status: experimental
+description: Start of the AnyPoC command line (anypoc hunt run, scan run, poc run, poc retry, dashboard, infra, project build, install-skills), of the proof of concept manager in its container (python3 -m anypoc.core.manager run --in-container) or of its dashboard API (uvicorn dashboard.api:app). A tool for vulnerability research and proof of concept generation by Claude Code or Codex, used in the Cinnabar Starling campaign according to Acronis (December 2026).
+references:
+- https://www.offensive.agency/agent/anypoc
+author: RansomLook Team
+date: 2026-12-31
+tags:
+- attack.resource-development
+- attack.t1587.004
+- attack.t1588.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_cli:
+    CommandLine|contains:
+    - anypoc hunt run
+    - anypoc scan run
+    - anypoc poc run
+    - anypoc poc retry
+    - anypoc install-skills
+    - anypoc dashboard
+    - anypoc infra build
+    - anypoc infra pull
+    - anypoc infra run
+    - anypoc project build
+  selection_container:
+    CommandLine|contains|all:
+    - anypoc.core.manager
+    - --in-container
+  selection_api:
+    CommandLine|contains|all:
+    - dashboard.api:app
+    - --reload-dir
+  condition: 1 of selection_*
+falsepositives:
+- A declared researcher or application security team using the tool
+level: medium

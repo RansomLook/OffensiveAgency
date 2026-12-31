@@ -1,0 +1,29 @@
+title: AutoSongshu - AutoSongshu agent started on a host (autosongshu-web console, autosongshu-agent CLI, autosongshu container)
+id: 2fcfa7a5-85ff-5318-8649-5874f9eedc81
+status: experimental
+description: AutoSongshu starts with uv run autosongshu-web (FastAPI console on port 8000, 0.0.0.0 in Docker), with autosongshu-agent --config --goal or with python -m autosongshu_agent, and on Windows opens Chrome with --remote-debugging-port=9222 and an autosongshu-cdp profile (docker/Dockerfile 70, pyproject.toml 36-37, scripts/start-cdp-browser.ps1 9 and 42-47). Outside a declared tester's workstation, an offensive agent is running.
+references:
+- https://www.offensive.agency/agent/autosongshu
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+detection:
+  selection_cli:
+    CommandLine|contains:
+    - autosongshu-web
+    - autosongshu-agent --config
+    - -m autosongshu_agent
+    - autosongshu_agent.webapp
+    - start-autosongshu.ps1
+  selection_cdp:
+    CommandLine|contains|all:
+    - --remote-debugging-port=
+    - autosongshu-cdp-
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester who uses AutoSongshu
+level: medium

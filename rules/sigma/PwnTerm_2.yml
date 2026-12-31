@@ -1,0 +1,27 @@
+title: PwnTerm - Internal host that installs or updates PwnTerm (User-Agents towards GitHub and npm)
+id: 99fc0c21-ea56-54df-b0ea-07cbd0c232a3
+status: experimental
+description: A workstation that installs or runs PwnTerm queries the GitHub API with pwnterm/<version>, downloads its updates with pwnterm-updater/<version>, its plugins with pwnterm-plugin/1, its npm binary with pwnterm-npm/<version>, and reads the releases of github.com/expiol/pwnterm (internal/update/update.go:133, internal/update/apply.go:186, internal/plugin/archive.go:465, npm/scripts/postinstall.js:33, internal/daemon/webbundle.go:162).
+references:
+- https://www.offensive.agency/agent/pwnterm
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: proxy
+detection:
+  selection_ua:
+    c-useragent|startswith:
+    - pwnterm/
+    - pwnterm-updater/
+    - pwnterm-plugin/
+    - pwnterm-npm/
+    - pwnterm-tsecbench/
+  selection_uri:
+    c-uri|contains: /expiol/pwnterm/releases
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester who installs PwnTerm
+level: medium

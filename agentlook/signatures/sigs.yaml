@@ -76,6 +76,14 @@ tools:
       - {name: burakkocer/PenX, url: "https://github.com/burakkocer/PenX", kind: derivative, note: "PenX, renamed build of the English line (base 0f221124, December 2026), own icon; an earlier compose file pulled tomicdd/artex"}
       - {name: JoasASantos/NeuroArtex, url: "https://github.com/JoasASantos/NeuroArtex", kind: derivative, note: "NeuroArtex, from the BaaRai build of 28 December 2026 with the ARTEX Ultra risk engine, the Arsenal Kit and C2 tools; same favicon"}
       - {name: lazycat-contrib/artex-lzcapp, url: "https://github.com/lazycat-contrib/artex-lzcapp", kind: derivative, note: "LazyCat app package that runs the tomicdd/artex image, pinned to a digest a third party links to the image reported as backdoored (not verified)"}
+      - {name: 2561769445/ycode-attack-kill, url: "https://github.com/2561769445/ycode-attack-kill", kind: derivative, note: "月落 (YUELuo) 0.4, from the maintained line (0.3.23); continues 2561769445/ycode-auto-pentest with its own Basic realm"}
+      - {name: wpsec/ARTEX-Pro, url: "https://github.com/wpsec/ARTEX-Pro", kind: derivative, note: "ARTEX-Pro, from the original; own icon since 10 December 2026, about sixty consoles"}
+      - {name: 3169417664/kaiyang, url: "https://github.com/3169417664/kaiyang", kind: derivative, note: "KAIYANG, from Pojun 0.4.82"}
+      - {name: Team-intN18-SoybeanSeclab/prtseek, url: "https://github.com/Team-intN18-SoybeanSeclab/prtseek", kind: derivative, note: "prtseek, CTF build of the maintained line"}
+      - {name: Arnoedxd/Arnoex, url: "https://github.com/Arnoedxd/Arnoex", kind: derivative, note: "ARNOEX, from version 0.3.15 through jaykwok/ARTEX, own icon"}
+      - {name: Alisson-cardozo/APOLLO-ARTEX, url: "https://github.com/Alisson-cardozo/APOLLO-ARTEX", kind: derivative, note: "Apollo ARTEX, Portuguese build of the BaaRai line (28 December 2026)"}
+      - {name: ProjectZeroDays/ARTEX, url: "https://github.com/ProjectZeroDays/ARTEX", kind: derivative, note: "Hive, renamed English build, own icon"}
+      - {name: felixreyner/autonomous-pentest-agent-en, url: "https://github.com/felixreyner/autonomous-pentest-agent-en", kind: derivative, note: "English translation of the Autonomous Pentest Agent build"}
     default_port: 8787
     onyphe_product: ARTEX
     strong: [onyphe]
@@ -84,6 +92,7 @@ tools:
       - {date: "2026-11-28", note: "Added the self-signed certificate named after the tool (listed as probable when alone), a second English description and the icons of two derivatives."}
       - {date: "2026-12-07", note: "Added the Server headers named after the tool (artex-c2, artex-oast, artex-drop and others): small servers written for an operation, listed as probable when alone."}
       - {date: "2026-12-26", note: "Added three rebranded builds listed by the Athar rule set (HACK DOG, Qtzuu and Cat) with their own titles and icons: hosts already listed through the ARTEX stylesheets become confirmed. Added the AegisLoop title."}
+      - {date: "2026-12-30", note: "Added the Basic realm of 月落 0.4 (no X-Artex-Auth header), and the title and icon of ARTEX-Pro, a derivative with about sixty consoles that were listed as ARTEX without a name of their own."}
     details: >
       ARTEX is an autonomous penetration testing platform: a Go backend and a Next.js console. A planner hands the work to three workers that run nuclei, sqlmap, ffuf, bbot and a headless browser, on Claude, OpenAI, any compatible gateway or a local model.
 
@@ -198,6 +207,13 @@ tools:
       - {family: title, name: title_oob, query: 'html.title.text:"artex-oob"', title_re: '(?i)^artex[- ]oob\b'}
       # 月落 (YUELuo), a derivative with its own favicon; its title ends like the original one (see clusters.yaml)
       - {family: favicon, name: fav_yueluo, query: 'favicon.data.md5:c416658c5ae3079994527189bc6e3810'}
+      # Since 2026-12-18 (5f7dc71), 月落 answers 401 with its own realm and without X-Artex-Auth, so hdr_artex_auth misses it.
+      # 3 addresses over 30 days on 2026-12-30, one of them not tracked before
+      - {family: header, name: hdr_yueluo_realm, query: 'app.data.text:"Basic realm=\"月落\"" http.code:401'}
+      # ARTEX-Pro (wpsec/ARTEX-Pro): own icon since 2026-12-10 and "ARTEX-Pro — 自主渗透测试控制台"; 62 addresses with the title over
+      # 30 days on 2026-12-30, 58 already tracked through the Chinese title and the ARTEX icon (see clusters.yaml)
+      - {family: favicon, name: fav_artexpro, query: 'favicon.data.md5:a158b967de135aee634290539a66630e'}
+      - {family: title, name: title_artexpro, query: 'html.title.text:"ARTEX-Pro"', title_re: '(?i)^artex[- ]pro —'}
       # ARTIFEX (sebastianmkk/ARTIFEX), derivative that went through ScopeWeaver; its title says ARTIFEX, not ARTEX (see clusters.yaml)
       - {family: favicon, name: fav_artifex, query: 'favicon.data.md5:9db7a3e7b68721c849ebd0bdabd4b043'}
       # artex-ld (steveopen1) and BaiZe (Aqr325), two derivatives of the maintained line with their own icons.
@@ -316,7 +332,7 @@ tools:
 
       During reconnaissance it looks like a test run with nmap, sqlmap, nuclei and ffuf. It signs its traffic as soon as it confirms a flaw or settles in: out-of-band calls to dnslog.cn, web shells driven with its own User-Agent, beacons of its C2. A confirmed alert should be handled as a full intrusion.
 
-      Public reporting: Team Cymru (March 2026), Kaspersky and Elastic (November 2026) and an alert from JPCERT/CC describe CyberStrikeAI in real attacks, against educational institutions among others and with stolen cloud credentials.
+      Public reporting: Team Cymru (March 2026), Kaspersky and Elastic (November 2026) and an alert from JPCERT/CC describe CyberStrikeAI in real attacks, against educational institutions among others and with stolen cloud credentials. Acronis (Cinnabar Starling, December 2026) describes an operator who drove it through its local API with more than thirty scripts of their own, from July to October 2026, against more than 160 domains of US trade-policy organisations, semiconductor industry bodies and law firms.
     language: "Go, JavaScript"
     license: "Apache-2.0"
     first_release: "2025-11"
@@ -345,6 +361,8 @@ tools:
         - "dnslog.cn/getdomain.php and dnslog.cn/getrecords.php"
         - "User-Agent starting with CyberStrikeAI/ (version 1.7.4 on its calls to a third-party search engine, 1.0 elsewhere)"
         - "dashscope.aliyuncs.com (default model provider)"
+    references:
+      - {title: "Acronis TRU: Cinnabar Starling, an AI-augmented intrusion campaign targeting U.S. policy organizations (21 December 2026)", url: "https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/"}
     indicators:
       - {family: page, name: title, query: 'html.title.raw:"CyberStrikeAI"'}
       - {family: page, name: github, query: 'extract.url:"https://github.com/Ed1s0nZ/CyberStrikeAI"', title_in: [null, CyberStrikeAI]}
@@ -536,6 +554,8 @@ tools:
       CyberStrike is a fork of the OpenCode coding agent turned into a penetration testing agent for web, Active Directory, Linux, cloud and AI applications, with a paid service beside the open-source code.
 
       Part of its traffic is commands written by the model, with no signature. Its own modules leave strong markers: a literal User-Agent, an invented HTTP method, host headers under poison.test and uploaded files named cs_<canary>.
+
+      Public reporting: Acronis (BOSSAI, November 2026) lists CyberStrike among the agents of a single operator who attacked emergency services, banks and government systems in Taiwan: it scanned targets and built exploits next to Hermes Agent.
     language: "TypeScript"
     license: "AGPL-3.0"
     first_release: "2026-02"
@@ -559,6 +579,8 @@ tools:
         - "HTTP-Referer: https://cyberstrike.io/ towards OpenRouter"
         - "cyberstrike.io, app., api. and brain.cyberstrike.io"
         - "User-Agent CyberStrike-Console towards api.github.com (hosted console, release list)"
+    references:
+      - {title: "Acronis TRU: BOSSAI, inside the AI attack mesh that targeted Taiwan's emergency services (4 November 2026)", url: "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/"}
     indicators:
       - {family: title, name: title, query: 'html.title.raw:"CyberStrike"', title_in: [CyberStrike]}
       - {family: favicon, name: fav, query: 'favicon.data.md5:dd4b4494c75b328270a4e63e592c400b'}
@@ -576,6 +598,8 @@ tools:
       Xalgorix is a single Go binary with an embedded dashboard: a coordinating agent, three specialists and a verifier, with a free shell in a Kali image. A paid cloud offer exists beside it.
 
       Its main traffic is plain (a Chrome 120 User-Agent for its HTTP client, Chrome 125 for its browser), but its deterministic verifiers send xalgorix strings in clear text. Those are the best rules on the target side. Since version 4.6.232 (15 December 2026) scan traffic is anonymous by default: the verifiers use random tokens instead of xalgorix strings, and one Chrome 120 Windows User-Agent is forced on the HTTP client, the browser and the tools it runs (httpx, nuclei, ffuf, katana, feroxbuster, curl, wget), whose own User-Agents disappear.
+
+      Public reporting: Acronis (Cinnabar Starling, December 2026) found Xalgorix deployed and configured, with its own DeepSeek key, on the staging server of an operator who also ran CyberStrikeAI against US trade-policy organisations, semiconductor industry bodies and law firms.
     language: "Go, TypeScript"
     license: "Apache-2.0"
     first_release: "2026-03"
@@ -598,6 +622,8 @@ tools:
       outbound:
         - "User-Agent xalgorix/<version> towards api.github.com/repos/xalgorix/xalgorix/releases/latest"
         - "api.agentmail.to"
+    references:
+      - {title: "Acronis TRU: Cinnabar Starling, an AI-augmented intrusion campaign targeting U.S. policy organizations (21 December 2026)", url: "https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/"}
     indicators:
       - {family: title, name: title, query: 'html.title.text:"Xalgorix"'}
       - {family: favicon, name: fav1, query: 'favicon.data.md5:7ce3d0eeae5c13ad1cf02ed0062c99b9'}
@@ -662,7 +688,7 @@ tools:
 
       It mostly runs public scanners with recognisable default options, a noisy but generic traffic. It does sign its own modules: two User-Agents carrying its name and an XSS test marker.
 
-      Public reporting: Check Point (September 2025) relayed forum claims of its use against freshly disclosed vulnerabilities, and Google (October 2026) lists it among the frameworks seen in incident response.
+      Public reporting: Check Point (September 2025) relayed forum claims of its use against freshly disclosed vulnerabilities, and Google (October 2026) lists it among the frameworks seen in incident response. Acronis (BOSSAI, November 2026) found it running on port 8000 as the MCP tool server shared by every agent of an operator who targeted emergency services in Taiwan.
     language: "Python"
     license: "MIT"
     first_release: "2025-07"
@@ -683,6 +709,8 @@ tools:
       host:
         - "files hexstrike.log, /tmp/hexstrike_files/, /tmp/hexstrike_envs/, /tmp/hexstrike_screenshot_<ts>.png"
         - "scripts hexstrike_server.py and hexstrike_mcp.py"
+    references:
+      - {title: "Acronis TRU: BOSSAI, inside the AI attack mesh that targeted Taiwan's emergency services (4 November 2026)", url: "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/"}
     indicators:
       - {family: title, name: title, query: 'html.title.text:"HexStrike"'}
       - {family: operator, name: repo, query: 'app.data.text:"hexstrike-ai"', ctiurl: false}
@@ -1120,6 +1148,8 @@ tools:
       A host listed here is an exposed agent, not an attack console. The dashboard binds to the loopback address by default and its help text recommends a tunnel; the hosts listed here serve the dashboard page itself to anyone, so their operator both opened the port and left the login page off. Dashboards that answer with the sign-in page are far more numerous and are not listed, nor is the third-party web interface that announces itself as HermesWebUI.
 
       Nous Portal, the vendor's paid subscription (review of 23 December 2026): its Tool Gateway can run the agent's terminal in a Modal sandbox and its browser in a Browser Use cloud browser, and Hermes Cloud hosts whole agent instances. A target then sees those providers' addresses, not the operator's; abuse is reported to the vendor. On the operator's side, the vendor's nousresearch.com host names show up in DNS and proxy logs.
+
+      Public reporting: Acronis (BOSSAI, November 2026) describes Hermes Agent as the main harness of a twelve-agent mesh run by one operator against emergency services, banks and government systems in Taiwan, with approvals and hooks switched off (HERMES_YOLO_MODE=1, HERMES_ACCEPT_HOOKS=1) and uncensored models.
     language: "Python, TypeScript"
     license: "MIT"
     capabilities: [general-purpose agent, terminal, scheduled tasks, messaging gateway]
@@ -1135,6 +1165,8 @@ tools:
         - "directory ~/.hermes with SOUL.md, config.yaml and skills/"
       other:
         - "these markers point to Hermes, not to an attack"
+    references:
+      - {title: "Acronis TRU: BOSSAI, inside the AI attack mesh that targeted Taiwan's emergency services (4 November 2026)", url: "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/"}
     indicators:
       - {family: title, name: open_dashboard, query: 'html.title.text:"Hermes Agent - Dashboard"', title_in: ["Hermes Agent - Dashboard"]}
 
@@ -1211,6 +1243,8 @@ tools:
       It is listed here because it automates the path from a code base to a working exploit, and because its console is found online in numbers: a React page titled "DeepAudit" behind nginx on port 3000, with a FastAPI back end on port 8000. What an exposed console holds is the imported source code, the model API keys and the findings with their exploit scripts. Beyond the repositories it clones and the model provider, its only traffic comes from the verification agent: two tools reopen the sandbox network and send curl requests to a URL chosen by the model, with no restriction on the address.
 
       A host is confirmed when both the title and the icon of the project are seen. A match says that the console is exposed, not what it is used for.
+
+      Public reporting: Cisco Talos (August 2026) found DeepAudit installed on the management server of UAT-10147, a Chinese-speaking cybercrime group. Talos did not see the group exploit its findings, but assesses with high confidence that it was meant to find flaws in the source code of targets.
     language: "Python, TypeScript"
     license: "AGPL-3.0"
     capabilities: [source code audit, vulnerability research, exploit generation, sandboxed verification, reporting]
@@ -1219,6 +1253,8 @@ tools:
         - "clones of the audited repositories from the host that runs it; no scanning of live targets, but verification requests sent with curl from the sandbox to a URL chosen by the model"
       host:
         - "containers of the project behind nginx on port 3000 and FastAPI on port 8000, PostgreSQL and Redis beside them, a Docker sandbox for the proof-of-concept scripts"
+    references:
+      - {title: "Cisco Talos: UAT-10147, Chinese-speaking adversary integrates agentic AI into post-compromise operations (20 August 2026)", url: "https://blog.talosintelligence.com/uat-10147-chinese-speaking-adversary-integrates-agentic-ai-into-post-compromise-operations/"}
     indicators:
       - {family: title, name: title, query: 'html.title.raw:"DeepAudit"', title_in: ["DeepAudit"]}
       - {family: favicon, name: logo, query: 'favicon.data.md5:c0e1513d2d79dda98209cde3885b5f47'}
@@ -1693,6 +1729,8 @@ tools:
       The AI side has a per-session assistant, goal-driven orchestration where the model proposes and runs steps (semi-automatic, AI scheduling or auto-advance modes, steps waiting for acceptance), and AI-written daily and project reports. DeepSeek is the tested model; SOCRadar lists Claude, GPT, DeepSeek, Kimi and MiMo. The MCP server lets an outside agent create listeners, build payloads, run BOF and webshell commands, open SOCKS and port forwards and search credentials. SOCRadar reports an operator driving it through the Hermes agent against payment gateways in Indonesia, and ASP.NET downloaders such as go.aspx fetching Oktos and VShell agents on more than 60 e-commerce and gambling sites.
 
       Its console is a Vue page titled "Oktos · Adaptive Offensive Intelligence." with the icon /oktos_logo.png, served on port 8080 by default over plain HTTP with no Server header. ONYPHE saw 24 of them in the 30 days to 26 December 2026, mostly on port 8080 in Hong Kong and China; 8 share their address with consoles of other tools listed here. A host is confirmed when both the title and the icon are seen.
+
+      Public reporting: besides SOCRadar, Acronis (BOSSAI, November 2026) found an Oktos teamserver on port 8443 on the main node of an operator who attacked targets in Taiwan.
     language: Go, Vue
     license: None (closed source, free binaries)
     first_release: 2026-07
@@ -1725,6 +1763,7 @@ tools:
       - asynchronous channels through cloud object storage, Redis or RocketMQ instead of direct contact with the teamserver
     references:
       - {title: "SOCRadar: Oktos, an agentic C2 framework for post-exploitation (16 December 2026)", url: "https://socradar.io/blog/oktos-agentic-c2-framework/"}
+      - {title: "Acronis TRU: BOSSAI, inside the AI attack mesh that targeted Taiwan's emergency services (4 November 2026)", url: "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/"}
     indicators:
       - {family: title, name: title, query: 'html.title.text:"Oktos"', title_re: '(?i)^Oktos\W+Adaptive Offensive Intelligence'}
       - {family: favicon, name: favicon, query: 'favicon.data.md5:8e32b6775213d8d25e346b0913f4f4d2'}
@@ -1833,3 +1872,91 @@ tools:
     indicators:
       - {family: title, name: title, query: 'html.title.text:"Vigolium Workbench"', title_in: ["Vigolium Workbench"]}
       - {family: favicon, name: favicon, query: 'favicon.data.md5:619cec857fac68de054b9b6dea2fb2b4'}
+
+  # Tracked from 2026-12-30: listed by the aof-ua-tracker registry (github.com/SakshamInABox/aof-ua-tracker); the dashboard
+  # title and both icons were checked on ONYPHE on 2026-12-30 (5 addresses over 30 days).
+  autoar:
+    name: AutoAR
+    summary: "Go bug bounty platform for reconnaissance, nuclei and about thirty scanners, monitoring, Discord, an MCP server and an AI agent with a shell, which bundles a modified copy of ARTEX as its hunt engine for whole hunts by AI agents."
+    repo: https://github.com/h0tak88r/AutoAR
+    default_port: 8000
+    coverage:
+      - {date: "2026-12-30", note: "Tracked from today: five dashboards were seen online over 30 days, with the title and one of the two icons of the project."}
+    details: >
+      A full domain scan finds subdomains, live hosts, technologies, ports, URLs and JavaScript, then runs DNS takeover checks, MCP server discovery, AEM and WordPress checks, backups, dependency confusion, reflected parameters, GF patterns, nuclei, ffuf and 403 bypass. Other scanners test Swagger and OpenAPI operations, CSP and JSONP gadgets, exposed Docker registries, Harbor and Portainer, Firebase, S3 and React2Shell. MCP tools send raw requests, race bursts, WAF bypass variants and CAPTCHA tests, but only to hosts that a program scope marks as in. A scan started by a person goes to the target it is given; only a few modules skip hosts marked out of scope. In December 2026 five dashboards were seen online, on port 8000 or behind a proxy on 443, all showing the sign-in page.
+
+      The hunt engine is ARTEX from the BaaRai line at commit 4b4d6495 of 27 December 2026, with unchanged agents, prompts and skills. AutoAR adds signed sign-in, models served by AutoAR, a per-hunt nftables scope guard, human approval for new hosts (on by default), sign-ups on the target with Gmail aliases or researcher addresses, and callbacks on its own addresses; brute force tools such as hydra, john, hashcat and impacket were removed from the image. Quick hunts, off by default, start an AI hunt with no time limit on every new in-scope subdomain or scope addition without a person; Scope Autopilot and the nuclei template watch, which runs new templates against all known live hosts, are on by default. Scope is whatever the operator declares, and a program can be added by hand. The default compose runs the main container as root with the Docker socket.
+    language: "Go, JavaScript, TypeScript"
+    license: "AGPL-3.0"
+    first_release: "2025-09"
+    capabilities: [reconnaissance, web testing, API testing, vulnerability scanning, cloud testing, mobile app analysis, monitoring, MCP server, exploit validation, out-of-band callbacks, reporting]
+    traces:
+      markers:
+        - "MCP discovery: GET then JSON-RPC initialize with clientInfo autoar-mcp-check on /sse, /mcp, /message, /mcp/message, /mcp/sse and /.well-known/mcp of every live host"
+        - "Swagger and OpenAPI tests: /autoar-canary-<base36> path, autoar-no-such-id and autoar test file values, multipart boundary autoar-form-boundary"
+        - "JSONP callback autoarProbe<6 digits>; CAPTCHA token AUTOAR-CAPTCHA-PROBE-INVALID-TOKEN in form, JSON, query or header"
+        - "optional X-Bug-Bounty-Hunter header on every request when BB_HUNTER_ID is set"
+        - "blind XSS payload \"><script src=\"https://<instance>/bxss/p/<8 hex>\"></script> posting to /bxss/c; hunt callbacks https://<instance>/c/<24 base32 characters>"
+        - "opt-in write tests: S3 object autoar-perm-test-<ns>.txt, Firebase key _autoar_wtest_<ns> with {\"autoar\":\"authorized-write-test\"}"
+        - "hunt engine keeps ARTEX markers: norma WebFetch User-Agent, spa-api-recon, /oob/oob_<32 hex> when configured"
+      user_agents:
+        - "Mozilla/5.0 (compatible; AutoAR/1.0) towards the target (Cloudflare 1016 check), also RapidDNS and dnsrepo"
+        - "Mozilla/5.0 (compatible; AutoAR/1.0; +https://github.com/h0tak88r/AutoAR), Mozilla/5.0 (compatible; AutoAR-retest), Mozilla/5.0 (compatible; AutoAR-APITest/1.0), Mozilla/5.0 (compatible; AutoAR-CSPGadget/1.0), Mozilla/5.0 (compatible; autoar-dockerhunt) towards the target"
+        - "AutoAR-MCP-Discovery/1.0, AutoAR-waf-bypass/1.0 (authorized bug-bounty PoC), AutoAR-MonitorSuggest/1.0 (+https://github.com/h0tak88r/AutoAR) towards the target"
+        - "Chrome 126 on macOS for nuclei and Firebase, changeable with AUTOAR_SCAN_USER_AGENT; truncated Windows AppleWebKit string for ffuf and JavaScript scans; curl/7.30.0 for AEM"
+        - "AutoAR/1.0, AutoAR, AutoAR-Credentials/1.0, AutoAR-HunterMonitor/1.0, Mozilla/5.0 (compatible; AutoAR-scope) towards bug bounty platforms, not the target"
+        - "Mozilla/5.0 (compatible; AutoAR/<version>; +https://github.com/h0tak88r/AutoAR), AutoAR-CVE-Radar/1.0, AutoAR-PoC-day/1.0, AutoAR-catalog towards archives, CVE and PoC sources, not the target"
+      host:
+        - "/usr/local/bin/autoar api started by autoar-entrypoint, autoar mcp, autoar domain run -d; containers autoar-api, autoar-hunt, autoar-postgres, autoar-jepa; port 8000"
+        - "hunt engine /app/artex -addr :8787 -proxy 127.0.0.1:8788; egress audit /app/data/egress-audit/<hunt>/egress.jsonl"
+        - "AUTOAR_* environment variables (AUTOAR_HUNT_SECRET, AUTOAR_API_AUTH_DISABLED, AUTOAR_HUNT_SCOPE_GUARD, AUTOAR_SCAN_USER_AGENT), DASHBOARD_USER, DASHBOARD_PASSWORD, BB_HUNTER_ID"
+      behaviour:
+        - "full domain scan: a GET over https then http with AutoAR/1.0 on every subdomain, then six MCP paths on every live host"
+        - "accounts created on the target with name+<10 base32 characters>@gmail.com or @wearehackerone.com, @bugcrowdninja.com, @intigriti.me addresses"
+        - "new nuclei templates run against all known live hosts within 30 minutes of their merge"
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"AutoAR Dashboard"', title_in: ["AutoAR Dashboard"]}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:d5e391df89329975247342ffcfd7cc37'}
+      - {family: favicon, name: favicon_old, query: 'favicon.data.md5:15146db7536b1de7bcb6068ea39c69f0'}
+
+  # Tracked from 2026-12-30 after the Etugen report of 22 September 2026; the console title, icon and listener certificate
+  # were checked on ONYPHE on 2026-12-30 (46 addresses over 30 days).
+  toshell:
+    name: ToShell
+    summary: "Open-source C2 framework in Go, documented in Chinese, (team server, React console, Go and C implants) with an AI copilot and autonomous agent that drive post-exploitation over 38 tools, plus an MCP server and a REST tool endpoint that expose 42 tools to external agents."
+    repo: https://github.com/iQingshan/Toshell
+    default_port: 18081
+    coverage:
+      - {date: "2026-12-30", note: "Tracked from today: 46 consoles or listeners were seen online over 30 days, two of them renamed MoonVeilShell C2."}
+    details: >
+      The team server toserver builds implants on demand (exe, DLL, shellcode, a small C implant), runs one listener per protocol (TCP frames with AES-GCM, HTTP polling, WebSocket, MQTT) and offers command execution, files, processes, screenshots and screen streaming, injection, in-memory execution and modules, browser, WiFi, RDP and LSA credential theft, six persistence methods with fixed names, a fodhelper UAC bypass, SOCKS5 tunnels and relays, and EDR kill, BYOVD and PPL removal routes. Builds scramble every implant string literal per build and can add garble, UPX, Authenticode signing, eight loader chains and domain fronting. Each Windows command runs through %TEMP%\toshell_<n>.bat. In December 2026, 46 addresses served its console or listener, most on port 18081 in mainland China, Hong Kong and Singapore; two served the same icon under the title MoonVeilShell C2, and ten also served an ARTEX console.
+
+      The copilot uses any OpenAI-compatible API (deepseek-chat by default). Its system prompt tells it to act without asking at each step and describes an autonomous privilege escalation loop: web search, download of a tool to the server, then in-memory load on the target. With consent_policy graded (example config), read tools run alone and confirm and danger tools wait for operator approval; a config with only the legacy consent_mode auto runs with no approval, which was the default in v1.3.1. The MCP server needs a token and allows only read tools unless allowed_tools lists more, which then run with no approval; the REST endpoint /api/v1/mcp/tools/{name} runs any tool for any API key holder. Etugen reported an operation on a ToShell Team Server v1.3.1 installation (2026-09-22).
+    language: "Go, TypeScript, C"
+    license: "MIT"
+    first_release: "2026-08"
+    capabilities: [command and control, post-exploitation, credential access, persistence, privilege escalation, defense evasion, lateral movement, payload generation, operator assistance, MCP server]
+    traces:
+      markers:
+        - "HTTP implant: POST /register, /heartbeat, /result, /shell, /tunnel, /file, /file/pull at the root, Content-Type application/octet-stream, Accept */*, encrypted binary body"
+        - "self-signed listener certificate CN=toshell-c2, O=ToShell"
+        - "MQTT client ID toshell-implant-<ns timestamp> (server toshell-server-<ns timestamp>), topics toshell/<hex id>/up and /down"
+        - "payload download GET /api/v1/implant/payload/build-<19 digits> and UAC payload GET /api/v1/implant/uac/<24 hex>; BITS job named toshell"
+        - "console title ToShell C2; listener decoy body Acme Cloud Services behind Server: cloudflare without CF-RAY"
+      user_agents:
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36 from the HTTP implant towards the C2, with a Chrome 102 TLS fingerprint over HTTPS"
+        - "ToShell/1.0 from the team server towards DingTalk, Feishu, WeCom, Slack and Discord webhooks, not the target"
+        - "toshell-mcp from the stdio MCP bridge towards the team server"
+      host:
+        - "implant: %TEMP%\\toshell_<n>.bat run by cmd.exe /d /c; scheduled task toshell_check, service toshell_svc (ToShell Service), RunOnce value toshell_update, Startup shortcut toshell.lnk, WMI ToshellFilter and ToshellConsumer; in-memory modules export tsh_module_main"
+        - "team server: toserver -config configs/server.yaml, data/toshell.db, data/tls/c2-selfsigned.crt, logs/mcp-audit.jsonl, TOSHELL_* environment variables, toshell-mcp and toshell-cli"
+      behaviour:
+        - "HTTP heartbeat every 60 s plus or minus 20 % when idle, 300 ms after a task since v1.5.0"
+        - "AI-driven bursts of whoami, systeminfo, tasklist, netstat and schtasks queries, each through a new toshell_<n>.bat"
+    references:
+      - {title: "Etugen: A ToShell Operation Where the Model Made the Decisions (22 September 2026)", url: "https://etugen.io/blog/toshell-ai-c2-operation/"}
+    indicators:
+      - {family: title, name: title, query: 'html.title.text:"ToShell C2"', title_in: ["ToShell C2"]}
+      - {family: title, name: title_moonveil, query: 'html.title.text:"MoonVeilShell C2"', title_in: ["MoonVeilShell C2"]}
+      - {family: favicon, name: favicon, query: 'favicon.data.md5:5bf6ed637b5f1ed3aeaac678485d1f2a'}
+      - {family: cert, name: cert, query: 'cert.subject.cn:"toshell-c2" cert.subject.o:"ToShell"'}

@@ -1,0 +1,23 @@
+title: AutoAR - autoar-perm-test write test object put in an S3 bucket
+id: 3f0b7656-63bf-5ce3-b2aa-5d6c038a805d
+status: experimental
+description: With AUTOAR_S3_WRITE_PROBE, the AutoAR S3 scanner tries a PUT of autoar-perm-test-<nanoseconds>.txt with the content autoar permission test on every bucket it finds (internal/scanner/s3/s3.go:906, :959). A successful PutObject under this name proves that the bucket accepts writes from a stranger.
+references:
+- https://www.offensive.agency/agent/autoar
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: s3.amazonaws.com
+    eventName: PutObject
+    requestParameters.key|startswith: autoar-perm-test-
+  condition: selection
+falsepositives:
+- Permission test requested in a bug bounty program
+level: high

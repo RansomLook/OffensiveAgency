@@ -5,6 +5,7 @@ import csv
 import io
 import ipaddress
 import re
+import threading
 import time
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
@@ -48,6 +49,18 @@ app.jinja_env.filters["n"] = lambda v: f"{v:,}" if isinstance(v, int) else v
 CACHE_TTL = 60          # seconds between two looks at the collection stamp, by each worker
 PAGE_MAX_AGE = 300      # the data changes once a day: let browsers and proxies keep pages 5 minutes
 _cache: dict[tuple[str, str | None], tuple[str, list[dict[str, Any]]]] = {}
+_records: dict[str, Any] = {"stamp": None, "by_ip": {}}
+_cache_lock = threading.Lock()  # the workers run several threads: one rebuild at a time
+
+
+def _record_index(stamp: str) -> dict[str, dict[str, Any]]:
+    """Every host record of the current collection, read once per worker. The lists of every agent and window
+    point into it, so that a record is held once in memory and not once per list."""
+    if _records["stamp"] != stamp:
+        _records.update(stamp=None, by_ip={})  # let the previous collection go before reading the new one
+        _, hosts = store.latest("hosts", None, 0, 100000)
+        _records.update(stamp=stamp, by_ip={h["ip"]: h for h in hosts})
+    return _records["by_ip"]
 
 
 def _hosts_of(key: str, since: str | None) -> list[dict[str, Any]]:
@@ -58,11 +71,24 @@ def _hosts_of(key: str, since: str | None) -> list[dict[str, Any]]:
     hit = _cache.get((key, since))
     if hit and stamp and hit[0] == stamp:
         return hit[1]
-    if len(_cache) > 256:  # one entry per agent and window: never reached in normal use
-        _cache.clear()
-    _, hosts = store.latest(key, since, 0, 100000)
-    _cache[(key, since)] = (stamp, hosts)
-    return hosts
+    if not stamp:  # store unreachable or empty: no cache, as before
+        return store.latest(key, since, 0, 100000)[1]
+    with _cache_lock:
+        hit = _cache.get((key, since))
+        if hit and hit[0] == stamp:
+            return hit[1]
+        for k in [k for k, v in _cache.items() if v[0] != stamp]:  # lists of the previous collection
+            del _cache[k]
+        if len(_cache) > 256:  # one entry per agent and window: never reached in normal use
+            _cache.clear()
+        by_ip = _record_index(stamp)
+        ips = store.ordered_ips(key, since)
+        missing = [ip for ip in ips if ip not in by_ip]
+        if missing:  # beyond the first 100000, or written after the index was read
+            by_ip.update((h["ip"], h) for h in store.get_hosts(missing))
+        hosts = [by_ip[ip] for ip in ips if ip in by_ip]
+        _cache[(key, since)] = (stamp, hosts)
+        return hosts
 
 
 @app.after_request

@@ -1,0 +1,30 @@
+title: ToShell - ToShell team server or toshell-mcp MCP bridge started on a host
+id: 394629c7-d5d8-5eac-9b23-d3d777ae585a
+status: experimental
+description: The ToShell team server is a toserver binary started with -config configs/server.yaml (README.md lines 251 to 259, release/install.ps1 line 351), the stdio MCP bridge is toshell-mcp (cmd/toshell-mcp/main.go) and the command line client toshell-cli. On one of our hosts, a command and control server is running, or a workstation that drives it.
+references:
+- https://www.offensive.agency/agent/toshell
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.command-and-control
+- attack.t1219
+logsource:
+  category: process_creation
+detection:
+  selection_server_image:
+    Image|endswith:
+    - /toserver
+    - \toserver.exe
+  selection_server_args:
+    CommandLine|contains: -config
+  selection_clients:
+    Image|endswith:
+    - /toshell-mcp
+    - \toshell-mcp.exe
+    - /toshell-cli
+    - \toshell-cli.exe
+  condition: (selection_server_image and selection_server_args) or selection_clients
+falsepositives:
+- Another program named toserver started with -config
+level: medium

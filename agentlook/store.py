@@ -222,6 +222,16 @@ def latest(key: str = "hosts", since_day: str | None = None, start: int = 0, cou
     return total, get_hosts(ips)
 
 
+def ordered_ips(key: str = "hosts", since_day: str | None = None, count: int = 100000) -> list[str]:
+    """IPs of a zset, most recently seen first, false positives left out: the order and the content of latest()."""
+    r = client("hosts")
+    low = _score(since_day) if since_day else "-inf"
+    hidden = _hidden(key, low)
+    if hidden:
+        return [ip for ip in r.zrevrangebyscore(key, "+inf", low) if ip not in hidden][:count]
+    return list(r.zrevrangebyscore(key, "+inf", low, start=0, num=count))
+
+
 def members(key: str, since_day: str | None = None) -> list[str]:
     low = _score(since_day) if since_day else "-inf"
     fps = fp_ips()

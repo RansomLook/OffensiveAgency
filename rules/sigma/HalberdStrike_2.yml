@@ -1,0 +1,37 @@
+title: HalberdStrike - Offensive tool started by a child shell of python -m src.main
+id: 82d31aa8-104a-5fe0-a834-866a4091cfe8
+status: experimental
+description: HalberdStrike runs every command the model writes through subprocess with shell=True (src/tools/runner.py lines 126 to 134), so a sh -c or cmd /c shell whose parent is python -m src.main and whose command line contains nmap, sqlmap, hydra, nikto, gobuster, msfconsole, searchsploit, enum4linux, ffuf or wfuzz. This parent and child pair points to an agent driving attack tools.
+references:
+- https://www.offensive.agency/agent/halberdstrike
+author: RansomLook Team
+date: 2026-12-31
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.credential_access
+- attack.t1110
+- attack.initial_access
+- attack.t1190
+logsource:
+  category: process_creation
+detection:
+  selection_parent:
+    ParentCommandLine|contains: -m src.main
+  selection_tool:
+    CommandLine|contains:
+    - 'nmap '
+    - 'sqlmap '
+    - 'hydra '
+    - 'nikto '
+    - 'gobuster '
+    - 'msfconsole '
+    - 'searchsploit '
+    - 'enum4linux '
+    - 'ffuf '
+    - 'wfuzz '
+  condition: selection_parent and selection_tool
+falsepositives:
+- Declared tester using the tool
+- Another Python agent with a src.main module that runs Kali tools
+level: high

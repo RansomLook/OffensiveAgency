@@ -1,0 +1,31 @@
+title: AutoAR - AutoAR platform started on a host (server, MCP or command line scan)
+id: 07898b34-3bdc-5382-bb57-dd0c0c4ced82
+status: experimental
+description: AutoAR starts as /usr/local/bin/autoar api behind autoar-entrypoint (dashboard on 0.0.0.0 port 8000), autoar mcp (stdio MCP server) or autoar domain run and autoar subdomain (command line scans), and its hunt engine as /app/artex -addr :8787 -proxy 127.0.0.1:8788 (internal/app/app.go:39-40, internal/scanner/entrypoint/entrypoint.go:51-69, artex/Dockerfile:415-421). On a host that is not a declared tester's, an offensive platform is running.
+references:
+- https://www.offensive.agency/agent/autoar
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_img:
+    Image|endswith:
+    - /autoar
+    - /autoar-entrypoint
+  selection_cli:
+    CommandLine|contains:
+    - autoar api
+    - autoar mcp
+    - autoar domain run
+    - 'autoar subdomain '
+    - autoar catalog-sync
+    - -addr :8787 -proxy 127.0.0.1:8788
+  condition: 1 of selection_*
+falsepositives:
+- Declared tester using the tool
+level: medium

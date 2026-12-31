@@ -1,0 +1,24 @@
+title: AutoSongshu - AutoSongshu-Agent/ User-Agent or AUTOSONGSHU_REFLECT marker in web logs
+id: 592f0125-c30e-534a-974f-1f9e18f303e6
+status: experimental
+description: The AutoSongshu HTTP client sends User-Agent AutoSongshu-Agent/0.1 on every request and its XSS probe puts AUTOSONGSHU_REFLECT_12345 in a GET parameter (http_client.py 46 and 458). Without a declared test, a third party is testing our application with this agent.
+references:
+- https://www.offensive.agency/agent/autosongshu
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|startswith:
+    - AutoSongshu-Agent/
+    - Mozilla/5.0 (compatible; AutoSongshu/
+  selection_marker:
+    cs-uri-query|contains: AUTOSONGSHU_REFLECT
+  condition: 1 of selection_*
+falsepositives:
+- Declared penetration test run with AutoSongshu
+level: high

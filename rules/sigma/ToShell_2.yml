@@ -1,0 +1,42 @@
+title: ToShell - Persistence set by a ToShell implant (task, service, keys, shortcut and WMI with fixed names)
+id: c74a0774-c3a5-5f02-a401-233d22805052
+status: experimental
+description: The ToShell Windows implant sets its persistence under fixed names, scheduled task toshell_check every minute, service toshell_svc named ToShell Service, RunOnce value toshell_update, toshell.lnk shortcut in the Startup folder, WMI subscription ToshellFilter and ToshellConsumer (internal/server/builder/implant/persistence_windows.go lines 69 to 200). The Run value takes the name of the exe and is covered only in its default case.
+references:
+- https://www.offensive.agency/agent/toshell
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.persistence
+- attack.t1053.005
+- attack.t1543.003
+- attack.t1547.001
+- attack.t1546.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_schtasks:
+    Image|endswith: \schtasks.exe
+    CommandLine|contains|all:
+    - /create
+    - toshell_check
+  selection_sc:
+    Image|endswith: \sc.exe
+    CommandLine|contains:
+    - toshell_svc
+    - ToShell Service
+  selection_reg:
+    Image|endswith: \reg.exe
+    CommandLine|contains:
+    - toshell_update
+    - '\Run /v toshell '
+  selection_powershell:
+    CommandLine|contains:
+    - toshell.lnk
+    - ToshellFilter
+    - ToshellConsumer
+  condition: 1 of selection_*
+falsepositives:
+- None known; sc.exe stop and delete toshell_svc when the persistence is removed also trigger the rule, which confirms the implant
+level: high

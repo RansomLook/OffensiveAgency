@@ -1,0 +1,34 @@
+title: AutoAR - Canary paths, parameters and User-Agents of the AutoAR scanners in web logs
+id: f2244363-d776-5f1c-80aa-293797f2cd42
+status: experimental
+description: The AutoAR scanners sign their requests (User-Agent Mozilla compatible AutoAR, AutoAR-MCP-Discovery, AutoAR-waf-bypass, AutoAR-MonitorSuggest) and leave fixed values in URLs (/autoar-canary-, autoar-no-such-id, autoarProbe, AUTOAR-CAPTCHA-PROBE-INVALID-TOKEN, blind XSS payload /bxss/p/). A source that shows several of them is running an AutoAR reconnaissance of our applications.
+references:
+- https://www.offensive.agency/agent/autoar
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|startswith:
+    - Mozilla/5.0 (compatible; AutoAR
+    - AutoAR-MCP-Discovery/
+    - AutoAR-waf-bypass/
+    - AutoAR-MonitorSuggest/
+  selection_stem:
+    cs-uri-stem|contains:
+    - /autoar-canary-
+    - autoar-no-such-id
+  selection_query:
+    cs-uri-query|contains:
+    - autoarProbe
+    - AUTOAR-CAPTCHA-PROBE-INVALID-TOKEN
+    - autoar-no-such-id
+    - /bxss/p/
+  condition: 1 of selection_*
+falsepositives:
+- Bug bounty program open on the application and researcher who uses AutoAR
+level: medium

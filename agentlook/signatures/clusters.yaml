@@ -101,7 +101,7 @@ clusters:
   yueluo:
     name: 月落 (YUELuo)
     tool: artex
-    repo: https://github.com/2561769445/ycode-auto-pentest
+    repo: https://github.com/2561769445/ycode-attack-kill
     first_seen: "2026-11-24"
     summary: >
       Derivative of the maintained ARTEX line (version 0.3.23) under a new name, with
@@ -117,9 +117,32 @@ clusters:
       requests are malformed and probably fail, but they are still sent. An install with the
       bundled script hides the title and favicon behind HTTP Basic authentication
       (realm "ARTEX"), so the visible consoles understate the real number.
+      Version 0.4 moved to a new repository (2561769445/ycode-attack-kill, December
+      2026, history of 2561769445/ycode-auto-pentest kept). Its reconnaissance
+      User-Agent became "Moonfall-recon/1.0" on 19 December, and its own Basic
+      authentication answers with the realm "月落" and no X-Artex-Auth header.
     match:
       - {title_contains: "月落 —"}
       - {favicon_md5: "c416658c5ae3079994527189bc6e3810"}
+
+  artex-pro:
+    name: ARTEX-Pro
+    tool: artex
+    repo: https://github.com/wpsec/ARTEX-Pro
+    first_seen: "2026-12-30"
+    summary: >
+      Derivative of the original ARTEX kept in its own repository since November 2026
+      (version 0.3.21 on 22 December), 212 stars and 167 forks. The console title reads
+      "ARTEX-Pro — 自主渗透测试控制台" and has its own favicon since 10 December; older
+      builds keep the ARTEX favicon. Since 3 December its requests to targets and its
+      asset enrichment send the User-Agent "assessment-probe/1.0" instead of
+      "artex-enrich/1.0", and its egress proxy blocks the JSONP calls and HFish resources
+      that honeypots use to identify a visitor (152 patterns from public browser
+      extensions). About sixty consoles over 30 days on 30 December 2026, most of them
+      in Hong Kong and mainland China, already listed as ARTEX before this group existed.
+    match:
+      - {title_contains: "ARTEX-Pro —"}
+      - {favicon_md5: "a158b967de135aee634290539a66630e"}
 
   artifex:
     name: ARTIFEX

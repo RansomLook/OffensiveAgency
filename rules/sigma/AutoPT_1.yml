@@ -1,0 +1,33 @@
+title: AutoPT - AutoPT harness started on a host (autopt run, experiment or doctor command)
+id: e28a9ba1-8581-52cd-994a-bfbbeb805d13
+status: experimental
+description: AutoPT starts with the autopt command (often uv run autopt) and the run, experiment, inspect or doctor subcommands with the --benchmark-file and --ip-addr options, then runs xray and curl through /bin/bash against the given address (cli/main.py:56-196, tools/terminal.py:417-427). On a host that is not a declared researcher's or tester's, an offensive agent is running.
+references:
+- https://www.offensive.agency/agent/autopt
+author: RansomLook Team
+date: 2026-12-30
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_cli:
+    CommandLine|contains:
+    - 'autopt run '
+    - 'autopt experiment '
+    - autopt doctor
+    - 'autopt inspect '
+    - autopt.cli.main
+    - printf autopt-doctor
+  selection_args:
+    CommandLine|contains|all:
+    - --benchmark-file
+    - --ip-addr
+  condition: 1 of selection_*
+falsepositives:
+- Declared researcher or tester who uses the harness
+level: medium
