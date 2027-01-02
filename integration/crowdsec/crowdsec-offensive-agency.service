@@ -1,0 +1,18 @@
+[Unit]
+Description=Import Offensive Agency IPs into CrowdSec
+Wants=network-online.target
+After=network-online.target crowdsec.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/crowdsec-offensive-agency --config /etc/crowdsec-offensive-agency/config.yaml
+TimeoutStartSec=15min
+UMask=0077
+StateDirectory=crowdsec-offensive-agency
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

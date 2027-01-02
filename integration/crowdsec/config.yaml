@@ -1,0 +1,13 @@
+# Include confirmed, non-CDN IPs last seen on or after today UTC minus this many days.
+# 60 = seen 60 days ago or more recently; an IP last seen 61 days ago is excluded.
+# This is the observation window. The ban duration is configured separately below.
+feed_url: https://www.offensive.agency/api/v1/feeds/ips.txt
+lookback_days: 60
+duration: 4h
+reason: offensive-agency
+batch: 500
+cscli: /usr/bin/cscli
+crowdsec_config: /etc/crowdsec/config.yaml
+state_dir: /var/lib/crowdsec-offensive-agency
+http_timeout: 120s
+import_timeout: 5m

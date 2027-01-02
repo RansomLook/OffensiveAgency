@@ -1,0 +1,39 @@
+name: Offensive Agency integration
+
+on:
+  pull_request:
+    paths:
+      - integration/crowdsec/**
+      - .github/workflows/test-offensive-agency.yml
+  push:
+    paths:
+      - integration/crowdsec/**
+      - .github/workflows/test-offensive-agency.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integration/crowdsec
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: integration/crowdsec/requirements.txt
+      - run: |
+          python -m pip install --only-binary=:all: -r requirements.txt
+      - run: python -m unittest -v
+      - run: bash -n install.sh test-install.sh
+      - run: shellcheck install.sh test-install.sh
+      - run: bash test-install.sh
+      - name: Stage online installation from this commit
+        env:
+          CROWDSEC_REPOSITORY: ${{ github.repository }}
+          CROWDSEC_REF: ${{ github.sha }}
+        run: bash install.sh --destdir "$RUNNER_TEMP/crowdsec-online-install"

@@ -1,0 +1,11 @@
+[Unit]
+Description=Synchronize Offensive Agency IPs every three hours
+
+[Timer]
+OnActiveSec=10s
+OnCalendar=*-*-* 00/3:00:00 UTC
+Persistent=true
+Unit=crowdsec-offensive-agency.service
+
+[Install]
+WantedBy=timers.target
